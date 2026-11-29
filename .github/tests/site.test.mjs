@@ -53,3 +53,9 @@ test('the data files are valid JSON, and the two lists the checks read are the r
   const counter = read('tools/counter-trial/data/plan.json');
   for (const l of counter.lines) assert.ok(/^[0-9A-Z]{5}$/.test(l.code) && l.shelf > 0, 'every ticket has a code and a printed price: ' + JSON.stringify(l));
 });
+
+test('A4 Posters opens without the sign-in and has no back-to-Toolbox link (detailedfoil, 29 Nov 2026)', () => {
+  const html = fs.readFileSync(path.join(REPO, 'tools/posters.html'), 'utf8');
+  assert.doesNotMatch(html, /auth(-data)?\.js/);
+  assert.doesNotMatch(html, /class="back"/);
+});
