@@ -11,7 +11,24 @@
       "edition": "2026-12-04T11:38:47Z",
       "duration_seconds": 700,
       "notebook_url": "https://notebook.google.com/notebook/e5fe3d99-fb66-481d-90b1-da49c9f4398e/artifact/75750b5a-62bb-46e4-9001-3d344f345645",
-      "file": null
+      "file": null,
+      "versions": {
+        "short": {
+          "title": "Short briefing",
+          "edition": "2026-12-04T11:38:47Z",
+          "duration_seconds": 354,
+          "notebook_url": "https://notebook.google.com/notebook/e5fe3d99-fb66-481d-90b1-da49c9f4398e/artifact/263e6e08-1611-4b58-b110-f431bbe5ca7f",
+          "file": null
+        },
+        "medium": {
+          "title": "News podcast · 4 Dec",
+          "edition": "2026-12-04T11:38:47Z",
+          "duration_seconds": 700,
+          "notebook_url": "https://notebook.google.com/notebook/e5fe3d99-fb66-481d-90b1-da49c9f4398e/artifact/75750b5a-62bb-46e4-9001-3d344f345645",
+          "file": null
+        },
+        "long": null
+      }
     },
     "pm": null
   }
