@@ -20,6 +20,7 @@
   var F = window.FuelParse;
   var embedded = !!document.documentElement.dataset.fuelHome;
   var compact = embedded;
+  var mileage = window.parent !== window && new URLSearchParams(location.search).get('source') === 'mileage';
   if (embedded) {
     var wrap = document.querySelector('.fu');
     function tellHeight() {
@@ -182,7 +183,7 @@
     $('again').disabled = true;
     $('error').hidden = true;
     setStatus(state.shown ? 'Checking for newer prices' : 'Getting the latest prices', true);
-    loadAverage(false);
+    if (!mileage) loadAverage(false);
     var device = lastSeen(store);
     var backup = place === BACKUP.place ? loadBackup() : Promise.resolve(null);
     backup.then(function (gh) {
@@ -234,6 +235,22 @@
   }
 
   function sendFuelSummary() {
+    if (mileage) {
+      var local = state.shown;
+      function lowest(f) {
+        var matches = local && Object.values(local.stations).filter(function (s) {
+          var age = s[f] && reported(s[f].date);
+          return s[f] && Number.isFinite(s[f].p) && age && Number.isFinite(age.days) &&
+            age.days <= 7 && age.days >= 0 && !state.hide.some(function(rule) {return F.isHidden(s, rule);});
+        }).sort(function(a,b){return a[f].p-b[f].p || (a.miles||0)-(b.miles||0);});
+        var top = matches && matches[0];
+        return top ? {price:top[f].p, station:top.brand + ' · ' + firstBit(top.address),
+          date:top[f].date, cached:state.kind !== 'live'} : null;
+      }
+      window.parent.postMessage({type:'toolbox-mileage-fuel', area:BACKUP.place, petrol:lowest('petrol'),
+        diesel:lowest('diesel'), loading:state.waiting || state.checking}, location.origin);
+      return;
+    }
     if (!embedded) return;
     var data = state.shown;
     var top = data && Object.values(data.stations).filter(function(s) {
@@ -465,8 +482,13 @@
     if (d && d.stations && d.stations.length) { state.hide = d.stations; render(); }
   });
 
-  pickFuel(load('fu-fuel-v1') || 'petrol');
+  if (!mileage) pickFuel(load('fu-fuel-v1') || 'petrol');
   function startForUser(code) {
+    if (mileage) {
+      var base = F.STORES.find(function (s) { return s.code === 'FA2'; });
+      if (base && code) use(base);
+      return;
+    }
     var preference = load('fu-mode-v1');
     var remembered = load('fu-store-v1');
     var chosen = load('fu-store-v1-chosen') && F.STORES.some(function (s) {return s.name === remembered;});

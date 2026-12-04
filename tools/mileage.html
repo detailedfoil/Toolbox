@@ -24,8 +24,8 @@ p{margin:0}
 .field{margin-top:18px}
 strong, output{font-variant-numeric:tabular-nums}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-select,input[type=range]{width:100%;margin:6px 0 0;font:inherit}
-select{background:#111827;color:#fff;border:1px solid #64748b;border-radius:9px;padding:10px;min-height:44px}
+select,input[type=number],input[type=range]{width:100%;margin:6px 0 0;font:inherit}
+select,input[type=number]{background:#111827;color:#fff;border:1px solid #64748b;border-radius:9px;padding:10px;min-height:44px}
 input[type=range]{accent-color:#60a5fa;min-height:32px}
 dl{border-top:1px solid #4b5563;border-bottom:1px solid #4b5563;padding:12px 0;margin:16px 0}
 dl .row + .row{margin-top:6px}
@@ -34,6 +34,10 @@ dd{margin:0;font-weight:700;white-space:nowrap}
 #profit[data-tone=positive]{color:#86efac}#profit[data-tone=negative]{color:#fca5a5}
 #route{flex-wrap:wrap;margin-top:8px}
 .source{margin-top:12px}
+#fuelStatus{margin-top:6px}
+.price-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.price-actions button{font:inherit;color:#10223d;background:#bfdbfe;padding:7px 10px;border:0;border-radius:8px;cursor:pointer}
+#price-frame{display:none}
 </style>
 </head>
 <body>
@@ -42,6 +46,7 @@ dd{margin:0;font-weight:700;white-space:nowrap}
   <section class="card" aria-labelledby="title">
     <h1 id="title">Mileage Calculator</h1>
     <p class="muted">From Screwfix Leighton Buzzard · LU7 4TU</p>
+    <p class="muted">2007 Volvo V50 Estate · adjust MPG to match your car.</p>
     <div class="field">
       <label for="destination">Destination · Area 20</label>
       <select id="destination">
@@ -79,8 +84,18 @@ dd{margin:0;font-weight:700;white-space:nowrap}
       <input id="mpg" type="range" min="20" max="80" value="40">
     </div>
     <div class="field">
-      <div class="row"><label for="fuel">Fuel price</label><output id="fuelLabel" for="fuel">145p/litre</output></div>
-      <input id="fuel" type="range" min="100" max="220" value="145">
+      <label for="fuelType">Fuel type</label>
+      <select id="fuelType">
+        <option value="">Choose your V50’s fuel</option>
+        <option value="petrol">Petrol (E10)</option>
+        <option value="diesel">Diesel (B7)</option>
+      </select>
+    </div>
+    <div class="field">
+      <div class="row"><label for="fuel">Fuel price</label><output id="fuelLabel" for="fuel">—</output></div>
+      <input id="fuel" type="number" min="0.1" max="500" step="0.1" inputmode="decimal" placeholder="pence per litre" aria-describedby="fuelStatus">
+      <p class="muted" id="fuelStatus" role="status">Choose petrol or diesel for a Fuel Checker price near Leighton Buzzard.</p>
+      <div class="price-actions"><button type="button" id="useChecker" hidden>Use Fuel Checker price</button><a href="fuel.html">Open Fuel Checker</a></div>
     </div>
     <dl aria-label="Journey breakdown">
       <div class="row"><dt>Mileage payment</dt><dd id="payment">—</dd></div>
@@ -101,12 +116,62 @@ dd{margin:0;font-weight:700;white-space:nowrap}
   const get = id => document.getElementById(id);
   const money = new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
   const dest = get('destination'), rate = get('rate'), mpg = get('mpg'), fuel = get('fuel');
+  const fuelType = get('fuelType'), useChecker = get('useChecker'), status = get('fuelStatus');
+  let feed = null, frame = null, manual = false, timer;
+  const validPrice = n => Number.isFinite(n) && n > 0 && n <= 500;
+  const choices = new Set(['petrol','diesel']);
+  const modeKey = 'toolbox.mileage.fuel-v1', mpgKey = 'toolbox.mileage.mpg-v1';
+  function save(key, value) { try { localStorage.setItem(key,value); } catch {} }
+  try {
+    const mode = localStorage.getItem(modeKey);
+    if (choices.has(mode)) fuelType.value = mode;
+    const savedMpg = Number(localStorage.getItem(mpgKey));
+    if (savedMpg >= 20 && savedMpg <= 80) mpg.value = String(savedMpg);
+  } catch {}
+  function showFuel() {
+    const kind = fuelType.value;
+    const offer = choices.has(kind) && feed?.[kind];
+    const available = validPrice(offer?.price) && /^\d{4}-\d{2}-\d{2}$/.test(offer.date) && typeof offer.station === 'string';
+    useChecker.hidden = !manual || !available;
+    if (manual) status.textContent = 'Using the price you entered.';
+    else if (!kind) {
+      fuel.value = '';
+      status.textContent = 'Choose petrol or diesel for a Fuel Checker price near Leighton Buzzard.';
+    } else if (available) {
+      fuel.value = offer.price.toFixed(1);
+      const date = new Date(offer.date + 'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'Europe/London'});
+      status.textContent = 'Fuel Checker · ' + offer.station.slice(0,110) + ' · reported ' + date +
+        (feed.loading ? ' · checking for updates' : offer.cached ? ' · last known price' : '');
+    } else {
+      fuel.value = '';
+      status.textContent = !feed || feed.loading ? 'Checking Leighton Buzzard fuel prices…' :
+        'No recent ' + kind + ' price in Fuel Checker. Enter a price to see fuel costs.';
+    }
+    result();
+  }
+  function loadFuel() {
+    if (frame) return;
+    frame = document.createElement('iframe');
+    frame.id = 'price-frame'; frame.title = 'Fuel Checker price lookup';
+    frame.setAttribute('aria-hidden','true');
+    frame.tabIndex = -1;
+    frame.src = 'fuel.html?source=mileage';
+    document.body.append(frame);
+    timer = setTimeout(() => { if (!feed || feed.loading) { feed = {...feed, loading:false}; showFuel(); } }, 32000);
+  }
+  window.addEventListener('message', e => {
+    if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow ||
+      e.data?.type !== 'toolbox-mileage-fuel' || e.data.area !== 'Leighton Buzzard') return;
+    feed = e.data;
+    if (!feed.loading) clearTimeout(timer);
+    showFuel();
+  });
   function result() {
     const economy = Number(mpg.value), price = Number(fuel.value);
     get('mpgLabel').textContent = economy + ' MPG';
     mpg.setAttribute('aria-valuetext',economy + ' miles per imperial gallon');
-    get('fuelLabel').textContent = price + 'p/litre';
-    fuel.setAttribute('aria-valuetext',price + ' pence per litre');
+    const priced = validPrice(price);
+    get('fuelLabel').textContent = priced ? price.toFixed(1) + 'p/litre' : '—';
     const branch = dest.value === '' ? null : stores[Number(dest.value)];
     get('route').hidden = !branch;
     const profit = get('profit');
@@ -125,16 +190,26 @@ dd{margin:0;font-weight:700;white-space:nowrap}
       api:'1',origin:from,destination:'Screwfix ' + branch.name + ' ' + branch.postcode,travelmode:'driving'
     });
     get('payment').textContent = money.format(paid);
-    get('fuelCost').textContent = money.format(cost);
+    get('fuelCost').textContent = priced ? money.format(cost) : '—';
     get('litres').textContent = litres.toFixed(2) + ' litres';
-    profit.textContent = money.format(remainder);
-    profit.dataset.tone = remainder < 0 ? 'negative' : 'positive';
+    profit.textContent = priced ? money.format(remainder) : '—';
+    if (priced) profit.dataset.tone = remainder < 0 ? 'negative' : 'positive';
+    else profit.removeAttribute('data-tone');
   }
-  for (const input of [dest,rate,mpg,fuel]) {
+  for (const input of [dest,rate,mpg]) {
     input.addEventListener('input', result);
     input.addEventListener('change', result);
   }
-  result();
+  mpg.addEventListener('input', () => save(mpgKey,mpg.value));
+  fuelType.addEventListener('change', () => {
+    save(modeKey,fuelType.value); manual = false;
+    if (choices.has(fuelType.value)) loadFuel();
+    showFuel();
+  });
+  fuel.addEventListener('input', () => { manual = true; showFuel(); });
+  useChecker.addEventListener('click', () => { manual = false; showFuel(); });
+  if (choices.has(fuelType.value)) loadFuel();
+  showFuel();
 })();
 </script>
 </body>
