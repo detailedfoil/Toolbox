@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="Toolbox">
 <link rel="manifest" href="manifest.json">
 <title>Toolbox Home</title>
-<link rel="stylesheet" href="home.css?v=briefing-2">
+<link rel="stylesheet" href="home.css?v=briefing-3">
 <script src="home-entry.js?v=1"></script>
 <script src="auth-data.js?v=e5129f12b8"></script>
 <script src="auth.js?v=home-1"></script>
@@ -62,23 +62,15 @@
       <div class="news-body">
         <p id="news-status" class="news-status" role="status"></p>
         <div id="news-audio" class="news-audio" aria-label="News podcasts">
-          <section id="news-am" class="news-episode" aria-labelledby="news-am-label">
-            <strong id="news-am-label">AM briefing</strong>
-            <p class="news-status" data-episode="meta" aria-live="polite">Checking for an episode…</p>
-            <audio data-episode="player" aria-label="AM news briefing" controls preload="none" hidden></audio>
-            <a class="action" data-episode="link" target="_blank" rel="noopener noreferrer" hidden>Open in NotebookLM</a>
-            <a class="action" data-episode="download" download hidden>Download audio</a>
-            <p class="news-status" data-episode="status" role="status" hidden></p>
-          </section>
-          <section id="news-pm" class="news-episode" aria-labelledby="news-pm-label">
-            <strong id="news-pm-label">PM briefing</strong>
-            <p class="news-status" data-episode="meta" aria-live="polite">Checking for an episode…</p>
-            <audio data-episode="player" aria-label="PM news briefing" controls preload="none" hidden></audio>
-            <a class="action" data-episode="link" target="_blank" rel="noopener noreferrer" hidden>Open in NotebookLM</a>
-            <a class="action" data-episode="download" download hidden>Download audio</a>
-            <p class="news-status" data-episode="status" role="status" hidden></p>
-          </section>
+          <button type="button" id="news-am" class="news-episode news-episode-button" aria-haspopup="dialog" disabled><strong>AM briefing</strong><span class="news-status">Checking…</span></button>
+          <button type="button" id="news-pm" class="news-episode news-episode-button" aria-haspopup="dialog" disabled><strong>PM briefing</strong><span class="news-status">Checking…</span></button>
         </div>
+        <dialog id="news-runtime-dialog" aria-labelledby="news-runtime-label">
+          <div class="news-runtime-head"><strong id="news-runtime-label"></strong><button class="action" id="news-runtime-close" type="button">Close</button></div>
+          <div class="news-runtime-grid" id="news-runtime-options"></div>
+        </dialog>
+        <audio id="news-runtime-player" aria-label="Toolbox news briefing" controls preload="none" hidden></audio>
+        <p class="news-status" id="news-runtime-status" role="status" hidden></p>
         <div id="news-list"></div>
         <a class="action news-source" href="https://www.bbc.co.uk/news" target="_blank" rel="noopener noreferrer">BBC News <svg class="ui-icon" aria-hidden="true"><use href="#dash-out"/></svg></a>
       </div>
@@ -194,6 +186,6 @@
 })();
 </script>
 <script src="home-news.js?v=2"></script>
-<script src="home-briefings.js?v=1"></script>
+<script src="home-runtime.js?v=1"></script>
 </body>
 </html>
