@@ -237,7 +237,7 @@
       age && age.days > STALE_DAYS ? 'Price reported ' + age.text :
       state.kind !== 'live' ? 'Last checked ' + (when(data.checked) || 'time unknown') : '';
     window.parent.postMessage({type:'toolbox-fuel-summary',price:top ? top.petrol.p : null,
-      station:top ? top.brand + ' · ' + firstBit(top.address) : '',note:note},location.origin);
+      station:top ? top.brand + ' · ' + firstBit(top.address) : '',note:note,directions:top ? maps(top) : ''},location.origin);
   }
 
   function show(data, kind, busy, why) {
@@ -354,6 +354,7 @@
     state.mean = null;
     renderAvg();
     state.kind = '';
+    sendFuelSummary();
     $('view').hidden = true;
     $('error').hidden = true;
     var cached = lastSeen(store);

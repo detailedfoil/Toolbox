@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="Toolbox">
 <link rel="manifest" href="manifest.json">
 <title>Toolbox Home</title>
-<link rel="stylesheet" href="home.css?v=studio2">
+<link rel="stylesheet" href="home.css?v=zones1">
 <script src="home-entry.js?v=1"></script>
 <script src="auth-data.js?v=e5129f12b8"></script>
 <script src="auth.js?v=home-1"></script>
@@ -22,12 +22,14 @@
   </header>
   <div class="grid dashboard-grid">
     <section class="card commute-card" aria-labelledby="commute">
-      <div class="tile-row">
-        <span class="tile-icon"><svg class="ui-icon" aria-hidden="true"><use href="#dash-route"/></svg></span>
-        <div class="tile-copy"><h2 id="commute">Commute</h2></div>
+      <h2 class="sr-only" id="commute">Commute</h2>
+      <div class="tile-row commute-zones">
+        <button class="commute-edit-zone" id="edit-route-zone" type="button" aria-label="Change commute route" aria-controls="route" aria-expanded="false">
+          <span class="tile-icon"><svg class="ui-icon" aria-hidden="true"><use href="#dash-route"/></svg></span>
+          <span class="tile-copy"><span class="tile-title">Commute</span><span id="route-summary" hidden></span></span>
+        </button>
         <div class="tile-actions"><a class="action" id="traffic" target="_blank" rel="noopener noreferrer" hidden>Live traffic <svg class="ui-icon" aria-hidden="true"><use href="#dash-out"/></svg></a><button type="button" class="action" id="edit-route" aria-controls="route" aria-expanded="false">Set up commute</button></div>
       </div>
-      <p id="route-summary" hidden></p>
       <form id="route" hidden>
         <div class="fields">
           <div><label for="origin">Starting point</label><input id="origin" autocomplete="off" maxlength="120" required placeholder="Town, area or postcode"></div>
@@ -42,12 +44,16 @@
       <div class="tile-row"><span class="tile-icon"><svg class="ui-icon" aria-hidden="true"><use href="#dash-keyline"/></svg></span><h2 id="keyline">Keyline</h2><a class="action icon-action" aria-label="Open Keyline" href="keyline.html"><svg class="ui-icon" aria-hidden="true"><use href="#dash-next"/></svg></a></div>
     </section>
     <section class="card full fuel-tile" aria-labelledby="fuel">
-      <a class="fuel-strip" href="tools/fuel.html?from=home">
+      <div class="fuel-strip">
+      <a class="fuel-tracker-zone" href="tools/fuel.html?from=home" aria-label="Open the full fuel tracker">
         <span class="tile-icon"><svg class="ui-icon" aria-hidden="true"><use href="#dash-pump"/></svg></span>
         <span class="fuel-strip-text"><strong id="fuel">Cheapest petrol</strong><span id="fuel-strip-station" class="fuel-station"></span><small id="fuel-strip-note" hidden></small></span>
-        <span id="fuel-strip-price" class="fuel-strip-price">E10</span>
+      </a>
+      <a class="fuel-directions-zone" id="fuel-strip-directions" target="_blank" rel="noopener noreferrer" aria-disabled="true" aria-label="Station directions unavailable">
+        <span class="fuel-direction-copy"><span id="fuel-strip-price" class="fuel-strip-price">E10</span><span class="fuel-direction-label">Directions</span></span>
         <span class="fuel-strip-arrow" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#dash-out"/></svg></span>
       </a>
+      </div>
       <div id="fuel-panel" class="fuel-panel" aria-hidden="true"></div>
     </section>
     <details class="card full news-tile" id="news-tile">
@@ -73,7 +79,7 @@
 (() => {
   const key = 'toolbox.home.commute.v1';
   const get = id => document.getElementById(id);
-  const form = get('route'), edit = get('edit-route'), maps = get('traffic');
+  const form = get('route'), edit = get('edit-route'), editZone = get('edit-route-zone'), maps = get('traffic');
   const start = get('origin'), end = get('destination'), clear = get('clear-route');
   const status = get('route-status'), summary = get('route-summary');
   const defaults = '';
@@ -86,6 +92,7 @@
   function expand(show) {
     form.hidden = !show;
     edit.setAttribute('aria-expanded', String(show));
+    editZone.setAttribute('aria-expanded', String(show));
     if (show) start.focus();
   }
   function paint() {
@@ -103,6 +110,7 @@
     } else maps.removeAttribute('href');
   }
   edit.addEventListener('click', () => expand(form.hidden));
+  editZone.addEventListener('click', () => expand(form.hidden));
   form.addEventListener('submit', e => {
     e.preventDefault();
     const origin = clean(start.value), destination = clean(end.value);
@@ -138,11 +146,28 @@
   window.addEventListener('message', e => {
     if (e.origin !== location.origin || !fuelFrame || e.source !== fuelFrame.contentWindow || !e.data) return;
     if (e.data.type === 'toolbox-fuel-summary') {
-      const {price, station, note} = e.data;
+      const {price, station, note, directions} = e.data;
       get('fuel-strip-price').textContent = Number.isFinite(price) ? price.toFixed(1) + 'p' : 'E10';
       get('fuel-strip-station').textContent = Number.isFinite(price) && typeof station === 'string' ? station.slice(0,140) : '';
       get('fuel-strip-note').textContent = typeof note === 'string' ? note.slice(0,90) : '';
       get('fuel-strip-note').hidden = !get('fuel-strip-note').textContent;
+      const directionsLink = get('fuel-strip-directions');
+      let url;
+      try {
+        const candidate = typeof directions === 'string' ? new URL(directions) : null;
+        if (Number.isFinite(price) && candidate?.origin === 'https://www.google.com' &&
+            !candidate.username && !candidate.password && candidate.pathname === '/maps/dir/' &&
+            candidate.searchParams.get('api') === '1' && candidate.searchParams.get('destination')?.trim()) url = candidate;
+      } catch {}
+      if (url) {
+        directionsLink.href = url.href;
+        directionsLink.removeAttribute('aria-disabled');
+        directionsLink.setAttribute('aria-label', 'Directions to ' + get('fuel-strip-station').textContent);
+      } else {
+        directionsLink.removeAttribute('href');
+        directionsLink.setAttribute('aria-disabled', 'true');
+        directionsLink.setAttribute('aria-label', 'Station directions unavailable');
+      }
     }
   });
 })();
