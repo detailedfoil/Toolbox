@@ -9,6 +9,19 @@
       ? new URL(value, directory).href : '';
   }
 
+  function notebook(value) {
+    try {
+      const u = new URL(value);
+      return ['notebook.google.com','notebooklm.google.com'].includes(u.hostname) && u.protocol === 'https:' &&
+        !u.username && !u.password && !u.port && /^\/notebook\/[a-f0-9-]+(?:\/artifact\/[a-f0-9-]+)?\/?$/i.test(u.pathname) ? u.href : '';
+    } catch { return ''; }
+  }
+  function label(e) {
+    const date = new Date(e.edition);
+    const n = Number.isFinite(e.duration_seconds) ? Math.round(e.duration_seconds) : 0;
+    return [Number.isFinite(date.valueOf()) ? new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',day:'numeric',month:'short'}).format(date) : '',
+      n > 0 && n < 7200 ? Math.floor(n/60) + ':' + String(n%60).padStart(2,'0') : ''].filter(Boolean).join(' · ') || 'Ready to listen';
+  }
   const types=['short','medium','long'];
   const fmt=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
   const valid=e=>e&&Number.isFinite(e.duration_seconds)&&e.duration_seconds>0&&e.duration_seconds<=7200&&(media(e.file)||notebook(e.notebook_url));
