@@ -31,6 +31,12 @@ html[data-fuel-home="compact"] .fu-best-p small{font-size:.85rem}
 html[data-fuel-home="compact"] .fu-best-n{font-size:.84rem;line-height:1.2;overflow-wrap:anywhere}
 html[data-fuel-home="compact"] .fu-best-m{font-size:.72rem;line-height:1.15}
 html[data-fuel-home="compact"] .fu-best-w{grid-column:1/-1;font-size:.72rem;margin:0;padding:.15rem .3rem}
+html[data-fuel-home="compact"] #status.is-live:has(~ #view:not([hidden]) #best:not([hidden])){display:none}
+html[data-fuel-home="compact"] #status{font-size:.68rem;margin:.05rem .15rem .12rem}
+html[data-fuel-home="compact"] #best{min-height:2.25rem;gap:.1rem .45rem;padding:.2rem .4rem}
+html[data-fuel-home="compact"] .fu-best-p{grid-row:auto;font-size:1.18rem}
+html[data-fuel-home="compact"] .fu-best-n{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-fuel-home="compact"] .fu-best-m{display:none}
 </style>
 <script>if(window.parent!==window&&new URLSearchParams(location.search).get('home')==='compact')document.documentElement.dataset.fuelHome='compact';</script>
 <script src="../analytics.js?v=f5e6d397aa"></script>
@@ -81,6 +87,6 @@ html[data-fuel-home="compact"] .fu-best-w{grid-column:1/-1;font-size:.72rem;marg
   </div>
 </div>
 <script src="fuel/parse.js?v=4280a732c5"></script>
-<script src="fuel/app.js?v=home-summary-1"></script>
+<script src="fuel/app.js?v=home-summary-2"></script>
 </body>
 </html>

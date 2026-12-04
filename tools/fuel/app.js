@@ -33,6 +33,7 @@
       compact = !e.data.expanded;
       document.documentElement.dataset.fuelHome = compact ? 'compact' : 'full';
       render();
+      renderStatusText();
       requestAnimationFrame(tellHeight);
     });
   }
@@ -211,8 +212,14 @@
 
   /* ---------- showing them ---------- */
 
-  function setStatus(text, busy) {
-    $('statusText').textContent = text;
+  function renderStatusText() {
+    $('statusText').textContent = compact ? state.statusShort : state.statusFull;
+  }
+
+  function setStatus(text, busy, shortText) {
+    state.statusFull = text;
+    state.statusShort = shortText == null ? text : shortText;
+    renderStatusText();
     $('status').hidden = !text;
     $('status').classList.toggle('is-busy', !!busy);
     $('status').classList.toggle('is-live', !busy && state.kind === 'live');
@@ -229,7 +236,8 @@
       stale: "Couldn't check just now (" + why + '). Showing what this phone saw at ' + chk,
       cached: 'Last seen at ' + chk
     }[kind];
-    setStatus(busy ? text + '. Checking for newer prices' : text, busy);
+    var compactText = kind === 'live' ? 'Latest check' : (kind === 'backup' || kind === 'fallback' ? 'Backup: ' : 'Last seen: ') + (chk || 'time unavailable');
+    setStatus(busy ? text + '. Checking for newer prices' : text, busy, compactText);
     render();
   }
 

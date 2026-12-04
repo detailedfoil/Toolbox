@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="Toolbox">
 <link rel="manifest" href="manifest.json">
 <title>Toolbox Home</title>
-<link rel="stylesheet" href="home.css?v=5">
+<link rel="stylesheet" href="home.css?v=6">
 <script src="home-entry.js?v=1"></script>
 <script src="auth-data.js?v=e5129f12b8"></script>
 <script src="auth.js?v=home-1"></script>
@@ -36,11 +36,10 @@
 
 <a class="action" href="keyline.html">Open Keyline →</a>
 </section>
-<section class="card full" aria-labelledby="fuel">
-<h2 id="fuel">Fuel prices</h2>
-
-<div class="row"><button class="action primary" type="button" id="fuel-toggle" aria-controls="fuel-panel" aria-expanded="false">Show all prices</button><a class="action" href="tools/fuel.html">Open full page →</a></div>
+<section class="card full fuel-tile" id="fuel-tile" aria-labelledby="fuel">
+<h2 id="fuel" class="sr-only">Fuel prices</h2>
 <div id="fuel-panel"></div>
+<div class="row fuel-actions"><button class="action" type="button" id="fuel-toggle" aria-controls="fuel-panel" aria-expanded="false" aria-label="Show all prices">More</button><a class="action" href="tools/fuel.html" id="fuel-full-page" hidden>Open full page →</a></div>
 </section>
 <section class="card full" aria-labelledby="games">
 <h2 id="games">Games</h2>
@@ -123,12 +122,16 @@
   window.addEventListener('message', e => {
     if (e.origin !== location.origin || !fuelFrame || e.source !== fuelFrame.contentWindow || e.data?.type !== 'toolbox-fuel-height') return;
     if (e.data.expanded !== fuelExpanded || !Number.isFinite(e.data.height)) return;
-    fuelFrame.style.height = Math.max(74, Math.min(fuelExpanded ? 700 : 280, Math.ceil(e.data.height))) + 'px';
+    fuelFrame.style.height = Math.max(40, Math.min(fuelExpanded ? 700 : 240, Math.ceil(e.data.height))) + 'px';
   });
   fuelToggle.addEventListener('click', () => {
     fuelExpanded = !fuelExpanded;
     fuelToggle.setAttribute('aria-expanded', String(fuelExpanded));
-    fuelToggle.textContent = fuelExpanded ? 'Show cheapest only' : 'Show all prices';
+    fuelToggle.textContent = fuelExpanded ? 'Less' : 'More';
+    fuelToggle.setAttribute('aria-label', fuelExpanded ? 'Show cheapest only' : 'Show all prices');
+    get('fuel-tile').classList.toggle('is-expanded', fuelExpanded);
+    get('fuel-full-page').hidden = !fuelExpanded;
+    if (fuelFrame && !fuelExpanded) fuelFrame.style.height = '3.25rem';
     tellFuel();
   });
 })();
