@@ -43,7 +43,14 @@ html[data-fuel-home="compact"] .fu-best-m{display:none}
 </head>
 <body>
 <div class="wrap fu">
-  <a class="back" href="../screwfix.html">&larr; Toolbox</a>
+  <a class="back" id="fuel-back" href="../screwfix.html">&larr; Toolbox</a>
+  <script>
+    if (new URLSearchParams(location.search).get('from') === 'home') {
+      const back = document.getElementById('fuel-back');
+      back.href = '../';
+      back.textContent = '← Home';
+    }
+  </script>
   <h1>Fuel near <span id="town">your store</span></h1>
   <p class="fu-sub" id="sub">Forecourts near your store, cheapest first.</p>
 
