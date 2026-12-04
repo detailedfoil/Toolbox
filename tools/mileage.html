@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Screwfix Mileage Calculator | Toolbox</title>
+<script src="../auth-data.js?v=e5129f12b8"></script>
+<script src="../auth.js?v=7348a17dd9"></script>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:dark;font:16px/1.45 system-ui,sans-serif;background:#111827;color:#f9fafb}
+body{margin:0;padding:16px}
+main{max-width:460px;margin:auto}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+a{color:#bfdbfe}
+nav a,#directions{font-weight:650;text-decoration:none}
+nav a{background:#bfdbfe;color:#10223d;border-radius:10px;padding:7px 10px}
+:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
+.card{padding:clamp(16px,5vw,24px);background:#1f2937;border:1px solid #374151;border-radius:18px}
+h1{font-size:1.45rem;margin:0}
+p{margin:0}
+.muted,small{color:#c1c9d6;font-size:.84rem}
+.field{margin-top:18px}
+strong, output{font-variant-numeric:tabular-nums}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+select,input[type=range]{width:100%;margin:6px 0 0;font:inherit}
+select{background:#111827;color:#fff;border:1px solid #64748b;border-radius:9px;padding:10px;min-height:44px}
+input[type=range]{accent-color:#60a5fa;min-height:32px}
+dl{border-top:1px solid #4b5563;border-bottom:1px solid #4b5563;padding:12px 0;margin:16px 0}
+dl .row + .row{margin-top:6px}
+dd{margin:0;font-weight:700;white-space:nowrap}
+#profit{display:block;font-size:clamp(2rem,10vw,2.65rem);font-weight:750;margin:0;color:#dbeafe}
+#profit[data-tone=positive]{color:#86efac}#profit[data-tone=negative]{color:#fca5a5}
+#route{flex-wrap:wrap;margin-top:8px}
+.source{margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <nav aria-label="Toolbox navigation"><a href="../index.html">Home</a><a href="../screwfix.html">Screwfix tools</a></nav>
+  <section class="card" aria-labelledby="title">
+    <h1 id="title">Mileage Calculator</h1>
+    <p class="muted">From Screwfix Leighton Buzzard · LU7 4TU</p>
+    <div class="field">
+      <label for="destination">Destination · Area 20</label>
+      <select id="destination">
+        <option value="">Choose a Screwfix store</option>
+        <option value="0">Amersham</option>
+        <option value="1">Berkhamsted</option>
+        <option value="2">Biggleswade</option>
+        <option value="3">Bishops Stortford</option>
+        <option value="4">Chesham</option>
+        <option value="5">Dunstable</option>
+        <option value="6">Epping - Thornwood</option>
+        <option value="7">Flitwick</option>
+        <option value="8">Harlow</option>
+        <option value="9">Hemel Hempstead</option>
+        <option value="10">Hertford</option>
+        <option value="11">Hoddesdon</option>
+        <option value="12">Houghton Regis</option>
+        <option value="13">Letchworth</option>
+        <option value="14">Luton - Bilton Way</option>
+        <option value="15">Luton - Windmill Trading Est</option>
+        <option value="16">Royston</option>
+        <option value="17">Saffron Walden</option>
+        <option value="18">St Albans - Hatfield Road</option>
+        <option value="19">Stevenage</option>
+        <option value="20">Welwyn Garden City</option>
+      </select>
+      <div id="route" class="row muted" hidden><strong id="miles"></strong><a id="directions" target="_blank" rel="noopener">Check route ↗</a></div>
+    </div>
+    <div class="field">
+      <label for="rate">Mileage reimbursement rate</label>
+      <select id="rate"><option value="25">25p per mile</option><option value="40">40p per mile</option><option value="45" selected>45p per mile</option><option value="50">50p per mile</option><option value="55">55p per mile</option><option value="60">60p per mile</option></select>
+    </div>
+    <div class="field">
+      <div class="row"><label for="mpg">Car fuel economy</label><output id="mpgLabel" for="mpg">40 MPG</output></div>
+      <input id="mpg" type="range" min="20" max="80" value="40">
+    </div>
+    <div class="field">
+      <div class="row"><label for="fuel">Fuel price</label><output id="fuelLabel" for="fuel">145p/litre</output></div>
+      <input id="fuel" type="range" min="100" max="220" value="145">
+    </div>
+    <dl aria-label="Journey breakdown">
+      <div class="row"><dt>Mileage payment</dt><dd id="payment">—</dd></div>
+      <div class="row"><dt>Fuel cost</dt><dd id="fuelCost">—</dd></div>
+      <div class="row"><dt>Fuel consumed</dt><dd id="litres">—</dd></div>
+    </dl>
+    <p class="muted">Money left after fuel</p>
+    <output id="profit" for="destination rate mpg fuel">—</output>
+    <p class="muted">Before vehicle wear, maintenance and depreciation.</p>
+    <p class="muted source">Road mileage is an estimate for both legs, not live traffic. Routing by OSRM using <a href="https://www.openstreetmap.org/copyright">OpenStreetMap data</a>.</p>
+  </section>
+</main>
+<script>
+(() => {
+  'use strict';
+  const stores = [{"name":"Amersham","postcode":"HP7 9JQ","miles":42},{"name":"Berkhamsted","postcode":"HP4 1EH","miles":27.4},{"name":"Biggleswade","postcode":"SG18 8QB","miles":63.6},{"name":"Bishops Stortford","postcode":"CM23 5PB","miles":121.1},{"name":"Chesham","postcode":"HP5 1SD","miles":37},{"name":"Dunstable","postcode":"LU5 4GT","miles":16.6},{"name":"Epping - Thornwood","postcode":"CM16 6LP","miles":98.2},{"name":"Flitwick","postcode":"MK45 1UX","miles":33.5},{"name":"Harlow","postcode":"CM20 2HW","miles":99.3},{"name":"Hemel Hempstead","postcode":"HP2 7EB","miles":31.7},{"name":"Hertford","postcode":"SG13 7AY","miles":81.1},{"name":"Hoddesdon","postcode":"EN11 0WZ","miles":91.8},{"name":"Houghton Regis","postcode":"LU5 5AW","miles":15.1},{"name":"Letchworth","postcode":"SG6 1LP","miles":60.6},{"name":"Luton - Bilton Way","postcode":"LU1 1UU","miles":25.3},{"name":"Luton - Windmill Trading Est","postcode":"LU1 3XJ","miles":33.8},{"name":"Royston","postcode":"SG8 5PF","miles":77.4},{"name":"Saffron Walden","postcode":"CB11 3GB","miles":104},{"name":"St Albans - Hatfield Road","postcode":"AL4 0FT","miles":60.7},{"name":"Stevenage","postcode":"SG1 2NB","miles":53.8},{"name":"Welwyn Garden City","postcode":"AL7 1FS","miles":70.6}];
+  const from = 'Screwfix Leighton Buzzard LU7 4TU';
+  const get = id => document.getElementById(id);
+  const money = new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
+  const dest = get('destination'), rate = get('rate'), mpg = get('mpg'), fuel = get('fuel');
+  function result() {
+    const economy = Number(mpg.value), price = Number(fuel.value);
+    get('mpgLabel').textContent = economy + ' MPG';
+    mpg.setAttribute('aria-valuetext',economy + ' miles per imperial gallon');
+    get('fuelLabel').textContent = price + 'p/litre';
+    fuel.setAttribute('aria-valuetext',price + ' pence per litre');
+    const branch = dest.value === '' ? null : stores[Number(dest.value)];
+    get('route').hidden = !branch;
+    const profit = get('profit');
+    if (!branch) {
+      for (const id of ['payment','fuelCost','litres','profit']) get(id).textContent = '—';
+      profit.removeAttribute('data-tone');
+      get('directions').removeAttribute('href');
+      return;
+    }
+    const miles = branch.miles, litres = miles / economy * 4.54609;
+    const paid = miles * Number(rate.value) / 100;
+    const cost = litres * price / 100;
+    const remainder = paid - cost;
+    get('miles').textContent = miles.toFixed(1) + ' mi round trip';
+    get('directions').href = 'https://www.google.com/maps/dir/?' + new URLSearchParams({
+      api:'1',origin:from,destination:'Screwfix ' + branch.name + ' ' + branch.postcode,travelmode:'driving'
+    });
+    get('payment').textContent = money.format(paid);
+    get('fuelCost').textContent = money.format(cost);
+    get('litres').textContent = litres.toFixed(2) + ' litres';
+    profit.textContent = money.format(remainder);
+    profit.dataset.tone = remainder < 0 ? 'negative' : 'positive';
+  }
+  for (const input of [dest,rate,mpg,fuel]) {
+    input.addEventListener('input', result);
+    input.addEventListener('change', result);
+  }
+  result();
+})();
+</script>
+</body>
+</html>
