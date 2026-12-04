@@ -1,6 +1,15 @@
 {
-  "updated_at": "2026-12-04T11:38:47Z",
+  "updated_at": "2026-12-04T15:20:00Z",
   "stories": [
+    {
+      "title": "Benjamin Day sentenced for murdering Maria Saceanu",
+      "brief": "Day was given a life sentence with a minimum term of 25 years and eight months.",
+      "paragraphs": [
+        "Day had pleaded guilty to murdering 24-year-old Maria Saceanu in the West Midlands. He was sentenced on Friday.",
+        "Police said their investigation found that Day had been fixated on the television drama Dexter."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cmdx1l9lze0zo"
+    },
     {
       "title": "Fatal accident at Russian research centre",
       "brief": "Russian officials report five deaths at a facility in Sarov.",
@@ -20,13 +29,13 @@
       "url": "https://www.bbc.co.uk/news/articles/cm98xj189ly3o"
     },
     {
-      "title": "Bradford man charged in online abuse inquiry",
-      "brief": "West Yorkshire Police announced 110 charges following an international investigation.",
+      "title": "Trump backs Nvidia chief after Senate questioning",
+      "brief": "The US president defended Jensen Huang as lawmakers examined whether restricted chips reached China.",
       "paragraphs": [
-        "Police said the charges followed a four-year investigation involving safeguarding agencies in the US and Australia. They relate to alleged offences between 2011 and 2022.",
-        "The man is due at Leeds Magistrates’ Court on 11 December. The charges are allegations, not convictions."
+        "Trump said he wanted Huang to remain in charge of Nvidia and called for the congressional hearings to end. His comments followed criticism from senators in both parties.",
+        "Huang told senators he believed computers containing Nvidia chips had been smuggled. He said Nvidia had not knowingly sold to buyers diverting its chips."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cvze7jkgr5l2o"
+      "url": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do"
     },
     {
       "title": "BBC funding and the TV licence debated",
@@ -36,15 +45,6 @@
         "Ministers are reviewing the BBC’s Royal Charter, which runs to the end of 2027. Extending the licence to streaming-only households is being debated, not a change already in force."
       ],
       "url": "https://www.bbc.co.uk/news/articles/cm5y1526nr29o"
-    },
-    {
-      "title": "US senators question Nvidia’s chief over chip exports",
-      "brief": "Jensen Huang said he believes computers containing Nvidia chips have been smuggled into China.",
-      "paragraphs": [
-        "Huang faced questions at a public Senate Banking Committee hearing. He said Nvidia had not knowingly sold to buyers diverting its chips.",
-        "The US has restricted exports of its most advanced chips to China since 2022. Nvidia says it will start tracking chips sold to foreign buyers."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo"
     }
   ]
 }
