@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="Toolbox">
 <link rel="manifest" href="manifest.json">
 <title>Toolbox Home</title>
-<link rel="stylesheet" href="home.css?v=studio1">
+<link rel="stylesheet" href="home.css?v=studio2">
 <script src="home-entry.js?v=1"></script>
 <script src="auth-data.js?v=e5129f12b8"></script>
 <script src="auth.js?v=home-1"></script>
@@ -24,9 +24,10 @@
     <section class="card commute-card" aria-labelledby="commute">
       <div class="tile-row">
         <span class="tile-icon"><svg class="ui-icon" aria-hidden="true"><use href="#dash-route"/></svg></span>
-        <div class="tile-copy"><h2 id="commute">Commute</h2><p id="route-summary" hidden></p></div>
+        <div class="tile-copy"><h2 id="commute">Commute</h2></div>
         <div class="tile-actions"><a class="action" id="traffic" target="_blank" rel="noopener noreferrer" hidden>Live traffic <svg class="ui-icon" aria-hidden="true"><use href="#dash-out"/></svg></a><button type="button" class="action" id="edit-route" aria-controls="route" aria-expanded="false">Set up commute</button></div>
       </div>
+      <p id="route-summary" hidden></p>
       <form id="route" hidden>
         <div class="fields">
           <div><label for="origin">Starting point</label><input id="origin" autocomplete="off" maxlength="120" required placeholder="Town, area or postcode"></div>
@@ -146,6 +147,6 @@
   });
 })();
 </script>
-<script src="home-news.js?v=1"></script>
+<script src="home-news.js?v=2"></script>
 </body>
 </html>

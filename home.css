@@ -30,7 +30,8 @@ button,input { font:inherit }
 .tile-row h2,.tile-title { font-size:.965rem; letter-spacing:-.017em; font-weight:735; line-height:1.2; margin:0 }
 .tile-row>.tile-title,.tile-row>h2,.tile-copy { flex:1; min-width:0 }
 .tile-icon { height:2.1rem; width:2.1rem; flex:none; display:grid; place-items:center; background:#1c385e; border:1px solid #365479; border-radius:.66rem; color:#c8e1ff }
-.tile-copy p { margin:.15rem 0 0; font-size:.73rem; color:var(--sub); overflow-wrap:anywhere }
+.commute-card:has(#route-summary:not([hidden])) .tile-row { padding-bottom:.22rem }
+#route-summary { margin:0 .68rem .53rem 3.41rem; font-size:.76rem; color:var(--sub); overflow-wrap:anywhere }
 .tile-actions { display:flex; flex-wrap:wrap; gap:.35rem; justify-content:flex-end }
 .action { display:inline-flex; align-items:center; justify-content:center; gap:.4rem; min-height:2.75rem; padding:.4rem .66rem; color:var(--blue-dark); background:var(--blue); border:1px solid transparent; border-radius:.62rem; font-size:.81rem; font-weight:760; text-decoration:none; cursor:pointer; white-space:nowrap }
 .action:hover,.fuel-strip:hover { background:#c6e0ff }

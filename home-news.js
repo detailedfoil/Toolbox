@@ -28,7 +28,7 @@
         for (const para of (Array.isArray(story.paragraphs) ? story.paragraphs : []).slice(0,2)) {
           const value=clean(para,510); if(value)body.append(el('p',value));
         }
-        const a=el('a','Read whole story ↗');
+        const a=el('a','Read whole story');
         a.href=url;a.target='_blank';a.rel='noopener noreferrer';
         body.append(a);item.append(summary,body);items.push(item);
       }
