@@ -7,63 +7,66 @@
 <meta name="apple-mobile-web-app-title" content="Toolbox">
 <link rel="manifest" href="manifest.json">
 <title>Toolbox Home</title>
-<link rel="stylesheet" href="home.css?v=8">
+<link rel="stylesheet" href="home.css?v=studio1">
 <script src="home-entry.js?v=1"></script>
 <script src="auth-data.js?v=e5129f12b8"></script>
 <script src="auth.js?v=home-1"></script>
 </head>
 <body>
+
+<svg class="icon-store" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="dash-mark" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.7"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.7"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.7"/><path d="M15 17.2h5.5m-2.75-2.75v5.5"/></symbol><symbol id="dash-route" viewBox="0 0 24 24"><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="5.5" r="2"/><path d="M7.5 18.5h7a3 3 0 0 0 0-6h-5a3.5 3.5 0 0 1 0-7h7"/></symbol><symbol id="dash-keyline" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18m-11 0v2h4v-2"/></symbol><symbol id="dash-pump" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v16M2 21h13M4 11h9m0 3h2a2 2 0 0 1 2 2v1.5a1.5 1.5 0 1 0 3 0V9l-3-3m3 3-2 2"/></symbol><symbol id="dash-news" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 8h8m-8 4h8m-8 4h5"/></symbol><symbol id="dash-game" viewBox="0 0 24 24"><path d="M7.5 7h9a4 4 0 0 1 3.8 2.8l1.3 4.2a2.5 2.5 0 0 1-4.1 2.6l-2.4-2.2H8.9l-2.4 2.2a2.5 2.5 0 0 1-4.1-2.6l1.3-4.2A4 4 0 0 1 7.5 7Z"/><path d="M7.8 9.8v3m-1.5-1.5h3m5.8.1h.1m2.5-1.2h.1"/></symbol><symbol id="dash-tools" viewBox="0 0 24 24"><path d="M14.5 6.2a4.4 4.4 0 0 0-5.6 5.6l-5.1 5.1a2 2 0 1 0 2.8 2.8l5.1-5.1a4.4 4.4 0 0 0 5.6-5.6l-2.5 2.5-2.3-.6-.6-2.3 2.6-2.4Z"/><path d="m15 15 4.8 4.8m.7-2.5-2.5 2.5"/></symbol><symbol id="dash-next" viewBox="0 0 24 24"><path d="M5 12h13m-5-5 5 5-5 5"/></symbol><symbol id="dash-caret" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol><symbol id="dash-out" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol></svg>
 <main class="wrap dashboard">
-<header><h1>Toolbox Home</h1><button class="action" type="button" id="home-sign-out">Sign out</button></header>
-<div class="grid">
-<section class="card" aria-labelledby="commute">
-<h2 id="commute">Commute</h2>
-<p id="route-summary" hidden></p>
-<div class="row">
-<a class="action primary" id="traffic" target="_blank" rel="noopener noreferrer" hidden>Check live traffic ↗</a>
-<button type="button" class="action" id="edit-route" aria-controls="route" aria-expanded="false">Set up commute</button>
-</div>
-<form id="route" hidden>
-<label for="origin">Start (a town centre is fine)</label><input id="origin" autocomplete="off" maxlength="120" required placeholder="Town, area or postcode">
-<label for="destination">Destination</label><input id="destination" autocomplete="off" maxlength="120" required placeholder="Workplace or postcode">
-<div class="row form-actions"><button type="submit" class="action primary">Save commute</button><button type="button" class="action" id="clear-route" hidden>Clear route</button></div>
-</form>
-<p class="small" id="route-status" role="status"></p>
-<noscript><p>JavaScript is needed to save this shortcut. <a href="https://www.google.com/maps">Open Google Maps</a>.</p></noscript>
-</section>
-<section class="card" aria-labelledby="keyline">
-<h2 id="keyline">Keyline</h2>
-
-<a class="action" href="keyline.html">Open Keyline →</a>
-</section>
-<section class="card full fuel-tile" id="fuel-tile" aria-labelledby="fuel">
-<h2 id="fuel" class="sr-only">Fuel prices</h2>
-<a class="fuel-strip" href="tools/fuel.html?from=home">
-  <span id="fuel-strip-price" class="fuel-strip-price">E10</span>
-  <span class="fuel-strip-text"><strong id="fuel-strip-station">Cheapest petrol</strong><small id="fuel-strip-note" hidden></small></span>
-  <span class="fuel-strip-arrow" aria-hidden="true">↗</span>
-</a>
-<div id="fuel-panel" class="fuel-panel" aria-hidden="true"></div>
-</section>
-<details class="card full news-tile" id="news-tile">
-  <summary>BBC News <span class="news-indicator" aria-hidden="true">⌄</span></summary>
-  <div class="news-body">
-    <p id="news-status" class="news-status" role="status"></p>
-    <div id="news-list"></div>
-    <a class="news-source" href="https://www.bbc.co.uk/news" target="_blank" rel="noopener noreferrer">BBC News ↗</a>
+  <header class="masthead">
+    <div class="brand"><span class="brand-mark"><svg class="ui-icon" aria-hidden="true"><use href="#dash-mark"/></svg></span><h1>Toolbox<span> Home</span></h1></div>
+    <button class="action sign-out" type="button" id="home-sign-out">Sign out</button>
+  </header>
+  <div class="grid dashboard-grid">
+    <section class="card commute-card" aria-labelledby="commute">
+      <div class="tile-row">
+        <span class="tile-icon"><svg class="ui-icon" aria-hidden="true"><use href="#dash-route"/></svg></span>
+        <div class="tile-copy"><h2 id="commute">Commute</h2><p id="route-summary" hidden></p></div>
+        <div class="tile-actions"><a class="action" id="traffic" target="_blank" rel="noopener noreferrer" hidden>Live traffic <svg class="ui-icon" aria-hidden="true"><use href="#dash-out"/></svg></a><button type="button" class="action" id="edit-route" aria-controls="route" aria-expanded="false">Set up commute</button></div>
+      </div>
+      <form id="route" hidden>
+        <div class="fields">
+          <div><label for="origin">Starting point</label><input id="origin" autocomplete="off" maxlength="120" required placeholder="Town, area or postcode"></div>
+          <div><label for="destination">Destination</label><input id="destination" autocomplete="off" maxlength="120" required placeholder="Workplace or postcode"></div>
+        </div>
+        <div class="tile-actions form-actions"><button type="submit" class="action">Save commute</button><button type="button" class="action" id="clear-route" hidden>Clear route</button></div>
+      </form>
+      <p class="small" id="route-status" role="status"></p>
+      <noscript><p><a href="https://www.google.com/maps">Open Google Maps</a></p></noscript>
+    </section>
+    <section class="card" aria-labelledby="keyline">
+      <div class="tile-row"><span class="tile-icon"><svg class="ui-icon" aria-hidden="true"><use href="#dash-keyline"/></svg></span><h2 id="keyline">Keyline</h2><a class="action icon-action" aria-label="Open Keyline" href="keyline.html"><svg class="ui-icon" aria-hidden="true"><use href="#dash-next"/></svg></a></div>
+    </section>
+    <section class="card full fuel-tile" aria-labelledby="fuel">
+      <a class="fuel-strip" href="tools/fuel.html?from=home">
+        <span class="tile-icon"><svg class="ui-icon" aria-hidden="true"><use href="#dash-pump"/></svg></span>
+        <span class="fuel-strip-text"><strong id="fuel">Cheapest petrol</strong><span id="fuel-strip-station" class="fuel-station"></span><small id="fuel-strip-note" hidden></small></span>
+        <span id="fuel-strip-price" class="fuel-strip-price">E10</span>
+        <span class="fuel-strip-arrow" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#dash-out"/></svg></span>
+      </a>
+      <div id="fuel-panel" class="fuel-panel" aria-hidden="true"></div>
+    </section>
+    <details class="card full news-tile" id="news-tile">
+      <summary class="tile-row">
+        <span class="tile-icon"><svg class="ui-icon" aria-hidden="true"><use href="#dash-news"/></svg></span><span class="tile-title">BBC News</span><span class="action icon-action news-indicator" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#dash-caret"/></svg></span>
+      </summary>
+      <div class="news-body">
+        <p id="news-status" class="news-status" role="status"></p>
+        <div id="news-list"></div>
+        <a class="action news-source" href="https://www.bbc.co.uk/news" target="_blank" rel="noopener noreferrer">BBC News <svg class="ui-icon" aria-hidden="true"><use href="#dash-out"/></svg></a>
+      </div>
+    </details>
+    <section class="card full games-card" aria-labelledby="games">
+      <div class="tile-row"><span class="tile-icon"><svg class="ui-icon" aria-hidden="true"><use href="#dash-game"/></svg></span><h2 id="games">Games</h2></div>
+      <div class="game-actions"><a class="action" href="pikku-norppa.html">Pikku Norppa <svg class="ui-icon" aria-hidden="true"><use href="#dash-next"/></svg></a><a class="action" href="tools/warehouse-shift.html">Warehouse Shift <svg class="ui-icon" aria-hidden="true"><use href="#dash-next"/></svg></a></div>
+    </section>
+    <section class="card full" aria-labelledby="tools">
+      <div class="tile-row"><span class="tile-icon"><svg class="ui-icon" aria-hidden="true"><use href="#dash-tools"/></svg></span><h2 id="tools">Screwfix</h2><a class="action icon-action" aria-label="Open Screwfix tools" href="screwfix.html"><svg class="ui-icon" aria-hidden="true"><use href="#dash-next"/></svg></a></div>
+    </section>
   </div>
-</details>
-<section class="card full" aria-labelledby="games">
-<h2 id="games">Games</h2>
-
-<div class="row"><a class="action primary" href="pikku-norppa.html">Open Pikku Norppa →</a><a class="action" href="tools/warehouse-shift.html">Warehouse Shift →</a></div>
-</section>
-<section class="card full" aria-labelledby="tools">
-<h2 id="tools">Screwfix</h2>
-
-<a class="action primary" href="screwfix.html">Open Screwfix tools →</a>
-</section>
-</div>
 </main>
 <script>
 (() => {
@@ -136,7 +139,7 @@
     if (e.data.type === 'toolbox-fuel-summary') {
       const {price, station, note} = e.data;
       get('fuel-strip-price').textContent = Number.isFinite(price) ? price.toFixed(1) + 'p' : 'E10';
-      get('fuel-strip-station').textContent = (typeof station === 'string' ? station.slice(0,140) : '') || 'Cheapest petrol';
+      get('fuel-strip-station').textContent = Number.isFinite(price) && typeof station === 'string' ? station.slice(0,140) : '';
       get('fuel-strip-note').textContent = typeof note === 'string' ? note.slice(0,90) : '';
       get('fuel-strip-note').hidden = !get('fuel-strip-note').textContent;
     }
