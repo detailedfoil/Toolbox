@@ -18,6 +18,24 @@
 (function () {
   'use strict';
   var F = window.FuelParse;
+  var embedded = !!document.documentElement.dataset.fuelHome;
+  var compact = embedded;
+  if (embedded) {
+    var wrap = document.querySelector('.fu');
+    function tellHeight() {
+      window.parent.postMessage({type:'toolbox-fuel-height', height: Math.ceil(wrap.getBoundingClientRect().height) + 4, expanded: !compact}, location.origin);
+    }
+    if (window.ResizeObserver) new ResizeObserver(tellHeight).observe(wrap);
+    window.addEventListener('resize', tellHeight);
+    window.addEventListener('load', tellHeight);
+    window.addEventListener('message', function (e) {
+      if (e.origin !== location.origin || e.source !== window.parent || !e.data || e.data.type !== 'toolbox-fuel-mode') return;
+      compact = !e.data.expanded;
+      document.documentElement.dataset.fuelHome = compact ? 'compact' : 'full';
+      render();
+      requestAnimationFrame(tellHeight);
+    });
+  }
   var BACKUP = { place: 'Leighton Buzzard', site: 'fuel/data/prices.json', raw: 'https://raw.githubusercontent.com/detailedfoil/Toolbox/main/tools/fuel/data/prices.json' };
   var JINA = 'https://r.jina.ai/';
   var LITRES = 55, STALE_DAYS = 3;
@@ -218,7 +236,7 @@
   function render() {
     var data = state.shown;
     if (!data) { state.mean = null; renderAvg(); return; }
-    var f = state.fuel, every = Object.keys(data.stations).map(function (k) { var s = data.stations[k]; s.key = k; return s; });
+    var f = compact ? 'petrol' : state.fuel, every = Object.keys(data.stations).map(function (k) { var s = data.stations[k]; s.key = k; return s; });
     var held = [], all = every.filter(function (s) {
       var rule = state.hide.filter(function (r) { return F.isHidden(s, r); })[0];
       if (rule) held.push(rule);
@@ -233,6 +251,7 @@
     state.mean = state.mean || {};
     state.mean[f] = priced.length ? priced.reduce(function (t, s) { return t + s[f].p; }, 0) / priced.length : null;
     renderAvg();
+    $('compact-empty').hidden = !compact || !!priced.length;
     if (!priced.length) {
       $('best').hidden = true;
       $('list').innerHTML = '<li class="fu-none">No ' + NAMES[f] + ' prices reported around here right now.</li>';

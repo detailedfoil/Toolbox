@@ -12,6 +12,16 @@
 <link rel="stylesheet" href="fuel/fuel.css?v=97e200b3f1">
 <script src="../auth-data.js?v=e5129f12b8"></script>
 <script src="../auth.js?v=7348a17dd9"></script>
+<style>
+html[data-fuel-home] .fu > .back{display:none!important}
+html[data-fuel-home="compact"] body{margin:0;background:transparent}
+html[data-fuel-home="compact"] .fu{width:100%;max-width:none;margin:0;padding:.15rem .2rem}
+html[data-fuel-home="compact"] .fu > :not(#view):not(#status):not(#bar):not(#error){display:none!important}
+html[data-fuel-home="compact"] #view > :not(#best):not(#compact-empty){display:none!important}
+html[data-fuel-home="compact"] #best{margin:0}
+html[data-fuel-home="compact"] #best .fu-best-s{display:none}
+</style>
+<script>if(window.parent!==window&&new URLSearchParams(location.search).get('home')==='compact')document.documentElement.dataset.fuelHome='compact';</script>
 <script src="../analytics.js?v=f5e6d397aa"></script>
 </head>
 <body>
@@ -45,6 +55,7 @@
 
   <div id="view" hidden>
     <a class="fu-best" id="best" target="_blank" rel="noopener"></a>
+    <p id="compact-empty" hidden>No petrol price reported for this area.</p>
     <ol class="fu-list" id="list" aria-label="Forecourts, cheapest first"></ol>
     <p class="fu-held" id="held" hidden></p>
   </div>
@@ -59,6 +70,6 @@
   </div>
 </div>
 <script src="fuel/parse.js?v=4280a732c5"></script>
-<script src="fuel/app.js?v=cac05079c2"></script>
+<script src="fuel/app.js?v=home-summary-1"></script>
 </body>
 </html>

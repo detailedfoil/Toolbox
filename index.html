@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="Toolbox">
 <link rel="manifest" href="manifest.json">
 <title>Toolbox Home</title>
-<link rel="stylesheet" href="home.css?v=3">
+<link rel="stylesheet" href="home.css?v=4">
 <script src="home-entry.js?v=1"></script>
 <script src="auth-data.js?v=e5129f12b8"></script>
 <script src="auth.js?v=home-1"></script>
@@ -48,9 +48,9 @@
 </section>
 <section class="card full" aria-labelledby="fuel">
 <div class="tag">On the road</div><h2 id="fuel">Fuel prices</h2>
-<p>The original fuel checker, right here on the homepage.</p>
-<div class="row"><button class="action primary" type="button" id="fuel-toggle" aria-controls="fuel-panel" aria-expanded="false">Show fuel checker</button><a class="action" href="tools/fuel.html">Open full page →</a></div>
-<div id="fuel-panel" hidden></div>
+<p>The cheapest petrol price from your Toolbox fuel checker.</p>
+<div class="row"><button class="action primary" type="button" id="fuel-toggle" aria-controls="fuel-panel" aria-expanded="false">Show all prices</button><a class="action" href="tools/fuel.html">Open full page →</a></div>
+<div id="fuel-panel"></div>
 </section>
 </div>
 </main>
@@ -103,19 +103,32 @@
   });
   paint();
   const fuelToggle = get('fuel-toggle'), fuelPanel = get('fuel-panel');
+  let fuelFrame, fuelExpanded = false;
+  function tellFuel() {
+    fuelFrame?.contentWindow?.postMessage({type:'toolbox-fuel-mode', expanded:fuelExpanded}, location.origin);
+  }
+  function loadFuel() {
+    if (fuelFrame || localStorage.getItem('toolbox.signedIn.area20') !== 'STEPHEN') return;
+    fuelFrame = document.createElement('iframe');
+    fuelFrame.className = 'fuel-frame';
+    fuelFrame.title = 'Cheapest petrol and fuel price checker';
+    fuelFrame.allow = "geolocation 'self'";
+    fuelFrame.addEventListener('load', tellFuel);
+    fuelFrame.src = 'tools/fuel.html?home=compact';
+    fuelPanel.append(fuelFrame);
+  }
+  try { loadFuel(); } catch {}
+  window.addEventListener('toolbox:login', () => { try { loadFuel(); } catch {} });
+  window.addEventListener('message', e => {
+    if (e.origin !== location.origin || !fuelFrame || e.source !== fuelFrame.contentWindow || e.data?.type !== 'toolbox-fuel-height') return;
+    if (e.data.expanded !== fuelExpanded || !Number.isFinite(e.data.height)) return;
+    fuelFrame.style.height = Math.max(90, Math.min(fuelExpanded ? 700 : 380, Math.ceil(e.data.height))) + 'px';
+  });
   fuelToggle.addEventListener('click', () => {
-    const show = fuelPanel.hidden;
-    if (show && !fuelPanel.firstChild) {
-      const frame = document.createElement('iframe');
-      frame.className = 'fuel-frame';
-      frame.title = 'Toolbox fuel price checker';
-      frame.src = 'tools/fuel.html';
-      frame.allow = "geolocation 'self'";
-      fuelPanel.append(frame);
-    }
-    fuelPanel.hidden = !show;
-    fuelToggle.setAttribute('aria-expanded', String(show));
-    fuelToggle.textContent = show ? 'Hide fuel checker' : 'Show fuel checker';
+    fuelExpanded = !fuelExpanded;
+    fuelToggle.setAttribute('aria-expanded', String(fuelExpanded));
+    fuelToggle.textContent = fuelExpanded ? 'Show cheapest only' : 'Show all prices';
+    tellFuel();
   });
 })();
 </script>
