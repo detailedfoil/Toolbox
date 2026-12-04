@@ -37,6 +37,7 @@
         </div>
         <div class="tile-actions form-actions"><button type="submit" class="action">Save commute</button><button type="button" class="action" id="clear-route" hidden>Clear route</button></div>
       </form>
+      <p class="small" id="commute-forecast" style="margin:0 .68rem .62rem;font-size:.76rem;color:var(--sub)" hidden><strong style="color:var(--ink)">16–26 min · Leave by 7:25 am</strong><br>Wed 9 Dec · 8 am arrival · Forecast, not live</p>
       <p class="small" id="route-status" role="status"></p>
       <noscript><p><a href="https://www.google.com/maps">Open Google Maps</a></p></noscript>
     </section>
@@ -100,6 +101,10 @@
     edit.textContent = route ? 'Edit route' : 'Set up commute';
     summary.hidden = !route;
     summary.textContent = route ? route.origin + ' → ' + route.destination : '';
+    const normRoute = value => (value || '').toLowerCase().replace(/[^a-z0-9]/g,'');
+    const keylineOrigin = /^leightonbuzzard(uk|towncentre|unitedkingdom)?$/.test(normRoute(route?.origin));
+    const keylineDestination = /^(mk61ls|keylinemiltonkeynes(mk61ls)?|keylinecivilsspecialistmiltonkeynes(mk61ls)?)$/.test(normRoute(route?.destination));
+    get('commute-forecast').hidden = !keylineOrigin || !keylineDestination || Date.now() >= Date.parse('2026-12-09T08:00:00Z');
     start.value = route?.origin || '';
     end.value = route?.destination || '';
     if (route) {
