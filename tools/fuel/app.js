@@ -42,7 +42,7 @@
   var LITRES = 55, STALE_DAYS = 3;
   var NAMES = { petrol: 'petrol', diesel: 'diesel' };
   var $ = function (id) { return document.getElementById(id); };
-  var state = { hide: [], fuel: 'petrol', mode: 'store', locating: 0, store: null, shown: null, kind: '', run: 0, checking: false, hiddenAt: 0, avg: null, avgBusy: false, mean: null };
+  var state = { hide: [], fuel: 'petrol', mode: 'store', locating: 0, store: null, shown: null, kind: '', run: 0, checking: false, waiting: true, summaryNote: 'Checking prices', hiddenAt: 0, avg: null, avgBusy: false, mean: null };
 
   function load(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
@@ -53,7 +53,7 @@
   /* what this device last saw for a store; for 'closest to me' only if it was the same spot (about 100 m) */
   function lastSeen(store) {
     var d = load(townKey(store));
-    return d && d.stations && (!store.here || d.place === store.place) ? d : null;
+    return d && d.stations && d.place === store.place ? d : null;
   }
 
   /* "12:03 today", "21:47 yesterday", "09:05 Sat 17 Oct", UK time */
@@ -173,6 +173,11 @@
     if (!store) return;
     var run = ++state.run, place = store.place, mine = function () { return run === state.run; };
     state.checking = true;
+    if (!state.shown) {
+      state.waiting = true;
+      state.summaryNote = 'Checking prices';
+      sendFuelSummary();
+    }
     barStart();
     $('again').disabled = true;
     $('error').hidden = true;
@@ -197,7 +202,7 @@
         if (fall) show(fall, fall === gh ? 'fallback' : 'stale', false, err.message);
         else {
           setStatus('', false);
-          if (embedded) window.parent.postMessage({type:'toolbox-fuel-summary',price:null,station:'Cheapest petrol',note:'Prices unavailable'}, location.origin);
+          state.summaryNote = 'Prices unavailable';
           $('view').hidden = true;
           $('error').hidden = false;
           $('error').textContent = "Couldn't get the prices just now (" + err.message + '). Try Check again in a minute.';
@@ -206,6 +211,8 @@
     }).finally(function () {
       if (!mine()) return;
       state.checking = false;
+      state.waiting = false;
+      sendFuelSummary();
       barDone();
       $('again').disabled = false;
     });
@@ -233,11 +240,11 @@
       return s.petrol && Number.isFinite(s.petrol.p) && !state.hide.some(function(rule) {return F.isHidden(s, rule);});
     }).sort(function(a,b){return a.petrol.p-b.petrol.p || (a.miles||0)-(b.miles||0);})[0];
     var age = top ? reported(top.petrol.date) : null;
-    var note = !top ? (data ? 'No petrol price reported' : 'Checking prices') :
+    var note = !top ? (data && !state.waiting ? 'No petrol price reported' : state.summaryNote) :
       age && age.days > STALE_DAYS ? 'Price reported ' + age.text :
       state.kind !== 'live' ? 'Last checked ' + (when(data.checked) || 'time unknown') : '';
     window.parent.postMessage({type:'toolbox-fuel-summary',price:top ? top.petrol.p : null,
-      station:top ? top.brand + ' · ' + firstBit(top.address) : '',note:note,directions:top ? maps(top) : ''},location.origin);
+      station:top ? top.brand + ' · ' + firstBit(top.address) : '',note:note,loading:!top && state.waiting,directions:top ? maps(top) : ''},location.origin);
   }
 
   function show(data, kind, busy, why) {
@@ -354,6 +361,8 @@
     state.mean = null;
     renderAvg();
     state.kind = '';
+    state.waiting = true;
+    state.summaryNote = 'Checking prices';
     sendFuelSummary();
     $('view').hidden = true;
     $('error').hidden = true;
@@ -382,47 +391,73 @@
     3: "Took too long to find where you are. Try again, or pick a store."
   };
 
-  /* "Closest to me": ask the phone where it is, then read the forecourts within 5 miles of that spot.
-     quiet = the page opening on its own (remembered choice): fall back to the store quietly if it can't. */
-  function pickHere(quiet) {
-    var msg = $('hereMsg');
-    if (!navigator.geolocation) { msg.textContent = "This browser can't share a location. Pick a store instead."; msg.hidden = false; setMode('store'); return; }
-    var token = ++state.locating;
+  // Never show a previous station while determining a new area. Invalidate its
+  // in-flight price request too, in case it finishes after the user picks Near me.
+  function clearArea(note, busy) {
+    state.run++;
+    state.checking = false;
+    state.store = null;
+    state.shown = null;
+    state.mean = null;
+    state.kind = '';
+    state.waiting = busy;
+    state.summaryNote = note;
+    $('view').hidden = true;
+    $('error').hidden = true;
+    $('again').disabled = busy;
+    $('town').textContent = 'you';
+    $('sub').textContent = 'Use your current location or pick a store.';
+    document.title = 'Fuel prices';
+    renderAvg();
+    setStatus(note, busy);
+    if (busy) barStart();
+    else if (!$('bar').hidden) barDone();
+    sendFuelSummary();
+  }
+
+  function pickHere() {
+    var msg = $('hereMsg'), token = ++state.locating;
+    setMode('here');
+    clearArea('Finding your location', true);
     msg.hidden = true;
     $('here').disabled = true;
     $('hereSub').textContent = 'Finding where you are';
-    setStatus('Finding where you are', true);
+    function failed(err) {
+      if (token !== state.locating) return;
+      $('here').disabled = false;
+      $('hereSub').textContent = 'Tap to try again';
+      state.waiting = false;
+      state.summaryNote = 'Location unavailable. Open tracker to choose an area.';
+      $('again').disabled = false;
+      setStatus('', false);
+      barDone();
+      msg.textContent = HERE_WHY[err && err.code] || HERE_WHY[2];
+      msg.hidden = false;
+      sendFuelSummary();
+    }
+    if (!navigator.geolocation) { failed({code:1}); return; }
     navigator.geolocation.getCurrentPosition(function (pos) {
       if (token !== state.locating) return;
       $('here').disabled = false;
       var place = pos.coords.latitude.toFixed(3) + ',' + pos.coords.longitude.toFixed(3);
       setMode('here');
       use({ name: 'Near me', town: 'you', place: place, here: true });
-    }, function (err) {
-      if (token !== state.locating) return;
-      $('here').disabled = false;
-      setMode('store');
-      var back = state.store && !state.store.here ? state.store : null;
-      if (back) { pickStore(back.name); state.shown ? show(state.shown, state.kind) : refresh(); }
-      else pickStore(load('fu-store-v1') || F.STORES[0].name);
-      msg.textContent = HERE_WHY[err && err.code] || HERE_WHY[2];
-      msg.hidden = false;
-    }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 300000 });
+    }, failed, { enableHighAccuracy: false, timeout: 15000, maximumAge: 0 });
   }
 
   /* ---------- start ---------- */
 
   $('store').innerHTML = '<option value="" disabled hidden>Pick a store</option>' + F.STORES.map(function (s) { return '<option value="' + esc(s.name) + '">' + esc(s.name) + '</option>'; }).join('');
   $('store').addEventListener('change', function () { pickStore(this.value); });
-  $('here').addEventListener('click', function () { pickHere(false); });
+  $('here').addEventListener('click', pickHere);
   Array.prototype.forEach.call(document.querySelectorAll('.fu-switch button'), function (b) {
     b.addEventListener('click', function () { pickFuel(b.dataset.fuel); });
   });
-  $('again').addEventListener('click', refresh);
+  $('again').addEventListener('click', function () { if (state.mode === 'here') pickHere(); else refresh(); });
   // back on the page after a while (a phone tab left open): check again by itself
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) state.hiddenAt = Date.now();
-    else if (state.hiddenAt && Date.now() - state.hiddenAt > 10 * 60000 && !state.checking) { if (state.mode === 'here') pickHere(true); else refresh(); }
+    else if (state.hiddenAt && Date.now() - state.hiddenAt > 10 * 60000 && !state.checking) { if (state.mode === 'here') pickHere(); else refresh(); }
   });
 
   // forecourts left out of the lists (closed, say) until they report a new price; the same list for every store
@@ -431,22 +466,42 @@
   });
 
   pickFuel(load('fu-fuel-v1') || 'petrol');
+  function startForUser(code) {
+    var preference = load('fu-mode-v1');
+    var remembered = load('fu-store-v1');
+    var chosen = load('fu-store-v1-chosen') && F.STORES.some(function (s) {return s.name === remembered;});
+    if (preference === 'here') { pickHere(); return; }
+    if (chosen) { pickStore(remembered); return; }
+    var signedIn = F.STORES.filter(function (s) { return s.code === code; })[0];
+    if (signedIn || code !== 'STEPHEN') {
+      var fallback = signedIn ? signedIn.name : (remembered || 'Leighton Buzzard (FA2)');
+      pickStore(F.STORES.some(function (s) {return s.name === fallback;}) ? fallback : F.STORES[0].name);
+      return;
+    }
+    // A fresh Personal Home can silently use an existing location permission.
+    // Otherwise require an explicit choice; don't guess a default town.
+    var token = ++state.locating;
+    function choose() {
+      if (state.locating !== token) return;
+      state.mode = 'choose';
+      clearArea('Choose a fuel area', false);
+      $('store').value = '';
+      $('again').disabled = true;
+    }
+    if (!navigator.geolocation || !navigator.permissions) { choose(); return; }
+    clearArea('Checking location settings', true);
+    navigator.permissions.query({name:'geolocation'}).then(function (permission) {
+      if (state.locating !== token) return;
+      if (permission.state === 'granted') pickHere();
+      else choose();
+    }).catch(choose);
+  }
+
   var me = '';
   try { me = (localStorage.getItem('toolbox.signedIn.area20') || '').toUpperCase(); } catch (e) { /* private mode */ }
-  var signedIn = F.STORES.filter(function (s) { return s.code === me; })[0];
-  var startStore = load('fu-store-v1') || (signedIn ? signedIn.name : 'Leighton Buzzard (FA2)');
-  if (load('fu-mode-v1') === 'here' && navigator.geolocation) {
-    // last time was 'closest to me': show the usual store while the phone works out where it is now
-    $('store').value = '';
-    use(F.STORES.filter(function (x) { return x.name === startStore; })[0] || F.STORES[0]);
-    pickHere(true);
-  } else pickStore(startStore);
-  // signing in on this page (the sign-in screen sits over it) picks that store, unless one was already chosen here
-  window.addEventListener('toolbox:login', function () {
-    if (load('fu-store-v1-chosen') || state.mode === 'here') return;
-    var code = ''; try { code = (localStorage.getItem('toolbox.signedIn.area20') || '').toUpperCase(); } catch (e) {}
-    var s = F.STORES.filter(function (x) { return x.code === code; })[0];
-    if (s) pickStore(s.name);
+  if (me) startForUser(me);
+  window.addEventListener('toolbox:login', function (e) {
+    try { startForUser((localStorage.getItem('toolbox.signedIn.area20') || (e.detail && e.detail.user) || '').toUpperCase()); } catch (err) { /* storage unavailable */ }
   });
   $('store').addEventListener('change', function () { save('fu-store-v1-chosen', true); });
 })();

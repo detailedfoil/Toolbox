@@ -120,3 +120,10 @@ summary::-webkit-details-marker { display:none }
 .fuel-hit-left{left:0;right:50%}
 .fuel-hit-right{left:50%;right:0}
 .fuel-hit-zone:focus-visible{outline:3px solid #16355b;outline-offset:-4px}
+
+/* Do not show a number or pin while the petrol area is being resolved. */
+.fuel-strip[aria-busy=true] .fuel-strip-arrow{visibility:hidden}
+.fuel-loading-bar{grid-column:3/5;grid-row:1;align-self:center;width:4.15rem;height:.32rem;border-radius:1rem;overflow:hidden;background:#7599c5}
+.fuel-loading-bar::before{content:"";display:block;width:44%;height:100%;border-radius:inherit;background:#163c6b;animation:fuel-startup-slide 1s ease-in-out infinite alternate}
+@keyframes fuel-startup-slide{from{transform:translateX(-25%)}to{transform:translateX(150%)}}
+@media(prefers-reduced-motion:reduce){.fuel-loading-bar::before{animation:none;margin-left:28%}}

@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="Toolbox">
 <link rel="manifest" href="manifest.json">
 <title>Toolbox Home</title>
-<link rel="stylesheet" href="home.css?v=zones2">
+<link rel="stylesheet" href="home.css?v=fuel-location-1">
 <script src="home-entry.js?v=1"></script>
 <script src="auth-data.js?v=e5129f12b8"></script>
 <script src="auth.js?v=home-1"></script>
@@ -44,11 +44,12 @@
       <div class="tile-row"><span class="tile-icon"><svg class="ui-icon" aria-hidden="true"><use href="#dash-keyline"/></svg></span><h2 id="keyline">Keyline</h2><a class="action icon-action" aria-label="Open Keyline" href="keyline.html"><svg class="ui-icon" aria-hidden="true"><use href="#dash-next"/></svg></a></div>
     </section>
     <section class="card full fuel-tile" aria-labelledby="fuel">
-      <div class="fuel-strip">
+      <div class="fuel-strip" id="fuel-strip" aria-busy="true">
         <span class="tile-icon"><svg class="ui-icon" aria-hidden="true"><use href="#dash-pump"/></svg></span>
         <span class="fuel-strip-text"><strong id="fuel">Cheapest petrol</strong><span id="fuel-strip-station" class="fuel-station"></span><small id="fuel-strip-note" hidden></small></span>
-        <span id="fuel-strip-price" class="fuel-strip-price">E10</span>
+        <span id="fuel-strip-price" class="fuel-strip-price" hidden></span>
         <span class="fuel-strip-arrow" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#dash-out"/></svg></span>
+        <span class="fuel-loading-bar" id="fuel-loading-bar" role="status" aria-label="Checking petrol prices"></span>
       </div>
       <a class="fuel-hit-zone fuel-hit-left" href="tools/fuel.html?from=home" aria-label="Open the full fuel tracker"></a>
       <a class="fuel-hit-zone fuel-hit-right" id="fuel-strip-directions" target="_blank" rel="noopener noreferrer" aria-disabled="true" aria-label="Station directions unavailable"></a>
@@ -144,10 +145,14 @@
   window.addEventListener('message', e => {
     if (e.origin !== location.origin || !fuelFrame || e.source !== fuelFrame.contentWindow || !e.data) return;
     if (e.data.type === 'toolbox-fuel-summary') {
-      const {price, station, note, directions} = e.data;
-      get('fuel-strip-price').textContent = Number.isFinite(price) ? price.toFixed(1) + 'p' : 'E10';
+      const {price, station, note, directions, loading} = e.data;
+      const pending = loading === true && !Number.isFinite(price);
+      get('fuel-strip').setAttribute('aria-busy', String(pending));
+      get('fuel-loading-bar').hidden = !pending;
+      get('fuel-strip-price').hidden = !Number.isFinite(price);
+      get('fuel-strip-price').textContent = Number.isFinite(price) ? price.toFixed(1) + 'p' : '';
       get('fuel-strip-station').textContent = Number.isFinite(price) && typeof station === 'string' ? station.slice(0,140) : '';
-      get('fuel-strip-note').textContent = typeof note === 'string' ? note.slice(0,90) : '';
+      get('fuel-strip-note').textContent = !pending && typeof note === 'string' ? note.slice(0,90) : '';
       get('fuel-strip-note').hidden = !get('fuel-strip-note').textContent;
       const directionsLink = get('fuel-strip-directions');
       let url;
