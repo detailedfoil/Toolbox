@@ -61,7 +61,16 @@
       </summary>
       <div class="news-body">
         <p id="news-status" class="news-status" role="status"></p>
-        <p class="news-status" style="margin:.4rem 0 .65rem"><a class="action" href="https://notebook.google.com/notebook/e5fe3d99-fb66-481d-90b1-da49c9f4398e" target="_blank" rel="noopener noreferrer">Listen to the 4 Dec podcast</a><span style="display:block;margin-top:.25rem">NotebookLM audio · 19:52 · 15:54 at 1.25×</span></p>
+        <section id="news-audio" class="news-audio" aria-labelledby="news-audio-title" style="padding:.56rem .6rem;margin-bottom:.5rem;border:1px solid var(--border);border-radius:.72rem;background:var(--panel)">
+          <strong id="news-audio-title">News podcast · 4 Dec</strong>
+          <p id="news-audio-meta" class="news-status" style="margin:.2rem 0 .46rem">AI-generated from five BBC articles · 5:54</p>
+          <audio id="news-audio-player" aria-label="Toolbox news podcast" controls preload="none" style="width:100%;display:block" hidden></audio>
+          <div class="row" style="margin-top:.2rem">
+            <a class="action" id="news-audio-link" href="https://notebook.google.com/notebook/e5fe3d99-fb66-481d-90b1-da49c9f4398e/artifact/263e6e08-1611-4b58-b110-f431bbe5ca7f" target="_blank" rel="noopener noreferrer">Listen in NotebookLM</a>
+            <a class="action" id="news-audio-download" download hidden>Download audio</a>
+          </div>
+          <p id="news-audio-status" class="news-status" role="status" style="margin:.38rem 0 0" hidden></p>
+        </section>
         <div id="news-list"></div>
         <a class="action news-source" href="https://www.bbc.co.uk/news" target="_blank" rel="noopener noreferrer">BBC News <svg class="ui-icon" aria-hidden="true"><use href="#dash-out"/></svg></a>
       </div>
@@ -177,5 +186,6 @@
 })();
 </script>
 <script src="home-news.js?v=2"></script>
+<script src="home-audio.js?v=1"></script>
 </body>
 </html>
