@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="Toolbox">
 <link rel="manifest" href="manifest.json">
 <title>Toolbox Home</title>
-<link rel="stylesheet" href="home.css?v=briefing-3">
+<link rel="stylesheet" href="home.css?v=weather-1">
 <script src="home-entry.js?v=1"></script>
 <script src="auth-data.js?v=e5129f12b8"></script>
 <script src="auth.js?v=home-1"></script>
@@ -21,6 +21,11 @@
     <button class="action sign-out" type="button" id="home-sign-out">Sign out</button>
   </header>
   <div class="grid dashboard-grid">
+    <section class="card full weather-card" aria-labelledby="weather-heading">
+      <div class="weather-head"><h2 id="weather-heading">Today’s weather</h2><span>Leighton Buzzard</span></div>
+      <ol id="weather-hours" class="weather-hours" aria-label="Forecast every two hours" tabindex="0"></ol>
+      <div class="weather-foot"><span id="weather-status" role="status">Checking the forecast…</span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a></div>
+    </section>
     <section class="card commute-card" aria-labelledby="commute">
       <h2 class="sr-only" id="commute">Commute</h2>
       <div class="tile-row commute-zones">
@@ -187,5 +192,6 @@
 </script>
 <script src="home-news.js?v=2"></script>
 <script src="home-runtime.js?v=2"></script>
+<script src="home-weather.js?v=1" defer></script>
 </body>
 </html>
