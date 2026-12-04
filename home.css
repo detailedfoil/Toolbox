@@ -99,7 +99,7 @@ summary::-webkit-details-marker { display:none }
   .commute-card .tile-actions:has(#traffic:not([hidden])) { flex-basis:100%; justify-content:flex-end }
 }
 
-/* A visible seam and separate links keep the two fuel actions distinct. */
+/* The commute editor keeps its separate, full-height tap region. */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .commute-card .commute-zones{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:.36rem;padding:.36rem .50rem .36rem .55rem}
 .commute-edit-zone{display:flex;align-items:center;gap:.54rem;min-width:0;min-height:2.75rem;padding:0 .15rem 0 .1rem;text-align:left;color:var(--ink);background:transparent;border:none;border-radius:.65rem;cursor:pointer}
@@ -107,16 +107,6 @@ summary::-webkit-details-marker { display:none }
 .commute-card .commute-zones .tile-actions{flex-wrap:nowrap;align-items:center}
 .commute-card .commute-zones .tile-copy{display:grid;gap:.12rem}
 .commute-card #route-summary{display:block;margin:0;font-size:.70rem;line-height:1.19;max-width:100%;overflow-wrap:anywhere}
-.fuel-strip{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:0;gap:0}
-.fuel-strip:hover{background:var(--blue)}
-.fuel-tracker-zone,.fuel-directions-zone{min-width:0;min-height:3.5rem;display:flex;align-items:center;gap:.48rem;padding:.30rem .64rem;text-decoration:none}
-.fuel-tracker-zone:hover,.fuel-directions-zone[href]:hover{background:#c6e0ff}
-.fuel-tracker-zone:focus-visible,.fuel-directions-zone:focus-visible{outline:3px solid #16355b;outline-offset:-4px}
-.fuel-directions-zone{justify-content:flex-end;border-inline-start:1px solid #779dcc}
-.fuel-directions-zone[aria-disabled=true]{cursor:default}
-.fuel-direction-copy{display:grid;justify-items:end;gap:.10rem;min-width:0;line-height:1}
-.fuel-direction-label{font-size:.68rem;font-weight:750;color:#22456c}
-.fuel-tracker-zone .fuel-strip-text strong{font-size:.78rem;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:42rem){
  .commute-card .commute-zones .tile-actions{gap:.28rem}
  .commute-card .commute-zones .action{padding-inline:.49rem}
@@ -124,8 +114,9 @@ summary::-webkit-details-marker { display:none }
 @media(max-width:21.25rem){
  .commute-card .commute-zones .tile-actions:has(#traffic:not([hidden])){display:grid;grid-template-columns:1fr;gap:.24rem}
 }
-@media(max-width:24rem){
- .fuel-tracker-zone,.fuel-directions-zone{padding-inline:.5rem;gap:.35rem}
- .fuel-tracker-zone .tile-icon{width:1.65rem;height:1.65rem}
- .fuel-tracker-zone .tile-icon .ui-icon{width:1rem;height:1rem}
-}
+/* Invisible native links cover the exact halves of the unchanged strip. */
+.fuel-tile{position:relative}
+.fuel-hit-zone{position:absolute;top:0;bottom:0;z-index:1;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.fuel-hit-left{left:0;right:50%}
+.fuel-hit-right{left:50%;right:0}
+.fuel-hit-zone:focus-visible{outline:3px solid #16355b;outline-offset:-4px}

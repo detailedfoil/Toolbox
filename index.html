@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="Toolbox">
 <link rel="manifest" href="manifest.json">
 <title>Toolbox Home</title>
-<link rel="stylesheet" href="home.css?v=zones1">
+<link rel="stylesheet" href="home.css?v=zones2">
 <script src="home-entry.js?v=1"></script>
 <script src="auth-data.js?v=e5129f12b8"></script>
 <script src="auth.js?v=home-1"></script>
@@ -45,15 +45,13 @@
     </section>
     <section class="card full fuel-tile" aria-labelledby="fuel">
       <div class="fuel-strip">
-      <a class="fuel-tracker-zone" href="tools/fuel.html?from=home" aria-label="Open the full fuel tracker">
         <span class="tile-icon"><svg class="ui-icon" aria-hidden="true"><use href="#dash-pump"/></svg></span>
         <span class="fuel-strip-text"><strong id="fuel">Cheapest petrol</strong><span id="fuel-strip-station" class="fuel-station"></span><small id="fuel-strip-note" hidden></small></span>
-      </a>
-      <a class="fuel-directions-zone" id="fuel-strip-directions" target="_blank" rel="noopener noreferrer" aria-disabled="true" aria-label="Station directions unavailable">
-        <span class="fuel-direction-copy"><span id="fuel-strip-price" class="fuel-strip-price">E10</span><span class="fuel-direction-label">Directions</span></span>
+        <span id="fuel-strip-price" class="fuel-strip-price">E10</span>
         <span class="fuel-strip-arrow" aria-hidden="true"><svg class="ui-icon" aria-hidden="true"><use href="#dash-out"/></svg></span>
-      </a>
       </div>
+      <a class="fuel-hit-zone fuel-hit-left" href="tools/fuel.html?from=home" aria-label="Open the full fuel tracker"></a>
+      <a class="fuel-hit-zone fuel-hit-right" id="fuel-strip-directions" target="_blank" rel="noopener noreferrer" aria-disabled="true" aria-label="Station directions unavailable"></a>
       <div id="fuel-panel" class="fuel-panel" aria-hidden="true"></div>
     </section>
     <details class="card full news-tile" id="news-tile">
