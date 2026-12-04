@@ -59,7 +59,16 @@
       var auth = window.TOOLBOX_AUTH;
       if (!user || !pass) { err.textContent = "Enter your username and password."; return; }
       if (!auth || !window.crypto || !crypto.subtle) { err.textContent = "Sign-in isn't available right now. Reload and try again."; return; }
-      sha256Hex(auth.salt + "|" + user + "|" + pass).then(function (h) {
+      var alias = window.TOOLBOX_HOME_LOGIN_ALIAS;
+      var canonical = alias && user.indexOf(" ") !== -1
+        ? sha256Hex(user.replace(/\s+/g, " ")).then(function (digest) {
+            return digest === alias.digest ? alias.canonical : user;
+          })
+        : Promise.resolve(user);
+      canonical.then(function (name) {
+        user = name;
+        return sha256Hex(auth.salt + "|" + user + "|" + pass);
+      }).then(function (h) {
         if (auth.keys.indexOf(h.slice(0, 20)) === -1) {
           err.textContent = "That username and password don't match.";
           form.password.value = "";
