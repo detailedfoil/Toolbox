@@ -20,6 +20,17 @@ html[data-fuel-home="compact"] .fu > :not(#view):not(#status):not(#bar):not(#err
 html[data-fuel-home="compact"] #view > :not(#best):not(#compact-empty){display:none!important}
 html[data-fuel-home="compact"] #best{margin:0}
 html[data-fuel-home="compact"] #best .fu-best-s{display:none}
+html[data-fuel-home="compact"] .fu{padding:0}
+html[data-fuel-home="compact"] #status{margin:.15rem .15rem .2rem;font-size:.73rem;line-height:1.15;min-height:0}
+html[data-fuel-home="compact"] #bar{margin:.15rem 0}
+html[data-fuel-home="compact"] #best{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.1rem .65rem;align-items:center;padding:.36rem .55rem;border-radius:.48rem;background:#254b7d;color:#f1f6ff}
+html[data-fuel-home="compact"] #best[hidden]{display:none!important}
+html[data-fuel-home="compact"] .fu-best-top,html[data-fuel-home="compact"] .fu-best-go{display:none}
+html[data-fuel-home="compact"] .fu-best-p{grid-row:span 2;font-size:1.36rem;white-space:nowrap}
+html[data-fuel-home="compact"] .fu-best-p small{font-size:.85rem}
+html[data-fuel-home="compact"] .fu-best-n{font-size:.84rem;line-height:1.2;overflow-wrap:anywhere}
+html[data-fuel-home="compact"] .fu-best-m{font-size:.72rem;line-height:1.15}
+html[data-fuel-home="compact"] .fu-best-w{grid-column:1/-1;font-size:.72rem;margin:0;padding:.15rem .3rem}
 </style>
 <script>if(window.parent!==window&&new URLSearchParams(location.search).get('home')==='compact')document.documentElement.dataset.fuelHome='compact';</script>
 <script src="../analytics.js?v=f5e6d397aa"></script>

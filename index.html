@@ -7,18 +7,18 @@
 <meta name="apple-mobile-web-app-title" content="Toolbox">
 <link rel="manifest" href="manifest.json">
 <title>Toolbox Home</title>
-<link rel="stylesheet" href="home.css?v=4">
+<link rel="stylesheet" href="home.css?v=5">
 <script src="home-entry.js?v=1"></script>
 <script src="auth-data.js?v=e5129f12b8"></script>
 <script src="auth.js?v=home-1"></script>
 </head>
 <body>
-<main class="wrap">
-<header><p class="eyebrow">Start here</p><h1>Toolbox Home</h1><p>Your commute, work tools and games in one place.</p><button class="action" type="button" id="home-sign-out">Sign out</button></header>
+<main class="wrap dashboard">
+<header><h1>Toolbox Home</h1><button class="action" type="button" id="home-sign-out">Sign out</button></header>
 <div class="grid">
 <section class="card" aria-labelledby="commute">
-<div class="tag">On the road</div><h2 id="commute">Commute</h2>
-<p id="route-summary">Save a starting point and destination for one-tap traffic and directions.</p>
+<h2 id="commute">Commute</h2>
+<p id="route-summary" hidden></p>
 <div class="row">
 <a class="action primary" id="traffic" target="_blank" rel="noopener noreferrer" hidden>Check live traffic ↗</a>
 <button type="button" class="action" id="edit-route" aria-controls="route" aria-expanded="false">Set up commute</button>
@@ -28,28 +28,28 @@
 <label for="destination">Destination</label><input id="destination" autocomplete="off" maxlength="120" required placeholder="Workplace or postcode">
 <div class="row form-actions"><button type="submit" class="action primary">Save commute</button><button type="button" class="action" id="clear-route" hidden>Clear route</button></div>
 </form>
-<p class="small" id="route-status" role="status">Saved only in this browser. Google Maps shows the current drive time when opened.</p>
+<p class="small" id="route-status" role="status"></p>
 <noscript><p>JavaScript is needed to save this shortcut. <a href="https://www.google.com/maps">Open Google Maps</a>.</p></noscript>
 </section>
 <section class="card" aria-labelledby="keyline">
-<div class="tag">Work</div><h2 id="keyline">Keyline</h2>
-<p>A place for your Keyline tools as you add them.</p>
+<h2 id="keyline">Keyline</h2>
+
 <a class="action" href="keyline.html">Open Keyline →</a>
 </section>
 <section class="card full" aria-labelledby="fuel">
-<div class="tag">On the road</div><h2 id="fuel">Fuel prices</h2>
-<p>The cheapest petrol price from your Toolbox fuel checker.</p>
+<h2 id="fuel">Fuel prices</h2>
+
 <div class="row"><button class="action primary" type="button" id="fuel-toggle" aria-controls="fuel-panel" aria-expanded="false">Show all prices</button><a class="action" href="tools/fuel.html">Open full page →</a></div>
 <div id="fuel-panel"></div>
 </section>
 <section class="card full" aria-labelledby="games">
-<div class="tag">Play</div><h2 id="games">Games</h2>
-<p>Open Pikku Norppa for the game and its stats, or jump into Warehouse Shift.</p>
+<h2 id="games">Games</h2>
+
 <div class="row"><a class="action primary" href="pikku-norppa.html">Open Pikku Norppa →</a><a class="action" href="tools/warehouse-shift.html">Warehouse Shift →</a></div>
 </section>
 <section class="card full" aria-labelledby="tools">
-<div class="tag">Work tools</div><h2 id="tools">Screwfix</h2>
-<p>The existing Toolbox, with the same tools and sign-in.</p>
+<h2 id="tools">Screwfix</h2>
+
 <a class="action primary" href="screwfix.html">Open Screwfix tools →</a>
 </section>
 </div>
@@ -61,7 +61,7 @@
   const form = get('route'), edit = get('edit-route'), maps = get('traffic');
   const start = get('origin'), end = get('destination'), clear = get('clear-route');
   const status = get('route-status'), summary = get('route-summary');
-  const defaults = 'Saved only in this browser. Google Maps shows the current drive time when opened.';
+  const defaults = '';
   let route = null;
   function clean(v) { return typeof v === 'string' ? v.trim().slice(0, 120) : ''; }
   try {
@@ -77,7 +77,8 @@
     maps.hidden = !route;
     clear.hidden = !route;
     edit.textContent = route ? 'Edit route' : 'Set up commute';
-    summary.textContent = route ? route.origin + ' → ' + route.destination : 'Save a starting point and destination for one-tap traffic and directions.';
+    summary.hidden = !route;
+    summary.textContent = route ? route.origin + ' → ' + route.destination : '';
     start.value = route?.origin || '';
     end.value = route?.destination || '';
     if (route) {
@@ -122,7 +123,7 @@
   window.addEventListener('message', e => {
     if (e.origin !== location.origin || !fuelFrame || e.source !== fuelFrame.contentWindow || e.data?.type !== 'toolbox-fuel-height') return;
     if (e.data.expanded !== fuelExpanded || !Number.isFinite(e.data.height)) return;
-    fuelFrame.style.height = Math.max(90, Math.min(fuelExpanded ? 700 : 380, Math.ceil(e.data.height))) + 'px';
+    fuelFrame.style.height = Math.max(74, Math.min(fuelExpanded ? 700 : 280, Math.ceil(e.data.height))) + 'px';
   });
   fuelToggle.addEventListener('click', () => {
     fuelExpanded = !fuelExpanded;
