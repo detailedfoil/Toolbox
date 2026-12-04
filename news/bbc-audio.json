@@ -1,10 +1,10 @@
 {
-  "title": "News podcast · 4 Dec",
-  "edition": "2026-12-04T11:38:47Z",
-  "duration_seconds": 700,
-  "notebook_url": "https://notebook.google.com/notebook/e5fe3d99-fb66-481d-90b1-da49c9f4398e/artifact/75750b5a-62bb-46e4-9001-3d344f345645",
+  "title": "PM briefing · 4 Dec",
+  "edition": "2026-12-04T16:22:00Z",
+  "duration_seconds": 902,
+  "notebook_url": "https://notebook.google.com/notebook/67507bfa-ac28-4db8-8d80-43593dd73e3a/artifact/5a134aa8-f83e-4d05-9404-eaee29084995",
   "file": null,
-  "period": "am",
+  "period": "pm",
   "briefings": {
     "am": {
       "title": "News podcast · 4 Dec",
@@ -36,6 +36,23 @@
         }
       }
     },
-    "pm": null
+    "pm": {
+      "title": "PM briefing · 4 Dec",
+      "edition": "2026-12-04T16:22:00Z",
+      "duration_seconds": 902,
+      "notebook_url": "https://notebook.google.com/notebook/67507bfa-ac28-4db8-8d80-43593dd73e3a/artifact/5a134aa8-f83e-4d05-9404-eaee29084995",
+      "file": null,
+      "versions": {
+        "short": null,
+        "medium": {
+          "title": "PM briefing · 4 Dec",
+          "edition": "2026-12-04T16:22:00Z",
+          "duration_seconds": 902,
+          "notebook_url": "https://notebook.google.com/notebook/67507bfa-ac28-4db8-8d80-43593dd73e3a/artifact/5a134aa8-f83e-4d05-9404-eaee29084995",
+          "file": null
+        },
+        "long": null
+      }
+    }
   }
 }
