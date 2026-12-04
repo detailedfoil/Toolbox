@@ -30,3 +30,38 @@ nav{margin-bottom:1.15rem}.fuel-frame{display:block;width:100%;height:12rem;min-
 .dashboard .fuel-tile .fuel-frame{height:3.25rem}
 .dashboard .fuel-tile.is-expanded{grid-template-columns:minmax(0,1fr)}
 .dashboard .fuel-tile.is-expanded .fuel-actions{grid-row:1}
+
+/* Owner dashboard: one full-width, thumb-sized petrol strip in portrait. */
+.dashboard .fuel-tile{display:block;padding:0;overflow:hidden}
+.fuel-strip{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.62rem;text-align:left;min-height:44px;padding:.26rem .65rem;background:#193b69;color:#f1f6ff;border:0;font:inherit;cursor:pointer}
+.fuel-strip:focus-visible{outline-offset:-3px}
+.fuel-strip-price{font-weight:850;line-height:1.05;font-size:1.24rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fuel-strip-text{min-width:0;line-height:1.12}
+.fuel-strip-text strong{display:block;font-size:.88rem;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.fuel-strip-text small{display:block;font-size:.66rem;color:var(--sub);white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-top:.12rem}
+.fuel-strip-arrow,.news-indicator{font-size:1.05rem;line-height:1;color:var(--blue)}
+.fuel-tile.is-expanded .fuel-strip-arrow,.news-tile[open] .news-indicator{transform:rotate(180deg)}
+.dashboard .fuel-tile:not(.is-expanded) #fuel-panel{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);pointer-events:none}
+.dashboard .fuel-tile:not(.is-expanded) iframe{visibility:hidden}
+.dashboard .fuel-tile.is-expanded .fuel-frame{width:100%;border-radius:0}
+.dashboard .fuel-full-page{margin:.35rem}
+@media(max-width:39rem){.dashboard .fuel-tile{margin-inline:-.75rem;border-radius:0;border-inline:none}.fuel-strip{padding-inline:.75rem}}
+.dashboard .news-tile{display:block;padding:0;overflow:hidden}
+.news-tile summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:.7rem;list-style:none;min-height:44px;padding:.25rem .65rem;font-size:.96rem;font-weight:750}
+.news-tile summary::-webkit-details-marker{display:none}
+.news-tile summary:focus-visible{outline-offset:-3px}
+.news-body{padding:0 .65rem .45rem}
+.news-status,.news-source{font-size:.75rem;color:var(--sub);margin:.2rem 0}
+.news-story{border-top:1px solid var(--border)}
+.news-story>summary{padding:.4rem .08rem;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;font-size:.89rem;line-height:1.24;gap:.22rem .6rem}
+.news-story>summary::after{content:'+';grid-column:2;grid-row:1/3;align-self:center;color:var(--blue);font-size:1.15rem}
+.news-story[open]>summary::after{content:'−'}
+.news-story-deck{font-size:.76rem;font-weight:450;color:var(--sub)}
+.news-story>div{padding:0 .08rem .5rem}.news-story>div p{font-size:.83rem;line-height:1.43;margin:.3rem 0 .55rem}
+.news-story a{font-size:.81rem;font-weight:750;color:var(--blue)}
+
+/* Keep action styling consistent throughout the personal Toolbox pages. */
+.action,.fuel-strip,.news-tile>summary,.news-story>summary,.news-story a,.news-source{background:var(--blue);color:#0b2040;border-color:var(--blue)}
+.fuel-strip-text small,.fuel-strip-arrow,.news-indicator,.news-story>summary::after,.news-story-deck{color:#193d67}
+.news-story>summary{padding:.42rem .4rem;border-radius:.38rem;margin:.22rem 0}
+.news-story a,.news-source{display:inline-block;border-radius:.35rem;padding:.25rem .45rem}

@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-title" content="Toolbox">
 <link rel="manifest" href="manifest.json">
 <title>Toolbox Home</title>
-<link rel="stylesheet" href="home.css?v=6">
+<link rel="stylesheet" href="home.css?v=7">
 <script src="home-entry.js?v=1"></script>
 <script src="auth-data.js?v=e5129f12b8"></script>
 <script src="auth.js?v=home-1"></script>
@@ -38,9 +38,22 @@
 </section>
 <section class="card full fuel-tile" id="fuel-tile" aria-labelledby="fuel">
 <h2 id="fuel" class="sr-only">Fuel prices</h2>
-<div id="fuel-panel"></div>
-<div class="row fuel-actions"><button class="action" type="button" id="fuel-toggle" aria-controls="fuel-panel" aria-expanded="false" aria-label="Show all prices">More</button><a class="action" href="tools/fuel.html" id="fuel-full-page" hidden>Open full page →</a></div>
+<button class="fuel-strip" id="fuel-toggle" type="button" aria-controls="fuel-panel" aria-expanded="false">
+  <span id="fuel-strip-price" class="fuel-strip-price">E10</span>
+  <span class="fuel-strip-text"><strong id="fuel-strip-station">Cheapest petrol</strong><small id="fuel-strip-note" hidden></small></span>
+  <span class="fuel-strip-arrow" aria-hidden="true">⌄</span>
+</button>
+<div id="fuel-panel" class="fuel-panel"></div>
+<a class="action fuel-full-page" href="tools/fuel.html" id="fuel-full-page" hidden>Open full checker ↗</a>
 </section>
+<details class="card full news-tile" id="news-tile">
+  <summary>BBC News <span class="news-indicator" aria-hidden="true">⌄</span></summary>
+  <div class="news-body">
+    <p id="news-status" class="news-status" role="status"></p>
+    <div id="news-list"></div>
+    <a class="news-source" href="https://www.bbc.co.uk/news" target="_blank" rel="noopener noreferrer">BBC News ↗</a>
+  </div>
+</details>
 <section class="card full" aria-labelledby="games">
 <h2 id="games">Games</h2>
 
@@ -120,21 +133,27 @@
   try { loadFuel(); } catch {}
   window.addEventListener('toolbox:login', () => { try { loadFuel(); } catch {} });
   window.addEventListener('message', e => {
-    if (e.origin !== location.origin || !fuelFrame || e.source !== fuelFrame.contentWindow || e.data?.type !== 'toolbox-fuel-height') return;
-    if (e.data.expanded !== fuelExpanded || !Number.isFinite(e.data.height)) return;
-    fuelFrame.style.height = Math.max(40, Math.min(fuelExpanded ? 700 : 240, Math.ceil(e.data.height))) + 'px';
+    if (e.origin !== location.origin || !fuelFrame || e.source !== fuelFrame.contentWindow || !e.data) return;
+    if (e.data.type === 'toolbox-fuel-summary') {
+      const {price, station, note} = e.data;
+      get('fuel-strip-price').textContent = Number.isFinite(price) ? price.toFixed(1) + 'p' : 'E10';
+      get('fuel-strip-station').textContent = (typeof station === 'string' ? station.slice(0,140) : '') || 'Cheapest petrol';
+      get('fuel-strip-note').textContent = typeof note === 'string' ? note.slice(0,90) : '';
+      get('fuel-strip-note').hidden = !get('fuel-strip-note').textContent;
+    } else if (e.data.type === 'toolbox-fuel-height' && e.data.expanded && fuelExpanded && Number.isFinite(e.data.height)) {
+      fuelFrame.style.height = Math.max(230, Math.min(700, Math.ceil(e.data.height))) + 'px';
+    }
   });
   fuelToggle.addEventListener('click', () => {
     fuelExpanded = !fuelExpanded;
     fuelToggle.setAttribute('aria-expanded', String(fuelExpanded));
-    fuelToggle.textContent = fuelExpanded ? 'Less' : 'More';
-    fuelToggle.setAttribute('aria-label', fuelExpanded ? 'Show cheapest only' : 'Show all prices');
     get('fuel-tile').classList.toggle('is-expanded', fuelExpanded);
     get('fuel-full-page').hidden = !fuelExpanded;
-    if (fuelFrame && !fuelExpanded) fuelFrame.style.height = '3.25rem';
+    if (fuelFrame && fuelExpanded) fuelFrame.style.height = '29rem';
     tellFuel();
   });
 })();
 </script>
+<script src="home-news.js?v=1"></script>
 </body>
 </html>

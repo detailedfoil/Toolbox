@@ -197,6 +197,7 @@
         if (fall) show(fall, fall === gh ? 'fallback' : 'stale', false, err.message);
         else {
           setStatus('', false);
+          if (embedded) window.parent.postMessage({type:'toolbox-fuel-summary',price:null,station:'Cheapest petrol',note:'Prices unavailable'}, location.origin);
           $('view').hidden = true;
           $('error').hidden = false;
           $('error').textContent = "Couldn't get the prices just now (" + err.message + '). Try Check again in a minute.';
@@ -225,6 +226,20 @@
     $('status').classList.toggle('is-live', !busy && state.kind === 'live');
   }
 
+  function sendFuelSummary() {
+    if (!embedded) return;
+    var data = state.shown;
+    var top = data && Object.values(data.stations).filter(function(s) {
+      return s.petrol && Number.isFinite(s.petrol.p) && !state.hide.some(function(rule) {return F.isHidden(s, rule);});
+    }).sort(function(a,b){return a.petrol.p-b.petrol.p || (a.miles||0)-(b.miles||0);})[0];
+    var age = top ? reported(top.petrol.date) : null;
+    var note = !top ? (data ? 'No petrol price reported' : 'Checking prices') :
+      age && age.days > STALE_DAYS ? 'Price reported ' + age.text :
+      state.kind !== 'live' ? 'Last checked ' + (when(data.checked) || 'time unknown') : '';
+    window.parent.postMessage({type:'toolbox-fuel-summary',price:top ? top.petrol.p : null,
+      station:top ? top.brand + ' · ' + firstBit(top.address) : '',note:note},location.origin);
+  }
+
   function show(data, kind, busy, why) {
     state.shown = data;
     state.kind = kind;
@@ -243,6 +258,7 @@
 
   function render() {
     var data = state.shown;
+    sendFuelSummary();
     if (!data) { state.mean = null; renderAvg(); return; }
     var f = compact ? 'petrol' : state.fuel, every = Object.keys(data.stations).map(function (k) { var s = data.stations[k]; s.key = k; return s; });
     var held = [], all = every.filter(function (s) {

@@ -1,0 +1,50 @@
+{
+  "updated_at": "2026-12-04T11:38:47Z",
+  "stories": [
+    {
+      "title": "Fatal accident at Russian research centre",
+      "brief": "Russian officials report five deaths at a facility in Sarov.",
+      "paragraphs": [
+        "Emergency officials said five people died during maintenance at a manufacturing site attached to the Sarov research centre. The centre described the site as non-nuclear.",
+        "Russia’s emergencies ministry reported a fire and said radiation readings stayed normal. The town has restricted access, limiting independent verification."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo"
+    },
+    {
+      "title": "Doorstep parcel thefts rarely result in arrest",
+      "brief": "Police data reviewed by the BBC shows most cases close without a suspect.",
+      "paragraphs": [
+        "Thirty-five forces recorded more than 31,000 cases between January 2022 and September 2026. In the cases covered by more detailed figures from 14 forces, only 2% led to an arrest.",
+        "The BBC put trackers in 12 parcels at spots residents said were regularly targeted. Seven were taken. That experiment does not estimate the national theft rate."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cm98xj189ly3o"
+    },
+    {
+      "title": "Bradford man charged in online abuse inquiry",
+      "brief": "West Yorkshire Police announced 110 charges following an international investigation.",
+      "paragraphs": [
+        "Police said the charges followed a four-year investigation involving safeguarding agencies in the US and Australia. They relate to alleged offences between 2011 and 2022.",
+        "The man is due at Leeds Magistrates’ Court on 11 December. The charges are allegations, not convictions."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cvze7jkgr5l2o"
+    },
+    {
+      "title": "BBC funding and the TV licence debated",
+      "brief": "A proposal covering on-demand streaming has drawn opposition.",
+      "paragraphs": [
+        "BBC director-general Matt Brittin warned about pressures on UK media from global technology and AI companies. He said deciding how the BBC is funded is the government’s job.",
+        "Ministers are reviewing the BBC’s Royal Charter, which runs to the end of 2027. Extending the licence to streaming-only households is being debated, not a change already in force."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cm5y1526nr29o"
+    },
+    {
+      "title": "US senators question Nvidia’s chief over chip exports",
+      "brief": "Jensen Huang said he believes computers containing Nvidia chips have been smuggled into China.",
+      "paragraphs": [
+        "Huang faced questions at a public Senate Banking Committee hearing. He said Nvidia had not knowingly sold to buyers diverting its chips.",
+        "The US has restricted exports of its most advanced chips to China since 2022. Nvidia says it will start tracking chips sold to foreign buyers."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo"
+    }
+  ]
+}
