@@ -28,7 +28,7 @@
           <span class="tile-icon"><svg class="ui-icon" aria-hidden="true"><use href="#dash-route"/></svg></span>
           <span class="tile-copy"><span class="tile-title">Commute</span><span id="route-summary" hidden></span></span>
         </button>
-        <div class="tile-actions"><a class="action" id="traffic" target="_blank" rel="noopener noreferrer" hidden>Live traffic <svg class="ui-icon" aria-hidden="true"><use href="#dash-out"/></svg></a><button type="button" class="action" id="edit-route" aria-controls="route" aria-expanded="false">Set up commute</button></div>
+        <div class="tile-actions"><a class="action" id="traffic" target="_blank" rel="noopener noreferrer" aria-disabled="true">Live traffic <svg class="ui-icon" aria-hidden="true"><use href="#dash-out"/></svg></a></div>
       </div>
       <form id="route" hidden>
         <div class="fields">
@@ -37,7 +37,6 @@
         </div>
         <div class="tile-actions form-actions"><button type="submit" class="action">Save commute</button><button type="button" class="action" id="clear-route" hidden>Clear route</button></div>
       </form>
-      <p class="small" id="commute-forecast" style="margin:0 .68rem .62rem;font-size:.76rem;color:var(--sub)" hidden><strong style="color:var(--ink)">16–26 min · Leave by 7:25 am</strong><br>Wed 9 Dec · 8 am arrival · Forecast, not live</p>
       <p class="small" id="route-status" role="status"></p>
       <noscript><p><a href="https://www.google.com/maps">Open Google Maps</a></p></noscript>
     </section>
@@ -80,7 +79,7 @@
 (() => {
   const key = 'toolbox.home.commute.v1';
   const get = id => document.getElementById(id);
-  const form = get('route'), edit = get('edit-route'), editZone = get('edit-route-zone'), maps = get('traffic');
+  const form = get('route'), editZone = get('edit-route-zone'), maps = get('traffic');
   const start = get('origin'), end = get('destination'), clear = get('clear-route');
   const status = get('route-status'), summary = get('route-summary');
   const defaults = '';
@@ -92,29 +91,25 @@
   } catch {}
   function expand(show) {
     form.hidden = !show;
-    edit.setAttribute('aria-expanded', String(show));
     editZone.setAttribute('aria-expanded', String(show));
     if (show) start.focus();
   }
   function paint() {
-    maps.hidden = !route;
     clear.hidden = !route;
-    edit.textContent = route ? 'Edit route' : 'Set up commute';
-    summary.hidden = !route;
-    summary.textContent = route ? route.origin + ' → ' + route.destination : '';
-    const normRoute = value => (value || '').toLowerCase().replace(/[^a-z0-9]/g,'');
-    const keylineOrigin = /^leightonbuzzard(uk|towncentre|unitedkingdom)?$/.test(normRoute(route?.origin));
-    const keylineDestination = /^(mk61ls|keylinemiltonkeynes(mk61ls)?|keylinecivilsspecialistmiltonkeynes(mk61ls)?)$/.test(normRoute(route?.destination));
-    get('commute-forecast').hidden = !keylineOrigin || !keylineDestination || Date.now() >= Date.parse('2026-12-09T08:00:00Z');
+    summary.hidden = false;
+    summary.textContent = route ? route.origin + ' → ' + route.destination : 'Set up route';
     start.value = route?.origin || '';
     end.value = route?.destination || '';
     if (route) {
       const url = new URL('https://www.google.com/maps/dir/');
       url.search = new URLSearchParams({api:'1',origin:route.origin,destination:route.destination,travelmode:'driving'}).toString();
       maps.href = url.href;
-    } else maps.removeAttribute('href');
+      maps.removeAttribute('aria-disabled');
+    } else {
+      maps.removeAttribute('href');
+      maps.setAttribute('aria-disabled', 'true');
+    }
   }
-  edit.addEventListener('click', () => expand(form.hidden));
   editZone.addEventListener('click', () => expand(form.hidden));
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -128,7 +123,7 @@
   clear.addEventListener('click', () => {
     try { localStorage.removeItem(key); status.textContent = defaults; }
     catch { status.textContent = 'Cleared for this visit. Your browser did not let me clear stored settings.'; }
-    route = null; paint(); expand(false); edit.focus();
+    route = null; paint(); expand(false); editZone.focus();
   });
   paint();
   const fuelPanel = get('fuel-panel');
