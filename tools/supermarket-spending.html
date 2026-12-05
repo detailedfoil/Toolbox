@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="theme-color" content="#0d1d38">
+<title>Supermarket Spending | Toolbox</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#0d1d38;color:#edf5ff}*{box-sizing:border-box}body{margin:0}main{max-width:850px;margin:auto;padding:20px 14px 48px}a{color:#b8dcff}header{padding:8px 4px 18px}h1{font-size:clamp(25px,7vw,42px);margin:10px 0 3px;letter-spacing:-.035em}h2{font-size:18px;margin:0 0 14px}p{margin:.55em 0}small,.sub{color:#bdcde2}.card{background:#142a48;border:1px solid #315171;border-radius:16px;padding:16px;margin:10px 0}.summary{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}.money{font-size:clamp(26px,8vw,41px);font-weight:750;letter-spacing:-.05em;overflow-wrap:anywhere}.count{font-size:25px;font-weight:700;display:block}.controls{display:flex;flex-wrap:wrap;gap:12px;margin-top:13px}label{display:block;font-size:14px;font-weight:600}select{display:block;margin-top:5px;max-width:100%;width:100%;background:#101f36;color:inherit;border:1px solid #56779c;border-radius:8px;padding:9px 10px;font-size:16px}.controls label{min-width:0;flex:1 1 125px}.choice{max-width:220px}.manual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.manual input,textarea{display:block;width:100%;margin-top:5px;background:#101f36;color:inherit;border:1px solid #56779c;border-radius:8px;padding:9px 10px;font:inherit;font-size:16px}.manual .wide{grid-column:1/-1}textarea{min-height:90px;resize:vertical}.manual label{min-width:0}.action{display:inline-flex;justify-content:center;align-items:center;padding:10px 13px;color:#102745;background:#b8dcff;border:0;border-radius:9px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}.secondary{background:transparent;color:#bfdfff;border:1px solid #56779c}.action:disabled{opacity:.5;cursor:default}.panels{display:grid;grid-template-columns:1fr;gap:0 12px}@media(min-width:680px){.panels{grid-template-columns:1fr 1fr}}.breakdown{list-style:none;margin:0;padding:0}.detail{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid #34506a}.detail span{overflow-wrap:anywhere;min-width:0}.detail strong{white-space:nowrap}.breakdown li:last-child .detail{border:0}.bar{height:4px;background:#213c5a;border-radius:3px;overflow:hidden}.bar b{height:100%;display:block;background:#8dc8ff}.muted{color:#bdcde2}.empty{margin:0;color:#bdcde2}.import-row{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:12px}#choose{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#choose:focus-visible+label{outline:3px solid white;outline-offset:3px}.note{min-height:1.3em}details{margin-top:12px}summary{cursor:pointer;color:#cae5ff}code{overflow-wrap:anywhere}.history{display:grid;gap:8px}.history details{margin:0;border-bottom:1px solid #34506a;padding:1px 0 8px}.receipt-title{padding-left:3px}.receipt-title span{margin-left:9px}.danger{margin-top:12px}.negative{color:#ffb8bd}:focus-visible{outline:2px solid #d9efff;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<header><a href="../">← Toolbox Home</a><h1>Supermarket Spending</h1><p class="sub">See where your grocery money goes.</p></header>
+<section class="card" aria-label="Import receipt files">
+<h2>Your receipts</h2><p class="sub">Add items from a paper receipt or import an itemised CSV to get started. There’s no live link to Morrisons. Receipt data stays in this browser on this device; uploading to the site isn’t part of the import.</p>
+<div class="import-row"><input type="file" id="choose" accept=".csv,text/csv"><label class="action" for="choose">Import receipt CSV</label><button id="sample" type="button" class="action secondary">Download blank template</button></div>
+<details id="manual-panel"><summary>Add a receipt item by hand</summary>
+<form id="manual" class="manual">
+<label for="manual-date">Receipt date<input id="manual-date" type="date" required></label>
+<label for="manual-store">Supermarket<input id="manual-store" value="Morrisons" maxlength="160" required></label>
+<label class="wide" for="manual-receipt">Receipt reference <span class="sub">(optional)</span><input id="manual-receipt" maxlength="160" placeholder="Leave blank to start a receipt"></label>
+<label class="wide" for="manual-item">Item name<input id="manual-item" maxlength="160" required></label>
+<label for="manual-category">Category<input id="manual-category" maxlength="160" placeholder="Optional"></label>
+<label for="manual-amount">Line amount (£)<input id="manual-amount" type="number" step=".01" min="-1000000" max="1000000" required></label>
+<button class="action wide" type="submit">Add item</button>
+</form><p class="sub">The reference stays filled so you can add another line to the same receipt. Clear it to start a new receipt.</p>
+</details>
+<details><summary>Paste receipt CSV</summary>
+<label for="paste">CSV, including the header row<textarea id="paste" spellcheck="false" placeholder="date,store,receipt,item,category,amount"></textarea></label>
+<div class="import-row"><button type="button" class="action" id="import-paste">Import pasted CSV</button></div>
+</details>
+<p id="status" class="note sub" role="status"></p>
+<details><summary>What goes in the CSV?</summary><p><code>date,store,receipt,item,category,amount</code></p><p class="sub">One row for each receipt item. Dates use YYYY-MM-DD. Use the same receipt reference for lines on the same receipt. Enter the line amount in pounds after discounts, with refunds shown as negatives. Leave store blank for Morrisons, or category blank for Uncategorised. Don't include an extra receipt total row.</p></details>
+</section>
+<section class="card" aria-label="Spending summary">
+<div class="summary"><div><span class="sub">Net spending</span><div class="money" id="total">—</div></div><div><span class="sub">Receipts</span><strong class="count" id="receipt-count">0</strong></div></div>
+<div class="controls"><label for="period">Month<select id="period"></select></label><label for="store">Supermarket<select id="store"></select></label></div>
+</section>
+<div class="panels">
+<section class="card"><h2>By category</h2><div id="categories"></div></section>
+<section class="card"><h2>By item</h2><div id="items"></div></section>
+</div>
+<section class="card"><h2>Receipt history</h2><div id="history" class="history"></div><button id="clear" type="button" class="action secondary danger" disabled>Clear receipts from this device</button></section>
+</main>
+<script>
+'use strict';
+const KEY='toolbox.supermarket-spending.v1';
+const HEADERS=['date','store','receipt','item','category','amount'];
+const MAX_BYTES=2_000_000, MAX_LINES=10000;
+const $=id=>document.getElementById(id);
+const fmt=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
+const monthFmt=new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric',timeZone:'UTC'});
+const dateFmt=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const price=p=>fmt.format(p/100);
+const lineKey=r=>JSON.stringify([r.item.toLowerCase(),r.category.toLowerCase(),r.amount]);
+const groupKey=r=>JSON.stringify([r.date,r.store.toLowerCase(),r.receipt.toLowerCase()]);
+function make(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function statement(text,error=false){$('status').textContent=text;$('status').classList.toggle('negative',error);}
+function isDate(d){return /^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d+'T00:00:00Z'))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;}
+function validLine(r){return r&&typeof r.date==='string'&&isDate(r.date)&&['store','receipt','item','category'].every(k=>typeof r[k]==='string'&&r[k].length>0&&r[k].length<=160)&&Number.isSafeInteger(r.amount)&&Math.abs(r.amount)<=100_000_000;}
+let rows=[];try{const stored=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(stored)&&stored.length<=MAX_LINES)rows=stored.filter(validLine);}catch{statement('Saved receipts couldn’t be read in this browser.',true);}
+function rowList(str){
+  str=str.replace(/^\uFEFF/,'');
+  const out=[];let row=[],value='',quoted=false,closed=false;
+  function cell(){row.push(value);value='';closed=false;}
+  function record(){cell();if(row.some(x=>x.trim()))out.push(row);row=[];if(out.length>MAX_LINES+1)throw Error('This file exceeds 10,000 receipt lines.');}
+  for(let i=0;i<str.length;i++){const c=str[i];
+    if(quoted){if(c==='"'){if(str[i+1]==='"'){value+='"';i++;}else{closed=true;quoted=false;}}else value+=c;}
+    else if(c===',')cell();
+    else if(c==='\r'||c==='\n'){if(c==='\r'&&str[i+1]==='\n')i++;record();}
+    else if(c==='"'&&!value&&!closed)quoted=true;
+    else if(c==='"'||closed)throw Error('Check the CSV quotation marks.');
+    else value+=c;
+  }
+  if(quoted)throw Error('A quoted CSV field is not closed.');
+  if(value||row.length||closed)record();
+  return out;
+}
+function parseCsv(s){
+  const [header,...rest]=rowList(s);
+  if(!header||header.map(v=>v.trim().toLowerCase()).join(',')!== HEADERS.join(','))throw Error('Use the template headers in the order shown.');
+  if(!rest.length)throw Error('The CSV has no receipt lines.');
+  return rest.map((r,i)=>{
+    const [date,store,receipt,item,category,raw]=r.map(v=>v.trim());
+    const decimal=raw?.replace(/^(-?)£/,'$1');
+    const line={date,store:store||'Morrisons',receipt,item,category:category||'Uncategorised',amount:Math.round(Number(decimal)*100)};
+    if(r.length!==6||!/^[-+]?\d+(\.\d{1,2})?$/.test(decimal||'')||!validLine(line))throw Error('Invalid data on CSV row '+(i+2)+'. Check the date, receipt reference, item and amount.');
+    return line;
+  });
+}
+function merge(current,incoming){
+  const bins=new Map();for(const r of current){const g=groupKey(r);if(!bins.has(g))bins.set(g,new Map());const b=bins.get(g),k=lineKey(r);b.set(k,(b.get(k)||0)+1);}
+  const encountered=new Map();
+  return current.concat(incoming.filter(r=>{const g=groupKey(r);if(!encountered.has(g))encountered.set(g,new Map());const b=encountered.get(g),k=lineKey(r),n=(b.get(k)||0)+1;b.set(k,n);return n>(bins.get(g)?.get(k)||0);}));
+}
+function save(next){let durable=true;try{localStorage.setItem(KEY,JSON.stringify(next));}catch{durable=false;}rows=next;render();return durable;}
+function fillSelect(el,choices,preferred){const keep=el.value;el.replaceChildren(...choices.map(([key,name])=>new Option(name,key)));if(choices.some(([k])=>k===keep))el.value=keep;else if(choices.some(([k])=>k===preferred))el.value=preferred;}
+function tally(v,k){const m=new Map();for(const r of v){const key=r[k].toLowerCase(),entry=m.get(key)||{label:r[k],total:0};entry.total+=r.amount;m.set(key,entry);}return [...m.values()].sort((a,b)=>b.total-a.total||a.label.localeCompare(b.label));}
+function measure(label,total){const e=make('div',undefined,'detail');e.append(make('span',label),make('strong',price(total),total<0?'negative':undefined));return e;}
+function empty(el,text){el.replaceChildren(make('p',text,'empty'));}
+function breakdown(el,totals){
+  if(!totals.length){empty(el,'Nothing to show for this selection.');return;}
+  const list=make('ul',undefined,'breakdown');const max=Math.max(...totals.map(a=>Math.abs(a.total)),1);
+  const append=(target,subset)=>{for(const entry of subset){const li=make('li');li.append(measure(entry.label,entry.total));const bar=make('div',undefined,'bar');bar.setAttribute('aria-hidden','true');const level=make('b');level.style.width=100*Math.abs(entry.total)/max+'%';bar.append(level);li.append(bar);target.append(li);}};
+  append(list,totals.slice(0,12));el.replaceChildren(list);
+  if(totals.length>12){const more=make('details');more.append(make('summary','Show '+(totals.length-12)+' more'));const list2=make('ul',undefined,'breakdown');append(list2,totals.slice(12));more.append(list2);el.append(more);}
+}
+function render(){
+  const months=[...new Set(rows.map(x=>x.date.slice(0,7)))].sort().reverse();
+  const stores=new Map([['morrisons','Morrisons']]);for(const r of rows)if(!stores.has(r.store.toLowerCase()))stores.set(r.store.toLowerCase(),r.store);
+  fillSelect($('period'),[['all','All months'],...months.map(m=>[m,monthFmt.format(new Date(m+'-01T00:00:00Z'))])],months[0]||'all');
+  fillSelect($('store'),[['all','All supermarkets'],...[...stores].sort((a,b)=>a[1].localeCompare(b[1]))],'morrisons');
+  const month=$('period').value,store=$('store').value;
+  const filtered=rows.filter(r=>(month==='all'||r.date.startsWith(month))&&(store==='all'||r.store.toLowerCase()===store));
+  const net=filtered.reduce((t,r)=>t+r.amount,0),receipts=new Map();
+  for(const r of filtered){const k=groupKey(r);if(!receipts.has(k))receipts.set(k,[]);receipts.get(k).push(r);}
+  $('total').textContent=filtered.length?price(net):'—';$('total').classList.toggle('negative',net<0);$('receipt-count').textContent=String(receipts.size);$('clear').disabled=!rows.length;
+  breakdown($('categories'),tally(filtered,'category'));breakdown($('items'),tally(filtered,'item'));
+  const h=$('history');if(!receipts.size){empty(h,rows.length?'No receipts match these filters.':'No receipts imported yet.');return;}
+  h.replaceChildren();
+  for(const lines of [...receipts.values()].sort((a,b)=>b[0].date.localeCompare(a[0].date))){
+    const [r]=lines,d=make('details'),s=make('summary',undefined,'receipt-title');
+    s.append(make('strong',dateFmt.format(new Date(r.date+'T00:00:00Z'))+' · '+r.store),make('span',price(lines.reduce((a,l)=>a+l.amount,0))));
+    d.append(s,make('small','Receipt '+r.receipt));for(const l of lines)d.append(measure(l.item,l.amount));h.append(d);
+  }
+}
+$('period').addEventListener('change',render);$('store').addEventListener('change',render);
+function firstSelection(incoming){
+  if(rows.length)return;
+  $('period').replaceChildren();$('store').replaceChildren();
+  const preferred=incoming.some(r=>r.store.toLowerCase()==='morrisons')?'morrisons':'all';
+  $('store').append(new Option(preferred,preferred));
+}
+function importText(input){
+  if(new Blob([input]).size>MAX_BYTES)throw Error('Use a CSV smaller than 2 MB.');
+  const incoming=parseCsv(input),merged=merge(rows,incoming);
+  if(merged.length>MAX_LINES)throw Error('This browser has reached the 10,000-line limit.');
+  const added=merged.length-rows.length,skipped=incoming.length-added;
+  if(!added){statement('No new receipt lines. This file was already imported.');return true;}
+  firstSelection(incoming);
+  const durable=save(merged);
+  statement('Imported '+added+' receipt '+(added===1?'line':'lines')+'.'+(skipped?' Skipped '+skipped+' already imported.':'')+(!durable?' Browser storage is unavailable; the import lasts until this page is closed.':''),!durable);
+  return true;
+}
+function failure(error){statement(error.message||'Could not import these receipts.',true);}
+$('choose').addEventListener('change',async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  try{if(file.size>MAX_BYTES)throw Error('Use a CSV smaller than 2 MB.');importText(await file.text());}catch(error){failure(error);}
+});
+$('import-paste').addEventListener('click',()=>{try{if(importText($('paste').value))$('paste').value='';}catch(error){failure(error);}});
+$('manual-date').value=new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+$('manual').addEventListener('submit',e=>{
+  e.preventDefault();
+  try{
+    if(rows.length>=MAX_LINES)throw Error('This browser has reached the 10,000-line limit.');
+    const input=k=>$('manual-'+k).value.trim();
+    const receipt=input('receipt')||'Manual '+Date.now().toString(36);
+    const line={date:input('date'),store:input('store')||'Morrisons',receipt,item:input('item'),category:input('category')||'Uncategorised',amount:Math.round(Number(input('amount'))*100)};
+    if(!input('amount')||!validLine(line))throw Error('Check the receipt date, item name and amount.');
+    firstSelection([line]);const durable=save(rows.concat(line));
+    $('manual-receipt').value=receipt;$('manual-item').value='';$('manual-amount').value='';
+    statement('Added '+line.item+' to receipt '+receipt+'.'+(!durable?' This entry lasts until the page is closed.':''),!durable);
+    $('manual-item').focus();
+  }catch(error){failure(error);}
+});
+$('sample').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([HEADERS.join(',')+'\r\n'],{type:'text/csv;charset=utf-8'}));const a=make('a');a.href=url;a.download='supermarket-receipts-template.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);});
+$('clear').addEventListener('click',()=>{if(!confirm('Remove all receipt data saved in this browser?'))return;try{localStorage.removeItem(KEY);}catch{statement('Couldn’t clear browser storage. No receipts were changed.',true);return;}rows=[];render();statement('Receipt data cleared from this browser.');});
+render();
+</script>
+</body>
+</html>
