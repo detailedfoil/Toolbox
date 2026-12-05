@@ -1,39 +1,27 @@
 {
-  "title": "PM briefing · 4 Dec",
-  "edition": "2026-12-04T16:22:00Z",
-  "duration_seconds": 902,
-  "notebook_url": "https://notebook.google.com/notebook/67507bfa-ac28-4db8-8d80-43593dd73e3a/artifact/5a134aa8-f83e-4d05-9404-eaee29084995",
+  "title": "AM briefing · 5 Dec",
+  "edition": "2026-12-05T06:20:00Z",
+  "duration_seconds": 1406,
+  "notebook_url": "https://notebook.google.com/notebook/57ca71b3-23e7-46b6-a06c-bda9e89db358/artifact/d397b8de-d7f4-48f5-94af-043c86006531",
   "file": null,
-  "period": "pm",
+  "period": "am",
   "briefings": {
     "am": {
-      "title": "News podcast · 4 Dec",
-      "edition": "2026-12-04T11:38:47Z",
-      "duration_seconds": 700,
-      "notebook_url": "https://notebook.google.com/notebook/e5fe3d99-fb66-481d-90b1-da49c9f4398e/artifact/75750b5a-62bb-46e4-9001-3d344f345645",
+      "title": "AM briefing · 5 Dec",
+      "edition": "2026-12-05T06:20:00Z",
+      "duration_seconds": 1406,
+      "notebook_url": "https://notebook.google.com/notebook/57ca71b3-23e7-46b6-a06c-bda9e89db358/artifact/d397b8de-d7f4-48f5-94af-043c86006531",
       "file": null,
       "versions": {
-        "short": {
-          "title": "Short briefing",
-          "edition": "2026-12-04T11:38:47Z",
-          "duration_seconds": 354,
-          "notebook_url": "https://notebook.google.com/notebook/e5fe3d99-fb66-481d-90b1-da49c9f4398e/artifact/263e6e08-1611-4b58-b110-f431bbe5ca7f",
-          "file": null
-        },
+        "short": null,
         "medium": {
-          "title": "News podcast · 4 Dec",
-          "edition": "2026-12-04T11:38:47Z",
-          "duration_seconds": 700,
-          "notebook_url": "https://notebook.google.com/notebook/e5fe3d99-fb66-481d-90b1-da49c9f4398e/artifact/75750b5a-62bb-46e4-9001-3d344f345645",
+          "title": "AM briefing · 5 Dec",
+          "edition": "2026-12-05T06:20:00Z",
+          "duration_seconds": 1406,
+          "notebook_url": "https://notebook.google.com/notebook/57ca71b3-23e7-46b6-a06c-bda9e89db358/artifact/d397b8de-d7f4-48f5-94af-043c86006531",
           "file": null
         },
-        "long": {
-          "title": "Long briefing",
-          "edition": "2026-12-04T11:38:47Z",
-          "duration_seconds": 1192,
-          "notebook_url": "https://notebook.google.com/notebook/e5fe3d99-fb66-481d-90b1-da49c9f4398e/artifact/5c784cab-8714-4834-b5ed-8a4ab18f3277",
-          "file": null
-        }
+        "long": null
       }
     },
     "pm": {
@@ -54,5 +42,35 @@
         "long": null
       }
     }
+  },
+  "morning_baseline": {
+    "uk_date": "2026-12-05",
+    "stories": [
+      {
+        "url": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o",
+        "topic": "Anthropic investor’s AI regulation call",
+        "covered": "An investor called for international AI regulation and warned of catastrophic risk if governments fail to act."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/c6zxvp2z2ndlo",
+        "topic": "Dismissal of NHS heart surgeon Karen Booth",
+        "covered": "The NHS dismissed the surgeon after an investigation found she undertook procedures beyond her skills."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/c3zxv7r15wpno",
+        "topic": "Jensen Huang’s closed-door testimony",
+        "covered": "Newly released transcripts show that Nvidia’s chief repeatedly said he did not recall or did not know."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o",
+        "topic": "US pilot rescue in the Strait of Hormuz",
+        "covered": "A US pilot was rescued after a fighter jet came down; the cause remained unclear."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/c98r7mne5pxyo",
+        "topic": "Sentencing for Maria Saceanu’s murder",
+        "covered": "Benjamin Day received a life sentence for murdering Maria Saceanu."
+      }
+    ]
   }
 }
