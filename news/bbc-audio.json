@@ -27,7 +27,13 @@
           "notebook_url": "https://notebook.google.com/notebook/57ca71b3-23e7-46b6-a06c-bda9e89db358/artifact/d397b8de-d7f4-48f5-94af-043c86006531",
           "file": null
         },
-        "long": null
+        "long": {
+          "title": "Long briefing · 5 Dec",
+          "edition": "2026-12-05T06:20:00Z",
+          "duration_seconds": 2480,
+          "notebook_url": "https://notebook.google.com/notebook/57ca71b3-23e7-46b6-a06c-bda9e89db358/artifact/7a84d408-0297-4050-b84b-680d3558271b",
+          "file": null
+        }
       }
     },
     "pm": {
@@ -76,6 +82,31 @@
         "url": "https://www.bbc.co.uk/news/articles/c98r7mne5pxyo",
         "topic": "Sentencing for Maria Saceanu’s murder",
         "covered": "Benjamin Day received a life sentence for murdering Maria Saceanu."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cwvg2ryy4np3o",
+        "topic": "John Bolton sentencing",
+        "covered": "The former US national security adviser was sentenced to six months over unlawful retention of classified information."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/ckdd1g1l4zg4o",
+        "topic": "Kath Main’s lottery win",
+        "covered": "A Welsh woman claimed her £12m Lotto jackpot after the winning ticket was mistakenly discarded."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/c6gr8814lzxeo",
+        "topic": "2026 pop culture roundup",
+        "covered": "The BBC recapped prominent entertainment and viral moments from the year."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/crgqxlq810glo",
+        "topic": "Delhi air pollution",
+        "covered": "A BBC report described how severe air pollution affects families’ daily routines in Delhi."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/ck879lwz3xl9o",
+        "topic": "Warren Buffett investing profile",
+        "covered": "The BBC examined Buffett’s investment approach and what experts say people can learn from it."
       }
     ]
   }
