@@ -186,12 +186,13 @@ async function loadVerifiedSpending(){
   if(!r.ok) throw Error('Could not load spending');
   const d=await r.json(), isAmount=n=>Number.isSafeInteger(n)&&Math.abs(n)<=100000000;
   if(d.version!==1||!Array.isArray(d.months)||d.months.length>120) throw Error('Unexpected spending data');
-  const valid=d.months.filter(m=>m&&/^\d{4}-(0[1-9]|1[0-2])$/.test(m.month)&&m.categories&&m.days&&Object.entries(m.categories).every(([k,n])=>sharedCategories.has(k)&&isAmount(n))&&Object.entries(m.days).every(([k,n])=>isDate(k)&&k.slice(0,7)===m.month&&isAmount(n))&&Object.values(m.categories).reduce((a,b)=>a+b,0)===Object.values(m.days).reduce((a,b)=>a+b,0)).sort((a,b)=>b.month.localeCompare(a.month));
+  const valid=d.months.filter(m=>m&&/^\d{4}-(0[1-9]|1[0-2])$/.test(m.month)&&m.categories&&m.days&&Object.entries(m.categories).every(([k,n])=>sharedCategories.has(k)&&isAmount(n))&&Object.entries(m.days).every(([k,n])=>isDate(k)&&k.slice(0,7)===m.month&&isAmount(n))&&(!Object.keys(m.categories).length||Object.values(m.categories).reduce((a,b)=>a+b,0)===Object.values(m.days).reduce((a,b)=>a+b,0))).sort((a,b)=>b.month.localeCompare(a.month));
   if(!valid.length||valid.length!==d.months.length) throw Error('No verified spending data');
   for(const m of valid){const o=make('option',monthFmt.format(new Date(m.month+'-01T00:00:00Z')));o.value=m.month;select.append(o);}
   const draw=()=>{const m=valid.find(x=>x.month===select.value);if(!m)return;
     $('shared-total').textContent=price(Object.values(m.days).reduce((a,b)=>a+b,0));
-    $('shared-categories').replaceChildren(...Object.entries(m.categories).sort((a,b)=>b[1]-a[1]).map(([k,n])=>measure(k,n)));
+    const slices=Object.entries(m.categories).sort((a,b)=>b[1]-a[1]);
+    $('shared-categories').replaceChildren(...(slices.length?slices.map(([k,n])=>measure(k,n)):[make('p','Only shopping totals are available for this month.')]));
     $('shared-days').replaceChildren(...Object.entries(m.days).sort((a,b)=>b[0].localeCompare(a[0])).map(([k,n])=>measure(dateFmt.format(new Date(k+'T00:00:00Z')),n)));
   };
   select.disabled=false;select.addEventListener('change',draw);draw();status.hidden=true;
