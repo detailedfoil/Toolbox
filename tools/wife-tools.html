@@ -48,9 +48,6 @@
     <button type="button" id="older-top" aria-label="Previous week"><span aria-hidden="true">←</span> Older</button><span class="week-range" id="range-top"></span><button type="button" id="newer-top" aria-label="Next week">Newer <span aria-hidden="true">→</span></button>
   </nav>
   <div id="history" class="history-stage"></div>
-  <nav class="week-nav" aria-label="Weeks, bottom">
-    <button type="button" id="older-bottom" aria-label="Previous week"><span aria-hidden="true">←</span> Older</button><span class="week-range" id="range-bottom"></span><button type="button" id="newer-bottom" aria-label="Next week">Newer <span aria-hidden="true">→</span></button>
-  </nav>
   <div class="history-foot"><button id="manual" type="button">Add drive manually</button><p class="quiet">Trips and saved places stay in this browser. They don’t sync and are removed if browser site data is cleared.</p></div>
 </section>
 <dialog class="export-dialog" id="export-dialog" aria-labelledby="export-title">
@@ -145,23 +142,18 @@ function renderHistory(direction=0){
   if(!rows.length)sheet.append(el('p','No drives recorded for this week.','history-empty'));
   $('history').replaceChildren(sheet);
   $('total').textContent=countDrives(rows);$('week-mileage').textContent=milesText(sumMiles(rows))+' this week';
-  for(const where of ['top','bottom']){
-    $('range-'+where).textContent=weekLabel(shownWeek,end);
-    $('older-'+where).disabled=shownWeek<=first;
-    $('newer-'+where).disabled=shownWeek>=last;
-  }
+  $('range-top').textContent=weekLabel(shownWeek,end);
+  $('older-top').disabled=shownWeek<=first;
+  $('newer-top').disabled=shownWeek>=last;
   $('export').disabled=!state.trips.length;
 }
-function pageWeek(dir,returnToTop=false){
+function pageWeek(dir){
   const {first,last}=weekBounds(), target=shiftDay(shownWeek,dir*7);
   if(target<first||target>last)return;
   shownWeek=target;renderHistory(dir);
-  if(returnToTop){const smooth=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;$('week-top').scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'});}
 }
-for(const side of ['top','bottom']){
-  $('older-'+side).onclick=()=>pageWeek(-1,side==='bottom');
-  $('newer-'+side).onclick=()=>pageWeek(1,side==='bottom');
-}
+$('older-top').onclick=()=>pageWeek(-1);
+$('newer-top').onclick=()=>pageWeek(1);
 let swipe=null;
 $('history').addEventListener('pointerdown',e=>{
   if(e.pointerType==='touch'&&!e.target.closest('button,summary,a'))swipe=[e.clientX,e.clientY,e.pointerId];
