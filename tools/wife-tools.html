@@ -7,6 +7,26 @@
 .place-fields input{display:block;margin-bottom:0}
 .trip-actions button{min-width:0;text-align:center;line-height:1.25;padding-inline:8px}
 @media(max-width:540px){.place-fields{grid-template-columns:minmax(0,1fr);gap:9px}#place .buttons #place-save{flex:1}#places .line{flex-wrap:wrap}#places .line>div:first-child{flex:1 1 165px}}
+.history-panel{padding:0;overflow:hidden;border-color:#dfa1c5;background:#fff8fc;box-shadow:0 6px 22px #91225813}
+.history-hero{padding:18px;background:linear-gradient(125deg,#8b145a,#b32372 68%,#bf377b);color:#fff}
+.history-head,.week-stats,.day-head,.trip-row,.trip-end,.export-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.history-kicker{margin:0 0 4px;color:#ffe0f0;text-transform:uppercase;letter-spacing:.13em;font-size:.66rem;font-weight:750}
+.history-head h2{font-size:1.38rem}.history-head button{background:#ffd3eb;color:#641640}.history-head button:disabled{opacity:.68;cursor:default}
+.week-stats{justify-content:flex-start;margin-top:15px;gap:8px;flex-wrap:wrap}.week-stat{background:#ffffff23;border:1px solid #ffffff3a;border-radius:9px;padding:5px 10px;font-size:.83rem}
+.week-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:5px;padding:11px 13px;border-bottom:1px solid #f3d2e5;background:#ffeff8}
+.week-nav:last-of-type{border-bottom:0;border-top:1px solid #f3d2e5}.week-nav button{background:#f8d7ea;color:#72164b;border:1px solid #efc6de;font-size:.79rem;min-height:44px;padding:6px 10px;gap:5px;white-space:nowrap}.week-nav button:disabled{opacity:.43;cursor:default}
+.week-range{text-align:center;font-weight:770;font-size:.86rem;line-height:1.16}.history-stage{overflow:hidden;touch-action:pan-y}
+.week-sheet{padding:10px 13px}.week-sheet[data-slide="older"]{animation:week-older .28s cubic-bezier(.2,.7,.24,1) both}.week-sheet[data-slide="newer"]{animation:week-newer .28s cubic-bezier(.2,.7,.24,1) both}
+@keyframes week-older{from{transform:translateX(-24px);opacity:.24}to{transform:translateX(0);opacity:1}}@keyframes week-newer{from{transform:translateX(24px);opacity:.24}to{transform:translateX(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){.week-sheet[data-slide]{animation:none}}
+.day-card{border:1px solid #f0cbe0;border-radius:12px;margin:7px 0 10px;overflow:hidden;background:#fff}
+.day-head{padding:8px 10px;background:#fff0f8}.day-head h3{margin:0;font-size:.9rem}.day-count{font-size:.72rem;color:#79445f;margin-left:6px;font-weight:550}.day-mile{color:#851655;font-weight:780;font-size:.85rem;white-space:nowrap}
+.trip-list{list-style:none;padding:0;margin:0}.trip-row{padding:8px 10px;border-top:1px solid #f8e4f0}.trip-route{min-width:0;overflow-wrap:anywhere;display:grid;gap:1px;font-size:.82rem;line-height:1.26}.trip-route small{font-size:.73rem;color:#78475f}.trip-end{gap:5px;flex-shrink:0;text-align:right}.trip-distance{white-space:nowrap;font-size:.86rem;font-weight:780;color:#68123f;line-height:1.1}.trip-distance small{display:block;font-size:.61rem;color:#78475f;font-weight:550;margin-top:3px}
+.trip-menu{position:relative}.trip-menu summary{list-style:none;display:grid;place-items:center;width:38px;height:44px;padding:0;border-radius:8px;color:#79114f;background:#fae6f1;font-size:1.15rem}.trip-menu summary::-webkit-details-marker{display:none}.trip-menu .buttons{position:absolute;right:0;bottom:44px;z-index:2;background:#fff;border:1px solid #efc2dc;padding:5px;border-radius:10px;width:max-content;box-shadow:0 4px 14px #57234325}.trip-menu .buttons button{background:#f9d9ec;color:#63113e}
+.trip-menu .buttons{position:static;box-shadow:none;border:0;background:none;padding:3px 0;justify-content:flex-end}.trip-menu[open]{min-width:42px}.trip-menu[open] summary{margin-left:auto}.trip-menu[open] .buttons button{padding:5px;min-height:40px}
+.history-empty{padding:17px 3px;text-align:center;color:#73415e;font-size:.88rem}.history-foot{padding:12px 13px 14px}.history-foot p{margin-top:9px}
+.export-dialog{padding:0;border:1px solid #e7a8cb;border-radius:17px;background:#fff6fb;color:#461531;width:min(440px,calc(100% - 28px));max-width:none;box-shadow:0 15px 54px #59104540;max-height:calc(100dvh - 32px);overflow:auto}.export-dialog::backdrop{background:#33122682}.export-inner{padding:16px}.export-head h2{font-size:1.15rem}.export-head button{background:#fae1ef;color:#72164b;padding:6px 11px}.export-dialog .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.export-dialog input{min-width:0;font-size:.89rem}.export-dialog .secondary{background:#f9d0e6;color:#63163e}.export-dialog textarea{width:100%;min-height:120px;border:1px solid #c969a2;border-radius:9px;padding:9px;background:#fff;font:14px system-ui}
+@media(max-width:360px){.week-nav{padding-inline:8px}.week-nav button{padding-inline:6px}.week-range{font-size:.79rem}.week-sheet{padding-inline:8px}.trip-end{gap:3px}.day-count{display:block;margin:2px 0 0}.export-dialog .fields{grid-template-columns:1fr}}
 </style></head><body><main>
 <a href="../">← Toolbox</a><h1>Wife Tools</h1>
 <section class="panel" aria-labelledby="mileage-title"><h2 id="mileage-title">Mileage tracker</h2>
@@ -19,7 +39,30 @@
 <p id="status" class="status" role="status" aria-live="polite"></p><a id="maps-only" target="_blank" rel="noopener noreferrer" hidden>Check the route in Google Maps without recording</a>
 </form></section>
 <section class="panel"><details id="places-box"><summary>Saved places</summary><form id="place"><div class="fields place-fields"><label>Name<input id="place-name" required maxlength="60" placeholder="Office"></label><label>Address or postcode<input id="place-address" required maxlength="220"></label></div><div class="buttons"><button id="place-save" type="submit">Save place</button><button id="place-cancel" type="button" hidden>Cancel edit</button></div></form><ul class="list" id="places"></ul><p id="place-status" class="status" role="status"></p></details></section>
-<section class="panel" aria-labelledby="history-title"><h2 id="history-title">Drive history</h2><p class="quiet" id="total"></p><div class="actions"><button id="manual" type="button">Add drive manually</button><button id="export" type="button" disabled>Export CSV</button></div><div id="history" class="minor"></div><p class="quiet">Trips and saved places stay in this browser. They don’t sync and are removed if browser site data is cleared.</p></section>
+<section class="panel history-panel" id="history-panel" aria-labelledby="history-title">
+  <header class="history-hero">
+    <div class="history-head"><div><p class="history-kicker">Mileage log</p><h2 id="history-title">Drive history</h2></div><button id="export" type="button" disabled>Export</button></div>
+    <div class="week-stats" aria-live="polite"><span id="total" class="week-stat">0 drives</span><span id="week-mileage" class="week-stat">0 mi this week</span></div>
+  </header>
+  <nav class="week-nav" id="week-top" aria-label="Weeks, top">
+    <button type="button" id="older-top" aria-label="Previous week"><span aria-hidden="true">←</span> Older</button><span class="week-range" id="range-top"></span><button type="button" id="newer-top" aria-label="Next week">Newer <span aria-hidden="true">→</span></button>
+  </nav>
+  <div id="history" class="history-stage"></div>
+  <nav class="week-nav" aria-label="Weeks, bottom">
+    <button type="button" id="older-bottom" aria-label="Previous week"><span aria-hidden="true">←</span> Older</button><span class="week-range" id="range-bottom"></span><button type="button" id="newer-bottom" aria-label="Next week">Newer <span aria-hidden="true">→</span></button>
+  </nav>
+  <div class="history-foot"><button id="manual" type="button">Add drive manually</button><p class="quiet">Trips and saved places stay in this browser. They don’t sync and are removed if browser site data is cleared.</p></div>
+</section>
+<dialog class="export-dialog" id="export-dialog" aria-labelledby="export-title">
+  <form class="export-inner" id="export-form">
+    <header class="export-head"><h2 id="export-title">Export mileage</h2><button type="button" id="export-close" aria-label="Close export">Close</button></header>
+    <div class="fields"><label for="export-from">From (inclusive)<input id="export-from" type="date" required></label><label for="export-to">To (inclusive)<input id="export-to" type="date" required></label></div>
+    <p class="quiet" id="export-summary" aria-live="polite"></p>
+    <div class="actions"><button id="export-copy" class="secondary" type="button">Copy text</button><button id="export-csv" type="button">Export CSV</button></div>
+    <p class="status" id="export-status" role="status"></p>
+    <label id="export-text-wrap" hidden>Copy this text<textarea id="export-text" readonly></textarea></label>
+  </form>
+</dialog>
 <details class="route-notes quiet"><summary>About route estimates</summary><p>When miles are left blank, Photon looks up the addresses and FOSSGIS calculates the route from their coordinates. Enter miles manually to skip those lookups.</p><p><a href="https://github.com/komoot/photon">Photon</a> · <a href="https://routing.openstreetmap.de/about.html">FOSSGIS / OSRM</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a></p></details>
 </main><script>
 'use strict';
@@ -52,15 +95,131 @@ $('place').onsubmit=e=>{e.preventDefault();const name=clean($('place-name').valu
 };
 for(const side of ['from','to']){$(side).oninput=()=>fieldsChanged(side);$(side+'-place').onchange=e=>{const p=state.places.find(x=>x.id===e.target.value);if(p){$(side).value=p.address;fieldsChanged(side);}e.target.value='';};}
 function resetTrip(){editTrip='';$('from').value='';$('to').value='';$('date').value=today();$('miles').value='';for(const side of ['from','to'])resetMatches(side);$('maps-only').hidden=true;$('record').textContent='Record';}
-function renderHistory(){let wrap=$('history');wrap.replaceChildren();$('export').disabled=!state.trips.length;let sorted=[...state.trips].sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);$('total').textContent=sorted.length?sorted.length+(sorted.length===1?' drive · ':' drives · ')+milesText(sorted.reduce((s,t)=>s+t.miles,0))+' total':'No drives recorded yet.';
- const groups=Map.groupBy?Map.groupBy(sorted,t=>t.date):sorted.reduce((m,t)=>(m.has(t.date)?m.get(t.date).push(t):m.set(t.date,[t]),m),new Map());
- for(const [date,rows] of groups){const hd=el('h3',undefined,'date-group');hd.append(el('span',niceDate(date)),el('span',milesText(rows.reduce((s,t)=>s+t.miles,0)),'amount'));wrap.append(hd);const ul=el('ul',undefined,'list');wrap.append(ul);
- for(const t of rows){const li=el('li',undefined,'line'),info=el('div'),buttons=el('div',undefined,'buttons');info.append(el('div',t.from+' → '+t.to),el('strong',milesText(t.miles)+(t.source==='route'?' · estimated':''),'quiet'));
- buttons.append(btn('Edit',()=>{resetTrip();editTrip=t.id;$('from').value=t.from;$('to').value=t.to;$('date').value=t.date;$('miles').value=t.miles;$('record').textContent='Save changes';$('from').focus();msg('Editing this drive.');}),btn('Delete',()=>{if(!confirm('Delete this drive from the log?'))return;try{save({...state,trips:state.trips.filter(x=>x.id!==t.id)});if(editTrip===t.id)resetTrip();renderHistory();msg('Drive deleted.');}catch{localFailure();}}));
- li.append(info,buttons);ul.append(li);}}
+const dayKey=d=>d.toISOString().slice(0,10);
+const utcDay=s=>new Date(s+'T00:00:00Z');
+const shiftDay=(s,n)=>dayKey(new Date(utcDay(s).getTime()+n*86400000));
+const monday=s=>shiftDay(s,-((utcDay(s).getUTCDay()+6)%7));
+const validDay=s=>/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(utcDay(s).getTime())&&dayKey(utcDay(s))===s;
+const shortDate=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+let shownWeek=monday(today());
+const sumMiles=rows=>rows.reduce((total,t)=>total+Math.round(Number(t.miles)*100),0)/100;
+const countDrives=rows=>rows.length+' '+(rows.length===1?'drive':'drives');
+function weekBounds(){
+  const weeks=[monday(today()),...state.trips.filter(t=>validDay(t.date)).map(t=>monday(t.date))].sort();
+  return {first:weeks[0],last:weeks[weeks.length-1]};
 }
+function weekLabel(from,to){
+  const a=utcDay(from),b=utcDay(to);
+  const start=from.slice(0,7)===to.slice(0,7)?a.getUTCDate():shortDate.format(a)+(a.getUTCFullYear()!==b.getUTCFullYear()?' '+a.getUTCFullYear():'');
+  return start+'–'+shortDate.format(b)+' '+b.getUTCFullYear();
+}
+function editDrive(t){
+  resetTrip();editTrip=t.id;$('from').value=t.from;$('to').value=t.to;$('date').value=t.date;$('miles').value=t.miles;
+  $('record').textContent='Save changes';$('from').focus();msg('Editing this drive.');
+}
+function deleteDrive(t){
+  if(!confirm('Delete this drive from the log?'))return;
+  try{save({...state,trips:state.trips.filter(x=>x.id!==t.id)});if(editTrip===t.id)resetTrip();renderHistory();msg('Drive deleted.');}catch{localFailure();}
+}
+function makeTrip(t){
+  const row=el('li',undefined,'trip-row'),route=el('div',undefined,'trip-route'),end=el('div',undefined,'trip-end'),amount=el('div',milesText(t.miles),'trip-distance');
+  route.append(el('strong',t.from),el('small','→ '+t.to));if(t.source==='route')amount.append(el('small','Estimated'));
+  const menu=el('details',undefined,'trip-menu'),trigger=el('summary','⋯'),actions=el('div',undefined,'buttons');
+  trigger.setAttribute('aria-label','Actions for '+t.from+' to '+t.to);
+  actions.append(btn('Edit',()=>editDrive(t)),btn('Delete',()=>deleteDrive(t)));
+  menu.append(trigger,actions);end.append(amount,menu);row.append(route,end);return row;
+}
+function renderHistory(direction=0){
+  const {first,last}=weekBounds();
+  if(shownWeek<first)shownWeek=first;
+  if(shownWeek>last)shownWeek=last;
+  const end=shiftDay(shownWeek,6),rows=state.trips.filter(t=>t.date>=shownWeek&&t.date<=end).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
+  const sheet=el('div',undefined,'week-sheet'), days=new Map();
+  if(direction)sheet.dataset.slide=direction<0?'older':'newer';
+  for(const t of rows){if(!days.has(t.date))days.set(t.date,[]);days.get(t.date).push(t);}
+  for(const [date,group] of days){
+    const card=el('section',undefined,'day-card'),head=el('header',undefined,'day-head'),label=el('h3',niceDate(date)),list=el('ul',undefined,'trip-list');
+    label.append(el('span',countDrives(group),'day-count'));head.append(label,el('span',milesText(sumMiles(group)),'day-mile'));
+    list.append(...group.map(makeTrip));card.append(head,list);sheet.append(card);
+  }
+  if(!rows.length)sheet.append(el('p','No drives recorded for this week.','history-empty'));
+  $('history').replaceChildren(sheet);
+  $('total').textContent=countDrives(rows);$('week-mileage').textContent=milesText(sumMiles(rows))+' this week';
+  for(const where of ['top','bottom']){
+    $('range-'+where).textContent=weekLabel(shownWeek,end);
+    $('older-'+where).disabled=shownWeek<=first;
+    $('newer-'+where).disabled=shownWeek>=last;
+  }
+  $('export').disabled=!state.trips.length;
+}
+function pageWeek(dir,returnToTop=false){
+  const {first,last}=weekBounds(), target=shiftDay(shownWeek,dir*7);
+  if(target<first||target>last)return;
+  shownWeek=target;renderHistory(dir);
+  if(returnToTop){const smooth=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;$('week-top').scrollIntoView({behavior:smooth?'smooth':'auto',block:'start'});}
+}
+for(const side of ['top','bottom']){
+  $('older-'+side).onclick=()=>pageWeek(-1,side==='bottom');
+  $('newer-'+side).onclick=()=>pageWeek(1,side==='bottom');
+}
+let swipe=null;
+$('history').addEventListener('pointerdown',e=>{
+  if(e.pointerType==='touch'&&!e.target.closest('button,summary,a'))swipe=[e.clientX,e.clientY,e.pointerId];
+});
+$('history').addEventListener('pointercancel',()=>{swipe=null;});
+$('history').addEventListener('pointerup',e=>{
+  if(!swipe||swipe[2]!==e.pointerId)return;
+  const dx=e.clientX-swipe[0],dy=e.clientY-swipe[1];swipe=null;
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)pageWeek(dx>0?-1:1);
+});
 function csvCell(value){let s=String(value);if(/^[\s\uFEFF]*[=+@-]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
-$('export').onclick=()=>{const rows=[['Date','From','To','Miles','Source'],...[...state.trips].sort((a,b)=>a.date.localeCompare(b.date)||a.created-b.created).map(t=>[t.date,t.from,t.to,t.miles.toFixed(2),t.source==='route'?'Road estimate':'Entered manually'])];const url=URL.createObjectURL(new Blob(['\uFEFF',rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),'\r\n'],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='mileage-log-'+today()+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);};
+function selectedExport(){
+  const from=$('export-from').value,to=$('export-to').value;
+  if(!validDay(from)||!validDay(to))return {error:'Choose both dates.'};
+  if(from>to)return {error:'The end date must be on or after the start date.'};
+  const rows=state.trips.filter(t=>t.date>=from&&t.date<=to).sort((a,b)=>a.date.localeCompare(b.date)||a.created-b.created);
+  return {from,to,rows};
+}
+function refreshExport(){
+  const data=selectedExport(),usable=!!data.rows?.length;
+  $('export-summary').textContent=data.error||(!usable?'No drives in this date range.':countDrives(data.rows)+' · '+milesText(sumMiles(data.rows)));
+  $('export-copy').disabled=$('export-csv').disabled=!usable;
+  $('export-status').textContent='';$('export-text').value='';$('export-text-wrap').hidden=true;
+}
+$('export').onclick=()=>{
+  $('export-from').value=shownWeek;$('export-to').value=shiftDay(shownWeek,6);
+  refreshExport();$('export-dialog').showModal();$('export-from').focus();
+};
+$('export-close').onclick=()=>$('export-dialog').close();
+$('export-form').onsubmit=e=>e.preventDefault();
+for(const field of ['export-from','export-to'])$(field).addEventListener('input',refreshExport);
+function plainExport({rows,from,to}){
+  const textField=v=>String(v).replace(/[\r\n\t]+/g,' ').trim();
+  let current='';
+  const lines=['Mileage log: '+shortDate.format(utcDay(from))+' '+utcDay(from).getUTCFullYear()+' to '+shortDate.format(utcDay(to))+' '+utcDay(to).getUTCFullYear()+' (inclusive)'];
+  for(const t of rows){
+    if(t.date!==current){lines.push('',niceDate(t.date));current=t.date;}
+    lines.push(textField(t.from)+' → '+textField(t.to)+' | '+milesText(t.miles)+(t.source==='route'?' (estimated)':''));
+  }
+  lines.push('','Total: '+milesText(sumMiles(rows))+' across '+countDrives(rows));return lines.join('\n');
+}
+$('export-copy').onclick=async()=>{
+  const data=selectedExport();if(!data.rows?.length)return;
+  const output=plainExport(data),trigger=$('export-copy');
+  try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(output);$('export-status').textContent='Copied to clipboard.';}
+  catch{const field=$('export-text');field.value=output;$('export-text-wrap').hidden=false;field.focus();field.select();field.setSelectionRange(0,output.length);
+    let copied=false;try{copied=document.execCommand('copy');}catch{}
+    if(copied){$('export-status').textContent='Copied to clipboard.';trigger.focus();}
+    else $('export-status').textContent='Text selected. Use your device’s Copy option.';
+  }
+};
+$('export-csv').onclick=()=>{
+  const data=selectedExport();if(!data.rows?.length)return;
+  const rows=[['Date','From','To','Miles','Source'],...data.rows.map(t=>[t.date,t.from,t.to,Number(t.miles).toFixed(2),t.source==='route'?'Road estimate':'Entered manually'])];
+  const url=URL.createObjectURL(new Blob(['\uFEFF',rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),'\r\n'],{type:'text/csv;charset=utf-8'}));
+  const a=el('a');a.href=url;a.download='mileage-log-'+data.from+'-to-'+data.to+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+  $('export-status').textContent='CSV downloaded.';
+};
 $('manual').onclick=()=>{resetTrip();msg('Enter the route, date and actual miles, then press Record.');$('from').focus();};
 async function json(u){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);try{const r=await fetch(u,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'});if(!r.ok)throw Error('lookup');return await r.json();}finally{clearTimeout(timer);}}
 async function choices(a){let normal=a.toLowerCase();if(cache.has(normal))return cache.get(normal);
@@ -95,7 +254,7 @@ $('trip').onsubmit=async e=>{e.preventDefault();if(busy)return;
  if(clean($('from').value)!==from||clean($('to').value)!==to||$('date').value!==date||$('miles').value!==manual||editTrip!==currentId){msg('The trip changed while looking it up. Press Record again.');return;}
  }
  saveStarted=true;save({...state,trips:[...state.trips.filter(t=>t.id!==currentId),{id:currentId||id(),from,to,date,miles:n,source,coords:points,created:old?.created||Date.now()}]});
- renderHistory();resetTrip();msg('Recorded '+milesText(n)+(source==='route'?' (estimated).':'.'),false,true);
+ shownWeek=monday(date);renderHistory();resetTrip();msg('Recorded '+milesText(n)+(source==='route'?' (estimated).':'.'),false,true);
  if(viaMaps){const a=$('maps-only');a.textContent='Open the recorded route in Google Maps';a.href=points?mapsUrl([points[0][1],points[0][0]].join(','),[points[1][1],points[1][0]].join(',')):mapsUrl(from,to);location.assign(a.href);}
  }catch{if(saveStarted){localFailure();return;}msg('Couldn’t calculate road mileage. Try a fuller address or postcode, or check Maps and enter the miles.',true);$('maps-only').hidden=false;}
  finally{busy=false;$('maps').disabled=$('record').disabled=false;}
