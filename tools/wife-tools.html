@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><title>Wife Tools | Toolbox</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d1729;color:#eff6ff;font:16px system-ui,sans-serif}main{max-width:750px;margin:auto;padding:20px 14px 40px}a{color:#a8d4ff}h1{font-size:2rem;margin:.65rem 0 .9rem}h2{font-size:1.2rem;margin:0}p{margin:.5rem 0}.panel{background:#18263c;border:1px solid #304764;border-radius:16px;padding:16px;margin:12px 0}.quiet{color:#b7c8df;font-size:.89rem}.fields,.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.fields>div,.fields>label{min-width:0}label{display:block;font-weight:600}input:not([type=checkbox]),select{background:#0d1729;border:1px solid #526d90;border-radius:9px;color:#f5f9ff;font:inherit;padding:10px;width:100%;min-height:44px;margin:5px 0}select:last-child{margin-bottom:0}button,.button{display:inline-flex;min-height:44px;align-items:center;justify-content:center;background:#b8d9ff;color:#102844;border:0;border-radius:9px;padding:9px 13px;text-decoration:none;font:700 .9rem system-ui;cursor:pointer}button:disabled{opacity:.55;cursor:wait}summary{cursor:pointer;font-weight:700;padding:8px 0}summary:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #ffca78;outline-offset:2px}[hidden]{display:none!important}.actions .secondary{background:#d5e8ff}.status{min-height:1.45em;color:#d0e7ff;margin-top:8px}.error{color:#ffceac}.list{list-style:none;padding:0;margin:8px 0 0}.line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #304764}.line>div{min-width:0;overflow-wrap:anywhere}.buttons{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}.buttons button{font-size:.8rem;padding:7px 9px}.amount{font-weight:750;color:#c2e0ff;white-space:nowrap}.date-group{margin:14px 0 6px;display:flex;justify-content:space-between;gap:8px}.check{display:flex;gap:8px;align-items:flex-start;font-weight:500}.check input{margin:.28em 0 0}.minor{margin-top:10px}.candidate{margin-top:8px}.privacy{border-top:1px solid #304764;margin-top:13px;padding-top:10px}
+@media(max-width:430px){.route-fields{grid-template-columns:1fr}.panel{padding:13px}.line{align-items:flex-start}}
+</style></head><body><main>
+<a href="../">← Toolbox</a><h1>Wife Tools</h1>
+<section class="panel" aria-labelledby="mileage-title"><h2 id="mileage-title">Mileage tracker</h2>
+<form id="trip"><div class="fields route-fields">
+<div><label for="from">From</label><input id="from" maxlength="220" placeholder="Address, place or postcode" required><select id="from-place" aria-label="Choose a saved starting place"></select><div id="from-match-wrap" class="candidate" hidden><label for="from-match">Confirm starting place</label><select id="from-match"></select></div></div>
+<div><label for="to">To</label><input id="to" maxlength="220" placeholder="Address, place or postcode" required><select id="to-place" aria-label="Choose a saved destination"></select><div id="to-match-wrap" class="candidate" hidden><label for="to-match">Confirm destination</label><select id="to-match"></select></div></div>
+</div><div class="fields"><label>Trip date<input id="date" type="date" required></label><label>Miles <span class="quiet">(optional)</span><input id="miles" type="number" min="0.01" max="25000" step="0.01" inputmode="decimal" placeholder="Auto-calculate"></label></div>
+<p class="quiet">One-way road miles. Enter your actual miles to override the estimate. Google Maps may suggest a different route.</p>
+<div class="actions"><button type="submit" id="maps">Maps and record</button><button type="submit" id="record" class="secondary">Record</button></div>
+<p id="status" class="status" role="status" aria-live="polite"></p><a id="maps-only" target="_blank" rel="noopener noreferrer" hidden>Check the route in Google Maps without recording</a>
+<div class="privacy"><label class="check quiet"><input type="checkbox" id="lookup">Allow automatic mileage lookups. Photon receives the addresses and FOSSGIS receives the route coordinates. No lookup when miles are entered manually.</label>
+<p class="quiet">Routing: <a href="https://github.com/komoot/photon">Photon</a>, <a href="https://routing.openstreetmap.de/about.html">FOSSGIS / OSRM</a> and <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a>.</p></div>
+</form></section>
+<section class="panel"><details id="places-box"><summary>Saved places</summary><form id="place"><div class="fields"><label>Name<input id="place-name" required maxlength="60" placeholder="Office"></label><label>Address or postcode<input id="place-address" required maxlength="220"></label></div><div class="buttons"><button id="place-save" type="submit">Save place</button><button id="place-cancel" type="button" hidden>Cancel edit</button></div></form><ul class="list" id="places"></ul><p id="place-status" class="status" role="status"></p></details></section>
+<section class="panel" aria-labelledby="history-title"><h2 id="history-title">Drive history</h2><p class="quiet" id="total"></p><div class="actions"><button id="manual" type="button">Add drive manually</button><button id="export" type="button" disabled>Export CSV</button></div><div id="history" class="minor"></div><p class="quiet">Trips and saved places stay in this browser. They don’t sync and are removed if browser site data is cleared.</p></section>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id), key='toolbox.wife.mileage.v1';
+function load(){try{const x=JSON.parse(localStorage.getItem(key));if(x&&Array.isArray(x.places)&&Array.isArray(x.trips))return x;}catch{}return {places:[],trips:[],lookup:false};}
+let state=load(), editPlace='',editTrip='',busy=false,nextRouteAt=0;
+const cache=new Map(), matches={from:null,to:null}, formatter=new Intl.NumberFormat('en-GB',{maximumFractionDigits:2});
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const niceDate=x=>new Intl.DateTimeFormat('en-GB',{dateStyle:'full',timeZone:'UTC'}).format(new Date(x+'T12:00:00Z'));
+const clean=x=>x.trim(), id=()=>crypto.randomUUID(), milesText=x=>formatter.format(x)+' mi';
+function save(next){localStorage.setItem(key,JSON.stringify(next));state=next;}
+function el(tag,msg,cls){const n=document.createElement(tag);if(msg!==undefined)n.textContent=msg;if(cls)n.className=cls;return n;}
+function btn(label,fn){const b=el('button',label);b.type='button';b.onclick=fn;return b;}
+function option(label,value){const o=el('option',label);o.value=value;return o;}
+function msg(s,error=false){$('status').textContent=s;$('status').classList.toggle('error',error);}
+function localFailure(){msg('Could not save on this device. Check that browser storage is available and try again.',true);}
+function mapsUrl(a,b){const u=new URL('https://www.google.com/maps/dir/');u.search=new URLSearchParams({api:'1',origin:a,destination:b,travelmode:'driving'}).toString();return u.toString();}
+function resetMatches(side){matches[side]=null;$(side+'-match-wrap').hidden=true;}
+function fieldsChanged(side){resetMatches(side);$('maps-only').hidden=true;}
+function showPlaces(){const list=$('places');list.replaceChildren();
+ for(const side of ['from','to'])$(side+'-place').replaceChildren(option('Choose saved place…',''),...state.places.map(p=>option(p.name,p.id)));
+ if(!state.places.length){list.append(el('li','No places saved yet.','quiet'));return;}
+ for(const p of state.places){const li=el('li',undefined,'line'), info=el('div'), buttons=el('div',undefined,'buttons');info.append(el('strong',p.name),el('div',p.address,'quiet'));buttons.append(btn('Edit',()=>{$('place-name').value=p.name;$('place-address').value=p.address;editPlace=p.id;$('place-save').textContent='Save changes';$('place-cancel').hidden=false;$('place-name').focus();}),btn('Delete',()=>{if(!confirm('Delete this saved place? Its past drives will stay in the log.'))return;try{save({...state,places:state.places.filter(x=>x.id!==p.id)});if(editPlace===p.id)resetPlace();showPlaces();$('place-status').textContent='Place deleted.';}catch{$('place-status').textContent='Could not save that change on this device.';}}));li.append(info,buttons);list.append(li);}
+}
+function resetPlace(){editPlace='';$('place').reset();$('place-save').textContent='Save place';$('place-cancel').hidden=true;}
+$('place-cancel').onclick=resetPlace;
+$('place').onsubmit=e=>{e.preventDefault();const name=clean($('place-name').value),address=clean($('place-address').value);if(!name||!address){$('place-status').textContent='Enter a name and an address.';return;}
+ if(state.places.some(p=>p.id!==editPlace&&p.name.toLowerCase()===name.toLowerCase())){$('place-status').textContent='That name is already saved.';return;}
+ try{let place={id:editPlace||id(),name,address};save({...state,places:[...state.places.filter(p=>p.id!==place.id),place].sort((a,b)=>a.name.localeCompare(b.name))});resetPlace();showPlaces();$('place-status').textContent='Place saved.';}catch{$('place-status').textContent='Could not save that place on this device.';}
+};
+for(const side of ['from','to']){$(side).oninput=()=>fieldsChanged(side);$(side+'-place').onchange=e=>{const p=state.places.find(x=>x.id===e.target.value);if(p){$(side).value=p.address;fieldsChanged(side);}e.target.value='';};}
+$('lookup').checked=!!state.lookup;$('lookup').onchange=()=>{try{save({...state,lookup:$('lookup').checked});}catch{$('lookup').checked=!!state.lookup;localFailure();}};
+function resetTrip(){editTrip='';$('from').value='';$('to').value='';$('date').value=today();$('miles').value='';for(const side of ['from','to'])resetMatches(side);$('maps-only').hidden=true;$('record').textContent='Record';}
+function renderHistory(){let wrap=$('history');wrap.replaceChildren();$('export').disabled=!state.trips.length;let sorted=[...state.trips].sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);$('total').textContent=sorted.length?sorted.length+(sorted.length===1?' drive · ':' drives · ')+milesText(sorted.reduce((s,t)=>s+t.miles,0))+' total':'No drives recorded yet.';
+ const groups=Map.groupBy?Map.groupBy(sorted,t=>t.date):sorted.reduce((m,t)=>(m.has(t.date)?m.get(t.date).push(t):m.set(t.date,[t]),m),new Map());
+ for(const [date,rows] of groups){const hd=el('h3',undefined,'date-group');hd.append(el('span',niceDate(date)),el('span',milesText(rows.reduce((s,t)=>s+t.miles,0)),'amount'));wrap.append(hd);const ul=el('ul',undefined,'list');wrap.append(ul);
+ for(const t of rows){const li=el('li',undefined,'line'),info=el('div'),buttons=el('div',undefined,'buttons');info.append(el('div',t.from+' → '+t.to),el('strong',milesText(t.miles)+(t.source==='route'?' · estimated':''),'quiet'));
+ buttons.append(btn('Edit',()=>{resetTrip();editTrip=t.id;$('from').value=t.from;$('to').value=t.to;$('date').value=t.date;$('miles').value=t.miles;$('record').textContent='Save changes';$('from').focus();msg('Editing this drive.');}),btn('Delete',()=>{if(!confirm('Delete this drive from the log?'))return;try{save({...state,trips:state.trips.filter(x=>x.id!==t.id)});if(editTrip===t.id)resetTrip();renderHistory();msg('Drive deleted.');}catch{localFailure();}}));
+ li.append(info,buttons);ul.append(li);}}
+}
+function csvCell(value){let s=String(value);if(/^[\s\uFEFF]*[=+@-]/.test(s)||/^[\t\r\n]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
+$('export').onclick=()=>{const rows=[['Date','From','To','Miles','Source'],...[...state.trips].sort((a,b)=>a.date.localeCompare(b.date)||a.created-b.created).map(t=>[t.date,t.from,t.to,t.miles.toFixed(2),t.source==='route'?'Road estimate':'Entered manually'])];const url=URL.createObjectURL(new Blob(['\uFEFF',rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),'\r\n'],{type:'text/csv;charset=utf-8'}));const a=el('a');a.href=url;a.download='mileage-log-'+today()+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);};
+$('manual').onclick=()=>{resetTrip();msg('Enter the route, date and actual miles, then press Record.');$('from').focus();};
+async function json(u){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);try{const r=await fetch(u,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'});if(!r.ok)throw Error('lookup');return await r.json();}finally{clearTimeout(timer);}}
+async function choices(a){let normal=a.toLowerCase();if(cache.has(normal))return cache.get(normal);
+ const u=new URL('https://photon.komoot.io/api/');u.search=new URLSearchParams({q:a,limit:'4',lang:'en'}).toString();const d=await json(u);
+ const out=[],labels=new Set();for(const f of d.features||[]){let c=f.geometry?.coordinates,p=f.properties||{};if(!Array.isArray(c)||c.length<2||!c.slice(0,2).every(Number.isFinite))continue;let label=[...new Set([p.name,[p.housenumber,p.street].filter(Boolean).join(' '),p.city||p.town||p.district||p.county,p.postcode,p.country].filter(Boolean))].join(', ');if(!label)continue;let k=label+'|'+c.map(x=>x.toFixed(4)).join(',');if(!labels.has(k)){labels.add(k);out.push({label,c:c.slice(0,2)});}} if(!out.length)throw Error('no place');cache.set(normal,out);return out;
+}
+async function resolve(side,address){let current=matches[side];if(current&&current.address===address){const v=$(side+'-match').value;return v===''?null:current.places[Number(v)];}
+ const list=await choices(address);if(clean($(side).value)!==address)throw Error('changed');matches[side]={address,places:list};const picker=$(side+'-match');picker.replaceChildren(option('Choose the right result…',''),...list.map((p,i)=>option(p.label,String(i))));$(side+'-match-wrap').hidden=false;if(list.length===1){picker.value='0';return list[0];}return null;
+}
+function savedRoute(from,to){const a=from.toLowerCase(),b=to.toLowerCase();return [...state.trips].reverse().find(t=>t.id!==editTrip&&t.from.toLowerCase()===a&&t.to.toLowerCase()===b&&t.source==='route'&&t.coords&&Date.now()-t.created<86400000);}
+async function roadMiles(a,b){let delay=nextRouteAt-Date.now();if(delay>0)await new Promise(ok=>setTimeout(ok,delay));nextRouteAt=Date.now()+1100;const line=[a,b].map(x=>x.c.map(n=>n.toFixed(6)).join(',')).join(';');
+ const d=await json('https://routing.openstreetmap.de/routed-car/route/v1/driving/'+line+'?overview=false&alternatives=false&steps=false');const meters=d.routes?.[0]?.distance;
+ if(d.code!=='Ok'||!Number.isFinite(meters)||meters<=0)throw Error('no route');return Math.max(.01,Math.round(meters/1609.344*100)/100);
+}
+$('trip').onsubmit=async e=>{e.preventDefault();if(busy)return;
+ const viaMaps=e.submitter?.id==='maps',from=clean($('from').value),to=clean($('to').value),date=$('date').value,manual=$('miles').value;
+ const currentId=editTrip,old=state.trips.find(t=>t.id===currentId);
+ if(!from||!to||!date){msg('Enter both places and a trip date.',true);return;}
+ if(!manual&&from.toLowerCase()===to.toLowerCase()){msg('Enter two different places, or enter the actual miles.',true);return;}
+ let n=Number(manual),source='manual',points=null,saveStarted=false;
+ $('maps-only').href=mapsUrl(from,to);$('maps-only').hidden=true;
+ try{if(manual){if(!Number.isFinite(n)||n<.01||n>25000){msg('Enter a valid mileage greater than zero.',true);return;}
+ if(old&&old.from===from&&old.to===to&&old.miles===n){source=old.source;points=old.coords||null;}
+ }else{if(!$('lookup').checked){msg('Allow automatic lookups below, or enter the mileage yourself.',true);$('maps-only').hidden=false;return;}
+ busy=true;$('maps').disabled=$('record').disabled=true;msg('Finding the one-way road mileage…');
+ const recent=savedRoute(from,to);
+ if(recent){n=recent.miles;points=recent.coords;}else{
+ const a=await resolve('from',from);const b=await resolve('to',to);
+ if(!a||!b){msg('Choose the matching places above, then press the same button again.');$(a?'to-match':'from-match').focus();return;}
+ n=await roadMiles(a,b);points=[a.c,b.c];}
+ source='route';
+ if(clean($('from').value)!==from||clean($('to').value)!==to||$('date').value!==date||$('miles').value!==manual||editTrip!==currentId||!$('lookup').checked){msg('The trip changed while looking it up. Press Record again.');return;}
+ }
+ saveStarted=true;save({...state,trips:[...state.trips.filter(t=>t.id!==currentId),{id:currentId||id(),from,to,date,miles:n,source,coords:points,created:old?.created||Date.now()}]});
+ renderHistory();resetTrip();msg('Recorded '+milesText(n)+(source==='route'?' (estimated).':'.'));
+ if(viaMaps){const a=el('a','Open the recorded route in Google Maps');a.href=points?mapsUrl([points[0][1],points[0][0]].join(','),[points[1][1],points[1][0]].join(',')):mapsUrl(from,to);$('maps-only').href=a.href;$('maps-only').hidden=false;location.assign(a.href);}
+ }catch{if(saveStarted){localFailure();return;}msg('Couldn’t calculate road mileage. Try a fuller address or postcode, or check Maps and enter the miles.',true);$('maps-only').hidden=false;}
+ finally{busy=false;$('maps').disabled=$('record').disabled=false;}
+};
+resetTrip();showPlaces();renderHistory();
+</script></body></html>
