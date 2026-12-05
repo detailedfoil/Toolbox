@@ -43,7 +43,13 @@
       "notebook_url": "https://notebook.google.com/notebook/b3135a4f-44a2-4223-8b4f-b89fd1e8c45c/artifact/0e43cd56-6c7e-4959-8ce9-a6ce76f56842",
       "file": null,
       "versions": {
-        "short": null,
+        "short": {
+          "title": "Short PM briefing · 5 Dec",
+          "edition": "2026-12-05T16:20:00Z",
+          "duration_seconds": 348,
+          "notebook_url": "https://notebook.google.com/notebook/b3135a4f-44a2-4223-8b4f-b89fd1e8c45c/artifact/4202dcc5-aa5e-4341-a8d0-41a78b09e085",
+          "file": null
+        },
         "medium": {
           "title": "PM briefing · 5 Dec",
           "edition": "2026-12-05T16:20:00Z",
