@@ -1,6 +1,15 @@
 {
-  "updated_at": "2026-12-05T07:21:19Z",
+  "updated_at": "2026-12-05T15:20:00Z",
   "stories": [
+    {
+      "title": "MI6 chief says Russia has stepped up hostile activity in Europe",
+      "brief": "Blaise Metreweli accused Russia of sabotage and cyberattacks in a speech at the Doha Forum.",
+      "paragraphs": [
+        "The head of Britain’s foreign intelligence service also cited espionage and assassination attempts. She warned that international tensions could build in 2027.",
+        "Metreweli said the UK would keep supporting Ukraine. She also argued for keeping channels open with Russia to avoid misunderstandings."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/c63rgz4d957qo"
+    },
     {
       "title": "Anthropic investor calls for global AI rules",
       "brief": "Jaan Tallinn says governments should act to keep advanced AI under human control.",
@@ -20,30 +29,21 @@
       "url": "https://www.bbc.co.uk/news/articles/c6zxvp2z2ndlo"
     },
     {
-      "title": "US lawmakers release Jensen Huang’s private testimony",
-      "brief": "A transcript shows Nvidia’s chief said more than 250 times that he did not know or could not remember an answer.",
+      "title": "Hostages reported after attack at Pakistan mining project",
+      "brief": "Barrick Mining confirmed an attack at Reko Diq in Balochistan and said it was working with local authorities.",
       "paragraphs": [
-        "Two congressional committees released the transcript of the nearly 12-hour hearing. Lawmakers questioned Huang about possible chip smuggling, among other national security concerns.",
-        "Huang is due to appear before the House Intelligence Committee next week. Nvidia said it had delayed filing its quarterly financial report while it reviews its disclosures."
+        "The BBC reported that people were killed and hostages taken, with Australians and South Africans reported to be among those held.",
+        "Barrick confirmed the attack but did not give details about the people affected in its initial statement."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c3zxv7r15wpno"
+      "url": "https://www.bbc.co.uk/news/articles/cm782xw1dw56o"
     },
     {
-      "title": "US pilot rescued in Strait of Hormuz",
-      "brief": "The pilot survived after a US fighter jet went down. President Donald Trump said the pilot was in good condition.",
+      "title": "Rosebank delay puts Burnham’s government under scrutiny",
+      "brief": "BBC political analysis looks at what the postponed oilfield decision could mean for the prime minister.",
       "paragraphs": [
-        "Trump said it was not yet clear what caused the aircraft to come down."
+        "Laura Kuenssberg examines whether the delay over the proposed North Sea development signals a shift from the government’s early momentum. Her piece is analysis, not an announcement of a decision on Rosebank."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o"
-    },
-    {
-      "title": "Benjamin Day given life sentence for murdering Maria Saceanu",
-      "brief": "Day must serve a minimum term of 25 years and eight months, with time already spent in custody taken into account.",
-      "paragraphs": [
-        "Day pleaded guilty during his trial at Wolverhampton Crown Court to murdering Saceanu, who was 24.",
-        "The judge said the murder was premeditated. West Midlands Police said its focus was on Saceanu and her family."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/c98r7mne5pxyo"
+      "url": "https://www.bbc.co.uk/news/articles/ckjwj1ew53x0o"
     }
   ]
 }
