@@ -27,6 +27,7 @@
 .history-empty{padding:17px 3px;text-align:center;color:#73415e;font-size:.88rem}.history-foot{padding:12px 13px 14px}.history-foot p{margin-top:9px}
 .export-dialog{padding:0;border:1px solid #e7a8cb;border-radius:17px;background:#fff6fb;color:#461531;width:min(440px,calc(100% - 28px));max-width:none;box-shadow:0 15px 54px #59104540;max-height:calc(100dvh - 32px);overflow:auto}.export-dialog::backdrop{background:#33122682}.export-inner{padding:16px}.export-head h2{font-size:1.15rem}.export-head button{background:#fae1ef;color:#72164b;padding:6px 11px}.export-dialog .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.export-dialog input{min-width:0;font-size:.89rem}.export-dialog .secondary{background:#f9d0e6;color:#63163e}.export-dialog textarea{width:100%;min-height:120px;border:1px solid #c969a2;border-radius:9px;padding:9px;background:#fff;font:14px system-ui}
 @media(max-width:360px){.week-nav{padding-inline:8px}.week-nav button{padding-inline:6px}.week-range{font-size:.79rem}.week-sheet{padding-inline:8px}.trip-end{gap:3px}.day-count{display:block;margin:2px 0 0}.export-dialog .fields{grid-template-columns:1fr}}
+.weekend-drives{border-top:1px solid #f0cbe0;margin-top:12px;padding-top:6px}.weekend-drives>summary{color:#804061;font-size:.84rem}
 </style></head><body><main>
 <h1 class="sr-only">Wife Tools</h1>
 <section class="panel" aria-labelledby="mileage-title"><h2 id="mileage-title">Mileage tracker</h2>
@@ -133,18 +134,25 @@ function renderHistory(direction=0){
   const {first,last}=weekBounds();
   if(shownWeek<first)shownWeek=first;
   if(shownWeek>last)shownWeek=last;
-  const end=shiftDay(shownWeek,6),rows=state.trips.filter(t=>t.date>=shownWeek&&t.date<=end).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
-  const sheet=el('div',undefined,'week-sheet'), days=new Map();
+  const end=shiftDay(shownWeek,4), sunday=shiftDay(shownWeek,6);
+  const sorted=state.trips.filter(t=>t.date>=shownWeek&&t.date<=sunday).sort((a,b)=>b.date.localeCompare(a.date)||b.created-a.created);
+  const rows=sorted.filter(t=>t.date<=end), weekend=sorted.filter(t=>t.date>end);
+  const sheet=el('div',undefined,'week-sheet');
   if(direction)sheet.dataset.slide=direction<0?'older':'newer';
-  for(const t of rows){if(!days.has(t.date))days.set(t.date,[]);days.get(t.date).push(t);}
+  const appendDays=(root,drives)=>{
+  const days=new Map();
+  for(const t of drives){if(!days.has(t.date))days.set(t.date,[]);days.get(t.date).push(t);}
   for(const [date,group] of days){
     const card=el('section',undefined,'day-card'),head=el('header',undefined,'day-head'),label=el('h3',niceDate(date)),list=el('ul',undefined,'trip-list');
     label.append(el('span',countDrives(group),'day-count'));head.append(label,el('span',milesText(sumMiles(group)),'day-mile'));
-    list.append(...group.map(makeTrip));card.append(head,list);sheet.append(card);
-  }
-  if(!rows.length)sheet.append(el('p','No drives recorded for this week.','history-empty'));
+    list.append(...group.map(makeTrip));card.append(head,list);root.append(card);
+  }};
+  appendDays(sheet,rows);
+  if(!rows.length)sheet.append(el('p','No drives recorded Monday to Friday.','history-empty'));
+  if(weekend.length){const extras=el('details',undefined,'weekend-drives');
+    extras.append(el('summary','Weekend drives · '+countDrives(weekend)+' · '+milesText(sumMiles(weekend))));appendDays(extras,weekend);sheet.append(extras);}
   $('history').replaceChildren(sheet);
-  $('total').textContent=countDrives(rows);$('week-mileage').textContent=milesText(sumMiles(rows))+' this week';
+  $('total').textContent=countDrives(rows);$('week-mileage').textContent=milesText(sumMiles(rows))+' Mon–Fri';
   for(const where of ['top','bottom']){
     $('range-'+where).textContent=weekLabel(shownWeek,end);
     $('older-'+where).disabled=shownWeek<=first;
@@ -187,7 +195,7 @@ function refreshExport(){
   $('export-status').textContent='';$('export-text').value='';$('export-text-wrap').hidden=true;
 }
 $('export').onclick=()=>{
-  $('export-from').value=shownWeek;$('export-to').value=shiftDay(shownWeek,6);
+  $('export-from').value=shownWeek;$('export-to').value=shiftDay(shownWeek,4);
   refreshExport();$('export-dialog').showModal();$('export-from').focus();
 };
 $('export-close').onclick=()=>$('export-dialog').close();
@@ -254,7 +262,7 @@ $('trip').onsubmit=async e=>{e.preventDefault();if(busy)return;
  if(clean($('from').value)!==from||clean($('to').value)!==to||$('date').value!==date||$('miles').value!==manual||editTrip!==currentId){msg('The trip changed while looking it up. Press Record again.');return;}
  }
  saveStarted=true;save({...state,trips:[...state.trips.filter(t=>t.id!==currentId),{id:currentId||id(),from,to,date,miles:n,source,coords:points,created:old?.created||Date.now()}]});
- shownWeek=monday(date);renderHistory();resetTrip();msg('Recorded '+milesText(n)+(source==='route'?' (estimated).':'.'),false,true);
+ shownWeek=monday(date);renderHistory();if(date>shiftDay(shownWeek,4)){const extras=$('history').querySelector('.weekend-drives');if(extras)extras.open=true;}resetTrip();msg('Recorded '+milesText(n)+(source==='route'?' (estimated).':'.'),false,true);
  if(viaMaps){const a=$('maps-only');a.textContent='Open the recorded route in Google Maps';a.href=points?mapsUrl([points[0][1],points[0][0]].join(','),[points[1][1],points[1][0]].join(',')):mapsUrl(from,to);location.assign(a.href);}
  }catch{if(saveStarted){localFailure();return;}msg('Couldn’t calculate road mileage. Try a fuller address or postcode, or check Maps and enter the miles.',true);$('maps-only').hidden=false;}
  finally{busy=false;$('maps').disabled=$('record').disabled=false;}
