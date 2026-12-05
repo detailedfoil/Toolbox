@@ -1,50 +1,49 @@
 {
-  "updated_at": "2026-12-04T15:20:00Z",
+  "updated_at": "2026-12-05T07:21:19Z",
   "stories": [
     {
-      "title": "Benjamin Day sentenced for murdering Maria Saceanu",
-      "brief": "Day was given a life sentence with a minimum term of 25 years and eight months.",
+      "title": "Anthropic investor calls for global AI rules",
+      "brief": "Jaan Tallinn says governments should act to keep advanced AI under human control.",
       "paragraphs": [
-        "Day had pleaded guilty to murdering 24-year-old Maria Saceanu in the West Midlands. He was sentenced on Friday.",
-        "Police said their investigation found that Day had been fixated on the television drama Dexter."
+        "Tallinn told the BBC he fears that unchecked AI development could threaten human survival within a few years. That was his prediction, not an established timeline.",
+        "The Skype co-founder and Anthropic investor has previously called for a pause in training the most advanced AI models."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cmdx1l9lze0zo"
+      "url": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o"
     },
     {
-      "title": "Fatal accident at Russian research centre",
-      "brief": "Russian officials report five deaths at a facility in Sarov.",
+      "title": "NHS trust dismisses Newcastle heart surgeon",
+      "brief": "A review found that clinical errors by Karen Booth contributed to the deaths of seven patients.",
       "paragraphs": [
-        "Emergency officials said five people died during maintenance at a manufacturing site attached to the Sarov research centre. The centre described the site as non-nuclear.",
-        "Russia’s emergencies ministry reported a fire and said radiation readings stayed normal. The town has restricted access, limiting independent verification."
+        "The internal investigation found Booth had performed some procedures beyond her experience and had not always sought help when she should have.",
+        "Newcastle upon Tyne Hospitals NHS Foundation Trust declined to discuss the reasons for the dismissal. The BBC understands Booth is appealing."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c8zx9325q13eo"
+      "url": "https://www.bbc.co.uk/news/articles/c6zxvp2z2ndlo"
     },
     {
-      "title": "Doorstep parcel thefts rarely result in arrest",
-      "brief": "Police data reviewed by the BBC shows most cases close without a suspect.",
+      "title": "US lawmakers release Jensen Huang’s private testimony",
+      "brief": "A transcript shows Nvidia’s chief said more than 250 times that he did not know or could not remember an answer.",
       "paragraphs": [
-        "Thirty-five forces recorded more than 31,000 cases between January 2022 and September 2026. In the cases covered by more detailed figures from 14 forces, only 2% led to an arrest.",
-        "The BBC put trackers in 12 parcels at spots residents said were regularly targeted. Seven were taken. That experiment does not estimate the national theft rate."
+        "Two congressional committees released the transcript of the nearly 12-hour hearing. Lawmakers questioned Huang about possible chip smuggling, among other national security concerns.",
+        "Huang is due to appear before the House Intelligence Committee next week. Nvidia said it had delayed filing its quarterly financial report while it reviews its disclosures."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cm98xj189ly3o"
+      "url": "https://www.bbc.co.uk/news/articles/c3zxv7r15wpno"
     },
     {
-      "title": "Trump backs Nvidia chief after Senate questioning",
-      "brief": "The US president defended Jensen Huang as lawmakers examined whether restricted chips reached China.",
+      "title": "US pilot rescued in Strait of Hormuz",
+      "brief": "The pilot survived after a US fighter jet went down. President Donald Trump said the pilot was in good condition.",
       "paragraphs": [
-        "Trump said he wanted Huang to remain in charge of Nvidia and called for the congressional hearings to end. His comments followed criticism from senators in both parties.",
-        "Huang told senators he believed computers containing Nvidia chips had been smuggled. He said Nvidia had not knowingly sold to buyers diverting its chips."
+        "Trump said it was not yet clear what caused the aircraft to come down."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do"
+      "url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o"
     },
     {
-      "title": "BBC funding and the TV licence debated",
-      "brief": "A proposal covering on-demand streaming has drawn opposition.",
+      "title": "Benjamin Day given life sentence for murdering Maria Saceanu",
+      "brief": "Day must serve a minimum term of 25 years and eight months, with time already spent in custody taken into account.",
       "paragraphs": [
-        "BBC director-general Matt Brittin warned about pressures on UK media from global technology and AI companies. He said deciding how the BBC is funded is the government’s job.",
-        "Ministers are reviewing the BBC’s Royal Charter, which runs to the end of 2027. Extending the licence to streaming-only households is being debated, not a change already in force."
+        "Day pleaded guilty during his trial at Wolverhampton Crown Court to murdering Saceanu, who was 24.",
+        "The judge said the murder was premeditated. West Midlands Police said its focus was on Saceanu and her family."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cm5y1526nr29o"
+      "url": "https://www.bbc.co.uk/news/articles/c98r7mne5pxyo"
     }
   ]
 }
