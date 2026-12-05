@@ -2,6 +2,24 @@
   "version": 1,
   "months": [
     {
+      "month": "2026-12",
+      "categories": {
+        "Dairy & chilled": 1731,
+        "Snacks & sweets": 1575,
+        "Meat & fish": 436,
+        "Prepared meals & frozen": 3577,
+        "Drinks": 1016,
+        "Other & adjustments": 360,
+        "Fruit & veg": 697
+      },
+      "days": {
+        "2026-12-01": 3030,
+        "2026-12-03": 1142,
+        "2026-12-04": 2460,
+        "2026-12-05": 2760
+      }
+    },
+    {
       "month": "2025-06",
       "categories": {
         "Meat & fish": 6147,
