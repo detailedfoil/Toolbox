@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="theme-color" content="#0d1d38">
 <title>Supermarket Spending | Toolbox</title>
 <style>
@@ -13,8 +13,16 @@
 <body>
 <main>
 <header><a href="../">← Toolbox Home</a><h1>Supermarket Spending</h1><p class="sub">See where your grocery money goes.</p></header>
+<section class="card" aria-labelledby="shared-spending-title">
+<h2 id="shared-spending-title">Morrisons online spending</h2>
+<p class="sub">Verified online and Click &amp; Collect receipts only. Does not include in-store shops.</p>
+<div class="summary"><div><span class="sub">Net spending</span><div id="shared-total" class="money">—</div></div><label for="shared-period">Month<select id="shared-period" disabled></select></label></div>
+<p id="shared-status" class="sub" role="status">Loading verified spending…</p>
+<div class="panels"><section><h2>By category</h2><div id="shared-categories"></div></section><section><h2>By shopping date</h2><div id="shared-days"></div></section></div>
+</section>
+<details class="card"><summary>Private receipt entries and imports</summary>
 <section class="card" aria-label="Import receipt files">
-<h2>Your receipts</h2><p class="sub">Add items from a paper receipt or import an itemised CSV to get started. There’s no live link to Morrisons. Receipt data stays in this browser on this device; uploading to the site isn’t part of the import.</p>
+<h2>Your receipts</h2><p class="sub">Add items from a paper receipt or import an itemised CSV to get started. These manual entries are separate from the verified Morrisons summary. They stay in this browser and do not change the online summary.</p>
 <div class="import-row"><input type="file" id="choose" accept=".csv,text/csv"><label class="action" for="choose">Import receipt CSV</label><button id="sample" type="button" class="action secondary">Download blank template</button></div>
 <details id="manual-panel"><summary>Add a receipt item by hand</summary>
 <form id="manual" class="manual">
@@ -43,6 +51,7 @@
 <section class="card"><h2>By item</h2><div id="items"></div></section>
 </div>
 <section class="card"><h2>Receipt history</h2><div id="history" class="history"></div><button id="clear" type="button" class="action secondary danger" disabled>Clear receipts from this device</button></section>
+</details>
 </main>
 <script>
 'use strict';
@@ -168,6 +177,28 @@ $('manual').addEventListener('submit',e=>{
 $('sample').addEventListener('click',()=>{const url=URL.createObjectURL(new Blob([HEADERS.join(',')+'\r\n'],{type:'text/csv;charset=utf-8'}));const a=make('a');a.href=url;a.download='supermarket-receipts-template.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500);});
 $('clear').addEventListener('click',()=>{if(!confirm('Remove all receipt data saved in this browser?'))return;try{localStorage.removeItem(KEY);}catch{statement('Couldn’t clear browser storage. No receipts were changed.',true);return;}rows=[];render();statement('Receipt data cleared from this browser.');});
 render();
+
+const sharedCategories = new Set(["Meat & fish","Food cupboard","Prepared meals & frozen","Fruit & veg","Dairy & chilled","Household","Drinks","Snacks & sweets","Other & adjustments"]);
+async function loadVerifiedSpending(){
+ const select=$('shared-period'), status=$('shared-status');
+ try {
+  const r=await fetch('../data/supermarket-spending.json',{cache:'no-cache'});
+  if(!r.ok) throw Error('Could not load spending');
+  const d=await r.json(), isAmount=n=>Number.isSafeInteger(n)&&Math.abs(n)<=100000000;
+  if(d.version!==1||!Array.isArray(d.months)||d.months.length>120) throw Error('Unexpected spending data');
+  const valid=d.months.filter(m=>m&&/^\d{4}-(0[1-9]|1[0-2])$/.test(m.month)&&m.categories&&m.days&&Object.entries(m.categories).every(([k,n])=>sharedCategories.has(k)&&isAmount(n))&&Object.entries(m.days).every(([k,n])=>isDate(k)&&k.slice(0,7)===m.month&&isAmount(n))&&Object.values(m.categories).reduce((a,b)=>a+b,0)===Object.values(m.days).reduce((a,b)=>a+b,0)).sort((a,b)=>b.month.localeCompare(a.month));
+  if(!valid.length||valid.length!==d.months.length) throw Error('No verified spending data');
+  for(const m of valid){const o=make('option',monthFmt.format(new Date(m.month+'-01T00:00:00Z')));o.value=m.month;select.append(o);}
+  const draw=()=>{const m=valid.find(x=>x.month===select.value);if(!m)return;
+    $('shared-total').textContent=price(Object.values(m.days).reduce((a,b)=>a+b,0));
+    $('shared-categories').replaceChildren(...Object.entries(m.categories).sort((a,b)=>b[1]-a[1]).map(([k,n])=>measure(k,n)));
+    $('shared-days').replaceChildren(...Object.entries(m.days).sort((a,b)=>b[0].localeCompare(a[0])).map(([k,n])=>measure(dateFmt.format(new Date(k+'T00:00:00Z')),n)));
+  };
+  select.disabled=false;select.addEventListener('change',draw);draw();status.hidden=true;
+ } catch {status.textContent='Couldn’t load verified Morrisons spending. Your private browser entries are still available below.';}
+}
+loadVerifiedSpending();
+
 </script>
 </body>
 </html>

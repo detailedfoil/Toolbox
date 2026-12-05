@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "months": [
+    {
+      "month": "2025-06",
+      "categories": {
+        "Meat & fish": 6147,
+        "Food cupboard": 2692,
+        "Prepared meals & frozen": 2751,
+        "Fruit & veg": 2144,
+        "Dairy & chilled": 2136,
+        "Household": 1315,
+        "Drinks": 1209,
+        "Snacks & sweets": 100,
+        "Other & adjustments": -24
+      },
+      "days": {
+        "2025-06-03": 8355,
+        "2025-06-09": 10115
+      }
+    }
+  ]
+}
