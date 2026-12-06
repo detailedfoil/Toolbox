@@ -81,14 +81,33 @@
 </main><script>
 'use strict';
 const $=id=>document.getElementById(id), key='toolbox.wife.mileage.v1';
-function load(){try{const x=JSON.parse(localStorage.getItem(key));if(x&&Array.isArray(x.places)&&Array.isArray(x.trips))return x;}catch{}return {places:[],trips:[]};}
+function readState(){
+ const raw=localStorage.getItem(key);
+ if(raw===null)return {places:[],trips:[]};
+ const x=JSON.parse(raw);
+ if(!x||!Array.isArray(x.places)||!Array.isArray(x.trips))throw Error('unreadable log');
+ return x;
+}
+function load(){try{return readState();}catch{return {places:[],trips:[]};}}
 let state=load(), editPlace='',editTrip='',busy=false,nextRouteAt=0, routeRevision=0;
 let gpsStart=null, geoAttempt=0, placeGeoAttempt=0, fromMode='', customDraft='';
 const cache=new Map(), matches={from:null,to:null}, formatter=new Intl.NumberFormat('en-GB',{maximumFractionDigits:2});
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const niceDate=x=>new Intl.DateTimeFormat('en-GB',{dateStyle:'full',timeZone:'UTC'}).format(new Date(x+'T12:00:00Z'));
 const clean=x=>x.trim(), id=()=>crypto.randomUUID(), milesText=x=>formatter.format(x)+' mi';
-function save(next){localStorage.setItem(key,JSON.stringify(next));state=next;}
+async function mutate(change){
+ // Re-read in the same task as the write. Where supported, the lock also makes this atomic across tabs.
+ const write=()=>{
+  const next=change(readState());
+  localStorage.setItem(key,JSON.stringify(next));state=next;
+ };
+ if(typeof navigator.locks?.request==='function')await navigator.locks.request(key,write);
+ else write();
+}
+window.addEventListener('storage',e=>{
+ if(e.key!==key&&e.key!==null)return;
+ state=load();showPlaces();renderHistory();
+});
 function el(tag,msg,cls){const n=document.createElement(tag);if(msg!==undefined)n.textContent=msg;if(cls)n.className=cls;return n;}
 function btn(label,fn){const b=el('button',label);b.type='button';b.onclick=fn;return b;}
 function option(label,value){const o=el('option',label);o.value=value;return o;}
@@ -141,7 +160,7 @@ function pointString(c){return [c[1],c[0]].join(',');}
 function showPlaces(){const list=$('places');list.replaceChildren();
  for(const side of ['from','to']){const picker=$(side+'-place');picker.replaceChildren(option('Choose saved place…',''),...state.places.map(p=>option(p.name,p.id)));picker.hidden=!state.places.length;}
  if(!state.places.length){list.append(el('li','No places saved yet.','quiet'));return;}
- for(const p of state.places){const li=el('li',undefined,'line'), info=el('div'), buttons=el('div',undefined,'buttons');info.append(el('strong',p.name),el('div',pointFromText(p.address)?'GPS pin · '+p.address:p.address,'quiet'));buttons.append(btn('Edit',()=>{stopPlaceLocation();$('place-status').textContent='';$('place-name').value=p.name;$('place-address').value=p.address;editPlace=p.id;$('place-save').textContent='Save changes';$('place-cancel').hidden=false;$('place-name').focus();}),btn('Delete',()=>{if(!confirm('Delete this saved place? Its past drives will stay in the log.'))return;try{save({...state,places:state.places.filter(x=>x.id!==p.id)});if(editPlace===p.id)resetPlace();showPlaces();$('place-status').textContent='Place deleted.';}catch{$('place-status').textContent='Could not save that change on this device.';}}));li.append(info,buttons);list.append(li);}
+ for(const p of state.places){const li=el('li',undefined,'line'), info=el('div'), buttons=el('div',undefined,'buttons');info.append(el('strong',p.name),el('div',pointFromText(p.address)?'GPS pin · '+p.address:p.address,'quiet'));buttons.append(btn('Edit',()=>{stopPlaceLocation();$('place-status').textContent='';$('place-name').value=p.name;$('place-address').value=p.address;editPlace=p.id;$('place-save').textContent='Save changes';$('place-cancel').hidden=false;$('place-name').focus();}),btn('Delete',async()=>{if(!confirm('Delete this saved place? Its past drives will stay in the log.'))return;try{await mutate(latest=>({...latest,places:latest.places.filter(x=>x.id!==p.id)}));if(editPlace===p.id)resetPlace();showPlaces();$('place-status').textContent='Place deleted.';}catch{$('place-status').textContent='Could not save that change on this device.';}}));li.append(info,buttons);list.append(li);}
 }
 function resetPlace(){stopPlaceLocation();editPlace='';$('place').reset();$('place-save').textContent='Save place';$('place-cancel').hidden=true;}
 function stopPlaceLocation(){
@@ -166,9 +185,23 @@ $('place-location').onclick=()=>{
  catch{failed();}
 };
 $('place-cancel').onclick=()=>{resetPlace();$('place-status').textContent='';};
-$('place').onsubmit=e=>{e.preventDefault();const name=clean($('place-name').value),address=tidy($('place-address').value);if(!name||!address){$('place-status').textContent='Enter a name and an address.';return;}
- if(state.places.some(p=>p.id!==editPlace&&p.name.toLowerCase()===name.toLowerCase())){$('place-status').textContent='That name is already saved.';return;}
- try{let place={id:editPlace||id(),name,address};save({...state,places:[...state.places.filter(p=>p.id!==place.id),place].sort((a,b)=>a.name.localeCompare(b.name))});resetPlace();showPlaces();$('place-status').textContent='Place saved.';}catch{$('place-status').textContent='Could not save that place on this device.';}
+$('place').onsubmit=async e=>{
+ e.preventDefault();const button=$('place-save'),status=$('place-status');
+ if(button.disabled)return;
+ const name=clean($('place-name').value),address=tidy($('place-address').value),editing=editPlace;
+ if(!name||!address){status.textContent='Enter a name and an address.';return;}
+ button.disabled=true;stopPlaceLocation();
+ try{
+  const place={id:editing||id(),name,address};
+  await mutate(latest=>{
+   if(editing&&!latest.places.some(p=>p.id===editing))throw Error('place removed');
+   if(latest.places.some(p=>p.id!==editing&&p.name.toLowerCase()===name.toLowerCase()))throw Error('place duplicate');
+   return {...latest,places:[...latest.places.filter(p=>p.id!==place.id),place].sort((a,b)=>a.name.localeCompare(b.name))};
+  });
+  if(editPlace===editing&&clean($('place-name').value)===name&&tidy($('place-address').value)===address)resetPlace();
+  showPlaces();status.textContent='Place saved.';
+ }catch(e){status.textContent=e.message==='place removed'?'That place was deleted in another tab. Use Cancel edit to start again.':e.message==='place duplicate'?'That name is already saved.':'Could not save that place on this device.';}
+ finally{button.disabled=false;}
 };
 for(const side of ['from','to']){$(side).oninput=()=>fieldsChanged(side);$(side+'-place').onchange=e=>{const p=state.places.find(x=>x.id===e.target.value);if(p){$(side).value=p.address;fieldsChanged(side);}e.target.value='';};}
 function resetTrip(){stopLocationRequest();gpsStart=null;customDraft='';fromModeUI('');markRouteChanged();editTrip='';$('from').value='';$('to').value='';$('date').value=today();$('miles').value='';for(const side of ['from','to'])resetMatches(side);$('maps-only').hidden=true;$('record').textContent='Record';}
@@ -198,9 +231,9 @@ function editDrive(t){
   }else{fromModeUI('custom');$('from').focus();}
   $('record').textContent='Save changes';msg('Editing this drive.');
 }
-function deleteDrive(t){
+async function deleteDrive(t){
   if(!confirm('Delete this drive from the log?'))return;
-  try{save({...state,trips:state.trips.filter(x=>x.id!==t.id)});if(editTrip===t.id)resetTrip();renderHistory();msg('Drive deleted.');}catch{localFailure();}
+  try{await mutate(latest=>({...latest,trips:latest.trips.filter(x=>x.id!==t.id)}));if(editTrip===t.id)resetTrip();renderHistory();msg('Drive deleted.');}catch{localFailure();}
 }
 function makeTrip(t){
   const row=el('li',undefined,'trip-row'),route=el('div',undefined,'trip-route'),end=el('div',undefined,'trip-end'),amount=el('div',milesText(t.miles),'trip-distance');
@@ -591,11 +624,16 @@ async function handleTrip(action){
    if(routeChanged()||$('date').value!==date){changedMessage();return;}
    points=[a.c,b.c];source='route';
   }
-  saveStarted=true;save({...state,trips:[...state.trips.filter(t=>t.id!==currentId),{id:currentId||id(),from,to,date,miles:n,source,coords:points,...(origin&&!points?{originPoint:origin.c}:{}),created:old?.created||Date.now()}]});
+  saveStarted=true;
+  const entry={id:currentId||id(),from,to,date,miles:n,source,coords:points,...(origin&&!points?{originPoint:origin.c}:{}),created:old?.created||Date.now()};
+  await mutate(latest=>{
+   if(currentId&&!latest.trips.some(t=>t.id===currentId))throw Error('trip removed');
+   return {...latest,trips:[...latest.trips.filter(t=>t.id!==entry.id),entry]};
+  });
   shownWeek=monday(date);renderHistory();resetTrip();msg('Recorded '+milesText(n)+(source==='route'?' (estimated).':'.'),false,true);
   if(viaMaps){const a=$('maps-only');a.textContent='Open the recorded route in Google Maps';a.href=points?mapsUrl(pointString(points[0]),pointString(points[1])):mapsUrl(origin?pointString(origin.c):from,to);location.assign(a.href);}
  }catch(e){
-  if(saveStarted){localFailure();return;}
+  if(saveStarted){if(e.message==='trip removed')msg('That drive was deleted in another tab. Use Add drive manually to enter it again.',true);else localFailure();return;}
   if(e.message==='changed'||routeChanged()){changedMessage();return;}
   if(e.side){const field=e.side==='from'?'From':'To';msg(e.message==='no place'?'Couldn’t find the '+field+' address. Try a full UK postcode or add the town.':'Couldn’t look up the '+field+' address right now. Try again or check Maps and enter the miles.',true);$(e.side).focus();}
   else msg('Found both addresses, but couldn’t calculate the driving route. Check Maps and enter the miles.',true);
