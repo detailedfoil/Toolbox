@@ -1,49 +1,49 @@
 {
-  "updated_at": "2026-12-05T15:20:00Z",
+  "updated_at": "2026-12-06T07:16:12Z",
   "stories": [
     {
-      "title": "MI6 chief says Russia has stepped up hostile activity in Europe",
-      "brief": "Blaise Metreweli accused Russia of sabotage and cyberattacks in a speech at the Doha Forum.",
+      "title": "US military carries out first execution since 1961",
+      "brief": "Nidal Hasan was executed following years of legal proceedings over his conviction for the Fort Hood attack.",
       "paragraphs": [
-        "The head of Britain’s foreign intelligence service also cited espionage and assassination attempts. She warned that international tensions could build in 2027.",
-        "Metreweli said the UK would keep supporting Ukraine. She also argued for keeping channels open with Russia to avoid misunderstandings."
+        "His lawyers made an unsuccessful final bid to postpone the execution. Hasan was a former US Army psychiatrist.",
+        "The Trump administration had previously announced plans to broadcast the execution, but dropped them after criticism."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c63rgz4d957qo"
+      "url": "https://www.bbc.co.uk/news/articles/cv8e0507432jo"
     },
     {
-      "title": "Anthropic investor calls for global AI rules",
-      "brief": "Jaan Tallinn says governments should act to keep advanced AI under human control.",
+      "title": "Badenoch opposes extending the BBC licence fee to streaming viewers",
+      "brief": "The Conservative leader urged ministers to reconsider how the broadcaster should be funded.",
       "paragraphs": [
-        "Tallinn told the BBC he fears that unchecked AI development could threaten human survival within a few years. That was his prediction, not an established timeline.",
-        "The Skype co-founder and Anthropic investor has previously called for a pause in training the most advanced AI models."
+        "Kemi Badenoch argued that requiring streaming viewers to pay would be unfair. The proposal is part of a wider debate about how to fund public-service broadcasting as viewing habits change."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o"
+      "url": "https://www.bbc.co.uk/news/articles/cw8dv58jd8n6o"
     },
     {
-      "title": "NHS trust dismisses Newcastle heart surgeon",
-      "brief": "A review found that clinical errors by Karen Booth contributed to the deaths of seven patients.",
+      "title": "Nvidia hearing points to more scrutiny for Big Tech",
+      "brief": "BBC analysis examines how technology companies may respond as Democrats prepare to take control of Congress.",
       "paragraphs": [
-        "The internal investigation found Booth had performed some procedures beyond her experience and had not always sought help when she should have.",
-        "Newcastle upon Tyne Hospitals NHS Foundation Trust declined to discuss the reasons for the dismissal. The BBC understands Booth is appealing."
+        "US lawmakers questioned Nvidia chief Jensen Huang about his communications with President Donald Trump and company contributions to projects associated with him.",
+        "The BBC looks at how technology executives may balance their White House relationships with closer scrutiny from the incoming Congress."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c6zxvp2z2ndlo"
+      "url": "https://www.bbc.co.uk/news/articles/cmlywz07290po"
     },
     {
-      "title": "Hostages reported after attack at Pakistan mining project",
-      "brief": "Barrick Mining confirmed an attack at Reko Diq in Balochistan and said it was working with local authorities.",
+      "title": "Surfer dies after shark attack in eastern Australia",
+      "brief": "New South Wales police confirmed the death following a search off Handkerchief Beach near Narooma.",
       "paragraphs": [
-        "The BBC reported that people were killed and hostages taken, with Australians and South Africans reported to be among those held.",
-        "Barrick confirmed the attack but did not give details about the people affected in its initial statement."
+        "The surfer, who was in his twenties, went missing from the beach. Police said search teams also found part of his surfboard.",
+        "Handkerchief Beach and several nearby beaches were closed. The local mayor urged people to stay out of the water."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cm782xw1dw56o"
+      "url": "https://www.bbc.co.uk/news/articles/cqg7le3xp31eo"
     },
     {
-      "title": "Rosebank delay puts Burnham’s government under scrutiny",
-      "brief": "BBC political analysis looks at what the postponed oilfield decision could mean for the prime minister.",
+      "title": "A month with an AI agent puts personal automation to the test",
+      "brief": "A BBC journalist let an AI agent help run his personal admin, including meals and online forms.",
       "paragraphs": [
-        "Laura Kuenssberg examines whether the delay over the proposed North Sea development signals a shift from the government’s early momentum. Her piece is analysis, not an announcement of a decision on Rosebank."
+        "Tristan Redman gave the tool access to his phone, calendar and personal information. One task involved entering details on a government tax website.",
+        "His account looks at the convenience of delegating errands, and at how much access and oversight the experiment required."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/ckjwj1ew53x0o"
+      "url": "https://www.bbc.co.uk/news/articles/cxvg21mzypyyo"
     }
   ]
 }
