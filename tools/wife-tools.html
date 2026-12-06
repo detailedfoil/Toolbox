@@ -60,7 +60,7 @@
     <label id="export-text-wrap" hidden>Copy this text<textarea id="export-text" readonly></textarea></label>
   </form>
 </dialog>
-<details class="route-notes quiet"><summary>About route estimates</summary><p>When miles are left blank, Photon looks up the addresses and FOSSGIS calculates the route from their coordinates. Enter miles manually to skip those lookups.</p><p><a href="https://github.com/komoot/photon">Photon</a> · <a href="https://routing.openstreetmap.de/about.html">FOSSGIS / OSRM</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a></p></details>
+<details class="route-notes quiet"><summary>About route estimates</summary><p>When miles are left blank, Postcodes.io looks up UK postcodes, Photon looks up street addresses and places, and FOSSGIS calculates road mileage. A postcode-only match uses an approximate point, not a particular building. Enter miles manually to skip these lookups.</p><p><a href="https://postcodes.io/">Postcodes.io</a> · <a href="https://github.com/komoot/photon">Photon</a> · <a href="https://routing.openstreetmap.de/about.html">FOSSGIS / OSRM</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a></p></details>
 </main><script>
 'use strict';
 const $=id=>document.getElementById(id), key='toolbox.wife.mileage.v1';
@@ -213,13 +213,54 @@ $('export-csv').onclick=()=>{
   $('export-status').textContent='CSV downloaded.';
 };
 $('manual').onclick=()=>{resetTrip();msg('Enter the route, date and actual miles, then press Record.');$('from').focus();};
-async function json(u){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);try{const r=await fetch(u,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'});if(!r.ok)throw Error('lookup');return await r.json();}finally{clearTimeout(timer);}}
-async function choices(a){let normal=a.toLowerCase();if(cache.has(normal))return cache.get(normal);
- const u=new URL('https://photon.komoot.io/api/');u.search=new URLSearchParams({q:a,limit:'4',lang:'en'}).toString();const d=await json(u);
- const out=[],labels=new Set();for(const f of d.features||[]){let c=f.geometry?.coordinates,p=f.properties||{};if(!Array.isArray(c)||c.length<2||!c.slice(0,2).every(Number.isFinite))continue;let label=[...new Set([p.name,[p.housenumber,p.street].filter(Boolean).join(' '),p.city||p.town||p.district||p.county,p.postcode,p.country].filter(Boolean))].join(', ');if(!label)continue;let k=label.toLocaleLowerCase('en-GB');if(!labels.has(k)){labels.add(k);out.push({label,c:c.slice(0,2)});}} if(!out.length)throw Error('no place');cache.set(normal,out);return out;
+async function json(u){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);try{const r=await fetch(u,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'});if(!r.ok){const error=Error('lookup');error.status=r.status;throw error;}return await r.json();}finally{clearTimeout(timer);}}
+function postcodeIn(value){
+ const m=value.toUpperCase().match(/(?:^|[\s,])((?:GIR|[A-Z]{1,2}\d[A-Z\d]?)\s*\d[A-Z]{2})$/);
+ if(!m)return null;
+ const compact=m[1].replace(/\s/g,'');
+ return {compact,display:compact.slice(0,-3)+' '+compact.slice(-3),start:value.length-m[1].length,only:m[1].length===value.length};
+}
+async function postcodePlace(postcode){
+ const d=await json('https://api.postcodes.io/postcodes/'+encodeURIComponent(postcode.compact)), p=d.result;
+ if(!p||!Number.isFinite(p.longitude)||!Number.isFinite(p.latitude))return null;
+ return {label:postcode.display+' (postcode area)',c:[p.longitude,p.latitude]};
+}
+async function photonPlaces(query,postcode){
+ const u=new URL('https://photon.komoot.io/api/');
+ u.search=new URLSearchParams({q:query,limit:'5',lang:'en',...(postcode?{countrycode:'GB'}:{})}).toString();
+ const d=await json(u),out=[],labels=new Set();
+ for(const f of d.features||[]){
+  const c=f.geometry?.coordinates,p=f.properties||{};
+  if(!Array.isArray(c)||c.length<2||!c.slice(0,2).every(Number.isFinite))continue;
+  if(postcode&&String(p.postcode||'').toUpperCase().replace(/\s/g,'')!==postcode.compact)continue;
+  const label=[...new Set([p.name,[p.housenumber,p.street].filter(Boolean).join(' '),p.city||p.town||p.district||p.county,p.postcode,p.country].filter(Boolean))].join(', ');
+  const key=label.toLocaleLowerCase('en-GB');if(!label||labels.has(key))continue;
+  labels.add(key);out.push({label,c:c.slice(0,2)});
+ }
+ return out;
+}
+async function choices(address){
+ const a=address.normalize('NFKC').replace(/\s+/g,' ').trim(),postcode=postcodeIn(a);
+ const key=postcode?.only?'postcode:'+postcode.compact:a.toLowerCase();
+ if(cache.has(key))return cache.get(key);
+ let postcodeResult=null,results=[],unavailable=false;
+ if(postcode?.only){
+  try{postcodeResult=await postcodePlace(postcode);}catch(e){unavailable=e.status!==404;}
+  if(postcodeResult)results=[postcodeResult];
+ }
+ if(!results.length){
+  const query=postcode?(postcode.only?postcode.display:a.slice(0,postcode.start)+postcode.display):a;
+  try{results=await photonPlaces(query,postcode);}catch{unavailable=true;}
+  if(!results.length&&postcode&&!postcode.only){
+   try{postcodeResult=await postcodePlace(postcode);}catch(e){if(e.status!==404)unavailable=true;}
+   if(postcodeResult)results=[{...postcodeResult,confirm:true}];
+  }
+ }
+ if(!results.length)throw Error(unavailable?'lookup unavailable':'no place');
+ cache.set(key,results);return results;
 }
 async function resolve(side,address){let current=matches[side];if(current&&current.address===address){const v=$(side+'-match').value;return v===''?null:current.places[Number(v)];}
- const list=await choices(address);if(clean($(side).value)!==address)throw Error('changed');matches[side]={address,places:list};const picker=$(side+'-match');picker.replaceChildren(option('Choose the right result…',''),...list.map((p,i)=>option(p.label,String(i))));$(side+'-match-wrap').hidden=false;if(list.length===1){picker.value='0';return list[0];}return null;
+ let list;try{list=await choices(address);}catch(e){throw Object.assign(e,{side});}if(clean($(side).value)!==address)throw Error('changed');matches[side]={address,places:list};const picker=$(side+'-match');picker.replaceChildren(option('Choose the right result…',''),...list.map((p,i)=>option(p.label,String(i))));$(side+'-match-wrap').hidden=false;if(list.length===1&&!list[0].confirm){picker.value='0';return list[0];}return null;
 }
 function savedRoute(from,to){const a=from.toLowerCase(),b=to.toLowerCase();return [...state.trips].reverse().find(t=>t.id!==editTrip&&t.from.toLowerCase()===a&&t.to.toLowerCase()===b&&t.source==='route'&&t.coords&&Date.now()-t.created<86400000);}
 async function roadMiles(a,b){let delay=nextRouteAt-Date.now();if(delay>0)await new Promise(ok=>setTimeout(ok,delay));nextRouteAt=Date.now()+1100;const line=[a,b].map(x=>x.c.map(n=>n.toFixed(6)).join(',')).join(';');
@@ -240,7 +281,7 @@ $('trip').onsubmit=async e=>{e.preventDefault();if(busy)return;
  const recent=savedRoute(from,to);
  if(recent){n=recent.miles;points=recent.coords;}else{
  const a=await resolve('from',from);const b=await resolve('to',to);
- if(!a||!b){msg('Choose the matching places above, then press the same button again.');$(a?'to-match':'from-match').focus();return;}
+ if(!a||!b){msg('Confirm '+(!a&&!b?'both addresses':a?'the To address':'the From address')+' above, then press the same button again.');$(a?'to-match':'from-match').focus();return;}
  n=await roadMiles(a,b);points=[a.c,b.c];}
  source='route';
  if(clean($('from').value)!==from||clean($('to').value)!==to||$('date').value!==date||$('miles').value!==manual||editTrip!==currentId){msg('The trip changed while looking it up. Press Record again.');return;}
@@ -248,7 +289,7 @@ $('trip').onsubmit=async e=>{e.preventDefault();if(busy)return;
  saveStarted=true;save({...state,trips:[...state.trips.filter(t=>t.id!==currentId),{id:currentId||id(),from,to,date,miles:n,source,coords:points,created:old?.created||Date.now()}]});
  shownWeek=monday(date);renderHistory();resetTrip();msg('Recorded '+milesText(n)+(source==='route'?' (estimated).':'.'),false,true);
  if(viaMaps){const a=$('maps-only');a.textContent='Open the recorded route in Google Maps';a.href=points?mapsUrl([points[0][1],points[0][0]].join(','),[points[1][1],points[1][0]].join(',')):mapsUrl(from,to);location.assign(a.href);}
- }catch{if(saveStarted){localFailure();return;}msg('Couldn’t calculate road mileage. Try a fuller address or postcode, or check Maps and enter the miles.',true);$('maps-only').hidden=false;}
+ }catch(e){if(saveStarted){localFailure();return;}if(e.message==='changed'){msg('The address changed while looking it up. Press Record again.');return;}if(e.side){const field=e.side==='from'?'From':'To';msg(e.message==='no place'?'Couldn’t find the '+field+' address. Try a full UK postcode or add the town.':'Couldn’t look up the '+field+' address right now. Try again or check Maps and enter the miles.',true);$(e.side).focus();}else{msg('Found both addresses, but couldn’t calculate the driving route. Check Maps and enter the miles.',true);}$('maps-only').hidden=false;}
  finally{busy=false;$('maps').disabled=$('record').disabled=false;}
 };
 resetTrip();showPlaces();renderHistory();
