@@ -1,49 +1,50 @@
 {
-  "updated_at": "2026-12-06T07:16:12Z",
+  "updated_at": "2026-12-06T15:22:47Z",
   "stories": [
     {
-      "title": "US military carries out first execution since 1961",
-      "brief": "Nidal Hasan was executed following years of legal proceedings over his conviction for the Fort Hood attack.",
+      "title": "Opposition grows to extending the BBC licence fee to streaming",
+      "brief": "Ministers say they will set out plans for the BBC’s funding before Christmas, but no decision has been made.",
       "paragraphs": [
-        "His lawyers made an unsuccessful final bid to postpone the execution. Hasan was a former US Army psychiatrist.",
-        "The Trump administration had previously announced plans to broadcast the execution, but dropped them after criticism."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cv8e0507432jo"
-    },
-    {
-      "title": "Badenoch opposes extending the BBC licence fee to streaming viewers",
-      "brief": "The Conservative leader urged ministers to reconsider how the broadcaster should be funded.",
-      "paragraphs": [
-        "Kemi Badenoch argued that requiring streaming viewers to pay would be unfair. The proposal is part of a wider debate about how to fund public-service broadcasting as viewing habits change."
+        "The Conservatives and Reform UK oppose requiring people who only watch on-demand streaming outside the BBC to pay. A household levy is another option under consideration.",
+        "The licence currently covers watching or recording live TV on any service and using BBC iPlayer. Watching on-demand programmes on other streaming services does not by itself require one."
       ],
       "url": "https://www.bbc.co.uk/news/articles/cw8dv58jd8n6o"
     },
     {
-      "title": "Nvidia hearing points to more scrutiny for Big Tech",
-      "brief": "BBC analysis examines how technology companies may respond as Democrats prepare to take control of Congress.",
+      "title": "Business secretary warns against slowing AI development by law",
+      "brief": "Jonathan Reynolds said acting alone could leave the UK without access to the most advanced AI models.",
       "paragraphs": [
-        "US lawmakers questioned Nvidia chief Jensen Huang about his communications with President Donald Trump and company contributions to projects associated with him.",
-        "The BBC looks at how technology executives may balance their White House relationships with closer scrutiny from the incoming Congress."
+        "Reynolds argued that the priority should be making sure AI is properly controlled, rather than setting the pace of development.",
+        "His comments follow calls from the head of MI6 for more safety testing before models are released and from Skype co-founder Jaan Tallinn for a pause in training more advanced models."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cmlywz07290po"
+      "url": "https://www.bbc.co.uk/news/articles/cwm2j1j8j2g1o"
     },
     {
-      "title": "Surfer dies after shark attack in eastern Australia",
-      "brief": "New South Wales police confirmed the death following a search off Handkerchief Beach near Narooma.",
+      "title": "Met Police examines part of the original Lucy Letby investigation",
+      "brief": "The Criminal Cases Review Commission asked the force to look into one part of the case.",
       "paragraphs": [
-        "The surfer, who was in his twenties, went missing from the beach. Police said search teams also found part of his surfboard.",
-        "Handkerchief Beach and several nearby beaches were closed. The local mayor urged people to stay out of the water."
+        "The commission is reviewing Letby’s application and can decide whether to refer the case to the Court of Appeal. The Met has not confirmed what its inquiries concern.",
+        "Letby is serving whole-life sentences and maintains her innocence. Two previous bids for permission to appeal were refused."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cqg7le3xp31eo"
+      "url": "https://www.bbc.co.uk/news/articles/cqm2l8l8edwno"
     },
     {
-      "title": "A month with an AI agent puts personal automation to the test",
-      "brief": "A BBC journalist let an AI agent help run his personal admin, including meals and online forms.",
+      "title": "Two men arrested after girl dies during Channel crossing",
+      "brief": "Kent Police said both men remain in custody on suspicion of manslaughter.",
       "paragraphs": [
-        "Tristan Redman gave the tool access to his phone, calendar and personal information. One task involved entering details on a government tax website.",
-        "His account looks at the convenience of delegating errands, and at how much access and oversight the experiment required."
+        "The 11-year-old was taken to hospital by air after an incident involving a small vessel on Friday. She was pronounced dead there.",
+        "Police say the investigation is ongoing. They separately confirmed that two men died while trying to cross the following day."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cxvg21mzypyyo"
+      "url": "https://www.bbc.co.uk/news/articles/cqly42yxz4pro"
+    },
+    {
+      "title": "Sydney gathers at Bondi Beach to remember victims",
+      "brief": "A Hanukkah gathering brought the community together to remember those who died in the Bondi Beach attack.",
+      "paragraphs": [
+        "The gathering included a moment of remembrance, a menorah lighting and musical performances. First responders were recognised for their actions.",
+        "Australian Prime Minister Anthony Albanese and other public figures paid tribute to the victims and the Jewish community."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cmy0e526n42jo"
     }
   ]
 }
