@@ -215,17 +215,18 @@ $('export-csv').onclick=()=>{
 $('manual').onclick=()=>{resetTrip();msg('Enter the route, date and actual miles, then press Record.');$('from').focus();};
 async function json(u){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);try{const r=await fetch(u,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'});if(!r.ok){const error=Error('lookup');error.status=r.status;throw error;}return await r.json();}finally{clearTimeout(timer);}}
 function postcodeIn(value){
- const m=value.toUpperCase().match(/(?:^|[\s,])((?:GIR|[A-Z]{1,2}\d[A-Z\d]?)\s*\d[A-Z]{2})$/);
+ const m=/(^|[^a-z0-9])((?:GIR|[a-z]{1,2}\d[a-z\d]?)\s*\d[a-z]{2})(?=$|[^a-z0-9])/i.exec(value);
  if(!m)return null;
- const compact=m[1].replace(/\s/g,'');
- return {compact,display:compact.slice(0,-3)+' '+compact.slice(-3),start:value.length-m[1].length,only:m[1].length===value.length};
+ const compact=m[2].toUpperCase().replace(/\s/g,''), start=m.index+m[1].length;
+ const rest=(value.slice(0,start)+' '+value.slice(start+m[2].length)).replace(/\s+/g,' ').replace(/^[\s,;]+|[\s,;]+$/g,'');
+ return {compact,display:compact.slice(0,-3)+' '+compact.slice(-3),rest,only:!rest};
 }
 async function postcodePlace(postcode){
  const d=await json('https://api.postcodes.io/postcodes/'+encodeURIComponent(postcode.compact)), p=d.result;
  if(!p||!Number.isFinite(p.longitude)||!Number.isFinite(p.latitude))return null;
  return {label:postcode.display+' (postcode area)',c:[p.longitude,p.latitude]};
 }
-async function photonPlaces(query,postcode){
+async function photonPlaces(query,postcode,house){
  const u=new URL('https://photon.komoot.io/api/');
  u.search=new URLSearchParams({q:query,limit:'5',lang:'en',...(postcode?{countrycode:'GB'}:{lat:'51.817',lon:'-0.812',zoom:'10'})}).toString();
  const d=await json(u),out=[],labels=new Set();
@@ -233,6 +234,7 @@ async function photonPlaces(query,postcode){
   const c=f.geometry?.coordinates,p=f.properties||{};
   if(!Array.isArray(c)||c.length<2||!c.slice(0,2).every(Number.isFinite))continue;
   if(postcode&&String(p.postcode||'').toUpperCase().replace(/\s/g,'')!==postcode.compact)continue;
+  if(house&&String(p.housenumber||'').trim().toLowerCase()!==house)continue;
   const label=[...new Set([p.name,[p.housenumber,p.street].filter(Boolean).join(' '),p.city||p.town||p.district||p.county,p.postcode,p.country].filter(Boolean))].join(', ');
   const key=label.toLocaleLowerCase('en-GB');if(!label||labels.has(key))continue;
   labels.add(key);out.push({label,c:c.slice(0,2)});
@@ -249,8 +251,11 @@ async function choices(address){
   if(postcodeResult)results=[postcodeResult];
  }
  if(!results.length){
-  const query=postcode?(postcode.only?postcode.display:a.slice(0,postcode.start)+postcode.display):a;
-  try{results=await photonPlaces(query,postcode);}catch{unavailable=true;}
+  // Route to the building; apartment identifiers are not needed for driving directions.
+  const street=(postcode?postcode.rest:a).replace(/^\s*(?:flat|apartment|apt\.?|unit)\s+(?:no\.?\s*)?[a-z]?\d+[a-z]?(?=\s|[,;]|$)[\s,;]*/i,'');
+  const house=postcode&&!postcode.only?street.match(/^(\d+[a-z]?)\s+\S/i)?.[1].toLowerCase():null;
+  const query=[street,postcode?.display].filter(Boolean).join(', ');
+  try{results=await photonPlaces(query||a,postcode,house);}catch{unavailable=true;}
   if(!results.length&&postcode&&!postcode.only){
    try{postcodeResult=await postcodePlace(postcode);}catch(e){if(e.status!==404)unavailable=true;}
    if(postcodeResult)results=[{...postcodeResult,confirm:true}];
