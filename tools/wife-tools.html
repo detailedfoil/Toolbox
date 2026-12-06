@@ -256,10 +256,13 @@ function selectedExport(){
   const rows=state.trips.filter(t=>t.date>=from&&t.date<=to).sort((a,b)=>a.date.localeCompare(b.date)||a.created-b.created);
   return {from,to,rows};
 }
+let exportVersion=0,exportBusy=false;
+const exportReady=()=>!!selectedExport().rows?.length;
 function refreshExport(){
+  exportVersion++;
   const data=selectedExport(),usable=!!data.rows?.length;
   $('export-summary').textContent=data.error||(!usable?'No drives in this date range.':countDrives(data.rows)+' · '+milesText(sumMiles(data.rows)));
-  $('export-copy').disabled=$('export-csv').disabled=!usable;
+  $('export-copy').disabled=$('export-csv').disabled=!usable||exportBusy;
   $('export-status').textContent='';$('export-text').value='';$('export-text-wrap').hidden=true;
 }
 $('export').onclick=()=>{
@@ -269,35 +272,103 @@ $('export').onclick=()=>{
 $('export-close').onclick=()=>$('export-dialog').close();
 $('export-form').onsubmit=e=>e.preventDefault();
 for(const field of ['export-from','export-to'])$(field).addEventListener('input',refreshExport);
-function plainExport({rows,from,to}){
-  const textField=v=>String(v).replace(/[\r\n\t]+/g,' ').trim();
-  let current='';
-  const lines=['Mileage log: '+shortDate.format(utcDay(from))+' '+utcDay(from).getUTCFullYear()+' to '+shortDate.format(utcDay(to))+' '+utcDay(to).getUTCFullYear()+' (inclusive)'];
-  for(const t of rows){
-    if(t.date!==current){lines.push('',niceDate(t.date));current=t.date;}
-    lines.push(textField(t.from)+' → '+textField(t.to)+' | '+milesText(t.miles)+(t.source==='route'?' (estimated)':''));
-  }
-  lines.push('','Total: '+milesText(sumMiles(rows))+' across '+countDrives(rows));return lines.join('\n');
+const exportDate=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const postcodeCache=new Map();
+const gpsOrigin=t=>t.from==='Current location';
+function originPoint(t){
+  const p=t.originPoint??t.coords?.[0];
+  return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90
+    ? {longitude:Number(p[0].toFixed(5)),latitude:Number(p[1].toFixed(5))}:null;
 }
-$('export-copy').onclick=async()=>{
-  const data=selectedExport();if(!data.rows?.length)return;
-  const output=plainExport(data),trigger=$('export-copy');
-  try{if(!navigator.clipboard?.writeText)throw Error();await navigator.clipboard.writeText(output);$('export-status').textContent='Copied to clipboard.';}
-  catch{const field=$('export-text');field.value=output;$('export-text-wrap').hidden=false;field.focus();field.select();field.setSelectionRange(0,output.length);
-    let copied=false;try{copied=document.execCommand('copy');}catch{}
-    if(copied){$('export-status').textContent='Copied to clipboard.';trigger.focus();}
-    else $('export-status').textContent='Text selected. Use your device’s Copy option.';
+const originKey=({longitude,latitude})=>longitude+','+latitude;
+async function exportPostcodes(data){
+  const pending=new Map();
+  for(const t of data.rows){
+    if(!gpsOrigin(t))continue;
+    const p=originPoint(t);
+    if(p&&!postcodeCache.has(originKey(p)))pending.set(originKey(p),p);
   }
-};
-$('export-csv').onclick=()=>{
-  const data=selectedExport();if(!data.rows?.length)return;
-  const rows=[['Date','From','To','Miles','Source'],...data.rows.map(t=>[t.date,t.from,t.to,Number(t.miles).toFixed(2),t.source==='route'?'Road estimate':'Entered manually'])];
-  const url=URL.createObjectURL(new Blob(['\uFEFF',rows.map(row=>row.map(csvCell).join(',')).join('\r\n'),'\r\n'],{type:'text/csv;charset=utf-8'}));
-  const a=el('a');a.href=url;a.download='mileage-log-'+data.from+'-to-'+data.to+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
-  $('export-status').textContent='CSV downloaded.';
-};
+  const points=[...pending.values()];
+  for(let i=0;i<points.length;i+=100){
+    try{
+      const d=await json('https://api.postcodes.io/postcodes?radius=200&limit=1',{
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({geolocations:points.slice(i,i+100)})
+      });
+      for(const {query,result} of d.result||[]){
+        if(!query||!Number.isFinite(query.longitude)||!Number.isFinite(query.latitude))continue;
+        const key=originKey(query),postcode=postcodeIn(String(result?.[0]?.postcode||''));
+        if(pending.has(key)&&postcode?.only)postcodeCache.set(key,postcode.display);
+      }
+    }catch{break;}
+  }
+  let unavailable=0;
+  const rows=data.rows.map(t=>{
+    if(!gpsOrigin(t))return t;
+    const point=originPoint(t), postcode=point&&postcodeCache.get(originKey(point));
+    if(!postcode)unavailable++;
+    return {...t,from:postcode||'Postcode unavailable'};
+  });
+  return {...data,rows,unavailable};
+}
+function plainExport({rows,from,to,unavailable=0}){
+  const textField=v=>String(v).replace(/[\r\n\t]+/g,' ').trim();
+  const date=s=>exportDate.format(utcDay(s));
+  const range=from===to?date(from):date(from)+' to '+date(to)+' (inclusive)';
+  const lines=['Mileage log',range,'Total: '+milesText(sumMiles(rows))+' across '+countDrives(rows)];
+  const days=new Map();
+  for(const trip of rows){if(!days.has(trip.date))days.set(trip.date,[]);days.get(trip.date).push(trip);}
+  for(const [day,trips] of days){
+    lines.push('',niceDate(day)+' · '+countDrives(trips)+' · '+milesText(sumMiles(trips)));
+    trips.forEach((t,i)=>{
+      lines.push((i+1)+'. '+milesText(t.miles)+(t.source==='route'?' (estimated)':''),
+        '   From: '+textField(t.from),'   To:   '+textField(t.to));
+    });
+  }
+  if(unavailable)lines.push('','“Postcode unavailable” means the GPS start had no postcode match.');
+  return lines.join('\n');
+}
+function csvExport({rows}){
+  const table=[['Date','From','To','Miles','Source'],...rows.map(t=>[t.date,t.from,t.to,Number(t.miles).toFixed(2),t.source==='route'?'Road estimate':'Entered manually'])];
+  return '\uFEFF'+table.map(row=>row.map(csvCell).join(',')).join('\r\n')+'\r\n';
+}
+async function runExport(kind){
+  const data=selectedExport();
+  if(exportBusy||!data.rows?.length)return;
+  const version=exportVersion, status=$('export-status'), isCurrent=()=>version===exportVersion&&$('export-dialog').open;
+  const warning=n=>n?' Some GPS postcodes were unavailable.':'';
+  exportBusy=true;$('export-copy').disabled=$('export-csv').disabled=true;
+  try{
+    let prepared=data;
+    if(data.rows.some(gpsOrigin)){
+      status.textContent='Looking up postcodes for GPS starts…';
+      prepared=await exportPostcodes(data);
+    }
+    if(!isCurrent())return;
+    if(kind==='csv'){
+      const url=URL.createObjectURL(new Blob([csvExport(prepared)],{type:'text/csv;charset=utf-8'}));
+      const a=el('a');a.href=url;a.download='mileage-log-'+data.from+'-to-'+data.to+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+      status.textContent='CSV downloaded.'+warning(prepared.unavailable);return;
+    }
+    const output=plainExport(prepared),trigger=$('export-copy');
+    try{
+      if(!navigator.clipboard?.writeText)throw Error();
+      await navigator.clipboard.writeText(output);
+      if(isCurrent())status.textContent='Copied to clipboard.'+warning(prepared.unavailable);
+    }catch{
+      if(!isCurrent())return;
+      const field=$('export-text');field.value=output;$('export-text-wrap').hidden=false;field.focus();field.select();field.setSelectionRange(0,output.length);
+      let copied=false;try{copied=document.execCommand('copy');}catch{}
+      if(copied){status.textContent='Copied to clipboard.'+warning(prepared.unavailable);trigger.focus();}
+      else status.textContent='Text selected. Use your device’s Copy option.'+warning(prepared.unavailable);
+    }
+  } finally {
+    exportBusy=false;$('export-copy').disabled=$('export-csv').disabled=!exportReady();
+  }
+}
+$('export-copy').onclick=()=>runExport('copy');
+$('export-csv').onclick=()=>runExport('csv');
 $('manual').onclick=()=>{resetTrip();fromModeUI('custom');msg('Enter the route, date and actual miles, then press Record.');$('from').focus();};
-async function json(u){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);try{const r=await fetch(u,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'});if(!r.ok){const error=Error('lookup');error.status=r.status;throw error;}return await r.json();}finally{clearTimeout(timer);}}
+async function json(u,options={}){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);try{const r=await fetch(u,{...options,signal:ctrl.signal,credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'});if(!r.ok){const error=Error('lookup');error.status=r.status;throw error;}return await r.json();}finally{clearTimeout(timer);}}
 const localFocus={c:[-.812,51.817]}, localBox='-1.19,51.63,-0.54,52.04';
 const roadWord=/\b(?:street|road|lane|avenue|close|drive|way|place|square|crescent|terrace|gardens|court|grove|highway|mews|rise|row|walk|hill|end|green|ring)\b/i;
 function tidy(value){return value.normalize('NFKC').replace(/[\u200b-\u200d\ufeff]/g,'').replace(/[\u2010-\u2015]/g,'-').replace(/\s+/g,' ').trim();}
