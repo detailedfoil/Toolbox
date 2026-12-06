@@ -27,14 +27,28 @@
 .history-empty{padding:17px 3px;text-align:center;color:#73415e;font-size:.88rem}.history-foot{padding:12px 13px 14px}.history-foot p{margin-top:9px}
 .export-dialog{padding:0;border:1px solid #e7a8cb;border-radius:17px;background:#fff6fb;color:#461531;width:min(440px,calc(100% - 28px));max-width:none;box-shadow:0 15px 54px #59104540;max-height:calc(100dvh - 32px);overflow:auto}.export-dialog::backdrop{background:#33122682}.export-inner{padding:16px}.export-head h2{font-size:1.15rem}.export-head button{background:#fae1ef;color:#72164b;padding:6px 11px}.export-dialog .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.export-dialog input{min-width:0;font-size:.89rem}.export-dialog .secondary{background:#f9d0e6;color:#63163e}.export-dialog textarea{width:100%;min-height:120px;border:1px solid #c969a2;border-radius:9px;padding:9px;background:#fff;font:14px system-ui}
 @media(max-width:360px){.week-nav{padding-inline:8px}.week-nav button{padding-inline:6px}.week-range{font-size:.79rem}.week-sheet{padding-inline:8px}.trip-end{gap:3px}.day-count{display:block;margin:2px 0 0}.export-dialog .fields{grid-template-columns:1fr}}
+.location-button{background:#f9d8e9;color:#68123f;margin:2px 0 5px;width:100%}.mileage-preview-actions{display:flex;justify-content:flex-end;gap:8px;margin:7px 0}
+.mileage-preview-actions button{background:#f9d8e9;color:#68123f}
+.mileage-preview{background:#ffedf6;border:1px solid #eac0d8;border-radius:12px;padding:10px 12px;margin:8px 0;overflow-wrap:anywhere}
+.mileage-preview header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mileage-preview strong{font-size:1.13rem;color:#821653}
+.mileage-preview div{display:grid;grid-template-columns:2.5rem 1fr;gap:4px;font-size:.84rem;margin-top:5px}
+.mileage-preview a{display:inline-flex;align-items:center;min-height:44px;font-size:.84rem;font-weight:650}
 </style></head><body><main>
 <h1 class="sr-only">Wife Tools</h1>
 <section class="panel" aria-labelledby="mileage-title"><h2 id="mileage-title">Mileage tracker</h2>
 <form id="trip"><div class="fields route-fields">
-<div><label for="from">From</label><input id="from" maxlength="220" placeholder="Address, place or postcode" autocorrect="off" spellcheck="false" required><select hidden id="from-place" aria-label="Choose a saved starting place"></select><div id="from-match-wrap" class="candidate" hidden><label for="from-match">Confirm starting place</label><select id="from-match"></select></div></div>
+<div><label for="from">From</label><input id="from" maxlength="220" placeholder="Address, place or postcode" autocorrect="off" spellcheck="false" required><button type="button" class="location-button" id="use-location">Use current location</button><select hidden id="from-place" aria-label="Choose a saved starting place"></select><div id="from-match-wrap" class="candidate" hidden><label for="from-match">Confirm starting place</label><select id="from-match"></select></div></div>
 <div><label for="to">To</label><input id="to" maxlength="220" placeholder="Address, place or postcode" autocorrect="off" spellcheck="false" required><select hidden id="to-place" aria-label="Choose a saved destination"></select><div id="to-match-wrap" class="candidate" hidden><label for="to-match">Confirm destination</label><select id="to-match"></select></div></div>
 </div><div class="fields"><label>Trip date<input id="date" type="date" required></label><label>Miles <span class="quiet">(optional)</span><input id="miles" type="number" min="0.01" max="25000" step="0.01" inputmode="decimal" placeholder="Auto-calculate"></label></div>
 <p class="quiet">One-way road miles. Enter your actual miles to override the estimate. Google Maps may suggest a different route.</p>
+<div class="mileage-preview-actions"><button type="button" id="check-mileage">Check mileage</button></div>
+<section class="mileage-preview" id="mileage-preview" aria-label="Route estimate" hidden>
+<header><strong id="preview-miles"></strong><span class="quiet">One-way road estimate</span></header>
+<div><b>From</b><span id="preview-from"></span></div><div><b>To</b><span id="preview-to"></span></div>
+<p class="quiet" id="preview-note" hidden></p>
+<a id="preview-maps" target="_blank" rel="noopener noreferrer">View in Google Maps</a>
+</section>
 <div class="actions trip-actions"><button type="submit" id="record" class="secondary">Record</button><button type="submit" id="maps">Maps and record</button></div>
 <p id="status" class="status" role="status" aria-live="polite"></p><a id="maps-only" target="_blank" rel="noopener noreferrer" hidden>Check the route in Google Maps without recording</a>
 </form></section>
@@ -65,7 +79,8 @@
 'use strict';
 const $=id=>document.getElementById(id), key='toolbox.wife.mileage.v1';
 function load(){try{const x=JSON.parse(localStorage.getItem(key));if(x&&Array.isArray(x.places)&&Array.isArray(x.trips))return x;}catch{}return {places:[],trips:[]};}
-let state=load(), editPlace='',editTrip='',busy=false,nextRouteAt=0;
+let state=load(), editPlace='',editTrip='',busy=false,nextRouteAt=0, preview=null, routeRevision=0;
+let gpsStart=null, geoAttempt=0;
 const cache=new Map(), matches={from:null,to:null}, formatter=new Intl.NumberFormat('en-GB',{maximumFractionDigits:2});
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const niceDate=x=>new Intl.DateTimeFormat('en-GB',{dateStyle:'full',timeZone:'UTC'}).format(new Date(x+'T12:00:00Z'));
@@ -78,7 +93,46 @@ function msg(s,error=false,quiet=false){$('status').textContent=s;$('status').cl
 function localFailure(){msg('Could not save on this device. Check that browser storage is available and try again.',true);}
 function mapsUrl(a,b){const u=new URL('https://www.google.com/maps/dir/');u.search=new URLSearchParams({api:'1',origin:a,destination:b,travelmode:'driving'}).toString();return u.toString();}
 function resetMatches(side){matches[side]=null;$(side+'-match-wrap').hidden=true;}
-function fieldsChanged(side){resetMatches(side);$('maps-only').hidden=true;if(!busy)msg('');}
+function clearPreview(){preview=null;routeRevision++;$('mileage-preview').hidden=true;}
+function stopLocationRequest(){geoAttempt++;$('use-location').disabled=busy;$('use-location').textContent='Use current location';}
+function fieldsChanged(side){if(side==='from'){stopLocationRequest();gpsStart=null;}resetMatches(side);clearPreview();$('maps-only').hidden=true;if(!busy)msg('');}
+$('use-location').onclick=()=>{
+ if(busy)return;
+ const geo=navigator.geolocation;
+ if(!geo){msg('This browser can’t share your location. Enter a starting address instead.',true);return;}
+ const attempt=++geoAttempt,button=$('use-location');
+ button.disabled=true;button.textContent='Finding your location…';
+ msg('Waiting for your phone’s location…');
+ const done=()=>{if(attempt!==geoAttempt)return false;stopLocationRequest();return true;};
+ const failed=e=>{
+  if(!done())return;
+  msg(e?.code===1?'Location access is blocked. Allow it in your browser or enter a starting address.':'Couldn’t get your location. Try again or enter a starting address.',true);
+ };
+ try{geo.getCurrentPosition(position=>{
+  const c=[position.coords.longitude,position.coords.latitude];
+  if(!c.every(Number.isFinite)||Math.abs(c[0])>180||Math.abs(c[1])>90){failed();return;}
+  if(!done())return;
+  fieldsChanged('from');gpsStart={label:'Current location',c,gps:true};
+  $('from').value=gpsStart.label;
+  msg('Current location set as your starting point.');
+ },failed,{enableHighAccuracy:true,timeout:12000,maximumAge:30000});}
+ catch{failed();}
+};
+for(const side of ['from','to'])$(side+'-match').onchange=()=>{clearPreview();if(!busy)msg('');};
+$('miles').oninput=()=>{clearPreview();if(!busy)msg('');};
+function pointString(c){return [c[1],c[0]].join(',');}
+function showPreview(result){
+ preview=result;
+ $('preview-miles').textContent=milesText(result.n);
+ $('preview-from').textContent=result.a.label;
+ $('preview-to').textContent=result.b.label;
+ const approx=[result.a,result.b].some(p=>p.approx||p.confirm);
+ $('preview-note').textContent=approx?'At least one address is approximate. Check it in Maps or enter the actual miles.':'';
+ $('preview-note').hidden=!approx;
+ $('preview-maps').href=approx?mapsUrl(result.a.gps?pointString(result.a.c):result.from,result.to):mapsUrl(pointString(result.a.c),pointString(result.b.c));
+ $('mileage-preview').hidden=false;
+ msg('Preview ready. Nothing has been recorded.',false,true);
+}
 function showPlaces(){const list=$('places');list.replaceChildren();
  for(const side of ['from','to']){const picker=$(side+'-place');picker.replaceChildren(option('Choose saved place…',''),...state.places.map(p=>option(p.name,p.id)));picker.hidden=!state.places.length;}
  if(!state.places.length){list.append(el('li','No places saved yet.','quiet'));return;}
@@ -91,7 +145,7 @@ $('place').onsubmit=e=>{e.preventDefault();const name=clean($('place-name').valu
  try{let place={id:editPlace||id(),name,address};save({...state,places:[...state.places.filter(p=>p.id!==place.id),place].sort((a,b)=>a.name.localeCompare(b.name))});resetPlace();showPlaces();$('place-status').textContent='Place saved.';}catch{$('place-status').textContent='Could not save that place on this device.';}
 };
 for(const side of ['from','to']){$(side).oninput=()=>fieldsChanged(side);$(side+'-place').onchange=e=>{const p=state.places.find(x=>x.id===e.target.value);if(p){$(side).value=p.address;fieldsChanged(side);}e.target.value='';};}
-function resetTrip(){editTrip='';$('from').value='';$('to').value='';$('date').value=today();$('miles').value='';for(const side of ['from','to'])resetMatches(side);$('maps-only').hidden=true;$('record').textContent='Record';}
+function resetTrip(){stopLocationRequest();gpsStart=null;clearPreview();editTrip='';$('from').value='';$('to').value='';$('date').value=today();$('miles').value='';for(const side of ['from','to'])resetMatches(side);$('maps-only').hidden=true;$('record').textContent='Record';}
 const dayKey=d=>d.toISOString().slice(0,10);
 const utcDay=s=>new Date(s+'T00:00:00Z');
 const shiftDay=(s,n)=>dayKey(new Date(utcDay(s).getTime()+n*86400000));
@@ -112,6 +166,7 @@ function weekLabel(from,to){
 }
 function editDrive(t){
   resetTrip();editTrip=t.id;$('from').value=t.from;$('to').value=t.to;$('date').value=t.date;$('miles').value=t.miles;
+  if(t.from==='Current location'&&t.coords?.[0]?.length===2&&t.coords[0].every(Number.isFinite))gpsStart={label:t.from,c:t.coords[0],gps:true};
   $('record').textContent='Save changes';$('from').focus();msg('Editing this drive.');
 }
 function deleteDrive(t){
@@ -228,7 +283,9 @@ function postcodeIn(value){
 }
 function addressParts(value){
  const a=tidy(value), postcode=postcodeIn(a), raw=(postcode?.rest??a).replace(/[,;\s]+(?:United Kingdom|UK|Great Britain|England)\.?$/i,'');
- const street=raw.replace(/^(?:flat|apartment|apt\.?|unit|suite)\s+(?:no\.?\s*)?(?:[a-z]?\d+[a-z]?|[a-z])(?:\s*[/,;]\s*|\s+)(?=\S)/i,'')
+ const cityFirst=/^([a-z][a-z .'’-]+),\s*(\d+[a-z]?(?:\s*-\s*\d+[a-z]?)?\s+.+)$/i.exec(raw);
+ const ordered=cityFirst&&!/^(?:flat|apartment|apt|unit|suite)\b/i.test(cityFirst[1])&&roadWord.test(cityFirst[2])?cityFirst[2]+', '+cityFirst[1]:raw;
+ const street=ordered.replace(/^(?:flat|apartment|apt\.?|unit|suite)\s+(?:no\.?\s*)?(?:[a-z]?\d+[a-z]?|[a-z])(?:\s*[/,;]\s*|\s+)(?=\S)/i,'')
   .replace(/^(\d+[a-z]?)\s*\/\s*(\d+[a-z]?(?=\s+\D))/i,'$2')
   .replace(/\bRd\b\.?/gi,'Road').replace(/\bAve\b\.?/gi,'Avenue').replace(/\bLn\b\.?/gi,'Lane')
   .replace(/([a-z][a-z'-]*\s+)St\b\.?(?=\s*(?:[,;]|$)|\s+(?:Aylesbury|Leighton Buzzard|Linslade|Tring|Bletchley|Milton Keynes|Wendover)\b)/gi,'$1Street').replace(/\s+/g,' ').trim();
@@ -347,34 +404,58 @@ async function roadMiles(a,b){let delay=nextRouteAt-Date.now();if(delay>0)await 
  const d=await json('https://routing.openstreetmap.de/routed-car/route/v1/driving/'+line+'?overview=false&alternatives=false&steps=false');const meters=d.routes?.[0]?.distance;
  if(d.code!=='Ok'||!Number.isFinite(meters)||meters<=0)throw Error('no route');return Math.max(.01,Math.round(meters/1609.344*100)/100);
 }
-$('trip').onsubmit=async e=>{e.preventDefault();if(busy)return;
+async function handleTrip(action){
+ if(busy)return;
+ stopLocationRequest();
+ const checking=action==='check-mileage',viaMaps=action==='maps';
  for(const side of ['from','to']){
+  if(side==='from'&&gpsStart)continue;
   const typed=tidy($(side).value);
   const saved=state.places.find(p=>tidy(p.name).toLowerCase()===typed.toLowerCase());
   if(saved&&saved.address!==$(side).value){$(side).value=saved.address;fieldsChanged(side);}
  }
- const viaMaps=e.submitter?.id==='maps',from=clean($('from').value),to=clean($('to').value),date=$('date').value,manual=$('miles').value;
- const currentId=editTrip,old=state.trips.find(t=>t.id===currentId);
- if(!from||!to||!date){msg('Enter both places and a trip date.',true);return;}
+ const from=clean($('from').value),to=clean($('to').value),date=$('date').value,manual=$('miles').value;
+ const currentId=editTrip,old=state.trips.find(t=>t.id===currentId),revision=routeRevision,origin=gpsStart&&from===gpsStart.label?gpsStart:null;
+ if(!from||!to||(!checking&&!date)){msg(checking?'Enter both places first.':'Enter both places and a trip date.',true);$(from?'to':'from').focus();return;}
+ if(checking&&manual){msg('Clear the entered miles to check a road estimate.');$('miles').focus();return;}
  if(!manual&&from.toLowerCase()===to.toLowerCase()){msg('Enter two different places, or enter the actual miles.',true);return;}
  let n=Number(manual),source='manual',points=null,saveStarted=false;
- $('maps-only').textContent='Check the route in Google Maps without recording';$('maps-only').href=mapsUrl(from,to);$('maps-only').hidden=true;
- try{if(manual){if(!Number.isFinite(n)||n<.01||n>25000){msg('Enter a valid mileage greater than zero.',true);return;}
- if(old&&old.from===from&&old.to===to&&old.miles===n){source=old.source;points=old.coords||null;}
- }else{
- busy=true;$('maps').disabled=$('record').disabled=true;msg('Finding the one-way road mileage…');
- const a=await resolve('from',from);const b=await resolve('to',to);
- if(!a||!b){msg('Choose '+(!a&&!b?'both addresses':a?'the To address':'the From address')+' above, then press the same button again. If there’s no exact match, you can check Maps and enter the miles yourself.');$('maps-only').hidden=false;$(a?'to-match':'from-match').focus();return;}
- if(km(a.c,b.c)<.005){msg('Both addresses point to the same spot. Check Maps or enter the actual miles.',true);$('maps-only').hidden=false;return;}
- n=await roadMiles(a,b);points=[a.c,b.c];
- source='route';
- if(clean($('from').value)!==from||clean($('to').value)!==to||$('date').value!==date||$('miles').value!==manual||editTrip!==currentId){msg('The trip changed while looking it up. Press Record again.');return;}
- }
- saveStarted=true;save({...state,trips:[...state.trips.filter(t=>t.id!==currentId),{id:currentId||id(),from,to,date,miles:n,source,coords:points,created:old?.created||Date.now()}]});
- shownWeek=monday(date);renderHistory();resetTrip();msg('Recorded '+milesText(n)+(source==='route'?' (estimated).':'.'),false,true);
- if(viaMaps){const a=$('maps-only');a.textContent='Open the recorded route in Google Maps';a.href=points?mapsUrl([points[0][1],points[0][0]].join(','),[points[1][1],points[1][0]].join(',')):mapsUrl(from,to);location.assign(a.href);}
- }catch(e){if(saveStarted){localFailure();return;}if(e.message==='changed'){msg('The address changed while looking it up. Press Record again.');return;}if(e.side){const field=e.side==='from'?'From':'To';msg(e.message==='no place'?'Couldn’t find the '+field+' address. Try a full UK postcode or add the town.':'Couldn’t look up the '+field+' address right now. Try again or check Maps and enter the miles.',true);$(e.side).focus();}else{msg('Found both addresses, but couldn’t calculate the driving route. Check Maps and enter the miles.',true);}$('maps-only').hidden=false;}
- finally{busy=false;$('maps').disabled=$('record').disabled=false;}
-};
+ const controls=['maps','record','check-mileage','use-location'].map($);
+ const routeChanged=()=>routeRevision!==revision||clean($('from').value)!==from||clean($('to').value)!==to||$('miles').value!==manual||editTrip!==currentId;
+ const changedMessage=()=>msg('The trip changed while looking it up. Try again.');
+ $('maps-only').textContent='Check the route in Google Maps without recording';$('maps-only').href=mapsUrl(origin?pointString(origin.c):from,to);$('maps-only').hidden=true;
+ try{
+  if(manual){
+   if(!Number.isFinite(n)||n<.01||n>25000){msg('Enter a valid mileage greater than zero.',true);return;}
+   if(old&&old.from===from&&old.to===to&&old.miles===n){source=old.source;points=old.coords||null;}
+  }else{
+   let result=preview;
+   if(!result||result.from!==from||result.to!==to||Date.now()-result.checkedAt>300000){
+    busy=true;controls.forEach(button=>button.disabled=true);msg('Finding the one-way road mileage…');
+    const a=origin||await resolve('from',from);
+    if(routeChanged()){changedMessage();return;}
+    const b=await resolve('to',to);
+    if(routeChanged()){changedMessage();return;}
+    if(!a||!b){msg('Choose '+(!a&&!b?'both addresses':a?'the To address':'the From address')+' above, then tap '+(checking?'Check mileage':viaMaps?'Maps and record':'Record')+' again.');$('maps-only').hidden=false;$(a?'to-match':'from-match').focus();return;}
+    if(km(a.c,b.c)<.005){msg('Both addresses point to the same spot. Check Maps or enter the actual miles.',true);$('maps-only').hidden=false;return;}
+    result={from,to,a,b,n:await roadMiles(a,b),checkedAt:Date.now()};
+   }
+   if(routeChanged()||(!checking&&$('date').value!==date)){changedMessage();return;}
+   if(checking){showPreview(result);return;}
+   n=result.n;points=[result.a.c,result.b.c];source='route';
+  }
+  saveStarted=true;save({...state,trips:[...state.trips.filter(t=>t.id!==currentId),{id:currentId||id(),from,to,date,miles:n,source,coords:points,created:old?.created||Date.now()}]});
+  shownWeek=monday(date);renderHistory();resetTrip();msg('Recorded '+milesText(n)+(source==='route'?' (estimated).':'.'),false,true);
+  if(viaMaps){const a=$('maps-only');a.textContent='Open the recorded route in Google Maps';a.href=points?mapsUrl(pointString(points[0]),pointString(points[1])):mapsUrl(origin?pointString(origin.c):from,to);location.assign(a.href);}
+ }catch(e){
+  if(saveStarted){localFailure();return;}
+  if(e.message==='changed'||routeChanged()){changedMessage();return;}
+  if(e.side){const field=e.side==='from'?'From':'To';msg(e.message==='no place'?'Couldn’t find the '+field+' address. Try a full UK postcode or add the town.':'Couldn’t look up the '+field+' address right now. Try again or check Maps and enter the miles.',true);$(e.side).focus();}
+  else msg('Found both addresses, but couldn’t calculate the driving route. Check Maps and enter the miles.',true);
+  $('maps-only').hidden=false;
+ }finally{busy=false;controls.forEach(button=>button.disabled=false);}
+}
+$('check-mileage').onclick=()=>handleTrip('check-mileage');
+$('trip').onsubmit=e=>{e.preventDefault();return handleTrip(e.submitter?.id||'record');};
 resetTrip();showPlaces();renderHistory();
 </script></body></html>
