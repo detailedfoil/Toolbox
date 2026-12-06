@@ -60,7 +60,7 @@
     <label id="export-text-wrap" hidden>Copy this text<textarea id="export-text" readonly></textarea></label>
   </form>
 </dialog>
-<details class="route-notes quiet"><summary>About route estimates</summary><p>When miles are left blank, Postcodes.io looks up UK postcodes, Photon looks up street addresses and places, and FOSSGIS calculates road mileage. A postcode-only match uses an approximate point, not a particular building. Enter miles manually to skip these lookups.</p><p><a href="https://postcodes.io/">Postcodes.io</a> · <a href="https://github.com/komoot/photon">Photon</a> · <a href="https://routing.openstreetmap.de/about.html">FOSSGIS / OSRM</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a></p></details>
+<details class="route-notes quiet"><summary>About route estimates</summary><p>When miles are left blank, Postcodes.io looks up UK postcodes, Photon looks up street addresses and places (favouring Aylesbury for searches without a postcode), and FOSSGIS calculates road mileage. A postcode-only match uses an approximate point, not a particular building. Enter miles manually to skip these lookups.</p><p><a href="https://postcodes.io/">Postcodes.io</a> · <a href="https://github.com/komoot/photon">Photon</a> · <a href="https://routing.openstreetmap.de/about.html">FOSSGIS / OSRM</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a></p></details>
 </main><script>
 'use strict';
 const $=id=>document.getElementById(id), key='toolbox.wife.mileage.v1';
@@ -227,7 +227,7 @@ async function postcodePlace(postcode){
 }
 async function photonPlaces(query,postcode){
  const u=new URL('https://photon.komoot.io/api/');
- u.search=new URLSearchParams({q:query,limit:'5',lang:'en',...(postcode?{countrycode:'GB'}:{})}).toString();
+ u.search=new URLSearchParams({q:query,limit:'5',lang:'en',...(postcode?{countrycode:'GB'}:{lat:'51.817',lon:'-0.812',zoom:'10'})}).toString();
  const d=await json(u),out=[],labels=new Set();
  for(const f of d.features||[]){
   const c=f.geometry?.coordinates,p=f.properties||{};
