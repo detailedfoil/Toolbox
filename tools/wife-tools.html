@@ -27,7 +27,7 @@
 .history-empty{padding:17px 3px;text-align:center;color:#73415e;font-size:.88rem}.history-foot{padding:12px 13px 14px}.history-foot p{margin-top:9px}
 .export-dialog{padding:0;border:1px solid #e7a8cb;border-radius:17px;background:#fff6fb;color:#461531;width:min(440px,calc(100% - 28px));max-width:none;box-shadow:0 15px 54px #59104540;max-height:calc(100dvh - 32px);overflow:auto}.export-dialog::backdrop{background:#33122682}.export-inner{padding:16px}.export-head h2{font-size:1.15rem}.export-head button{background:#fae1ef;color:#72164b;padding:6px 11px}.export-dialog .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.export-dialog input{min-width:0;font-size:.89rem}.export-dialog .secondary{background:#f9d0e6;color:#63163e}.export-dialog textarea{width:100%;min-height:120px;border:1px solid #c969a2;border-radius:9px;padding:9px;background:#fff;font:14px system-ui}
 @media(max-width:360px){.week-nav{padding-inline:8px}.week-nav button{padding-inline:6px}.week-range{font-size:.79rem}.week-sheet{padding-inline:8px}.trip-end{gap:3px}.day-count{display:block;margin:2px 0 0}.export-dialog .fields{grid-template-columns:1fr}}
-.location-button{background:#f9d8e9;color:#68123f;margin:2px 0 5px;width:100%}.mileage-preview-actions{display:flex;justify-content:flex-end;gap:8px;margin:7px 0}
+.from-label{display:block;font-weight:600}.from-modes{display:flex;gap:6px;margin:5px 0}.location-button{background:#f9d8e9;color:#68123f;padding:8px;flex:1}.location-button[aria-pressed="true"]{background:#ab165f;color:#fff}.mileage-preview-actions{display:flex;justify-content:flex-end;gap:8px;margin:7px 0}
 .mileage-preview-actions button{background:#f9d8e9;color:#68123f}
 .mileage-preview{background:#ffedf6;border:1px solid #eac0d8;border-radius:12px;padding:10px 12px;margin:8px 0;overflow-wrap:anywhere}
 .mileage-preview header{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -38,7 +38,9 @@
 <h1 class="sr-only">Wife Tools</h1>
 <section class="panel" aria-labelledby="mileage-title"><h2 id="mileage-title">Mileage tracker</h2>
 <form id="trip"><div class="fields route-fields">
-<div><label for="from">From</label><input id="from" maxlength="220" placeholder="Address, place or postcode" autocorrect="off" spellcheck="false" required><button type="button" class="location-button" id="use-location">Use current location</button><select hidden id="from-place" aria-label="Choose a saved starting place"></select><div id="from-match-wrap" class="candidate" hidden><label for="from-match">Confirm starting place</label><select id="from-match"></select></div></div>
+<div><span class="from-label" id="from-label">From</span>
+<div class="from-modes" role="group" aria-labelledby="from-label"><button type="button" class="location-button" id="use-location" aria-pressed="false">Current location</button><button type="button" class="location-button" id="custom-origin" aria-pressed="false" aria-expanded="false" aria-controls="from-custom">Custom</button></div>
+<div id="from-custom" hidden><input id="from" aria-label="Starting address" maxlength="220" placeholder="Address, place or postcode" autocorrect="off" spellcheck="false"><select hidden id="from-place" aria-label="Choose a saved starting place"></select><div id="from-match-wrap" class="candidate" hidden><label for="from-match">Confirm starting place</label><select id="from-match"></select></div></div></div>
 <div><label for="to">To</label><input id="to" maxlength="220" placeholder="Address, place or postcode" autocorrect="off" spellcheck="false" required><select hidden id="to-place" aria-label="Choose a saved destination"></select><div id="to-match-wrap" class="candidate" hidden><label for="to-match">Confirm destination</label><select id="to-match"></select></div></div>
 </div><div class="fields"><label>Trip date<input id="date" type="date" required></label><label>Miles <span class="quiet">(optional)</span><input id="miles" type="number" min="0.01" max="25000" step="0.01" inputmode="decimal" placeholder="Auto-calculate"></label></div>
 <p class="quiet">One-way road miles. Enter your actual miles to override the estimate. Google Maps may suggest a different route.</p>
@@ -80,7 +82,7 @@
 const $=id=>document.getElementById(id), key='toolbox.wife.mileage.v1';
 function load(){try{const x=JSON.parse(localStorage.getItem(key));if(x&&Array.isArray(x.places)&&Array.isArray(x.trips))return x;}catch{}return {places:[],trips:[]};}
 let state=load(), editPlace='',editTrip='',busy=false,nextRouteAt=0, preview=null, routeRevision=0;
-let gpsStart=null, geoAttempt=0;
+let gpsStart=null, geoAttempt=0, fromMode='', customDraft='';
 const cache=new Map(), matches={from:null,to:null}, formatter=new Intl.NumberFormat('en-GB',{maximumFractionDigits:2});
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
 const niceDate=x=>new Intl.DateTimeFormat('en-GB',{dateStyle:'full',timeZone:'UTC'}).format(new Date(x+'T12:00:00Z'));
@@ -94,10 +96,24 @@ function localFailure(){msg('Could not save on this device. Check that browser s
 function mapsUrl(a,b){const u=new URL('https://www.google.com/maps/dir/');u.search=new URLSearchParams({api:'1',origin:a,destination:b,travelmode:'driving'}).toString();return u.toString();}
 function resetMatches(side){matches[side]=null;$(side+'-match-wrap').hidden=true;}
 function clearPreview(){preview=null;routeRevision++;$('mileage-preview').hidden=true;}
-function stopLocationRequest(){geoAttempt++;$('use-location').disabled=busy;$('use-location').textContent='Use current location';}
+function stopLocationRequest(){geoAttempt++;$('use-location').disabled=busy;$('use-location').textContent='Current location';}
 function fieldsChanged(side){if(side==='from'){stopLocationRequest();gpsStart=null;}resetMatches(side);clearPreview();$('maps-only').hidden=true;if(!busy)msg('');}
+function fromModeUI(mode){
+ fromMode=mode;
+ $('from-custom').hidden=mode!=='custom';
+ $('custom-origin').setAttribute('aria-expanded',String(mode==='custom'));
+ $('custom-origin').setAttribute('aria-pressed',String(mode==='custom'));
+ $('use-location').setAttribute('aria-pressed',String(mode==='location'&&!!gpsStart));
+}
+$('custom-origin').onclick=()=>{
+ if(busy)return;
+ if(fromMode!=='custom'){fieldsChanged('from');$('from').value=customDraft;fromModeUI('custom');}
+ $('from').focus();
+};
 $('use-location').onclick=()=>{
  if(busy)return;
+ if(fromMode==='custom')customDraft=$('from').value;
+ fieldsChanged('from');$('from').value='';fromModeUI('location');
  const geo=navigator.geolocation;
  if(!geo){msg('This browser can’t share your location. Enter a starting address instead.',true);return;}
  const attempt=++geoAttempt,button=$('use-location');
@@ -113,7 +129,7 @@ $('use-location').onclick=()=>{
   if(!c.every(Number.isFinite)||Math.abs(c[0])>180||Math.abs(c[1])>90){failed();return;}
   if(!done())return;
   fieldsChanged('from');gpsStart={label:'Current location',c,gps:true};
-  $('from').value=gpsStart.label;
+  $('from').value=gpsStart.label;fromModeUI('location');
   msg('Current location set as your starting point.');
  },failed,{enableHighAccuracy:true,timeout:12000,maximumAge:30000});}
  catch{failed();}
@@ -145,7 +161,7 @@ $('place').onsubmit=e=>{e.preventDefault();const name=clean($('place-name').valu
  try{let place={id:editPlace||id(),name,address};save({...state,places:[...state.places.filter(p=>p.id!==place.id),place].sort((a,b)=>a.name.localeCompare(b.name))});resetPlace();showPlaces();$('place-status').textContent='Place saved.';}catch{$('place-status').textContent='Could not save that place on this device.';}
 };
 for(const side of ['from','to']){$(side).oninput=()=>fieldsChanged(side);$(side+'-place').onchange=e=>{const p=state.places.find(x=>x.id===e.target.value);if(p){$(side).value=p.address;fieldsChanged(side);}e.target.value='';};}
-function resetTrip(){stopLocationRequest();gpsStart=null;clearPreview();editTrip='';$('from').value='';$('to').value='';$('date').value=today();$('miles').value='';for(const side of ['from','to'])resetMatches(side);$('maps-only').hidden=true;$('record').textContent='Record';}
+function resetTrip(){stopLocationRequest();gpsStart=null;customDraft='';fromModeUI('');clearPreview();editTrip='';$('from').value='';$('to').value='';$('date').value=today();$('miles').value='';for(const side of ['from','to'])resetMatches(side);$('maps-only').hidden=true;$('record').textContent='Record';}
 const dayKey=d=>d.toISOString().slice(0,10);
 const utcDay=s=>new Date(s+'T00:00:00Z');
 const shiftDay=(s,n)=>dayKey(new Date(utcDay(s).getTime()+n*86400000));
@@ -166,8 +182,11 @@ function weekLabel(from,to){
 }
 function editDrive(t){
   resetTrip();editTrip=t.id;$('from').value=t.from;$('to').value=t.to;$('date').value=t.date;$('miles').value=t.miles;
-  if(t.from==='Current location'&&t.coords?.[0]?.length===2&&t.coords[0].every(Number.isFinite))gpsStart={label:t.from,c:t.coords[0],gps:true};
-  $('record').textContent='Save changes';$('from').focus();msg('Editing this drive.');
+  const start=t.originPoint??t.coords?.[0];
+  if(t.from==='Current location'&&start?.length===2&&start.every(Number.isFinite)){
+   gpsStart={label:t.from,c:start,gps:true};fromModeUI('location');$('use-location').focus();
+  }else{fromModeUI('custom');$('from').focus();}
+  $('record').textContent='Save changes';msg('Editing this drive.');
 }
 function deleteDrive(t){
   if(!confirm('Delete this drive from the log?'))return;
@@ -267,7 +286,7 @@ $('export-csv').onclick=()=>{
   const a=el('a');a.href=url;a.download='mileage-log-'+data.from+'-to-'+data.to+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
   $('export-status').textContent='CSV downloaded.';
 };
-$('manual').onclick=()=>{resetTrip();msg('Enter the route, date and actual miles, then press Record.');$('from').focus();};
+$('manual').onclick=()=>{resetTrip();fromModeUI('custom');msg('Enter the route, date and actual miles, then press Record.');$('from').focus();};
 async function json(u){const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),9000);try{const r=await fetch(u,{signal:ctrl.signal,credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'});if(!r.ok){const error=Error('lookup');error.status=r.status;throw error;}return await r.json();}finally{clearTimeout(timer);}}
 const localFocus={c:[-.812,51.817]}, localBox='-1.19,51.63,-0.54,52.04';
 const roadWord=/\b(?:street|road|lane|avenue|close|drive|way|place|square|crescent|terrace|gardens|court|grove|highway|mews|rise|row|walk|hill|end|green|ring)\b/i;
@@ -416,11 +435,12 @@ async function handleTrip(action){
  }
  const from=clean($('from').value),to=clean($('to').value),date=$('date').value,manual=$('miles').value;
  const currentId=editTrip,old=state.trips.find(t=>t.id===currentId),revision=routeRevision,origin=gpsStart&&from===gpsStart.label?gpsStart:null;
- if(!from||!to||(!checking&&!date)){msg(checking?'Enter both places first.':'Enter both places and a trip date.',true);$(from?'to':'from').focus();return;}
+ if(!from){msg('Choose Current location or enter a Custom starting address.',true);$(fromMode==='custom'?'from':'use-location').focus();return;}
+ if(!to||(!checking&&!date)){msg(checking?'Enter a destination.':'Enter a destination and a trip date.',true);$(to?'date':'to').focus();return;}
  if(checking&&manual){msg('Clear the entered miles to check a road estimate.');$('miles').focus();return;}
  if(!manual&&from.toLowerCase()===to.toLowerCase()){msg('Enter two different places, or enter the actual miles.',true);return;}
  let n=Number(manual),source='manual',points=null,saveStarted=false;
- const controls=['maps','record','check-mileage','use-location'].map($);
+ const controls=['maps','record','check-mileage','use-location','custom-origin'].map($);
  const routeChanged=()=>routeRevision!==revision||clean($('from').value)!==from||clean($('to').value)!==to||$('miles').value!==manual||editTrip!==currentId;
  const changedMessage=()=>msg('The trip changed while looking it up. Try again.');
  $('maps-only').textContent='Check the route in Google Maps without recording';$('maps-only').href=mapsUrl(origin?pointString(origin.c):from,to);$('maps-only').hidden=true;
@@ -444,7 +464,7 @@ async function handleTrip(action){
    if(checking){showPreview(result);return;}
    n=result.n;points=[result.a.c,result.b.c];source='route';
   }
-  saveStarted=true;save({...state,trips:[...state.trips.filter(t=>t.id!==currentId),{id:currentId||id(),from,to,date,miles:n,source,coords:points,created:old?.created||Date.now()}]});
+  saveStarted=true;save({...state,trips:[...state.trips.filter(t=>t.id!==currentId),{id:currentId||id(),from,to,date,miles:n,source,coords:points,...(origin&&!points?{originPoint:origin.c}:{}),created:old?.created||Date.now()}]});
   shownWeek=monday(date);renderHistory();resetTrip();msg('Recorded '+milesText(n)+(source==='route'?' (estimated).':'.'),false,true);
   if(viaMaps){const a=$('maps-only');a.textContent='Open the recorded route in Google Maps';a.href=points?mapsUrl(pointString(points[0]),pointString(points[1])):mapsUrl(origin?pointString(origin.c):from,to);location.assign(a.href);}
  }catch(e){
