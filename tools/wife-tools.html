@@ -28,6 +28,10 @@
 .export-dialog{padding:0;border:1px solid #e7a8cb;border-radius:17px;background:#fff6fb;color:#461531;width:min(440px,calc(100% - 28px));max-width:none;box-shadow:0 15px 54px #59104540;max-height:calc(100dvh - 32px);overflow:auto}.export-dialog::backdrop{background:#33122682}.export-inner{padding:16px}.export-head h2{font-size:1.15rem}.export-head button{background:#fae1ef;color:#72164b;padding:6px 11px}.export-dialog .fields{grid-template-columns:repeat(2,minmax(0,1fr))}.export-dialog input{min-width:0;font-size:.89rem}.export-dialog .secondary{background:#f9d0e6;color:#63163e}.export-dialog textarea{width:100%;min-height:120px;border:1px solid #c969a2;border-radius:9px;padding:9px;background:#fff;font:14px system-ui}
 @media(max-width:360px){.week-nav{padding-inline:8px}.week-nav button{padding-inline:6px}.week-range{font-size:.79rem}.week-sheet{padding-inline:8px}.trip-end{gap:3px}.day-count{display:block;margin:2px 0 0}.export-dialog .fields{grid-template-columns:1fr}}
 .from-label{display:block;font-weight:600}.from-modes{display:flex;gap:6px;margin:5px 0}.location-button{background:#f9d8e9;color:#68123f;padding:8px;flex:1}.location-button[aria-pressed="true"]{background:#ab165f;color:#fff}
+.confirm-trip{width:min(430px,calc(100% - 28px));padding:0;border:1px solid #e39bc3;border-radius:20px;background:#fff7fb;color:#461531;box-shadow:0 18px 60px #510d344a;max-height:calc(100dvh - 28px);overflow:auto}
+.confirm-trip::backdrop{background:#3413278c}.confirm-body{margin:0;padding:17px}.confirm-header{margin-bottom:12px}.confirm-header h2{font-size:1.2rem;color:#68123f}.confirm-kicker{margin:0 0 3px;color:#8b2b61;font-size:.71rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase}
+.confirm-route{border-radius:13px;background:#ffe7f3;border:1px solid #efbed9;padding:11px}.confirm-stop{display:grid;grid-template-columns:12px minmax(0,1fr);gap:8px;align-items:start;padding:5px 0}.confirm-stop+ .confirm-stop{border-top:1px solid #efbed9;margin-top:5px;padding-top:9px}.confirm-dot{display:block;width:9px;height:9px;border-radius:50%;border:2px solid #ab165f;margin-top:4px}.confirm-stop+ .confirm-stop .confirm-dot{background:#ab165f}
+.confirm-endpoint{color:#8b2b61;font-size:.75rem;font-weight:740}.confirm-value{margin:2px 0 0;font-weight:650;font-size:.92rem;overflow-wrap:anywhere}.confirm-route select{margin-bottom:0}.confirm-footer{display:grid;grid-template-columns:1fr 1.65fr;gap:8px;margin-top:13px}.confirm-footer .secondary{color:#68123f;background:#f8d5e9}.confirm-footer button{line-height:1.2}.confirm-meta{font-size:.8rem;color:#73415e;margin:8px 0 0}
 </style></head><body><main>
 <h1 class="sr-only">Wife Tools</h1>
 <section class="panel" aria-labelledby="mileage-title"><h2 id="mileage-title">Mileage tracker</h2>
@@ -40,7 +44,6 @@
 <div class="actions trip-actions"><button type="submit" id="record" class="secondary">Record</button><button type="submit" id="maps">Maps and record</button></div>
 <p id="status" class="status" role="status" aria-live="polite"></p><a id="maps-only" target="_blank" rel="noopener noreferrer" hidden>Check the route in Google Maps without recording</a>
 </form></section>
-<section class="panel"><details id="places-box"><summary>Saved places</summary><form id="place"><div class="fields place-fields"><label>Name<input id="place-name" required maxlength="60" placeholder="Office"></label><div><label for="place-address">Address or postcode</label><input id="place-address" required maxlength="220" placeholder="Address, postcode or GPS coordinates" autocorrect="off" spellcheck="false"><button type="button" id="place-location" class="location-button">Current location</button></div></div><div class="buttons"><button id="place-save" type="submit">Save place</button><button id="place-cancel" type="button" hidden>Cancel edit</button></div></form><ul class="list" id="places"></ul><p id="place-status" class="status" role="status"></p></details></section>
 <section class="panel history-panel" id="history-panel" aria-labelledby="history-title">
   <header class="history-hero">
     <div class="history-head"><div><p class="history-kicker">Mileage log</p><h2 id="history-title">Drive history</h2></div><button id="export" type="button" disabled>Export</button></div>
@@ -52,6 +55,18 @@
   <div id="history" class="history-stage"></div>
   <div class="history-foot"><button id="manual" type="button">Add drive manually</button><p class="quiet">Trips and saved places stay in this browser. They don’t sync and are removed if browser site data is cleared.</p></div>
 </section>
+<section class="panel"><details id="places-box"><summary>Saved places</summary><form id="place"><div class="fields place-fields"><label>Name<input id="place-name" required maxlength="60" placeholder="Office"></label><div><label for="place-address">Address or postcode</label><input id="place-address" required maxlength="220" placeholder="Address, postcode or GPS coordinates" autocorrect="off" spellcheck="false"><button type="button" id="place-location" class="location-button">Current location</button></div></div><div class="buttons"><button id="place-save" type="submit">Save place</button><button id="place-cancel" type="button" hidden>Cancel edit</button></div></form><ul class="list" id="places"></ul><p id="place-status" class="status" role="status"></p></details></section>
+<dialog class="confirm-trip" id="confirm-trip" aria-labelledby="confirm-title">
+ <form method="dialog" class="confirm-body" id="confirm-form">
+  <header class="confirm-header"><p class="confirm-kicker">Mileage tracker</p><h2 id="confirm-title">Confirm addresses</h2></header>
+  <div class="confirm-route">
+   <div class="confirm-stop"><span class="confirm-dot" aria-hidden="true"></span><div><div class="confirm-endpoint" id="confirm-from-label">From</div><p class="confirm-value" id="confirm-from-value"></p><select id="confirm-from-picker" aria-labelledby="confirm-from-label" hidden></select></div></div>
+   <div class="confirm-stop"><span class="confirm-dot" aria-hidden="true"></span><div><div class="confirm-endpoint" id="confirm-to-label">To</div><p class="confirm-value" id="confirm-to-value"></p><select id="confirm-to-picker" aria-labelledby="confirm-to-label" hidden></select></div></div>
+  </div>
+  <p id="confirm-meta" class="confirm-meta" hidden></p>
+  <div class="confirm-footer"><button type="button" class="secondary" id="confirm-back">Go back</button><button type="submit" id="confirm-go">Record trip</button></div>
+ </form>
+</dialog>
 <dialog class="export-dialog" id="export-dialog" aria-labelledby="export-title">
   <form class="export-inner" id="export-form">
     <header class="export-head"><h2 id="export-title">Export mileage</h2><button type="button" id="export-close" aria-label="Close export">Close</button></header>
@@ -380,7 +395,7 @@ function pointFromText(value){
 }
 async function choices(address){
  const point=pointFromText(address);
- if(point)return [{label:'GPS pin',c:point}];
+ if(point)return [{label:'GPS pin · '+point[1].toFixed(6)+', '+point[0].toFixed(6),c:point}];
  const part=addressParts(address),{postcode,street,house,roadName,town,bareRoad}=part;
  const key=postcode?.only?'postcode:'+postcode.compact:part.a.toLowerCase();
  if(cache.has(key))return cache.get(key);
@@ -421,11 +436,45 @@ async function choices(address){
  return results;
 }
 async function resolve(side,address){let current=matches[side];if(current&&current.address===address){const v=$(side+'-match').value;return v===''?null:current.places[Number(v)];}
- let list;try{list=await choices(address);}catch(e){throw Object.assign(e,{side});}if(clean($(side).value)!==address)throw Error('changed');matches[side]={address,places:list};const picker=$(side+'-match');picker.replaceChildren(option('Choose the right result…',''),...list.map((p,i)=>option(p.label,String(i))));$(side+'-match-wrap').hidden=false;if(list.length===1&&!list[0].confirm){picker.value='0';return list[0];}return null;
+ let list;try{list=await choices(address);}catch(e){throw Object.assign(e,{side});}if(clean($(side).value)!==address)throw Error('changed');matches[side]={address,places:list};const picker=$(side+'-match');picker.replaceChildren(option('Choose the right result…',''),...list.map((p,i)=>option(p.label,String(i))));if(list.length===1&&!list[0].confirm){picker.value='0';return list[0];}return null;
 }
 async function roadMiles(a,b){let delay=nextRouteAt-Date.now();if(delay>0)await new Promise(ok=>setTimeout(ok,delay));nextRouteAt=Date.now()+1100;const line=[a,b].map(x=>x.c.map(n=>n.toFixed(6)).join(',')).join(';');
  const d=await json('https://routing.openstreetmap.de/routed-car/route/v1/driving/'+line+'?overview=false&alternatives=false&steps=false');const meters=d.routes?.[0]?.distance;
  if(d.code!=='Ok'||!Number.isFinite(meters)||meters<=0)throw Error('no route');return Math.max(.01,Math.round(meters/1609.344*100)/100);
+}
+function confirmAddresses({from,to,a,b,manual,n,viaMaps,editing,opener}){
+ const dialog=$('confirm-trip'), form=$('confirm-form'), go=$('confirm-go'), back=$('confirm-back');
+ const useOptions={from:!manual&&!a,to:!manual&&!b};
+ const routes={from:a,to:b};
+ const inputs={from,to};
+ for(const side of ['from','to']){
+  const picker=$('confirm-'+side+'-picker'), value=$('confirm-'+side+'-value'), rows=useOptions[side]?matches[side]?.places||[]:[];
+  picker.replaceChildren(option('Choose an address…',''),...rows.map((p,i)=>option(p.label,String(i))));
+  picker.value='';picker.required=useOptions[side];picker.hidden=!useOptions[side];
+  const raw=inputs[side], alias=state.places.find(p=>p.address===raw)?.name;
+  value.textContent=alias?alias+' · '+(routes[side]?.label||raw):routes[side]?.label||raw;
+  value.hidden=useOptions[side];
+ }
+ go.textContent=viaMaps?'Confirm and open Maps':editing?'Save changes':'Record trip';
+ const info=$('confirm-meta');
+ info.textContent=manual?milesText(n)+' entered manually.':(useOptions.from||useOptions.to?'Choose the matching location before recording.':'');
+ info.hidden=!info.textContent;
+ const refresh=()=>{go.disabled=['from','to'].some(side=>useOptions[side]&&$('confirm-'+side+'-picker').value==='');};
+ $('confirm-from-picker').onchange=$('confirm-to-picker').onchange=refresh;refresh();
+ return new Promise((resolve,reject)=>{
+  let answer=null;
+  back.onclick=()=>dialog.close();
+  form.onsubmit=e=>{
+   e.preventDefault();if(go.disabled)return;
+   const pair=['from','to'].map(side=>useOptions[side]?matches[side]?.places[Number($('confirm-'+side+'-picker').value)]:routes[side]);
+   if(!manual&&pair.some(p=>!p))return;
+   if(!manual&&km(pair[0].c,pair[1].c)<.005){info.textContent='Both addresses point to the same spot. Choose another match or go back.';info.hidden=false;return;}
+   answer=pair;dialog.close();
+  };
+  dialog.onclose=()=>{dialog.onclose=null;form.onsubmit=null;back.onclick=null;resolve(answer);if(!answer)queueMicrotask(()=>opener.focus());};
+  try{dialog.showModal();(useOptions.from?$('confirm-from-picker'):useOptions.to?$('confirm-to-picker'):back).focus();}
+  catch(e){dialog.onclose=null;form.onsubmit=null;back.onclick=null;reject(e);}
+ });
 }
 async function handleTrip(action){
  if(busy)return;
@@ -444,22 +493,30 @@ async function handleTrip(action){
  if(!manual&&from.toLowerCase()===to.toLowerCase()){msg('Enter two different places, or enter the actual miles.',true);return;}
  let n=Number(manual),source='manual',points=null,saveStarted=false;
  const controls=['maps','record','use-location','custom-origin'].map($);
+ const opener=action==='maps'?$('maps'):$('record');
  const routeChanged=()=>routeRevision!==revision||clean($('from').value)!==from||clean($('to').value)!==to||$('miles').value!==manual||editTrip!==currentId;
  const changedMessage=()=>msg('The trip changed while looking it up. Try again.');
  $('maps-only').textContent='Check the route in Google Maps without recording';$('maps-only').href=mapsUrl(origin?pointString(origin.c):from,to);$('maps-only').hidden=true;
  try{
+  if(manual&&(!Number.isFinite(n)||n<.01||n>25000)){msg('Enter a valid mileage greater than zero.',true);return;}
+  busy=true;controls.forEach(button=>button.disabled=true);
+  let a=origin,b=null;
   if(manual){
-   if(!Number.isFinite(n)||n<.01||n>25000){msg('Enter a valid mileage greater than zero.',true);return;}
    if(old&&old.from===from&&old.to===to&&old.miles===n){source=old.source;points=old.coords||null;}
   }else{
-   busy=true;controls.forEach(button=>button.disabled=true);msg('Finding the one-way road mileage…');
-   const a=origin||await resolve('from',from);
+   msg('Finding addresses…');
+   a=origin||await resolve('from',from);
    if(routeChanged()){changedMessage();return;}
-   const b=await resolve('to',to);
+   b=await resolve('to',to);
    if(routeChanged()){changedMessage();return;}
-   if(!a||!b){msg('Choose '+(!a&&!b?'both addresses':a?'the To address':'the From address')+' above, then tap '+(viaMaps?'Maps and record':'Record')+' again.');$('maps-only').hidden=false;$(a?'to-match':'from-match').focus();return;}
-   if(km(a.c,b.c)<.005){msg('Both addresses point to the same spot. Check Maps or enter the actual miles.',true);$('maps-only').hidden=false;return;}
-   n=await roadMiles(a,b);
+  }
+  if(routeChanged()||$('date').value!==date){changedMessage();return;}
+  msg('');
+  const pair=await confirmAddresses({from,to,a,b,manual,n,viaMaps,editing:!!old,opener});
+  if(!pair)return;
+  if(routeChanged()||$('date').value!==date){changedMessage();return;}
+  if(!manual){
+   [a,b]=pair;msg('Calculating one-way road mileage…');n=await roadMiles(a,b);
    if(routeChanged()||$('date').value!==date){changedMessage();return;}
    points=[a.c,b.c];source='route';
   }
