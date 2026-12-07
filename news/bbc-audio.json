@@ -43,7 +43,13 @@
       "notebook_url": "https://notebook.google.com/notebook/7827ad25-ff23-4c18-b0c6-819de81bffd7/artifact/495d2383-0d47-4665-af92-56f166a4ba29",
       "file": null,
       "versions": {
-        "short": null,
+        "short": {
+          "title": "BBC News evening briefing • 7 December 2026 • Short",
+          "edition": "2026-12-07T15:55:00Z",
+          "duration_seconds": 144,
+          "notebook_url": "https://notebook.google.com/notebook/7827ad25-ff23-4c18-b0c6-819de81bffd7/artifact/2bc4130f-1927-401d-bfcd-3ddaeaab59c7",
+          "file": null
+        },
         "medium": {
           "title": "BBC News evening briefing • 7 December 2026",
           "edition": "2026-12-07T15:55:00Z",
