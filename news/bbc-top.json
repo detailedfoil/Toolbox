@@ -1,40 +1,32 @@
 {
-  "updated_at": "2026-12-07T07:25:20Z",
+  "updated_at": "2026-12-07T15:21:25Z",
   "stories": [
     {
-      "title": "England’s hospitals told to draw up plans to end corridor care",
-      "brief": "Hospital leaders have a month to submit plans, with ministers aiming to end corridor care by December 2028.",
+      "title": "UK announces more military support for Ukraine",
+      "brief": "The prime minister announced the package as Ukraine’s president visited London.",
       "paragraphs": [
-        "NHS trusts will be given targets, and hospitals struggling most will receive extra support. Performance will also be published in league tables.",
-        "NHS figures show an average of 3,558 patients a day received care in unsuitable spaces in England in October."
+        "Downing Street said the new support would start to arrive next month.",
+        "The visit also included an international summit focused on Crimea and a meeting with people benefiting from a UK–Ukraine partnership on prosthetic care."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cwm2m90e470zo"
+    },
+    {
+      "title": "Eisenkot seeks wider backing before Israeli confidence vote",
+      "brief": "Gadi Eisenkot is trying to build support for a government that would replace Benjamin Netanyahu’s.",
+      "paragraphs": [
+        "The BBC reports that Eisenkot has been negotiating with former Netanyahu coalition partners. The parties already in his proposed coalition hold 47 of the Knesset’s 120 seats.",
+        "The new government still needs to win a parliamentary confidence vote. It would need votes from outside the proposed coalition to pass."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cmp3e89w1k08o"
+    },
+    {
+      "title": "England brings forward deadline to end hospital corridor care",
+      "brief": "Health Secretary Yvette Cooper wants hospitals to end the practice by December 2028, earlier than her predecessor planned.",
+      "paragraphs": [
+        "Hospital leaders have a month to set out how they will stop treating people in corridors and other unsuitable spaces.",
+        "The government says specialist teams are already helping the trusts with the highest rates, including by improving discharge arrangements to free up beds."
       ],
       "url": "https://www.bbc.co.uk/news/articles/c6808m5exr8eo"
-    },
-    {
-      "title": "Eisenkot tells Israeli president he is ready to form a government",
-      "brief": "Gadi Eisenkot has told President Isaac Herzog he is ready to try to form Israel’s next government.",
-      "paragraphs": [
-        "The BBC reports that a minority administration is one possible route for Eisenkot to replace Benjamin Netanyahu, but no new government has been formed."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/c6z9d0gqe2pno"
-    },
-    {
-      "title": "How reading together can give children a better start",
-      "brief": "A Liverpool project helps parents build reading into everyday life with their children.",
-      "paragraphs": [
-        "A report by health inequalities researcher Sir Michael Marmot highlights schemes like this as a way to improve children’s prospects.",
-        "One mother told the BBC that sharing books had helped her two-year-old’s speech and strengthened their relationship."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cq9vwj3ex9d0o"
-    },
-    {
-      "title": "10cc drummer and video director Kevin Godley dies aged 81",
-      "brief": "Godley co-wrote some of 10cc’s early hits before becoming an influential music video director.",
-      "paragraphs": [
-        "He drummed and sang with 10cc, helping write songs including the band’s breakthrough single Donna.",
-        "After leaving the band, he and Lol Creme directed videos for acts including Duran Duran and Frankie Goes to Hollywood."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cqrmg8m28gd2o"
     },
     {
       "title": "Harry Potter cast explains what the TV adaptation adds",
@@ -44,6 +36,15 @@
         "HBO Max is set to stream the first two episodes from 8am GMT on Christmas Day."
       ],
       "url": "https://www.bbc.co.uk/news/articles/cq39g790rmngo"
+    },
+    {
+      "title": "Tesla and SpaceX end merger talks",
+      "brief": "The two companies ended discussions after failing to agree on terms, including how much each was worth.",
+      "paragraphs": [
+        "Both businesses are led by Elon Musk. They had set up special committees to explore combining the electric-car maker with the space company.",
+        "A tie-up would have ranked among the largest mergers ever. Tesla shares fell after the announcement."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cmq5v9qpz638o"
     }
   ]
 }
