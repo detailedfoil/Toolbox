@@ -64,23 +64,39 @@
     if(player.dataset.fallback){const a=document.createElement('a');a.textContent='Open in NotebookLM';a.href=player.dataset.fallback;a.target='_blank';a.rel='noopener noreferrer';error.append(a);}
     error.hidden=false;
   });
-  let loaded=false,busy=false;
+  const periods=['am','pm'];
+  const latest={};
+  let busy=false, activePeriod=null;
+  function render(period, choice){
+    const card=get('news-'+period), options=choice.options, ready=options.filter(Boolean).length;
+    card.querySelector('.news-status').textContent=ready?label({...choice.edition,duration_seconds:0})+' · '+ready+(ready===1?' length':' lengths'):'Not published yet';
+    card.disabled=!ready;
+    if(ready&&dialog.open&&activePeriod===period)open(period.toUpperCase()+' briefing',options);
+  }
+  for(const period of periods)get('news-'+period).addEventListener('click',()=>{
+    const choice=latest[period];
+    if(!choice||!choice.options.some(Boolean))return;
+    activePeriod=period;
+    open(period.toUpperCase()+' briefing',choice.options);
+  });
   async function load(){
-    if(!tile.open||loaded||busy)return;
+    if(!tile.open||busy||document.visibilityState==='hidden')return;
     busy=true;
     try{
       const r=await fetch('news/bbc-audio.json',{cache:'no-cache'});if(!r.ok)throw Error();
       const data=await r.json(), entries=data.briefings??{[data.period==='pm'?'pm':'am']:data};
-      for(const key of ['am','pm']){
-        const card=get('news-'+key), edition=entries[key], options=choices(edition), meta=card.querySelector('.news-status');
-        const ready=options.filter(Boolean).length;
-        meta.textContent=ready?label({...edition,duration_seconds:0})+' · '+ready+(ready===1?' length':' lengths'):'Not published yet';
-        card.disabled=!ready;
-        if(ready)card.addEventListener('click',()=>open(key.toUpperCase()+' briefing',options));
+      for(const period of periods){
+        const edition=entries[period], options=choices(edition), previous=latest[period];
+        if(previous?.options.some(Boolean)&&(!options.some(Boolean)||new Date(edition.edition)<new Date(previous.edition.edition)))continue;
+        const signature=JSON.stringify([edition?.edition,options.map(e=>e&&[e.file,e.notebook_url,e.duration_seconds])]);
+        if(previous?.signature===signature)continue;
+        render(period,latest[period]={edition,options,signature});
       }
-      loaded=true;
-    }catch{for(const key of ['am','pm'])get('news-'+key).querySelector('.news-status').textContent='Couldn’t load';}finally{busy=false;}
+    }catch{
+      for(const period of periods)if(!latest[period]?.options.some(Boolean))get('news-'+period).querySelector('.news-status').textContent='Couldn’t load';
+    }finally{busy=false;}
   }
   tile.addEventListener('toggle',load);
+  document.addEventListener('visibilitychange',load);
   load();
 })();
