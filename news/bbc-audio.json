@@ -13,7 +13,13 @@
       "notebook_url": "https://notebook.google.com/notebook/99f69dbe-b320-4a88-bd9a-f00e75116c6f/artifact/4bb5a103-c39d-464c-a794-e0e75b7e565a",
       "file": null,
       "versions": {
-        "short": null,
+        "short": {
+          "title": "Short AM briefing · 7 Dec",
+          "edition": "2026-12-07T05:55:00Z",
+          "duration_seconds": 221,
+          "notebook_url": "https://notebook.google.com/notebook/99f69dbe-b320-4a88-bd9a-f00e75116c6f/artifact/0fcea485-bff9-47c0-aebc-5f78232bed6b",
+          "file": null
+        },
         "medium": {
           "title": "AM briefing · 7 Dec",
           "edition": "2026-12-07T05:55:00Z",
