@@ -1,24 +1,24 @@
 {
-  "title": "PM briefing · 6 Dec",
-  "edition": "2026-12-06T16:20:00Z",
-  "duration_seconds": 462,
-  "notebook_url": "https://notebook.google.com/notebook/8acac977-9a10-48b8-adfa-1643de56b72e/artifact/1ef7d86a-c157-4e5a-b237-f4e23c22c7c2",
+  "title": "AM briefing · 7 Dec",
+  "edition": "2026-12-07T05:55:00Z",
+  "duration_seconds": 1353,
+  "notebook_url": "https://notebook.google.com/notebook/99f69dbe-b320-4a88-bd9a-f00e75116c6f/artifact/4bb5a103-c39d-464c-a794-e0e75b7e565a",
   "file": null,
-  "period": "pm",
+  "period": "am",
   "briefings": {
     "am": {
-      "title": "AM briefing · 6 Dec",
-      "edition": "2026-12-06T06:20:00Z",
-      "duration_seconds": 903,
-      "notebook_url": "https://notebook.google.com/notebook/8a204126-a0bc-47c0-8434-4c452eab5685/artifact/62bc5d1c-8d92-451e-ba4d-f16d93d0bf21",
+      "title": "AM briefing · 7 Dec",
+      "edition": "2026-12-07T05:55:00Z",
+      "duration_seconds": 1353,
+      "notebook_url": "https://notebook.google.com/notebook/99f69dbe-b320-4a88-bd9a-f00e75116c6f/artifact/4bb5a103-c39d-464c-a794-e0e75b7e565a",
       "file": null,
       "versions": {
         "short": null,
         "medium": {
-          "title": "AM briefing · 6 Dec",
-          "edition": "2026-12-06T06:20:00Z",
-          "duration_seconds": 903,
-          "notebook_url": "https://notebook.google.com/notebook/8a204126-a0bc-47c0-8434-4c452eab5685/artifact/62bc5d1c-8d92-451e-ba4d-f16d93d0bf21",
+          "title": "AM briefing · 7 Dec",
+          "edition": "2026-12-07T05:55:00Z",
+          "duration_seconds": 1353,
+          "notebook_url": "https://notebook.google.com/notebook/99f69dbe-b320-4a88-bd9a-f00e75116c6f/artifact/4bb5a103-c39d-464c-a794-e0e75b7e565a",
           "file": null
         },
         "long": null
@@ -44,57 +44,32 @@
     }
   },
   "morning_baseline": {
-    "uk_date": "2026-12-05",
+    "uk_date": "2026-12-07",
     "stories": [
       {
-        "url": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o",
-        "topic": "Anthropic investor’s AI regulation call",
-        "covered": "An investor called for international AI regulation and warned of catastrophic risk if governments fail to act."
+        "url": "https://www.bbc.co.uk/news/articles/c6808m5exr8eo",
+        "topic": "NHS corridor care",
+        "covered": "English hospital trusts have a month to draw up plans as part of a target to end corridor care by December 2028."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/c6zxvp2z2ndlo",
-        "topic": "Dismissal of NHS heart surgeon Karen Booth",
-        "covered": "The NHS dismissed the surgeon after an investigation found she undertook procedures beyond her skills."
+        "url": "https://www.bbc.co.uk/news/articles/c6z9d0gqe2pno",
+        "topic": "Israeli government formation",
+        "covered": "Gadi Eisenkot said he was ready to form a government, opening a possible route to a minority administration."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/c3zxv7r15wpno",
-        "topic": "Jensen Huang’s closed-door testimony",
-        "covered": "Newly released transcripts show that Nvidia’s chief repeatedly said he did not recall or did not know."
+        "url": "https://www.bbc.co.uk/news/articles/cqrmg8m28gd2o",
+        "topic": "Kevin Godley obituary",
+        "covered": "The 10cc musician and music-video director died aged 81."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/ck868y92xjy6o",
-        "topic": "US pilot rescue in the Strait of Hormuz",
-        "covered": "A US pilot was rescued after a fighter jet came down; the cause remained unclear."
+        "url": "https://www.bbc.co.uk/news/articles/cq9vwj3ex9d0o",
+        "topic": "Reading and children’s outcomes",
+        "covered": "The BBC reported on research and a project supporting parents who read with their children."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/c98r7mne5pxyo",
-        "topic": "Sentencing for Maria Saceanu’s murder",
-        "covered": "Benjamin Day received a life sentence for murdering Maria Saceanu."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cwvg2ryy4np3o",
-        "topic": "John Bolton sentencing",
-        "covered": "The former US national security adviser was sentenced to six months over unlawful retention of classified information."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/ckdd1g1l4zg4o",
-        "topic": "Kath Main’s lottery win",
-        "covered": "A Welsh woman claimed her £12m Lotto jackpot after the winning ticket was mistakenly discarded."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/c6gr8814lzxeo",
-        "topic": "2026 pop culture roundup",
-        "covered": "The BBC recapped prominent entertainment and viral moments from the year."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/crgqxlq810glo",
-        "topic": "Delhi air pollution",
-        "covered": "A BBC report described how severe air pollution affects families’ daily routines in Delhi."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/ck879lwz3xl9o",
-        "topic": "Warren Buffett investing profile",
-        "covered": "The BBC examined Buffett’s investment approach and what experts say people can learn from it."
+        "url": "https://www.bbc.co.uk/news/articles/cje39dnq1lplo",
+        "topic": "US fighter jet loss near Hormuz",
+        "covered": "The US military described the loss as friendly fire; the pilot was rescued."
       }
     ]
   }
