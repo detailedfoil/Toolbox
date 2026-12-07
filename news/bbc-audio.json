@@ -1,10 +1,10 @@
 {
-  "title": "AM briefing · 7 Dec",
-  "edition": "2026-12-07T05:55:00Z",
-  "duration_seconds": 1353,
-  "notebook_url": "https://notebook.google.com/notebook/99f69dbe-b320-4a88-bd9a-f00e75116c6f/artifact/4bb5a103-c39d-464c-a794-e0e75b7e565a",
+  "title": "BBC News evening briefing • 7 December 2026",
+  "edition": "2026-12-07T15:55:00Z",
+  "duration_seconds": 812,
+  "notebook_url": "https://notebook.google.com/notebook/7827ad25-ff23-4c18-b0c6-819de81bffd7/artifact/495d2383-0d47-4665-af92-56f166a4ba29",
   "file": null,
-  "period": "am",
+  "period": "pm",
   "briefings": {
     "am": {
       "title": "AM briefing · 7 Dec",
@@ -37,18 +37,18 @@
       }
     },
     "pm": {
-      "title": "PM briefing · 6 Dec",
-      "edition": "2026-12-06T16:20:00Z",
-      "duration_seconds": 462,
-      "notebook_url": "https://notebook.google.com/notebook/8acac977-9a10-48b8-adfa-1643de56b72e/artifact/1ef7d86a-c157-4e5a-b237-f4e23c22c7c2",
+      "title": "BBC News evening briefing • 7 December 2026",
+      "edition": "2026-12-07T15:55:00Z",
+      "duration_seconds": 812,
+      "notebook_url": "https://notebook.google.com/notebook/7827ad25-ff23-4c18-b0c6-819de81bffd7/artifact/495d2383-0d47-4665-af92-56f166a4ba29",
       "file": null,
       "versions": {
         "short": null,
         "medium": {
-          "title": "PM briefing · 6 Dec",
-          "edition": "2026-12-06T16:20:00Z",
-          "duration_seconds": 462,
-          "notebook_url": "https://notebook.google.com/notebook/8acac977-9a10-48b8-adfa-1643de56b72e/artifact/1ef7d86a-c157-4e5a-b237-f4e23c22c7c2",
+          "title": "BBC News evening briefing • 7 December 2026",
+          "edition": "2026-12-07T15:55:00Z",
+          "duration_seconds": 812,
+          "notebook_url": "https://notebook.google.com/notebook/7827ad25-ff23-4c18-b0c6-819de81bffd7/artifact/495d2383-0d47-4665-af92-56f166a4ba29",
           "file": null
         },
         "long": null
