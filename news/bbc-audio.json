@@ -1,8 +1,8 @@
 {
-  "title": "PM briefing · 5 Dec",
-  "edition": "2026-12-05T16:20:00Z",
-  "duration_seconds": 1154,
-  "notebook_url": "https://notebook.google.com/notebook/b3135a4f-44a2-4223-8b4f-b89fd1e8c45c/artifact/0e43cd56-6c7e-4959-8ce9-a6ce76f56842",
+  "title": "PM briefing · 6 Dec",
+  "edition": "2026-12-06T16:20:00Z",
+  "duration_seconds": 462,
+  "notebook_url": "https://notebook.google.com/notebook/8acac977-9a10-48b8-adfa-1643de56b72e/artifact/1ef7d86a-c157-4e5a-b237-f4e23c22c7c2",
   "file": null,
   "period": "pm",
   "briefings": {
@@ -37,24 +37,18 @@
       }
     },
     "pm": {
-      "title": "PM briefing · 5 Dec",
-      "edition": "2026-12-05T16:20:00Z",
-      "duration_seconds": 1154,
-      "notebook_url": "https://notebook.google.com/notebook/b3135a4f-44a2-4223-8b4f-b89fd1e8c45c/artifact/0e43cd56-6c7e-4959-8ce9-a6ce76f56842",
+      "title": "PM briefing · 6 Dec",
+      "edition": "2026-12-06T16:20:00Z",
+      "duration_seconds": 462,
+      "notebook_url": "https://notebook.google.com/notebook/8acac977-9a10-48b8-adfa-1643de56b72e/artifact/1ef7d86a-c157-4e5a-b237-f4e23c22c7c2",
       "file": null,
       "versions": {
-        "short": {
-          "title": "Short PM briefing · 5 Dec",
-          "edition": "2026-12-05T16:20:00Z",
-          "duration_seconds": 348,
-          "notebook_url": "https://notebook.google.com/notebook/b3135a4f-44a2-4223-8b4f-b89fd1e8c45c/artifact/4202dcc5-aa5e-4341-a8d0-41a78b09e085",
-          "file": null
-        },
+        "short": null,
         "medium": {
-          "title": "PM briefing · 5 Dec",
-          "edition": "2026-12-05T16:20:00Z",
-          "duration_seconds": 1154,
-          "notebook_url": "https://notebook.google.com/notebook/b3135a4f-44a2-4223-8b4f-b89fd1e8c45c/artifact/0e43cd56-6c7e-4959-8ce9-a6ce76f56842",
+          "title": "PM briefing · 6 Dec",
+          "edition": "2026-12-06T16:20:00Z",
+          "duration_seconds": 462,
+          "notebook_url": "https://notebook.google.com/notebook/8acac977-9a10-48b8-adfa-1643de56b72e/artifact/1ef7d86a-c157-4e5a-b237-f4e23c22c7c2",
           "file": null
         },
         "long": null
