@@ -57,7 +57,13 @@
           "notebook_url": "https://notebook.google.com/notebook/7827ad25-ff23-4c18-b0c6-819de81bffd7/artifact/495d2383-0d47-4665-af92-56f166a4ba29",
           "file": null
         },
-        "long": null
+        "long": {
+          "title": "BBC News evening briefing • 7 December 2026 • Ten stories",
+          "edition": "2026-12-07T15:55:00Z",
+          "duration_seconds": 595,
+          "notebook_url": "https://notebook.google.com/notebook/7827ad25-ff23-4c18-b0c6-819de81bffd7/artifact/1a16df3d-cdc7-48a9-9b7c-b1ea54ba238e",
+          "file": null
+        }
       }
     }
   },
