@@ -27,7 +27,13 @@
           "notebook_url": "https://notebook.google.com/notebook/99f69dbe-b320-4a88-bd9a-f00e75116c6f/artifact/4bb5a103-c39d-464c-a794-e0e75b7e565a",
           "file": null
         },
-        "long": null
+        "long": {
+          "title": "Long AM briefing · 7 Dec",
+          "edition": "2026-12-07T05:55:00Z",
+          "duration_seconds": 3000,
+          "notebook_url": "https://notebook.google.com/notebook/99f69dbe-b320-4a88-bd9a-f00e75116c6f/artifact/a3b01a10-53aa-46cf-aefb-c188c40f0234",
+          "file": null
+        }
       }
     },
     "pm": {
@@ -76,6 +82,31 @@
         "url": "https://www.bbc.co.uk/news/articles/cje39dnq1lplo",
         "topic": "US fighter jet loss near Hormuz",
         "covered": "The US military described the loss as friendly fire; the pilot was rescued."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cq39g790rmngo",
+        "topic": "Harry Potter TV adaptation",
+        "covered": "The cast discussed new plot lines and locations."
+      },
+      {
+        "url": "https://www.bbc.co.uk/sport/football/articles/c60rkx81qxg7o",
+        "topic": "Man City financial findings",
+        "covered": "The Premier League released the independent commission's findings on breaches of its financial rules."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/c98r74lknvmgo",
+        "topic": "Surrey missing child",
+        "covered": "Police said the child's death was unexplained but not suspicious."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cm7025epy6n3o",
+        "topic": "US equities trading hours",
+        "covered": "Longer US equity trading makes it easier for investors in key Asian markets to trade during their working day."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cqm2l8l8edwno",
+        "topic": "Letby investigation",
+        "covered": "The Met was asked to look at a specific part of the original investigation."
       }
     ]
   }
