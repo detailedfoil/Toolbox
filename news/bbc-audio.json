@@ -27,7 +27,13 @@
           "notebook_url": "https://notebook.google.com/notebook/0767c23f-3fc6-4240-b2cc-c0cb87566de8/artifact/b75631c4-6c94-4cc4-aa7e-815ee734fc31",
           "file": null
         },
-        "long": null
+        "long": {
+          "title": "BBC News morning briefing • 8 December 2026 • Ten stories",
+          "edition": "2026-12-08T05:55:00Z",
+          "duration_seconds": 1805,
+          "notebook_url": "https://notebook.google.com/notebook/0767c23f-3fc6-4240-b2cc-c0cb87566de8/artifact/e7452791-1408-4f8c-8739-8cf1879cb6b1",
+          "file": null
+        }
       }
     },
     "pm": {
@@ -88,6 +94,31 @@
         "url": "https://www.bbc.co.uk/news/articles/cqy4j193jz18o",
         "topic": "Avengers Doomsday UK fan event",
         "covered": "Cast members attended the UK event without revealing plot details."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cm8x07r10gd4o",
+        "topic": "I’m A Celebrity series final",
+        "covered": "The 2026 series crowned a winner from its three finalists."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cmn503dlkgezo",
+        "topic": "Potential US shutdown and European troops",
+        "covered": "The Pentagon has drawn up plans to withdraw troops from Europe and halt Ukraine aid if a US government shutdown occurs."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/ck987mpr504do",
+        "topic": "Embryo research time limit",
+        "covered": "A report proposes allowing research on human embryos up to 30 days instead of 14."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cj5y177legd0o",
+        "topic": "AfD and Saxony-Anhalt",
+        "covered": "Opponents are trying to prevent the AfD from forming its first regional government."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cm174v8q74dqo",
+        "topic": "Only Murders in the Building London filming",
+        "covered": "Selena Gomez and her co-stars discuss filming in the London heatwave."
       }
     ]
   }
