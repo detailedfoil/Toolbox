@@ -43,7 +43,13 @@
       "notebook_url": "https://notebook.google.com/notebook/80ce4af9-6e14-4532-91d3-dfab32edf5d7/artifact/0db39c0e-c2b3-4fb2-94d1-0580310fb76c",
       "file": null,
       "versions": {
-        "short": null,
+        "short": {
+          "title": "BBC News evening briefing • 8 December 2026 • Short",
+          "edition": "2026-12-08T15:55:00Z",
+          "duration_seconds": 314,
+          "notebook_url": "https://notebook.google.com/notebook/80ce4af9-6e14-4532-91d3-dfab32edf5d7/artifact/737a8754-cdab-403d-a263-6560cc01de3a",
+          "file": null
+        },
         "long": null,
         "medium": {
           "title": "BBC News evening briefing • 8 December 2026",
