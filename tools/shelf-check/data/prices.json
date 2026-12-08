@@ -2,7 +2,7 @@
   "plan": "Black Friday front of house",
   "checked": "2026-12-07",
   "previous_checked": "2026-11-30",
-  "run": {"week":"2026-12-07","started":"2026-12-07T13:26:45.132Z","finished":"2026-12-07T19:04:40.087Z","trigger":"schedule","complete":false,"total":561,"checked":416,"changed":59,"up":44,"down":15,"not_found":0,"unchecked":145,"stopped":"145 lines could not be checked"},
+  "run": {"week":"2026-12-07","started":"2026-12-07T13:26:45.132Z","finished":"2026-12-08T00:11:53.626Z","trigger":"schedule","complete":false,"total":561,"checked":416,"changed":59,"up":44,"down":15,"not_found":0,"unchecked":145,"stopped":"145 lines could not be checked"},
   "products": {
     "10171": {"name":"Essentials Pop-Up Garden Bag 690 x 560mm 170Ltr","price":12.99,"prev":null,"status":"unchecked","was":null,"on":"2026-11-23"},
     "10955": {"name":"Flomasta Washing Machine Inlet Hose Blue 2.5m x 3/4\"","price":5.99,"prev":null,"status":"ok","was":null,"on":"2026-12-07"},
