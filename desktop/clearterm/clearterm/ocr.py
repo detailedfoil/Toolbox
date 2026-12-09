@@ -265,6 +265,12 @@ class Reader:
                 p = ink[max(0, y0):y1, max(0, x0):x1]
                 if p.size == 0 or p.shape[1] < 4 or p[:, 1:-1].max() < INK:
                     continue  # empty, or only a wide letter next door spilling over the edge
+                # a wide letter's smoothed edge (M and W in Courier New with ClearType) can reach
+                # further in: ink only at the left, touching the letter next door, is that
+                cols = np.nonzero(p.max(axis=0) >= INK)[0]
+                if (cols[-1] < max(2, int(0.35 * p.shape[1])) and x0 > 0
+                        and ink[max(0, y0):y1, x0 - 1].max() >= INK):
+                    continue
                 boxes.append((r, c, x0, y0, x1, y1))
                 patches.append(p)
         return boxes, patches
@@ -362,9 +368,7 @@ class Reader:
             dy = int(round(best[5][1] - top))
             g = best[1]
             if dy and abs(dy) < g.ch / 3:
-                y0 = g.y0 + dy
-                if y0 < 0:
-                    y0 += g.ch
+                y0 = g.y0 + dy   # may be a little above the picture: the top row is then cut, not lost
                 moved = Grid(g.x0, y0, g.cw, g.ch, g.cols, int((ink.shape[0] - y0) // g.ch))
                 res = self._fit_grid(ink, moved)
                 if res is not None and res[0] <= best[0] + 0.0005:

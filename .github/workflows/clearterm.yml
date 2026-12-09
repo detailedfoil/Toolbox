@@ -45,19 +45,6 @@ jobs:
       - name: Read the test terminal's screens (Windows fonts)
         run: python tools/win_check.py --terminal ..\test-terminal\TradeCounter-Test-Terminal.exe --out out
 
-      - name: Why some made-up pages weren't read (Windows fonts)
-        if: always()
-        env:
-          CLEARTERM_PILLOW: '1'
-        run: python tools/why.py "26:Courier New" "27:Courier New" 38 6
-
-      - name: Read lots of made-up terminal pages drawn by Windows
-        # runs even when a unit test failed, so one run shows everything
-        if: always()
-        env:
-          CLEARTERM_LOG_PICTURES: '8'
-        run: python tools/win_pages.py out\pages 80
-
       - name: Build ClearTerm.exe
         run: >
           pyinstaller --noconfirm --onefile --windowed --name ClearTerm
@@ -86,3 +73,34 @@ jobs:
           name: clearterm-test-pictures
           path: desktop/clearterm/out
           if-no-files-found: warn
+
+  # Hundreds of made-up pages drawn by Windows itself in its own fonts, on a second computer at the
+  # same time, so the build doesn't wait for them. A report only (see the log): a page that isn't
+  # read falls back to the original pixels.
+  pages:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: desktop/clearterm
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Why some made-up pages weren't read (Windows fonts)
+        if: always()
+        env:
+          CLEARTERM_PILLOW: '1'
+        run: python tools/why.py "26:Courier New" "27:Courier New" 38 6
+
+      - name: Read lots of made-up terminal pages drawn by Windows
+        if: always()
+        env:
+          CLEARTERM_LOG_PICTURES: '8'
+        run: python tools/win_pages.py out\pages 80
