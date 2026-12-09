@@ -219,7 +219,12 @@ def main():
         print(json.dumps(report, indent=1))
         ct.kill()
         term.kill()
+    # the quick check before a download goes up: it opened, read the terminal, and stayed out of the way
+    ok = (report.get("panel_opened") and report.get("log_says_chose_font") is True
+          and any(s["enter_reached_terminal"] for s in report.get("steps", [])))
+    print("QUICK CHECK %s" % ("PASSED" if ok else "FAILED"))
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -69,10 +69,12 @@ also screens 9 to 32 of the Test Terminal: after changing stress.py, run `python
 to rewrite `desktop/test-terminal/pages.h` (a test fails until you do). `python run_clearterm.py --selftest OUTDIR` does
 the same from the .exe.
 
-The GitHub workflow `.github/workflows/clearterm.yml` builds `ClearTerm.exe` on Windows, runs the
-tests, reads the real test terminal with Windows fonts (`tools/win_check.py`) and runs the .exe
-over it with real key presses and clicks (`tools/win_live.py`). The .exe and the pictures are
-attached to each run.
+The GitHub workflow `.github/workflows/clearterm.yml` builds `ClearTerm.exe` on Windows and gives it
+a quick check: it runs the .exe over the test terminal with real key presses and clicks
+(`tools/win_live.py`, a few minutes). When that passes, `clearterm-release.yml` puts it on the
+download straight away. The thorough checks (the tests on Windows, every test terminal screen read
+in Windows' own fonts with `tools/win_check.py`, and lots of made-up pages) are in
+`clearterm-checks.yml`, run alongside, and only report: they never hold up the download.
 
 To build the .exe yourself on Windows: install Python 3.12, then in this folder
 `pip install -r requirements.txt pyinstaller` and
