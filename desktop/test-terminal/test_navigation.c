@@ -7,6 +7,7 @@ static int frameWidth=1004, frameHeight=625;
 static int textCalls, fills, invalidations;
 int GetClientRect(H win,Rect *r){*r=(Rect){0,0,frameWidth,frameHeight};return 1;}
 H GetStockObject(int n){return (H)1;}
+H CreateSolidBrush(D colour){return (H)2;}
 int FillRect(H dc,const Rect *r,H brush){
     assert(r->l>=0&&r->t>=0&&r->r<=frameWidth&&r->b<=frameHeight);
     fills++;
@@ -35,20 +36,25 @@ S DefWindowProcW(H win,D msg,U w,S l){return 0;}
 int main(void){
     for(int size=0;size<2;size++){
         if(size){frameWidth=774;frameHeight=510;}
-        for(int i=0;i<SCREEN_COUNT;i++){
+        for(int i=0;i<TOTAL;i++){
             assert(current==i);
             textCalls=fills=0;
             windowProc((H)1,0x318,1,0);
-            assert(textCalls>=7);
-            assert(fills==1+screens[i].boxCount);
+            if(i<SCREEN_COUNT){
+                assert(textCalls>=7);
+                assert(fills==1+screens[i].boxCount);
+            }else{
+                assert(textCalls>=pages[i-SCREEN_COUNT].rows);  // every row drawn
+                assert(fills>=1);
+            }
             windowProc((H)1,0x100,13,0);
             windowProc((H)1,0x100,13,1u<<30);
         }
         assert(current==0);
     }
     windowProc((H)1,0x100,8,0);
-    assert(current==SCREEN_COUNT-1);
+    assert(current==TOTAL-1);
     windowProc((H)1,0x100,36,0);
-    assert(current==0&&invalidations==2*SCREEN_COUNT+2);
-    puts("Passed eight screen paints at two sizes, Enter cycling, held-key handling, Backspace and Home.");
+    assert(current==0&&invalidations==2*TOTAL+2);
+    printf("Passed %d screen paints at two sizes, Enter cycling, held-key handling, Backspace and Home.\n",TOTAL);
 }

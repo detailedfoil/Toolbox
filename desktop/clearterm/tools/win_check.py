@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(HERE, "..", "tests"))
 import numpy as np  # noqa: E402
 from PIL import Image  # noqa: E402
 
-from clearterm import synth  # noqa: E402
+from clearterm import stress, synth  # noqa: E402
 from clearterm.pipeline import Pipeline  # noqa: E402
 from clearterm.win import api  # noqa: E402
 from clearterm.win.capture import Capturer  # noqa: E402
@@ -56,7 +56,10 @@ def main():
         cap = Capturer()
         pipe = Pipeline()
         results = []
-        for i in range(len(synth.SCREENS)):
+        # the 8 hand-made screens, then the made-up pages (clearterm/stress.py, TERMINAL_SEEDS)
+        truths = [synth.truth(i) for i in range(len(synth.SCREENS))]
+        truths += [stress.make(seed).truth for seed in stress.TERMINAL_SEEDS]
+        for i in range(len(truths)):
             time.sleep(0.6)
             rgb, rect = cap.grab(hwnd)
             if rgb is None:
@@ -67,7 +70,7 @@ def main():
             ms = (time.perf_counter() - t) * 1000
             img.save(os.path.join(args.out, "after-%d.png" % (i + 1)))
             scr = pipe.last_screen
-            right, wrong, unsure, mistakes = compare(scr, synth.truth(i))
+            right, wrong, unsure, mistakes = compare(scr, truths[i]) if scr.grid else (0, 0, 0, [])
             res = {"screen": i + 1, "size": [rgb.shape[1], rgb.shape[0]], "capture_mode": cap.mode,
                    "font": scr.font, "right": right, "wrong": wrong, "unsure": unsure,
                    "readable": bool(scr.readable), "ms": round(ms), "mistakes": mistakes[:12],
@@ -80,8 +83,16 @@ def main():
             press_enter(hwnd)
         with open(os.path.join(args.out, "reader-results.json"), "w", encoding="utf-8") as f:
             json.dump(results, f, indent=1, ensure_ascii=False)
+        # the captures of screens read wrong, as PNG in the log (the uploaded pictures can't be
+        # reached from everywhere), so the grid and reverse-video steps can be tried elsewhere
+        import base64
+        for r in results:
+            if r["readable"] and r["wrong"]:
+                with open(os.path.join(args.out, "win-%d.png" % r["screen"]), "rb") as f:
+                    print("PNG win-%d.png %s" % (r["screen"], base64.b64encode(f.read()).decode()))
         wrong = sum(r["wrong"] for r in results if r["readable"])
         print("TOTAL wrong on readable screens:", wrong)
+        print("Screens read: %d of %d" % (sum(r["readable"] for r in results), len(results)))
     finally:
         proc.kill()
 

@@ -3,7 +3,7 @@ Trade Counter Test Terminal
 1. Extract the ZIP and open TradeCounter-Test-Terminal.exe on Windows x64.
 2. In ClearTerm, refresh the window list, select Trade Counter Test Terminal,
    then choose Use window. Click the terminal if it needs focus.
-3. Press Enter to advance one screen. It loops after screen 8.
+3. Press Enter to advance one screen. It loops after screen 32.
    Backspace goes to the previous screen. Home returns to screen 1.
    Use ClearTerm's Ctrl+Alt+F8 shortcut to flip between the two views.
 
@@ -22,6 +22,14 @@ Screen   What to look for
 7        Coloured warnings. Check that the yellow and red rows remain legible.
 8        Dim, small type, mixed glyphs and a double-bordered error dialog.
          Look for readable fallback when OCR is unsure.
+9-32     24 made-up pages, all different: menus, forms, tables, reports and
+         pop-ups; green, amber, white, cyan, blue and grey-green screens;
+         80 and 132 columns; reverse-video bars and rows; and key hints along
+         the bottom in every style (F3=EXIT, F1:HELP, <F4> PROMPT, [ESC],
+         PF11 DELETE). They use Consolas, Lucida Console and Courier New in
+         turn, smoothed the way this PC smooths text (ClearType on most).
+         They come from ClearTerm's own stress test (clearterm/stress.py,
+         copied into pages.h by tools/make_terminal_pages.py).
 
 The executable is standalone and requires no installation, accounts or
 network connection. ClearTerm is opened separately.

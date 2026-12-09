@@ -3,7 +3,8 @@
 It never takes the keyboard (WS_EX_NOACTIVATE), lets every click fall through to the terminal
 (WS_EX_TRANSPARENT + layered), stays out of the taskbar and Alt+Tab (WS_EX_TOOLWINDOW), and hides
 whenever the terminal is not the window in front. It runs on its own thread with its own message
-loop, which also listens for the Ctrl+Alt+F8 shortcut.
+loop, which also listens for the Ctrl+Alt+F8 shortcut, and for the ` key (left of 1) while the
+terminal is the window in front (only then, so ` still types everywhere else).
 """
 import ctypes
 import threading
@@ -16,6 +17,16 @@ MSG_FRAME = api.WM_APP + 1
 MSG_QUIT = api.WM_APP + 2
 MSG_EXCLUDE = api.WM_APP + 3
 HOTKEY_ID = 1
+BACKTICK_ID = 2
+
+
+def backtick_key():
+    """The virtual key that types ` on this keyboard without Shift (VK_OEM_8 on a UK keyboard,
+    VK_OEM_3 on a US one), or None."""
+    r = api.VkKeyScanW("`")
+    if r == -1 or (r >> 8) & 0xFF:
+        return None
+    return r & 0xFF
 
 
 class Overlay:
@@ -28,6 +39,8 @@ class Overlay:
         self.target_pid = None
         self.enabled = True
         self.hotkey_ok = False
+        self.backtick = True          # ` also toggles, while the terminal is in front
+        self._backtick_on = False
         self._frame = None           # (bgra bytes, w, h) waiting to be shown
         self._frame_size = None      # size of the picture on screen now
         self._shown = False
@@ -115,7 +128,7 @@ class Overlay:
             if msg == MSG_FRAME:
                 self._paint()
                 return 0
-            if msg == api.WM_HOTKEY and wp == HOTKEY_ID:
+            if msg == api.WM_HOTKEY and wp in (HOTKEY_ID, BACKTICK_ID):
                 if self.on_hotkey:
                     self.on_hotkey()
                 return 0
@@ -124,6 +137,8 @@ class Overlay:
                 return 0
             if msg == MSG_QUIT:
                 api.UnregisterHotKey(hwnd, HOTKEY_ID)
+                if self._backtick_on:
+                    api.UnregisterHotKey(hwnd, BACKTICK_ID)
                 api.DestroyWindow(hwnd)
                 return 0
             if msg == api.WM_DESTROY:
@@ -140,6 +155,7 @@ class Overlay:
 
     def _follow(self):
         """Keep the overlay exactly over the terminal's inside area, or hidden."""
+        self._follow_backtick()
         if not self.enabled or not self.target_in_front() or self._frame_size is None:
             self._hide()
             return
@@ -152,6 +168,21 @@ class Overlay:
                              api.SWP_NOACTIVATE | api.SWP_SHOWWINDOW)
             self._pos = rect
             self._shown = True
+
+    def _follow_backtick(self):
+        """` toggles the overlay only while the terminal is in front, so it types normally in
+        every other program."""
+        want = bool(self.backtick and self.target_in_front())
+        if want == self._backtick_on:
+            return
+        if want:
+            vk = backtick_key()
+            self._backtick_on = bool(vk and api.RegisterHotKey(self.hwnd, BACKTICK_ID, api.MOD_NOREPEAT, vk))
+            if not self._backtick_on:
+                self.backtick = False   # taken by another program, or no ` key: don't keep trying
+        else:
+            api.UnregisterHotKey(self.hwnd, BACKTICK_ID)
+            self._backtick_on = False
 
     def _paint(self):
         with self._lock:

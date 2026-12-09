@@ -51,6 +51,11 @@ class INPUT(ctypes.Structure):
 user32.SendInput.argtypes = [W.UINT, ctypes.POINTER(INPUT), ctypes.c_int]
 user32.SetCursorPos.argtypes = [ctypes.c_int, ctypes.c_int]
 user32.GetSystemMetrics.argtypes = [ctypes.c_int]
+user32.FindWindowW.argtypes = [W.LPCWSTR, W.LPCWSTR]
+user32.FindWindowW.restype = W.HWND
+user32.IsWindowVisible.argtypes = [W.HWND]
+user32.VkKeyScanW.argtypes = [W.WCHAR]
+user32.VkKeyScanW.restype = ctypes.c_short
 
 
 def key(vk):
@@ -158,6 +163,16 @@ def main():
         user32.keybd_event(0x11, 0, 2, 0)
         time.sleep(1.0)
         desktop(os.path.join(args.out, "live-hotkey-off.png"))
+        overlay = user32.FindWindowW("ClearTermOverlay", None)
+        report["ctrl_alt_f8_hid_overlay"] = bool(overlay) and not user32.IsWindowVisible(overlay)
+        # ` (whatever key types it on this keyboard) brings it back while the terminal is in front
+        vk = user32.VkKeyScanW("`") & 0xFF
+        api.SetForegroundWindow(hwnd)
+        time.sleep(0.5)
+        key(vk)
+        time.sleep(2.5)
+        report["backtick_showed_overlay"] = bool(overlay) and bool(user32.IsWindowVisible(overlay))
+        desktop(os.path.join(args.out, "live-backtick-on.png"))
     finally:
         with open(os.path.join(args.out, "live-results.json"), "w") as f:
             json.dump(report, f, indent=1)

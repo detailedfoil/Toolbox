@@ -58,6 +58,7 @@ PostQuitMessage = _f(user32, "PostQuitMessage", None, ctypes.c_int)
 SetTimer = _f(user32, "SetTimer", ctypes.c_size_t, W.HWND, ctypes.c_size_t, W.UINT, W.LPVOID)
 RegisterHotKey = _f(user32, "RegisterHotKey", W.BOOL, W.HWND, ctypes.c_int, W.UINT, W.UINT)
 UnregisterHotKey = _f(user32, "UnregisterHotKey", W.BOOL, W.HWND, ctypes.c_int)
+VkKeyScanW = _f(user32, "VkKeyScanW", ctypes.c_short, W.WCHAR)
 SetWindowPos = _f(user32, "SetWindowPos", W.BOOL, W.HWND, W.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int,
                   ctypes.c_int, W.UINT)
 UpdateLayeredWindow = _f(user32, "UpdateLayeredWindow", W.BOOL, W.HWND, W.HDC, ctypes.POINTER(W.POINT),

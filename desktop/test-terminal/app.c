@@ -1,8 +1,10 @@
 #include "win.h"
 #include "surfaces.h"
 #include "screens.h"
+#include "pages.h"
 
-enum { Columns=80, Rows=23, Margin=10 };
+enum { Columns=80, Rows=23, Margin=10, MaxColumns=160 };
+#define TOTAL (SCREEN_COUNT+PAGE_COUNT)
 static int current;
 
 typedef struct {
@@ -12,8 +14,9 @@ typedef struct {
 } Terminal;
 
 static void put(Terminal t,int col,int row,const wchar_t *text,D colour){
-    int advances[Columns];
+    int advances[MaxColumns];
     int count=length(text);
+    if(count>MaxColumns)count=MaxColumns;
     for(int i=0;i<count;i++)advances[i]=t.cellWidth;
     SetTextColor(t.dc,colour?colour:t.foreground);
     ExtTextOutW(t.dc,t.left+col*t.cellWidth,t.top+row*t.cellHeight,0,0,text,count,advances);
@@ -42,7 +45,57 @@ static void drawBox(Terminal t,WindowBox box){
     }
 }
 
+// One of the made-up pages: each run of cells in one colour drawn in one go, reverse video as a
+// block of colour with the letters in the background colour.
+static void drawPage(H window,H dc,const Page *page){
+    Rect area;
+    if(!GetClientRect(window,&area))return;
+    H back=CreateSolidBrush(page->colours[0]);
+    FillRect(dc,&area,back);
+    DeleteObject(back);
+    int cellWidth=(area.r-2*Margin)/page->cols;
+    int cellHeight=(area.b-2*Margin)/page->rows;
+    if(cellWidth<4||cellHeight<7)return;
+    Terminal t={dc,cellWidth,cellHeight,Margin,Margin,page->colours[1]};
+    int height=clamp(cellWidth*9/5,7,cellHeight-1);
+    H face=font(page->face,height,0); // the PC's own smoothing, ClearType on most
+    if(!face)return;
+    H previous=SelectObject(dc,face);
+    SetBkMode(dc,1);
+    for(int row=0;row<page->rows;row++){
+        const wchar_t *text=page->text[row];
+        const char *attr=page->attr[row];
+        for(int col=0;col<page->cols;){
+            int end=col;
+            while(end<page->cols&&attr[end]==attr[col])end++;
+            char a=attr[col];
+            int inverse=a>='A'&&a<='Z';
+            if(inverse)a=(char)(a-'A'+'a');
+            D colour=page->colours[a=='b'?2:a=='d'?3:a=='a'?4:1];
+            if(inverse){
+                Rect cells={t.left+col*cellWidth,t.top+row*cellHeight,t.left+end*cellWidth,t.top+(row+1)*cellHeight};
+                H brush=CreateSolidBrush(colour);
+                FillRect(dc,&cells,brush);
+                DeleteObject(brush);
+                colour=page->colours[0];
+            }
+            wchar_t run[MaxColumns+1];
+            int n=0;
+            for(int c=col;c<end&&n<MaxColumns;c++)run[n++]=text[c];
+            run[n]=0;
+            put(t,col,row,run,colour);
+            col=end;
+        }
+    }
+    SelectObject(dc,previous);
+    DeleteObject(face);
+}
+
 static void draw(H window,H dc){
+    if(current>=SCREEN_COUNT){
+        drawPage(window,dc,&pages[current-SCREEN_COUNT]);
+        return;
+    }
     Rect area;
     if(!GetClientRect(window,&area))return;
     FillRect(dc,&area,GetStockObject(4));
@@ -67,10 +120,11 @@ static void draw(H window,H dc){
         drawLines(t,screen->contents[i]);
     }
     put(t,2,21,L"ENTER NEXT   BACKSPACE PREVIOUS   HOME FIRST",0);
-    wchar_t page[]=L"SCREEN 1 / 8";
+    wchar_t page[]=L"SCREEN 1 / 32";
     page[7]=L'1'+current;
-    page[11]=L'0'+SCREEN_COUNT;
-    put(t,65,21,page,0);
+    page[11]=L'0'+TOTAL/10;
+    page[12]=L'0'+TOTAL%10;
+    put(t,64,21,page,0);
     SelectObject(dc,previous);
     DeleteObject(face);
 }
@@ -91,8 +145,8 @@ static S windowProc(H window,D message,U w,S l){
         case 0x100: // WM_KEYDOWN
             if(w==13||w==8||w==36){
                 if((U)l&(1u<<30))return 0; // Require a fresh press for the next screen.
-                if(w==13)current=(current+1)%SCREEN_COUNT;
-                if(w==8)current=(current+SCREEN_COUNT-1)%SCREEN_COUNT;
+                if(w==13)current=(current+1)%TOTAL;
+                if(w==8)current=(current+TOTAL-1)%TOTAL;
                 if(w==36)current=0;
                 InvalidateRect(window,0,0);
                 return 0;

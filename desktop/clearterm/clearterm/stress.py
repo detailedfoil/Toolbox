@@ -330,6 +330,14 @@ def _popup(p, rnd):
         p.put(left + 3, top + 1 + i, line, "bright" if i == 0 else "fg")
 
 
+# The made-up pages copied into the Trade Counter Test Terminal (desktop/test-terminal/pages.h, made
+# by tools/make_terminal_pages.py): every kind of page, every colour scheme, 80 and 132 columns,
+# reverse video, pop-ups and each style of key bar. Each is drawn there by Windows itself in one
+# of these fonts, at the system's own smoothing (ClearType on most PCs).
+TERMINAL_SEEDS = [2, 3, 5, 6, 8, 9, 10, 11, 14, 19, 23, 26, 28, 29, 31, 32, 36, 37, 40, 43, 47, 51, 56, 60]
+TERMINAL_FACES = ["Consolas", "Lucida Console", "Courier New"]
+
+
 def _pick_font(seed, rnd):
     """A font for the page. The page's words don't depend on which fonts this computer has (so a
     seed is the same page on Windows and Linux): rnd moves on exactly as a choice of two would."""

@@ -37,5 +37,6 @@ API(gdi32,int,SetBkMode,(H,int))
 API(gdi32,D,SetTextColor,(H,D))
 API(gdi32,int,ExtTextOutW,(H,int,int,D,const Rect*,const wchar_t*,D,const int*))
 API(gdi32,H,GetStockObject,(int))
+API(gdi32,H,CreateSolidBrush,(D))
 #undef API
 _Static_assert(sizeof(wchar_t)==2 && sizeof(Class)==72 && sizeof(Msg)==48 && sizeof(Paint)==72 && sizeof(BitmapInfo)==40,"Windows x64 ABI");

@@ -15,7 +15,10 @@ anonymised example to improve it).
 2. Open the terminal, press **Refresh**, pick the terminal in the list and press **Use this window**.
 3. Click the terminal. The tidy version appears over it after a moment (a second or two the very
    first time, while ClearTerm works out the terminal's font).
-4. **Ctrl + Alt + F8** shows or hides the overlay at any time (or use the button on the panel).
+4. **`** (the key left of 1) shows or hides the overlay while the terminal is the window in front.
+   It only does that there, so ` still types normally in every other program (untick "` key ... does it
+   too" on the panel if the terminal ever needs a `). **Ctrl + Alt + F8** works at any time, and so
+   does the button on the panel.
 
 The panel also has: colours (Easy on the eyes, White, Blue grey, High contrast), font (Arial,
 Segoe UI, Verdana, Tahoma, Calibri), text size and how often to check for changes. Your choices are
@@ -53,7 +56,10 @@ you move or resize it.
 Tests: `python -m unittest discover -s tests` (about a minute). `python tools/preview.py OUTDIR`
 saves before/after pictures of the 8 test screens. `python tools/stress.py OUTDIR 150` runs 150 made-up
 pages through one overlay, one after another, and reports every misread; `tools/win_pages.py` does the same on
-Windows with the pages drawn by Windows itself (plain, smoothed and ClearType text). `python run_clearterm.py --selftest OUTDIR` does
+Windows with the pages drawn by Windows itself (plain, smoothed and ClearType text), and `tools/why.py SEED`
+lists every grid tried on a page that wasn't read. 24 of the made-up pages (`TERMINAL_SEEDS` in stress.py) are
+also screens 9 to 32 of the Test Terminal: after changing stress.py, run `python3 tools/make_terminal_pages.py`
+to rewrite `desktop/test-terminal/pages.h` (a test fails until you do). `python run_clearterm.py --selftest OUTDIR` does
 the same from the .exe.
 
 The GitHub workflow `.github/workflows/clearterm.yml` builds `ClearTerm.exe` on Windows, runs the

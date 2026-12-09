@@ -158,8 +158,14 @@ def draw(index, width=1004, height=626):
             put(r, row, vt)
         lines(inner)
     put(2, 21, "ENTER NEXT   BACKSPACE PREVIOUS   HOME FIRST")
-    put(65, 21, "SCREEN %d / %d" % (index + 1, len(SCREENS)))
+    put(64, 21, "SCREEN %d / %d" % (index + 1, terminal_screens()))
     return img
+
+
+def terminal_screens():
+    """How many screens the Test Terminal has: these 8, then the made-up pages."""
+    from . import stress
+    return len(SCREENS) + len(stress.TERMINAL_SEEDS)
 
 
 def truth(index):
@@ -186,7 +192,7 @@ def truth(index):
         for col, row, text, _ in inner:
             put(col, row, text)
     put(2, 21, "ENTER NEXT   BACKSPACE PREVIOUS   HOME FIRST")
-    put(65, 21, "SCREEN %d / %d" % (index + 1, len(SCREENS)))
+    put(64, 21, "SCREEN %d / %d" % (index + 1, terminal_screens()))
     return ["".join(r) for r in grid]
 
 
