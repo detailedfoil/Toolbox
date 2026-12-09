@@ -56,6 +56,12 @@ jobs:
       - name: Run ClearTerm over the test terminal
         run: python tools/win_live.py --terminal ..\test-terminal\TradeCounter-Test-Terminal.exe --clearterm dist\ClearTerm.exe --out out
 
+      - name: Copy the pictures into the log (temporary)
+        if: always()
+        run: >
+          python -c "import base64,io,glob,os;from PIL import Image;
+          [print('PIC', os.path.basename(f), base64.b64encode((lambda b:(Image.open(f).convert('RGB').save(b,'JPEG',quality=88),b)[1])(io.BytesIO()).getvalue()).decode()) for f in sorted(glob.glob('out/*.png')) if os.path.basename(f).startswith(('after-','live-'))]"
+
       - name: Keep ClearTerm.exe
         if: always()
         uses: actions/upload-artifact@v4
