@@ -547,7 +547,12 @@ class Reader:
                 r, c = boxes[i][0], boxes[i][1]
                 cell = cells[r][c]
                 inverse = False
-                if cell.inverse and not (res[1] and res[0] in BLOCK_CHARS) and self.fit <= FONT_FIT:
+                if cell.inverse and not (res[1] and res[0] in BLOCK_CHARS) and self.fit <= FONT_FIT \
+                        and _inverse_space(patches[i]):
+                    # a lit cell with nothing in it (a cursor, the end of a bar): matching what's
+                    # left round its edges would only find a dot or a dash that isn't there
+                    res, inverse = (" ", True, 0.0, ""), True
+                elif cell.inverse and not (res[1] and res[0] in BLOCK_CHARS) and self.fit <= FONT_FIT:
                     q = 1.0 - rows[n] / np.maximum(sw, 1e-6)
                     Q = (np.clip(q, 0, 1) * sw)[None]
                     inv = self._match(Q, (Q ** 2).sum(axis=1))[0]
@@ -593,6 +598,19 @@ class Reader:
             ok = dbest <= MAX_DIST and (dsecond - dbest) >= max(MIN_GAP, 0.4 * apart)
             out.append((ch, ok, dbest, second))
         return out
+
+
+def _inverse_space(p):
+    """True for a lit cell with no letter cut out of it: flipped, it's empty inside (only its edges,
+    where the cell may not quite line up with the bar, can be left)."""
+    h, w = p.shape
+    m = max(1, int(round(min(h, w) * 0.15)))
+    inner = p[m:h - m, m:w - m].astype(np.int16)
+    lit = p > INK
+    if inner.size == 0 or not lit.any():
+        return False
+    level = int(np.median(p[lit]))
+    return float(((level - inner) > max(INK, level // 2)).mean()) < 0.01
 
 
 def _twins(cells, twins):

@@ -13,13 +13,19 @@ typedef struct {
     D foreground;
 } Terminal;
 
-static void put(Terminal t,int col,int row,const wchar_t *text,D colour){
+// Draws text in exactly this colour (black included).
+static void putIn(Terminal t,int col,int row,const wchar_t *text,D colour){
     int advances[MaxColumns];
     int count=length(text);
     if(count>MaxColumns)count=MaxColumns;
     for(int i=0;i<count;i++)advances[i]=t.cellWidth;
-    SetTextColor(t.dc,colour?colour:t.foreground);
+    SetTextColor(t.dc,colour);
     ExtTextOutW(t.dc,t.left+col*t.cellWidth,t.top+row*t.cellHeight,0,0,text,count,advances);
+}
+
+// Colour 0 means the screen's usual text colour.
+static void put(Terminal t,int col,int row,const wchar_t *text,D colour){
+    putIn(t,col,row,text,colour?colour:t.foreground);
 }
 
 static void drawLines(Terminal t,const Line *line){
@@ -83,7 +89,7 @@ static void drawPage(H window,H dc,const Page *page){
             int n=0;
             for(int c=col;c<end&&n<MaxColumns;c++)run[n++]=text[c];
             run[n]=0;
-            put(t,col,row,run,colour);
+            putIn(t,col,row,run,colour); // a reverse-video bar on black has black letters
             col=end;
         }
     }
