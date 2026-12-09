@@ -29,7 +29,7 @@ class LayoutTest(unittest.TestCase):
         self.assertEqual([it["key"] for it in items], ["1", "2", "3", "4", "5"])
         self.assertEqual(items[2]["label"].text, "SALES ORDER")
         self.assertEqual([k.text for k, l in p.footer], ["ENTER", "BACKSPACE", "HOME"])
-        self.assertEqual([s.text for s in p.status], ["SCREEN 1 / 8"])
+        self.assertEqual([s.text for s in p.status], ["SCREEN 1 / 32"])
 
     def test_stock_table(self):
         p = self.pages[1]
