@@ -6,8 +6,10 @@ from ..glyphs import text_span
 from .dib import Dib
 
 # Fonts a Windows terminal is likely to use. Only the ones installed are offered.
+# (MS Gothic and SimSun were tried too: no terminal here uses them, and their capitals passed for
+# Cascadia's and Lucida's, and every extra face makes choosing a font slower.)
 FACES = ["Consolas", "Lucida Console", "Courier New", "Cascadia Mono", "Terminal", "Fixedsys",
-         "Lucida Sans Typewriter", "MS Gothic", "SimSun", "Courier"]
+         "Lucida Sans Typewriter", "Courier"]
 QUALITY = {False: 3, True: 4, "cleartype": 5}  # non-antialiased, antialiased, ClearType
 
 
@@ -40,6 +42,10 @@ class GdiGlyphs:
         self._dibs = {}
         self._caps = {}
         self._spans = {}
+        # The screen's text and background colours. Smoothed and ClearType letters depend on
+        # them (ClearType's coloured edges most of all: green text only lights the green
+        # stripe of each pixel), so they are drawn in the screen's own colours when known.
+        self.colours = None
 
     def _font(self, size, smooth):
         key = (size, smooth)
@@ -58,16 +64,41 @@ class GdiGlyphs:
             d = self._dibs[(w, h)] = Dib(w, h)
         return d
 
+    def set_colours(self, fg, bg):
+        """Draw from now on in these colours (None for white on black). True if that changed."""
+        c = None if fg is None else (tuple(int(v) for v in fg), tuple(int(v) for v in bg))
+        if c == self.colours or (c and self.colours and
+                                 max(abs(a - b) for x, y in zip(c, self.colours) for a, b in zip(x, y)) <= 24):
+            return False   # the same colours, give or take a little smoothing
+        self.colours = c
+        self._caps.clear()
+        self._spans.clear()
+        return True
+
     def draw_at(self, ch, size, smooth, width, height, x, y):
         dib = self._dib(width, height)
-        dib.clear(0)
+        colours = self.colours if smooth and self.colours else None
+        if colours:
+            fg, bg = colours
+            dib.array[:, :, 0], dib.array[:, :, 1], dib.array[:, :, 2] = bg[2], bg[1], bg[0]
+            dib.array[:, :, 3] = 0
+            colour = fg[0] | (fg[1] << 8) | (fg[2] << 16)
+        else:
+            dib.clear(0)
+            colour = 0x00FFFFFF
         old = api.SelectObject(dib.dc, self._font(size, smooth))
         api.SetBkMode(dib.dc, 1)
-        api.SetTextColor(dib.dc, 0x00FFFFFF)
+        api.SetTextColor(dib.dc, colour)
         api.TextOutW(dib.dc, x, y, ch, len(ch))
         api.SelectObject(dib.dc, old)
         api.GdiFlush()
-        return dib.array[:, :, :3].max(axis=2).copy()
+        if not colours:
+            return dib.array[:, :, :3].max(axis=2).copy()
+        # the same measure as the screen's ink (grid.ink_of), scaled so solid text is 255
+        bgr = np.array([bg[2], bg[1], bg[0]], dtype=np.int16)
+        ink = np.abs(dib.array[:, :, :3].astype(np.int16) - bgr).max(axis=2)
+        full = max(1, int(np.abs(np.array(fg, dtype=np.int16) - np.array(bg, dtype=np.int16)).max()))
+        return np.clip(ink * (255.0 / full), 0, 255).astype(np.uint8)
 
     def draw(self, ch, size, smooth):
         return self.draw_at(ch, size, smooth, size * 3, size * 3, size, size)

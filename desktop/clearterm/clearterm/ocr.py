@@ -374,10 +374,31 @@ class Reader:
         self.cache = {}
         return grid
 
+    def _colours(self, rgb, ink, bg):
+        """Tell the fonts that care (Windows' own) the screen's usual text colour."""
+        lit = ink > max(INK, int(ink.max()) * 0.8) if ink.size else None
+        fg = None
+        if lit is not None and lit.sum() >= 30:
+            q = rgb[lit] // 32
+            keys = (q[:, 0].astype(np.int32) << 6) | (q[:, 1].astype(np.int32) << 3) | q[:, 2]
+            fg = rgb[lit][keys == np.bincount(keys).argmax()].mean(axis=0)
+            # too close to the background to say: leave the fonts as they are
+            if np.abs(fg - bg).max() < 60:
+                fg = None
+        changed = False
+        for _, source in self.sources:
+            if hasattr(source, "set_colours"):
+                changed |= bool(source.set_colours(fg, bg if fg is not None else None))
+        if changed:
+            self.sets, self.key, self.cache = [], None, {}
+        return changed
+
     def read(self, rgb):
         bg = background(rgb)
         ink, flipped = uninvert(ink_of(rgb, bg))
         self.flipped = flipped
+        if self._colours(rgb, ink, bg) and self.grid is not None:
+            self.grid_key = None   # new colours: choose the font (and grid) again
         amount = int((ink[::2, ::2] > INK).sum())
         gkey = (rgb.shape, tuple(int(v) // 16 for v in bg))
         if self.grid is not None and gkey == self.grid_key and self.bad_frames < 2 and still_fits(self.grid, ink):

@@ -392,18 +392,28 @@ def grid_candidates(ink, threshold=INK, limit=24):
         which adds up over a screen. The font check picks the better one."""
         if len(out) >= limit:
             return
-        cw, x0, ch, y0 = g.cw, g.x0, g.ch, g.y0
+        cw, x0 = g.cw, g.x0
         whole = float(round(g.cw))
         if 0.004 < abs(g.cw - whole) <= 0.5:
             cw, x0 = whole, refine_cols(mask, whole, 0.0)
-        whole = float(round(g.ch))
-        if 0.004 < abs(g.ch - whole) <= 0.5:
-            fine = refine_rows(mask, whole, fixed=True)
-            if fine:
-                ch, y0 = fine
-        if (cw, ch) != (g.cw, g.ch):
-            # tried first, so it wins a tie
-            out.insert(out.index(g), Grid(x0, y0, cw, ch, int((w - x0) // cw), int((h - y0) // ch)))
+        # both whole heights either side when it's anywhere near half way: letters taller than
+        # capitals (/, brackets, accents) on some lines can pull the measured height by most of
+        # a pixel
+        heights = [float(round(g.ch))]
+        frac = g.ch - np.floor(g.ch)
+        if 0.2 <= frac <= 0.8:
+            heights = sorted([float(np.floor(g.ch)), float(np.ceil(g.ch))], key=lambda v: abs(v - g.ch))
+        at = out.index(g)
+        for whole in heights:
+            ch, y0 = g.ch, g.y0
+            if 0.004 < abs(g.ch - whole):
+                fine = refine_rows(mask, whole, fixed=True)
+                if fine:
+                    ch, y0 = fine
+            if (cw, ch) != (g.cw, g.ch) and len(out) < limit:
+                # tried first, so it wins a tie
+                out.insert(at, Grid(x0, y0, cw, ch, int((w - x0) // cw), int((h - y0) // ch)))
+                at += 1
 
     if best:
         whole_too(best)

@@ -45,6 +45,12 @@ jobs:
       - name: Read the test terminal's screens (Windows fonts)
         run: python tools/win_check.py --terminal ..\test-terminal\TradeCounter-Test-Terminal.exe --out out
 
+      - name: Why some made-up pages weren't read (Windows fonts)
+        if: always()
+        env:
+          CLEARTERM_PILLOW: '1'
+        run: python tools/why.py "26:Courier New" "27:Courier New" 38 6
+
       - name: Read lots of made-up terminal pages drawn by Windows
         # runs even when a unit test failed, so one run shows everything
         if: always()
