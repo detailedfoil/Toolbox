@@ -12,6 +12,7 @@
 Every cell picture that has been read before is remembered, so an unchanged screen costs almost
 nothing and a changed one only reads the new cells.
 """
+import time
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -184,6 +185,18 @@ class Reader:
         self.grid_key = None
         self.grid_ink = 0
         self.bad_frames = 0
+        self.on_step = None     # on_step(text, fraction): what it is working on, while it works it out
+        self.on_note = None     # on_note(text): a line for the log
+        self._span = (0.0, 1.0)
+        self._hush = False      # a blank screen tried again: say nothing new
+
+    def _step(self, text, frac=None):
+        if self.on_step:
+            self.on_step(text, frac)
+
+    def _note(self, text):
+        if self.on_note and not self._hush:
+            self.on_note(text)
 
     # -- calibration -------------------------------------------------------------------------
     def _sizes_for(self, source, cap_h, smooth):
@@ -224,7 +237,9 @@ class Reader:
         idx = np.linspace(0, len(P) - 1, n).astype(int)
         Pi, p2i = P[idx], p2[idx]
         first = []
-        for name, source in self.sources:
+        lo, hi = self._span
+        for j, (name, source) in enumerate(self.sources):
+            self._step("Trying the %s font" % name, lo + (hi - lo) * 0.8 * j / max(1, len(self.sources)))
             for smooth in getattr(source, "modes", (False, True)):
                 for s in self._sizes_for(source, self.cap_h, smooth):
                     if s < 5:
@@ -241,6 +256,7 @@ class Reader:
             self.fit = float("inf")   # never the last screen's fit
             return
         first.sort(key=lambda t: t[0])
+        self._step("Checking the closest fonts letter by letter", lo + (hi - lo) * 0.85)
         best = None
         for _, name, source, s, smooth in first[:3]:
             fs = self._make(name, source, s, smooth)
@@ -336,16 +352,30 @@ class Reader:
     def _choose_grid(self, ink):
         """Try each likely grid with the fonts, and keep the one the letters fit best."""
         best = None
-        for g in grid_candidates(ink):
+        self._step("Looking for rows and columns of letters", 0.0)
+        cands = list(grid_candidates(ink))
+        if not cands:
+            self._note("No letters found on the screen yet (it may be blank).")
+        n = len(cands)
+        for i, g in enumerate(cands):
+            # the fonts get 90% of the bar; the last checks the rest
+            self._span = (0.9 * i / n, 0.9 * (i + 1) / n)
+            self._step("Trying %d columns x %d rows" % (g.cols, g.rows), self._span[0])
             res = self._fit_grid(ink, g)
             if res is None:
+                self._note("  try %d of %d: %d x %d cells of %.1f x %.1f px: no letters to measure"
+                           % (i + 1, n, g.cols, g.rows, g.cw, g.ch))
                 continue
+            self._note("  try %d of %d: %d x %d cells of %.1f x %.1f px: best font %s, fit %.4f"
+                       % (i + 1, n, g.cols, g.rows, g.cw, g.ch, res[4], res[0]))
             if best is None or res[0] < best[0]:
                 best = res
             if res[0] < FONT_FIT / 4:
                 break
+        self._span = (0.9, 1.0)
         if best is None:
             return None
+        self._step("Lining up the rows", 0.9)
         # A font with wide line spacing (Courier New) leaves a gap under every line as tall as a
         # line, so half the real row height fits just as well, with a blank row after each line.
         # Rows twice as tall can only fit as well if that is what they are, so they win.
@@ -376,6 +406,13 @@ class Reader:
         self.fit, grid, self.key, self.sets, self.font, m = best
         self.cap_h, self.cap_top, self.left, self.H, self.W = m
         self.cache = {}
+        self._span = (0.0, 1.0)
+        if self.fit <= FONT_FIT:
+            self._note("Chose %d columns x %d rows, font %s (fit %.4f; under %.3f is a match)"
+                       % (grid.cols, grid.rows, self.font, self.fit, FONT_FIT))
+        else:
+            self._note("No font matched well enough (best %s, fit %.4f; needs under %.3f): "
+                       "showing the screen in clear colours instead" % (self.font, self.fit, FONT_FIT))
         return grid
 
     def _colours(self, rgb, ink, bg):
@@ -403,12 +440,22 @@ class Reader:
         self.flipped = flipped
         if self._colours(rgb, ink, bg) and self.grid is not None:
             self.grid_key = None   # new colours: choose the font (and grid) again
+            self._note("The text colour changed: working out the font again.")
         amount = int((ink[::2, ::2] > INK).sum())
         gkey = (rgb.shape, tuple(int(v) // 16 for v in bg))
         if self.grid is not None and gkey == self.grid_key and self.bad_frames < 2 and still_fits(self.grid, ink):
             grid = self.grid
         else:
+            why = ("first look" if self.grid is None else
+                   "the window changed size or colour" if gkey != self.grid_key else
+                   "the last screens didn't read well" if self.bad_frames >= 2 else
+                   "the letters moved")
+            self._hush = self.grid is None and self.grid_key is not None
+            self._note("Working out the terminal's font and text size (%s)" % why)
+            t0 = time.perf_counter()
             grid = self._choose_grid(ink)
+            self._note("  took %.1f s" % (time.perf_counter() - t0))
+            self._hush = False
             self.grid, self.grid_key, self.grid_ink, self.bad_frames = grid, gkey, amount, 0
         if grid is None:
             return Screen(None, [], ink, rgb, tuple(bg), readable=False)
@@ -429,6 +476,8 @@ class Reader:
             # Many unsure: perhaps a different font or size than before. Choose again, once, and
             # keep the new choice only if it fits better.
             saved = (self.sets, self.font, self.fit, self.cache, self.cap_h, self.cap_top, self.left)
+            self._note("Many letters unsure: checking whether the font changed")
+            self._step("Checking whether the font changed", 0.0)
             self._setup(grid, patches)
             sample = _letters(patches, H, W, 120)
             P = np.stack([self._vector(p, H, W) for p in sample])

@@ -8,6 +8,7 @@ Everything runs on this computer. Nothing is sent anywhere, and nothing from the
 unless you press "Save a snapshot", which writes two pictures to Documents\\ClearTerm.
 """
 import argparse
+import collections
 import json
 import os
 import sys
@@ -17,9 +18,9 @@ import traceback
 
 from . import theme
 from .pipeline import Pipeline
-from .render import Style
+from .render import Style, premultiply
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 REFRESH = [100, 150, 250, 400, 800]
 
 
@@ -61,7 +62,17 @@ class Engine:
         self.api = api
         self.settings = settings
         self.log = log
+        self.lines = collections.deque(maxlen=2000)   # the log the panel shows
+        self.line_count = 0
+        self._status = ""
+        self.busy = None        # (what it's doing, how far 0..1 or None) while it works out the font
+        self._card_t = 0.0
+        self._busy_t0 = 0.0
+        self._grab = None       # the size of the picture being read, and the picture last shown
+        self.say("ClearTerm %s, Python %s, %s" % (VERSION, sys.version.split()[0], _windows_version()))
         self.pipe = Pipeline(self._style())
+        self.pipe.reader.on_step = self._on_step
+        self.pipe.reader.on_note = self.say
         self.overlay = Overlay(on_hotkey=self.toggle, exclude_from_capture=exclude)
         self.overlay.backtick = bool(settings.get("backtick", True))
         self.capturer = Capturer(on_screen_mode=self.overlay.keep_out_of_screen_copies)
@@ -73,6 +84,33 @@ class Engine:
         self._restyle = False
         self.thread = threading.Thread(target=self._loop, name="reader", daemon=True)
         self.thread.start()
+
+    @property
+    def status(self):
+        return self._status
+
+    @status.setter
+    def status(self, text):
+        if text != self._status:
+            self._status = text
+            self.say(text)
+
+    def _on_step(self, text, frac):
+        """The reader is working something out: tell the panel, and show a card on the terminal."""
+        now = time.perf_counter()
+        if self.busy is None:
+            self._busy_t0 = now
+        self.busy = (text, frac)
+        # only for a wait you'd notice, and not too often
+        if self._grab is None or now - self._busy_t0 < 0.4 or now - self._card_t < 0.12:
+            return
+        self._card_t = now
+        try:
+            (w, h), base = self._grab
+            img = self.pipe.renderer.loading(w, h, text, frac, base)
+            self.overlay.show_frame(premultiply(img), w, h)
+        except Exception:
+            self.say("couldn't draw the loading card: " + traceback.format_exc())
 
     def _style(self):
         s = self.settings
@@ -94,9 +132,16 @@ class Engine:
         self.say("overlay %s" % ("on" if self.overlay.enabled else "off"))
 
     def say(self, msg):
+        stamp = time.strftime("%H:%M:%S")
+        for line in str(msg).rstrip("\n").split("\n"):
+            self.lines.append("%s %s" % (stamp, line))
+            self.line_count += 1
         if self.log:
-            self.log.write("%s %s\n" % (time.strftime("%H:%M:%S"), msg))
-            self.log.flush()
+            try:
+                self.log.write("%s %s\n" % (stamp, msg))
+                self.log.flush()
+            except Exception:
+                pass
 
     def _loop(self):
         last_img = None
@@ -124,7 +169,11 @@ class Engine:
                     if rgb is None:
                         self.status = "Couldn't copy the terminal's picture."
                     else:
-                        img = self.pipe.process(rgb)
+                        self._grab = ((rgb.shape[1], rgb.shape[0]), last_img)
+                        try:
+                            img = self.pipe.process(rgb)
+                        finally:
+                            self._grab, self.busy = None, None
                         if img is not last_img:
                             last_img = img
                             bgra = img.convert("RGBA").tobytes("raw", "BGRA")
@@ -136,7 +185,7 @@ class Engine:
                             self.stats = "%s, %d unsure, %.0f ms" % (scr.font or "no font yet",
                                                                      sum(1 for r in scr.cells for c in r if not c.ok),
                                                                      self.pipe.last_ms)
-                            self.say("frame %dx%d %s %s" % (img.width, img.height, self.status, self.stats))
+                            self.say("new screen read (%d x %d px): %s" % (img.width, img.height, self.stats))
                         if self.snapshot_wanted:
                             self._snapshot(rgb, img)
             except Exception:
@@ -159,6 +208,19 @@ class Engine:
     def stop(self):
         self.running = False
         self.overlay.close()
+
+
+def _windows_version():
+    try:
+        v = sys.getwindowsversion()
+        return "Windows %d.%d build %d" % (v.major, v.minor, v.build)
+    except Exception:
+        return sys.platform
+
+
+def default_log():
+    base = os.environ.get("APPDATA") or os.path.expanduser("~")
+    return os.path.join(base, "ClearTerm", "log.txt")
 
 
 def documents():
@@ -288,15 +350,79 @@ def panel(engine, settings, attach_title=None):
     ttk.Button(frm, text="Save a snapshot (for tuning)", command=snap).grid(row=13, column=0, sticky="w", **pad)
     status = ttk.Label(frm, text="", wraplength=460, foreground="#444")
     status.grid(row=14, column=0, columnspan=3, sticky="w", pady=(8, 0))
+    bar = ttk.Progressbar(frm, length=460, maximum=100)
+    bar.grid(row=15, column=0, columnspan=3, sticky="we", pady=(4, 0))
+    bar.grid_remove()
     stats = ttk.Label(frm, text="", foreground="#888")
-    stats.grid(row=15, column=0, columnspan=3, sticky="w")
-    ttk.Label(frm, text="ClearTerm %s" % VERSION, foreground="#999").grid(row=16, column=0, sticky="w")
+    stats.grid(row=16, column=0, columnspan=3, sticky="w")
+
+    ttk.Separator(frm).grid(row=17, column=0, columnspan=3, sticky="we", pady=8)
+    ttk.Label(frm, text="What it's doing (no terminal text is kept here)").grid(row=18, column=0, columnspan=2,
+                                                                                 sticky="w")
+    logf = ttk.Frame(frm)
+    logf.grid(row=19, column=0, columnspan=3, sticky="we")
+    logbox = tk.Text(logf, height=9, width=66, wrap="none", font=("Consolas", 8), relief="solid",
+                     borderwidth=1, foreground="#333", background="#fbfbfb")
+    sb = ttk.Scrollbar(logf, orient="vertical", command=logbox.yview)
+    logbox.configure(yscrollcommand=sb.set, state="disabled")
+    logbox.grid(row=0, column=0, sticky="we")
+    sb.grid(row=0, column=1, sticky="ns")
+
+    def copy_log():
+        text = "\n".join(engine.lines)
+        root.clipboard_clear()
+        root.clipboard_append(text)
+        engine.say("log copied (%d lines)" % len(engine.lines))
+
+    ttk.Button(frm, text="Copy log", command=copy_log).grid(row=18, column=2, sticky="e", pady=(0, 4))
+    where = engine.log.name if engine.log is not None and hasattr(engine.log, "name") else ""
+    ttk.Label(frm, text="ClearTerm %s%s" % (VERSION, ("    log also saved to " + where) if where else ""),
+              foreground="#999").grid(row=20, column=0, columnspan=3, sticky="w", pady=(4, 0))
+    shown = [0]
+
+    def show_log():
+        total = engine.line_count
+        if total == shown[0]:
+            return
+        new = list(engine.lines)[-min(total - shown[0], len(engine.lines)):]
+        shown[0] = total
+        at_end = logbox.yview()[1] > 0.999
+        logbox.configure(state="normal")
+        logbox.insert("end", "".join(line + "\n" for line in new))
+        extra = int(logbox.index("end-1c").split(".")[0]) - 2000
+        if extra > 0:
+            logbox.delete("1.0", "%d.0" % (extra + 1))
+        logbox.configure(state="disabled")
+        if at_end:
+            logbox.see("end")
 
     def tick():
-        status.config(text=engine.status)
+        busy = engine.busy
+        if busy:
+            status.config(text="Working: %s..." % busy[0])
+            bar.grid()
+            if busy[1] is None:
+                if str(bar.cget("mode")) != "indeterminate":
+                    bar.configure(mode="indeterminate")
+                    bar.start(15)
+            else:
+                if str(bar.cget("mode")) != "determinate":
+                    bar.stop()
+                    bar.configure(mode="determinate")
+                bar["value"] = 100 * busy[1]
+        else:
+            status.config(text=engine.status)
+            bar.stop()
+            bar.grid_remove()
         stats.config(text=engine.stats)
         on_var.set("Turn overlay off" if engine.overlay.enabled else "Turn overlay on")
-        root.after(300, tick)
+        show_log()
+        root.after(200, tick)
+
+    def tk_error(*info):
+        engine.say("panel error: " + "".join(traceback.format_exception(*info)))
+
+    root.report_callback_exception = tk_error
 
     def closing():
         engine.stop()
@@ -344,7 +470,14 @@ def main(argv=None):
     from .win import api
     api.dpi_aware()
     settings = load_settings()
-    log = open(a.log, "a", encoding="utf-8") if a.log else None
+    if a.log:
+        log = open(a.log, "a", encoding="utf-8")
+    else:
+        try:   # a fresh log each time it starts, so it stays small
+            os.makedirs(os.path.dirname(default_log()), exist_ok=True)
+            log = open(default_log(), "w", encoding="utf-8")
+        except Exception:
+            log = None
     engine = Engine(settings, log=log, exclude=a.exclude_from_capture)
     if a.exit_after:
         def later():

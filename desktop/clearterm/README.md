@@ -14,7 +14,9 @@ anonymised example to improve it).
 1. Run `ClearTerm.exe` (no install, no admin rights). The ClearTerm panel opens.
 2. Open the terminal, press **Refresh**, pick the terminal in the list and press **Use this window**.
 3. Click the terminal. The tidy version appears over it after a moment (a second or two the very
-   first time, while ClearTerm works out the terminal's font).
+   first time, while ClearTerm works out the terminal's font). While it works that out, a small
+   "ClearTerm is getting ready" card with a progress bar sits on the terminal, and the panel says
+   what it is trying.
 4. **`** (the key left of 1) shows or hides the overlay while the terminal is the window in front.
    It only does that there, so ` still types normally in every other program (untick "` key ... does it
    too" on the panel if the terminal ever needs a `). **Ctrl + Alt + F8** works at any time, and so
@@ -23,6 +25,11 @@ anonymised example to improve it).
 The panel also has: colours (Easy on the eyes, White, Blue grey, High contrast), font (Arial,
 Segoe UI, Verdana, Tahoma, Calibri), text size and how often to check for changes. Your choices are
 remembered (`%APPDATA%\ClearTerm\settings.json`).
+
+The bottom of the panel is a log of what ClearTerm is doing (which layouts and fonts it tried,
+what it chose, and any errors). **Copy log** copies it, to paste into a message when something goes
+wrong. It never holds the terminal's text. It is also saved to `%APPDATA%\ClearTerm\log.txt`,
+started afresh each time ClearTerm opens.
 
 The overlay only shows while the terminal is the window in front, and it follows the terminal when
 you move or resize it.
