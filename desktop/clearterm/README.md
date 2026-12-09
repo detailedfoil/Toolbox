@@ -53,7 +53,10 @@ you move or resize it.
 Tests: `python -m unittest discover -s tests` (about a minute). `python tools/preview.py OUTDIR`
 saves before/after pictures of the 8 test screens. `python tools/stress.py OUTDIR 150` runs 150 made-up
 pages through one overlay, one after another, and reports every misread; `tools/win_pages.py` does the same on
-Windows with the pages drawn by Windows itself (plain, smoothed and ClearType text). `python run_clearterm.py --selftest OUTDIR` does
+Windows with the pages drawn by Windows itself (plain, smoothed and ClearType text), and `tools/why.py SEED`
+lists every grid tried on a page that wasn't read. 24 of the made-up pages (`TERMINAL_SEEDS` in stress.py) are
+also screens 9 to 32 of the Test Terminal: after changing stress.py, run `python3 tools/make_terminal_pages.py`
+to rewrite `desktop/test-terminal/pages.h` (a test fails until you do). `python run_clearterm.py --selftest OUTDIR` does
 the same from the .exe.
 
 The GitHub workflow `.github/workflows/clearterm.yml` builds `ClearTerm.exe` on Windows, runs the
