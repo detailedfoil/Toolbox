@@ -48,9 +48,12 @@ you move or resize it.
 | `clearterm/win/` | Windows parts: capture (`PrintWindow`, so the overlay never sees itself), the overlay window, Windows API declarations. |
 | `clearterm/app.py` | The control panel and the loop that keeps the overlay up to date. |
 | `clearterm/synth.py` | A copy of the Trade Counter Test Terminal's 8 screens drawn with Pillow, for tests on any computer. |
+| `clearterm/stress.py` | Made-up terminal pages of every sort from a seed (menus, forms, tables, 132-column reports, pop-ups, reverse-video bars, every style of key bar, green / amber / white / cyan / blue screens), for stress tests. |
 
 Tests: `python -m unittest discover -s tests` (about a minute). `python tools/preview.py OUTDIR`
-saves before/after pictures of the 8 test screens. `python run_clearterm.py --selftest OUTDIR` does
+saves before/after pictures of the 8 test screens. `python tools/stress.py OUTDIR 150` runs 150 made-up
+pages through one overlay, one after another, and reports every misread; `tools/win_pages.py` does the same on
+Windows with the pages drawn by Windows itself (plain, smoothed and ClearType text). `python run_clearterm.py --selftest OUTDIR` does
 the same from the .exe.
 
 The GitHub workflow `.github/workflows/clearterm.yml` builds `ClearTerm.exe` on Windows, runs the

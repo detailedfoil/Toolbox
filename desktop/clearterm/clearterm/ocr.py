@@ -18,7 +18,7 @@ import numpy as np
 from PIL import Image
 
 from . import glyphs
-from .grid import INK, background, grid_candidates, ink_of, still_fits
+from .grid import INK, background, grid_candidates, ink_of, still_fits, uninvert
 
 MAX_DIST = 0.03     # best match must be at least this close
 MIN_GAP = 0.003      # and this much closer than the best different character
@@ -73,7 +73,10 @@ CENTRE = SHIFTS.index((0, 0))
 # A cell this close to a character's (nudged) picture is that picture, so a close call is judged
 # against that nudge. Anything less exact is judged against the unnudged picture, which is stricter.
 EXACT = 0.0015
-CALIBRATION_CHARS = glyphs.UPPER + glyphs.DIGITS + "-/.:£"
+# Every character but the solid blocks (which fit any font), so a key bar full of <F4> or [ ],
+# a pop-up's corners or lower case letters never make the right font look like a bad fit
+CALIBRATION_CHARS = "".join(ch for ch in glyphs.ALPHABET if ch not in "█░▒▓▀▄■")
+QUICK_CHARS = glyphs.UPPER + glyphs.DIGITS + "-/.:"
 
 
 def _weights(h, w):
@@ -103,6 +106,21 @@ class FrameSet:
             for dx, dy in SHIFTS:
                 win = img[m - dy:m - dy + h, m - dx:m - dx + w]
                 vecs.append(win.reshape(-1) * sw)
+        # A character that looks exactly like an earlier one in this cell (É with its accent cut
+        # off by the line above is just E) can't be told apart: read it as the plain one.
+        k = len(SHIFTS)
+        centre = SHIFTS.index((0, 0))
+        V = np.stack(vecs).astype(np.float32)
+        base = V[centre::k]
+        keep = []
+        for i in range(len(chars)):
+            if keep:
+                d = ((base[keep] - base[i]) ** 2).sum(axis=1) / max(1.0, float(_weights(h, w).sum()))
+                if d.min() < 1e-4 and base[i].any():
+                    continue
+            keep.append(i)
+        chars = [chars[i] for i in keep]
+        vecs = [V[i * k + j] for i in keep for j in range(k)]
         self.chars = chars
         self.vecs = np.stack(vecs).astype(np.float32)
         self.t2 = (self.vecs ** 2).sum(axis=1)
@@ -161,6 +179,21 @@ class Reader:
         self.bad_frames = 0
 
     # -- calibration -------------------------------------------------------------------------
+    def _sizes_for(self, source, cap_h, smooth):
+        """Every size whose capitals are within a pixel of cap_h (several sizes can share one
+        capital height), and one either side."""
+        found = []
+        for size in range(5, 96):
+            c = source.cap_height(size, smooth)
+            if abs(c - cap_h) <= 1:
+                found.append(size)
+            if c > cap_h + 2:
+                break
+        if not found:
+            s = self._size_for(source, cap_h, smooth)
+            return [s - 1, s, s + 1]
+        return sorted(set([found[0] - 1] + found + [found[-1] + 1]))[:7]
+
     def _size_for(self, source, cap_h, smooth):
         best = None
         for size in range(5, 96):
@@ -178,27 +211,36 @@ class Reader:
         return FrameSet(name, source, size, smooth, self.H, self.W, dx0, dy0, alphabet)
 
     def calibrate(self, P, p2):
-        """Choose the font, size and smoothing that best fit these cells."""
+        """Choose the font, size and smoothing that best fit these cells: a quick first pass with
+        capitals and digits, then the three best tried again with every character."""
         n = min(len(P), 160)
         idx = np.linspace(0, len(P) - 1, n).astype(int)
-        best = None
+        Pi, p2i = P[idx], p2[idx]
+        first = []
         for name, source in self.sources:
             for smooth in getattr(source, "modes", (False, True)):
-                size = self._size_for(source, self.cap_h, smooth)
-                for s in (size - 1, size, size + 1):
+                for s in self._sizes_for(source, self.cap_h, smooth):
                     if s < 5:
                         continue
-                    fs = self._make(name, source, s, smooth, CALIBRATION_CHARS)
-                    score = float(np.percentile(fs.distances(P[idx], p2[idx]).min(axis=1), 75))
-                    if best is None or score < best[0]:
-                        best = (score, name, source, s, smooth)
-        if best is None:
+                    fs = self._make(name, source, s, smooth, QUICK_CHARS)
+                    score = float(np.percentile(fs.distances(Pi, p2i).min(axis=1), 50))
+                    first.append((score, name, source, s, smooth))
+        if not first:
             self.sets = []
             return
-        score, name, source, s, smooth = best
+        first.sort(key=lambda t: t[0])
+        best = None
+        for _, name, source, s, smooth in first[:3]:
+            fs = self._make(name, source, s, smooth)
+            keep = np.array([ch not in "█░▒▓▀▄■" for ch in fs.chars])
+            D = fs.distances(Pi, p2i)[:, keep]
+            score = float(np.percentile(D.min(axis=1), 75))
+            if best is None or score < best[0]:
+                best = (score, name, s, smooth, fs)
+        score, name, s, smooth, fs = best
         self.fit = score
         self.font = "%s %dpx%s" % (name, s, {False: "", True: " smooth"}.get(smooth, " " + str(smooth)))
-        self.sets = [self._make(name, source, s, smooth)]
+        self.sets = [fs]
         self.cache = {}
 
     # -- reading -----------------------------------------------------------------------------
@@ -243,7 +285,7 @@ class Reader:
         return cap_h, float(np.median(tops[letters])), float(np.median(lefts[letters]))
 
     def _setup(self, grid, patches):
-        H, W = int(np.ceil(grid.ch)), int(np.ceil(grid.cw))
+        H, W = int(np.ceil(grid.ch - 1e-6)), int(np.ceil(grid.cw - 1e-6))
         self.cap_h, self.cap_top, self.left = self._measure(patches, H, W)
         self.H, self.W = H, W
         return (H, W)
@@ -273,7 +315,8 @@ class Reader:
 
     def read(self, rgb):
         bg = background(rgb)
-        ink = ink_of(rgb, bg)
+        ink, flipped = uninvert(ink_of(rgb, bg))
+        self.flipped = flipped
         amount = int((ink[::2, ::2] > INK).sum())
         gkey = (rgb.shape, tuple(int(v) // 16 for v in bg))
         if self.grid is not None and gkey == self.grid_key and self.bad_frames < 2 and still_fits(self.grid, ink):
@@ -287,7 +330,7 @@ class Reader:
         boxes, patches = self._patches(ink, grid)
         if not patches:
             return Screen(grid, cells, ink, rgb, tuple(bg))
-        H, W = int(np.ceil(grid.ch)), int(np.ceil(grid.cw))
+        H, W = int(np.ceil(grid.ch - 1e-6)), int(np.ceil(grid.cw - 1e-6))
         key = (H, W)
         if key != self.key:
             self._setup(grid, patches)
@@ -317,6 +360,19 @@ class Reader:
                 for cell in row:
                     cell.ch, cell.ok = " ", True
         _dashes(cells)
+        if flipped.any():
+            for r in range(grid.rows):
+                for c in range(grid.cols):
+                    x0, y0, x1, y1 = grid.cell_box(r, c)
+                    cy, cx = min(flipped.shape[0] - 1, max(0, (y0 + y1) // 2)), min(flipped.shape[1] - 1, max(0, (x0 + x1) // 2))
+                    if flipped[cy, cx]:
+                        cell = cells[r][c]
+                        cell.inverse = True
+                        # its colour is the bar's (the letters are holes in it)
+                        q = rgb[max(0, y0):y1, max(0, x0):x1].reshape(-1, 3)
+                        if q.size:
+                            lum = q.astype(np.int32).sum(axis=1)
+                            cell.colour = tuple(int(v) for v in q[lum >= np.percentile(lum, 60)].mean(axis=0))
         unsure = sum(1 for row in cells for cell in row if not cell.ok)
         total = max(1, len(patches))
         self.bad_frames = self.bad_frames + 1 if unsure / total > 0.2 else 0

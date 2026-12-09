@@ -42,6 +42,108 @@ def ink_of(rgb, bg):
     return np.abs(rgb.astype(np.int16) - bg.astype(np.int16)).max(axis=2).astype(np.uint8)
 
 
+def _box_mean(a, kh, kw):
+    """The mean of `a` over a kh x kw box round each pixel (edges count as 0)."""
+    h, w = a.shape
+    I = np.zeros((h + 1, w + 1), dtype=np.float64)
+    I[1:, 1:] = a.cumsum(0).cumsum(1)
+    y0 = np.clip(np.arange(h) - kh // 2, 0, h)
+    y1 = np.clip(np.arange(h) + kh - kh // 2, 0, h)
+    x0 = np.clip(np.arange(w) - kw // 2, 0, w)
+    x1 = np.clip(np.arange(w) + kw - kw // 2, 0, w)
+    return (I[y1][:, x1] - I[y0][:, x1] - I[y1][:, x0] + I[y0][:, x0]) / float(kh * kw)
+
+
+def _solid_areas(solid, min_run):
+    """Bounding boxes (y0, x0, y1, x1, exclusive) of the joined-up areas of a mask, from its runs."""
+    parent = {}
+
+    def find(a):
+        while parent[a] != a:
+            parent[a] = parent[parent[a]]
+            a = parent[a]
+        return a
+
+    runs = []          # (y, x0, x1, id)
+    prev = []
+    for y in range(solid.shape[0]):
+        row = solid[y]
+        if not row.any():
+            prev = []
+            continue
+        d = np.diff(np.concatenate(([0], row.view(np.int8), [0])))
+        starts, ends = np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]
+        cur = []
+        for a, b in zip(starts, ends):
+            if b - a < min_run:
+                continue
+            rid = len(runs)
+            parent[rid] = rid
+            runs.append((y, a, b, rid))
+            for (pa, pb, pid) in prev:
+                if pa < b and a < pb:
+                    ra, rb = find(rid), find(pid)
+                    if ra != rb:
+                        parent[ra] = rb
+            cur.append((a, b, rid))
+        prev = cur
+    boxes = {}
+    for y, a, b, rid in runs:
+        r = find(rid)
+        if r in boxes:
+            y0, x0, y1, x1 = boxes[r]
+            boxes[r] = (min(y0, y), min(x0, a), max(y1, y + 1), max(x1, b))
+        else:
+            boxes[r] = (y, a, y + 1, b)
+    return list(boxes.values())
+
+
+def uninvert(ink, threshold=INK):
+    """Reverse video (light bars or cells with dark letters, as on header bars and chosen rows)
+    flipped back to light letters on the background, so the rest of ClearTerm sees ordinary text.
+    Returns (ink, mask): mask is True where the picture was flipped. Solid areas with no letters in
+    them (block graphics like ████) are left alone."""
+    lit = ink > threshold
+    h, w = ink.shape
+    mask = np.zeros_like(lit)
+    if lit.mean() < 0.02:
+        return ink, mask
+    # letters cover a third of their cells at most, so an area mostly lit is a bar or a block
+    kh, kw = 7, 21
+    solid = _box_mean(lit.astype(np.float32), kh, kw) >= 0.62
+    if not solid.any():
+        return ink, mask
+    out = ink
+    for (y0, x0, y1, x1) in _solid_areas(solid, kw):
+        # the box filter shaved kh/2, kw/2 off each edge: grow back while the edge is still lit
+        for _ in range(kh // 2 + 1):
+            if y0 > 0 and lit[y0 - 1, x0:x1].mean() > 0.4:
+                y0 -= 1
+            if y1 < h and lit[y1, x0:x1].mean() > 0.4:
+                y1 += 1
+        for _ in range(kw // 2 + 1):
+            if x0 > 0 and lit[y0:y1, x0 - 1].mean() > 0.35:
+                x0 -= 1
+            if x1 < w and lit[y0:y1, x1].mean() > 0.35:
+                x1 += 1
+        if y1 - y0 < 6 or x1 - x0 < 2 * kw:
+            continue
+        area = lit[y0:y1, x0:x1]
+        # letters in it? (dark lines right across are only the gaps between block characters)
+        hole = ~area[2:-2, 2:-2]
+        hole[hole.mean(axis=1) > 0.9, :] = False
+        hole[:, hole.mean(axis=0) > 0.9] = False
+        if hole.sum() < max(30, 0.004 * area.size):
+            continue  # no letters in it: block graphics, leave them be
+        if out is ink:
+            out = ink.copy()
+        region = ink[y0:y1, x0:x1].astype(np.int16)
+        level = int(np.median(region[area]))
+        out[y0:y1, x0:x1] = np.clip(level - region, 0, 255).astype(np.uint8)
+        mask[y0:y1, x0:x1] = True
+    return out, mask
+
+
 def _fold(profile, period, bins):
     x = np.arange(profile.size, dtype=np.float64)
     phase = ((x / period) % 1.0 * bins).astype(np.int64) % bins
@@ -156,7 +258,9 @@ def refine_rows(mask, coarse):
             best = (cost, period, tops[0] + med)
     cost, period, top = best
     # where the gap between lines falls, as a fraction of a row, from the folded ink profile
-    bins = max(8, int(round(period * 2)))
+    # one bin a pixel: finer bins leave every other one empty on a whole-pixel row height,
+    # and those empty bins look like gaps between lines
+    bins = max(6, int(round(period)))
     ys = np.arange(rowp.size, dtype=np.float64)
     phase = (((ys - top) / period) % 1.0 * bins).astype(np.int64) % bins
     occ = np.bincount(phase, weights=(rowp > 0).astype(np.float64), minlength=bins)
@@ -280,6 +384,18 @@ def grid_candidates(ink, threshold=INK, limit=24):
             x0 = refine_cols(mask, cw, 0.0)
             best = Grid(x0, best.y0, cw, best.ch, int((w - x0) // cw), int((h - best.y0) // best.ch))
     out = [best] if best else []
+
+    def whole_too(g):
+        """The same grid at the nearest whole cell width: most terminals use one, and the gaps
+        between letters can mislead by a few hundredths. The font check picks the better one."""
+        whole = float(round(g.cw))
+        if 0.004 < abs(g.cw - whole) <= 0.5 and len(out) < limit:
+            x0 = refine_cols(mask, whole, 0.0)
+            # tried first, so it wins a tie
+            out.insert(out.index(g), Grid(x0, g.y0, whole, g.ch, int((w - x0) // whole), int((h - g.y0) // g.ch)))
+
+    if best:
+        whole_too(best)
     colp = mask.sum(axis=0)
     rowp = mask.sum(axis=1)
     widths = candidate_periods(colp, 5.0, 40.0, count=6)
@@ -303,6 +419,7 @@ def grid_candidates(ink, threshold=INK, limit=24):
         g = Grid(x0, y0, cw, ch, int((w - x0) // cw), int((h - y0) // ch))
         if all(abs(g.cw - o.cw) > 0.3 or abs(g.ch - o.ch) > 0.3 for o in out):
             out.append(g)
+            whole_too(g)
         if len(out) >= limit:
             break
     return out

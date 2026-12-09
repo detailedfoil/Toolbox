@@ -233,7 +233,25 @@ class Renderer:
         if title:
             blocks.remove(title)
             size = base * 1.5
-            self.draw_piece(img, title.data["piece"], pad, y + size, size, c["text"], bold=True, mode="title")
+            tw = self.draw_piece(img, title.data["piece"], pad, y + size, size, c["text"], bold=True, mode="title")
+            # the rest of the heading line (system, user, date, branch) small on the right
+            aside = title.data.get("aside") or []
+            if aside:
+                small = base * 0.9
+                gap = base * 1.4
+                widths = [self.measure(p, small, mode="sentence") for p in aside]
+                ax = W - pad - sum(widths) - gap * (len(aside) - 1)
+                if ax > pad + tw + gap:
+                    for p, pw in zip(aside, widths):
+                        self.draw_piece(img, p, ax, y + size, small, c["muted"], mode="sentence")
+                        ax += pw + gap
+                else:  # not enough room beside it: on a line of their own under it
+                    ax = pad
+                    y += size * 1.35
+                    for p, pw in zip(aside, widths):
+                        self.draw_piece(img, p, ax, y + small * 0.2, small, c["muted"], mode="sentence")
+                        ax += pw + gap
+                    y -= size * 0.6
             y += size * 1.35
             if sub:
                 blocks.remove(sub)
@@ -362,6 +380,20 @@ class Renderer:
         size = self.base * 1.25
         level = b.data.get("level")
         colour = self.style.tones[level]["text"] if level else self.style.c["text"]
+        aside = b.data.get("aside") or []
+        if aside:
+            # the rest of the heading line (user, date, branch...) small and muted on the right
+            small = self.base * 0.85
+            gap = small * 1.2
+            widths = [self.measure(p, small, mode="sentence") for p in aside]
+            ax = x + w - sum(widths) - gap * (len(aside) - 1)
+            tw = self.measure(b.data["piece"], size, bold=True, mode="title")
+            if ax < x + tw + gap:
+                ax = None  # no room: leave them out rather than overlap the heading
+            if img is not None and ax is not None:
+                for p, pw in zip(aside, widths):
+                    self.draw_piece(img, p, ax, y + size, small, self.style.c["muted"], mode="sentence")
+                    ax += pw + gap
         if img is not None:
             self.draw_piece(img, b.data["piece"], x, y + size, size, colour, bold=True, mode="title")
         return size * 1.3

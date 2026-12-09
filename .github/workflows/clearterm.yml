@@ -45,6 +45,11 @@ jobs:
       - name: Read the test terminal's screens (Windows fonts)
         run: python tools/win_check.py --terminal ..\test-terminal\TradeCounter-Test-Terminal.exe --out out
 
+      - name: Read lots of made-up terminal pages drawn by Windows
+        env:
+          CLEARTERM_LOG_PICTURES: '8'
+        run: python tools/win_pages.py out\pages 80
+
       - name: Build ClearTerm.exe
         run: >
           pyinstaller --noconfirm --onefile --windowed --name ClearTerm

@@ -173,11 +173,23 @@ def _tones(screen):
     base_rgb = [v * 24 + 12 for v in base]
     base_lum = max(base_rgb)
 
+    import colorsys
+    bh, bs, bv = colorsys.rgb_to_hsv(*[v / 255.0 for v in base_rgb])
+
     def tone(colour):
         r, g, b = colour
         if tuple(v // 24 for v in colour) == base or max(abs(r - base_rgb[0]), abs(g - base_rgb[1]), abs(b - base_rgb[2])) < 40:
             return "normal"
         lum = max(colour)
+        # a lighter or darker shade of the screen's own colour is emphasis, not a warning
+        h, sat, v = colorsys.rgb_to_hsv(r / 255.0, g / 255.0, b / 255.0)
+        hue_gap = min(abs(h - bh), 1 - abs(h - bh)) * 360
+        if (bs > 0.25 and sat > 0.2 and hue_gap < 22) or (bs <= 0.25 and sat <= 0.25):
+            if v > bv * 1.1 or (sat < bs * 0.75 and v >= bv * 0.95):
+                return "bright"
+            if v < bv * 0.75:
+                return "dim"
+            return "normal"
         same_hue = (max(r, g, b) == g) == (max(base_rgb) == base_rgb[1])
         if same_hue and lum < base_lum * 0.72 and max(r, b) < g:
             return "dim"
@@ -250,6 +262,36 @@ def _is_key(word):
 AMBIGUOUS_KEYS = {"END", "HOME", "UP", "DOWN", "LEFT", "RIGHT", "SPACE", "DELETE", "INSERT", "RETURN",
                   "DEL", "INS", "TAB"}
 ARROW_LABELS = {"UP", "DOWN", "LEFT", "RIGHT", "END", "HOME", "SPACE"}
+# "ENTER OPTION" asks you to type something; it isn't a key hint
+PROMPT_WORDS = {"OPTION", "CHOICE", "SELECTION", "CODE", "PRODUCT", "NUMBER", "ACCOUNT", "QUANTITY", "QTY",
+                "VALUE", "REFERENCE", "DATE", "PASSWORD", "NAME", "AMOUNT", "DETAILS", "REASON", "PIN"}
+
+
+FKEY = r"(?:S-|SHIFT-)?(?:P?F|CMD)\d{1,2}"
+KEY_TOKEN = re.compile(r"^([<\[]?)(" + FKEY + r"|ENTER|ESC|ESCAPE|TAB|HOME|END|DEL|INS|PGUP|PGDN|RETURN|BKSP|"
+                       r"BACKSPACE|SPACE)([>\]]?)(?:([=:-])(.+))?$", re.I)
+
+
+def _key_parts(w):
+    """A word like F3=EXIT, F1:HELP, F1-Help, <F4> or [ESC] as (key piece, label piece or None);
+    None when it isn't one."""
+    t = w.text
+    if KEY_RE.match(t.upper()):
+        return None
+    m = KEY_TOKEN.match(t)
+    if not m or (m.group(1) and not m.group(3)) or (m.group(3) and not m.group(1)):
+        return None
+    sep, label = m.group(4), m.group(5)
+    if not sep and not m.group(1):
+        return None  # a bare key: nothing to split
+    if label is not None:
+        # a code like F6-G6B8 is not a key: the label must be a word
+        if not label[:1].isalpha() or (sep == "-" and any(ch.isdigit() for ch in label)):
+            return None
+    a = len(m.group(1))
+    key = w.sub(a, a + len(m.group(2)))
+    lab = w.sub(len(t) - len(label), len(t)) if label else None
+    return key, lab
 
 
 def _words(piece):
@@ -261,7 +303,14 @@ def _words(piece):
         j = i
         while j < len(chars) and chars[j] not in (" ", COVERED) and chars[j] not in LINE_V:
             j += 1
-        out.append(piece.sub(i, j))
+        w = piece.sub(i, j)
+        kp = _key_parts(w)
+        if kp:
+            out.append(kp[0])
+            if kp[1] is not None:
+                out.append(kp[1])
+        else:
+            out.append(w)
         i = j
     return out
 
@@ -277,7 +326,9 @@ def _parse_keys(segs):
             continue
         if _is_key(ws[0].text):
             for w in ws:
-                if _is_key(w.text) and not (cur and not cur[1] and w.text.upper() in ARROW_LABELS):
+                after_fkey = cur and not cur[1] and re.match(FKEY + "$", cur[0].text, re.I)
+                if _is_key(w.text) and not (cur and not cur[1] and w.text.upper() in ARROW_LABELS) and \
+                        not (after_fkey and not re.match(FKEY + "$", w.text, re.I)):
                     cur = [w, []]
                     hints.append(cur)
                 else:
@@ -290,6 +341,10 @@ def _parse_keys(segs):
     out = [(k, join_pieces(ws) if ws else None) for k, ws in hints]
     if not out or not any(l for k, l in out):
         return [], segs
+    if len(out) == 1 and out[0][0].text.upper() == "ENTER" and out[0][1] is not None:
+        lab = out[0][1].text.upper()
+        if ":" in lab or "_" in lab or "[" in lab or lab.split()[0] in PROMPT_WORDS:
+            return [], segs
     sure = [k for k, l in out if k.text.upper().strip(":") not in AMBIGUOUS_KEYS]
     if len(out) < 2 and not sure:
         return [], segs
@@ -309,19 +364,30 @@ def _is_rule(text):
 
 
 def _label_like(text):
-    t = text.strip().rstrip(":")
+    t = text.strip().rstrip(":.= ")
     return bool(t) and all(ch.isalpha() or ch in " .'&/-()" for ch in t) and any(ch.isalpha() for ch in t) \
         and len(t) <= 32
 
 
+def _clean_label(piece):
+    """A label without its colon or dotted leader (CUSTOMER NO .....: is just CUSTOMER NO)."""
+    t = piece.text
+    b = len(t)
+    while b > 0 and t[b - 1] in " .:_=>-":
+        b -= 1
+    if b == 0 or b == len(t):
+        return piece
+    return piece.sub(0, b)
+
+
 def _split_colon(piece):
     t = piece.text
-    m = re.match(r"^([A-Za-z][A-Za-z .'&/()-]{0,30}):\s*(\S.*)$", t)
+    m = re.match(r"^([A-Za-z][A-Za-z .'&/()-]{0,40}?)[ .]*[:=]\s*(\S.*)$", t)
     if not m:
         return None
     k = len(m.group(1))
     v = t.index(m.group(2), k + 1)
-    return piece.sub(0, k), piece.sub(v, len(piece.chars))
+    return _clean_label(piece.sub(0, k)), piece.sub(v, len(piece.chars))
 
 
 def _row_pieces(G, T, I, r, c0, c1):
@@ -415,6 +481,9 @@ def _classify(r, segs, kind):
     tones = [s.tone for s in segs]
     tone = max(set(tones), key=tones.count)
     decorated = any(ch in BLOCKS for ch in line.chars)
+    if tone in ("red", "amber", "yellow") and not decorated and not ALERT_WORDS.search(text.upper()) \
+            and _label_value(segs) and all(s.tone == tone for s in segs):
+        return [Block("fields", r, r, {"pairs": _label_value(segs)})]
     if tone in ("red", "amber", "yellow") or decorated or (
             ALERT_WORDS.search(text.upper()) and kind == "screen" and len(segs) <= 3 and not _label_value(segs)):
         level = "danger" if tone == "red" or decorated or re.search(r"FAIL|DENIED|ERROR", text.upper()) else "warning"
@@ -458,7 +527,7 @@ def _label_value(segs):
             i += 1
             continue
         if i + 1 < len(segs) and _label_like(s.text) and not _label_like_heading_only(s):
-            out.append((s, segs[i + 1]))
+            out.append((_clean_label(s), segs[i + 1]))
             i += 2
             continue
         return None
@@ -469,17 +538,32 @@ def _label_like_heading_only(s):
     return False
 
 
+def _wordiness(piece):
+    t = piece.text
+    return sum(ch.isalpha() for ch in t) - 3 * sum(ch.isdigit() for ch in t) - (5 if ":" in t else 0)
+
+
 def _titles(blocks, kind):
-    """The first line of a screen (or pop-up) is its heading, and a short line under it a subtitle."""
+    """The first line of a screen (or pop-up) is its heading, and a short line under it a subtitle.
+    A heading line in pieces (SYS55   ORDER ENTRY   USER: TRAINEE1) takes its wordiest piece as the
+    heading and keeps the rest beside it."""
     out = list(blocks)
     for idx, b in enumerate(out):
         if b.kind in ("rule",):
             continue
-        if b.kind == "text" and len(b.data["parts"]) == 1 and b.data["parts"][0].sure is not None:
-            t = b.data["parts"][0].text
-            if any(ch.isalpha() for ch in t) and len(t) <= 70:
+        parts = b.data.get("parts") if b.kind in ("text", "alert") else None
+        if b.kind == "alert" and (b.data.get("graphic") or (kind == "screen" and ALERT_WORDS.search(
+                " ".join(p.text for p in parts).upper()))):
+            break
+        if parts and 1 <= len(parts) <= 3 and (len(parts) == 1 or b.row <= 2):
+            main = max(parts, key=_wordiness)
+            t = main.text
+            if any(ch.isalpha() for ch in t) and len(t) <= 70 and (len(parts) == 1 or _wordiness(main) >= 4):
+                level = b.data.get("level") if b.kind == "alert" else None
                 b.kind = "title"
-                b.data = {"piece": b.data["parts"][0]}
+                b.data = {"piece": main, "aside": [p for p in parts if p is not main]}
+                if level:
+                    b.data["level"] = level
                 # a subtitle: the next block, if it is also a lone short line
                 for b2 in out[idx + 1:idx + 2]:
                     if b2.kind == "text" and len(b2.data["parts"]) == 1 and b2.row - b.row <= 3:
@@ -487,9 +571,6 @@ def _titles(blocks, kind):
                         if len(t2) <= 40 and not any(ch.isdigit() for ch in t2):
                             b2.kind = "subtitle"
                             b2.data = {"piece": b2.data["parts"][0]}
-        elif b.kind == "alert" and kind == "box" and len(b.data["parts"]) == 1:
-            b.kind = "title"
-            b.data = {"piece": b.data["parts"][0], "level": b.data["level"]}
         break
     return out
 
