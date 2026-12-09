@@ -1,49 +1,50 @@
 {
-  "updated_at": "2026-12-09T07:21:44Z",
+  "updated_at": "2026-12-09T15:18:25Z",
   "stories": [
     {
-      "title": "Families remember those killed in Komyshuvakha",
-      "brief": "Relatives and friends told the BBC about people lost in a Russian attack on the Ukrainian village.",
+      "title": "Burnham leaves BBC funding options open",
+      "brief": "The prime minister did not rule out a household levy when asked how the BBC might be funded in future.",
       "paragraphs": [
-        "The BBC spoke with families about the lives of local residents, including people who worked in healthcare and emergency services.",
-        "Their accounts describe the people behind the headlines and what their loss means to the village."
+        "At Prime Minister’s Questions, Kemi Badenoch asked whether the government could put a charge on household bills or streaming subscriptions.",
+        "Andy Burnham said the government would set out its plans next week. It has not announced a replacement for the TV licence."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cqj9mrgmmyw8o"
+      "url": "https://www.bbc.co.uk/news/articles/cwlympel47pjo"
     },
     {
-      "title": "Saudi officials report injuries after Riyadh attack",
-      "brief": "Saudi officials say people were injured and a building was damaged in an attack they attributed to Yemen’s Houthi movement.",
+      "title": "Tribunal refuses Kiran Kaur immigration bail",
+      "brief": "Kaur was taken into immigration detention after being released early from her prison sentence.",
       "paragraphs": [
-        "Authorities reported injuries in the Saudi capital. Saudi officials blamed the Houthis, a movement backed by Iran."
+        "Kaur was jailed for helping her son after he killed Southampton student Henry Nowak. The tribunal refused to release her from immigration detention.",
+        "The judge said deportation was imminent. Kaur’s lawyer said he planned to bring a legal challenge."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cr782q4gv2glo"
+      "url": "https://www.bbc.co.uk/news/articles/ck7v299nvee0o"
     },
     {
-      "title": "Anthropic tightens access to some Claude models",
-      "brief": "The AI company expanded its safeguards amid growing concern over the cybersecurity risks of advanced models.",
+      "title": "Eisenkot secures coalition deal ahead of Israeli confidence vote",
+      "brief": "An agreement with United Torah Judaism brings the opposition leader’s proposed coalition to 54 seats.",
       "paragraphs": [
-        "Anthropic says it has tightened safeguards on several newer Claude models and revised its rules for how customers may use them.",
-        "The changes come amid warnings from technology companies and security agencies that organisations should strengthen their defences."
+        "Gadi Eisenkot has added the seven-seat ultra-Orthodox party to his proposed minority government. Israel’s parliament has 120 seats.",
+        "A confidence vote is expected on Thursday. The two Arab-led parties have pledged to abstain, which could allow Eisenkot to win without an outright majority of seats."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o"
+      "url": "https://www.bbc.co.uk/news/articles/c54gn4yvp32jo"
     },
     {
-      "title": "Thames tests find continued spikes in E. coli",
-      "brief": "Water samples from central London raise questions about how much the new sewer tunnel has improved river water quality.",
+      "title": "Man pleads not guilty in Iran spying case",
+      "brief": "A man from Hertfordshire denies an allegation that he carried out surveillance on people who worked for the Foreign Office.",
       "paragraphs": [
-        "Researchers sampled the Thames weekly at three central London sites. Results shared with the BBC found repeated spikes in E. coli.",
-        "Tideway previously said the tunnel had improved water quality. The latest findings show that high bacterial readings still occur."
+        "Siavash Rastinifard is charged under the National Security Act. Prosecutors allege he acted on behalf of Iran; he has pleaded not guilty.",
+        "He was remanded in custody and is due at the Old Bailey on 18 December. The Foreign Office said it had summoned Iran’s ambassador."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c6rmgpn9yyzjo"
+      "url": "https://www.bbc.co.uk/news/articles/cq5y1e6x3dzxo"
     },
     {
-      "title": "Councils report costs from stalled reorganisation",
-      "brief": "Local authorities say uncertainty over plans to merge councils has cost money and held up decisions.",
+      "title": "Iran closes public offices amid flu and gas shortages",
+      "brief": "Iran announced widespread closures to save fuel and slow the spread of flu.",
       "paragraphs": [
-        "The plans would replace overlapping county and district councils with single authorities in many parts of England. Decisions in some areas have been paused amid legal challenges.",
-        "Essex County Council said the uncertainty had held up decisions including plans over who should manage local roads, pavements and streetlights."
+        "The government ordered public offices to close and moved school and university classes online. Essential services remained open.",
+        "Flu cases have risen in recent weeks. Officials said conserving gas now could help prevent prolonged shortages during the winter."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cxvg2r6r9jgvo"
+      "url": "https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o"
     }
   ]
 }
