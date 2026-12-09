@@ -74,7 +74,8 @@ a quick check: it runs the .exe over the test terminal with real key presses and
 (`tools/win_live.py`, a few minutes). When that passes, `clearterm-release.yml` puts it on the
 download straight away. The thorough checks (the tests on Windows, every test terminal screen read
 in Windows' own fonts with `tools/win_check.py`, and lots of made-up pages) are in
-`clearterm-checks.yml`, run alongside, and only report: they never hold up the download.
+`clearterm-checks.yml` ("ClearTerm full test"), which only runs when started by hand (when
+detailedfoil asks for a full test) and never holds up the download.
 
 To build the .exe yourself on Windows: install Python 3.12, then in this folder
 `pip install -r requirements.txt pyinstaller` and

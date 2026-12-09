@@ -1,16 +1,10 @@
-# The thorough checks: unit tests on Windows, every Test Terminal screen read in Windows' own fonts,
-# and lots of made-up pages. A report only: they run alongside the build and never hold up the
-# download (clearterm.yml builds it and clearterm-release.yml publishes it).
-name: ClearTerm checks (Windows)
+# The full test: unit tests on Windows, every Test Terminal screen read in Windows' own fonts, and
+# lots of made-up pages. Only run by hand (Actions > ClearTerm full test > Run workflow), when
+# detailedfoil asks for a full test. It never holds up the download (clearterm.yml builds it and
+# clearterm-release.yml publishes it).
+name: ClearTerm full test (Windows)
 
 on:
-  push:
-    paths:
-      - 'desktop/**'
-      - '.github/workflows/clearterm-checks.yml'
-  pull_request:
-    paths:
-      - 'desktop/**'
   workflow_dispatch:
 
 permissions:

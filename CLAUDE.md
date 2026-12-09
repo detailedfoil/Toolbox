@@ -543,7 +543,8 @@ explain changes in plain English and say what they'll see.
   `desktop/test-terminal/` is the fake terminal it is tested on. Run its tests with
   `cd desktop/clearterm && python -m unittest discover -s tests`. The download goes up as soon as the build and a
   quick check pass (detailedfoil, 9 Dec 2026: it's only for him, so the long checks shouldn't hold it up); the long
-  Windows checks are in `clearterm-checks.yml` and only report.
+  Windows checks are in `clearterm-checks.yml` ("ClearTerm full test"), run by hand only when he asks for a full test
+  (`gh api -X POST repos/detailedfoil/Toolbox/actions/workflows/clearterm-checks.yml/dispatches -f ref=<branch>`).
 - `.github/workflows/shelf-check.yml` (Mondays) and `counter-trial.yml` (every night) run
   `.github/shelf-check/check.mjs` and `.github/counter-trial/check.mjs` on GitHub. Both read prices with the
   shared `.github/lib/price-check.mjs` and commit the results to `tools/<tool>/data/prices.json`.
