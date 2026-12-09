@@ -9,7 +9,9 @@ Counter Test Terminal like a person would, and checks the things that only Windo
     python tools/win_live.py --terminal T.exe --clearterm dist\\ClearTerm.exe --out OUTDIR
 """
 import argparse
+import base64
 import ctypes
+import io
 import json
 import os
 import subprocess
@@ -54,6 +56,7 @@ user32.GetSystemMetrics.argtypes = [ctypes.c_int]
 user32.FindWindowW.argtypes = [W.LPCWSTR, W.LPCWSTR]
 user32.FindWindowW.restype = W.HWND
 user32.IsWindowVisible.argtypes = [W.HWND]
+user32.GetWindowRect.argtypes = [W.HWND, ctypes.POINTER(W.RECT)]
 user32.VkKeyScanW.argtypes = [W.WCHAR]
 user32.VkKeyScanW.restype = ctypes.c_short
 
@@ -84,6 +87,25 @@ def desktop(path):
     api.ReleaseDC(None, sdc)
     Image.fromarray(dib.rgb()).save(path)
     dib.close()
+
+
+def print_png(name, img, max_w=1000):
+    """Put a picture in the job log (this sandbox can read logs but not download artifacts)."""
+    if img.width > max_w:
+        img = img.resize((max_w, int(img.height * max_w / img.width)))
+    buf = io.BytesIO()
+    img.save(buf, "PNG", optimize=True)
+    print("PNG %s %s" % (name, base64.b64encode(buf.getvalue()).decode()))
+
+
+def window_shot(hwnd, path):
+    r = W.RECT()
+    user32.GetWindowRect(hwnd, ctypes.byref(r))
+    full = os.path.join(os.path.dirname(path), "_full.png")
+    desktop(full)
+    img = Image.open(full).crop((max(0, r.left), max(0, r.top), r.right, r.bottom))
+    img.save(path)
+    return img
 
 
 def find(title, timeout=20):
@@ -132,7 +154,12 @@ def main():
         report["panel_opened"] = bool(panel)
         time.sleep(3)
         force_front(hwnd)
-        time.sleep(8)  # first look: choose the font
+        # while it works out the font: the card on the terminal and the panel's progress
+        for t in (0.6, 1.4):
+            time.sleep(t)
+            desktop(os.path.join(args.out, "loading-%.1f.png" % t))
+        print_png("loading-1.4.png", Image.open(os.path.join(args.out, "loading-1.4.png")))
+        time.sleep(6)  # first look: choose the font
         cap = Capturer()
         steps = []
         for i in range(8):
@@ -173,13 +200,31 @@ def main():
         time.sleep(2.5)
         report["backtick_showed_overlay"] = bool(overlay) and bool(user32.IsWindowVisible(overlay))
         desktop(os.path.join(args.out, "live-backtick-on.png"))
+        # the panel, with its log
+        if panel:
+            force_front(panel)
+            time.sleep(1.0)
+            print_png("live-panel.png", window_shot(panel, os.path.join(args.out, "live-panel.png")))
+        try:
+            with open(log, encoding="utf-8") as f:
+                text = f.read()
+            report["log_says_chose_font"] = "Chose " in text
+            print("---- ClearTerm log ----")
+            print(text[-6000:].encode("ascii", "replace").decode())
+        except OSError as e:
+            report["log_says_chose_font"] = "no log: %s" % e
     finally:
         with open(os.path.join(args.out, "live-results.json"), "w") as f:
             json.dump(report, f, indent=1)
         print(json.dumps(report, indent=1))
         ct.kill()
         term.kill()
+    # the quick check before a download goes up: it opened, read the terminal, and stayed out of the way
+    ok = (report.get("panel_opened") and report.get("log_says_chose_font") is True
+          and any(s["enter_reached_terminal"] for s in report.get("steps", [])))
+    print("QUICK CHECK %s" % ("PASSED" if ok else "FAILED"))
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

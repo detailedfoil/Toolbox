@@ -162,3 +162,17 @@ class CourierNewTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InverseSpaceTest(unittest.TestCase):
+    """A lit cell with nothing cut out of it (a cursor) is a space, not a dot found round its edges."""
+
+    def test_lit_cells(self):
+        from clearterm.ocr import _inverse_space
+        cell = np.full((26, 12), 230, np.uint8)
+        cell[0, :] = 40   # the bar's edge a row off
+        self.assertTrue(_inverse_space(cell))
+        dot = cell.copy()
+        dot[18:21, 5:8] = 0   # a full stop cut out of the bar
+        self.assertFalse(_inverse_space(dot))
+        self.assertFalse(_inverse_space(np.zeros((26, 12), np.uint8)))

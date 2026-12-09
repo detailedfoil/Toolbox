@@ -1,5 +1,7 @@
-# Builds ClearTerm.exe on a real Windows computer and tries it against the Trade Counter Test Terminal.
-# The .exe and the test pictures are attached to each run (Actions > ClearTerm > the run > Artifacts).
+# Builds ClearTerm.exe on a real Windows computer, checks it starts and reads the Trade Counter
+# Test Terminal (a few minutes), and keeps it. When this passes, "ClearTerm release" puts it on the
+# download page straight away. The long font and made-up page checks are in clearterm-checks.yml
+# and don't hold the download up.
 name: ClearTerm (Windows)
 
 on:
@@ -18,7 +20,7 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 45
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: desktop/clearterm
@@ -32,18 +34,10 @@ jobs:
       - name: Install
         run: pip install -r requirements.txt pyinstaller
 
-      - name: Unit tests
-        env:
-          CLEARTERM_PILLOW: '1'
-        run: python -m unittest discover -s tests -v
-
       - name: Build the test terminal
         working-directory: desktop/test-terminal
         shell: cmd
         run: build-windows.cmd
-
-      - name: Read the test terminal's screens (Windows fonts)
-        run: python tools/win_check.py --terminal ..\test-terminal\TradeCounter-Test-Terminal.exe --out out
 
       - name: Build ClearTerm.exe
         run: >
@@ -53,7 +47,7 @@ jobs:
           --exclude-module matplotlib --exclude-module scipy
           run_clearterm.py
 
-      - name: Run ClearTerm over the test terminal
+      - name: Quick check (starts, reads the test terminal, keys and clicks reach the terminal)
         run: python tools/win_live.py --terminal ..\test-terminal\TradeCounter-Test-Terminal.exe --clearterm dist\ClearTerm.exe --out out
 
       - name: Keep ClearTerm.exe
@@ -73,34 +67,3 @@ jobs:
           name: clearterm-test-pictures
           path: desktop/clearterm/out
           if-no-files-found: warn
-
-  # Hundreds of made-up pages drawn by Windows itself in its own fonts, on a second computer at the
-  # same time, so the build doesn't wait for them. A report only (see the log): a page that isn't
-  # read falls back to the original pixels.
-  pages:
-    runs-on: windows-latest
-    timeout-minutes: 40
-    defaults:
-      run:
-        working-directory: desktop/clearterm
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Install
-        run: pip install -r requirements.txt
-
-      - name: Why some made-up pages weren't read (Windows fonts)
-        if: always()
-        env:
-          CLEARTERM_PILLOW: '1'
-        run: python tools/why.py "26:Courier New" "27:Courier New" 38 6
-
-      - name: Read lots of made-up terminal pages drawn by Windows
-        if: always()
-        env:
-          CLEARTERM_LOG_PICTURES: '8'
-        run: python tools/win_pages.py out\pages 80

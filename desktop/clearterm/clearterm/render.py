@@ -672,6 +672,58 @@ class Renderer:
         ImageDraw.Draw(img).text((size * 2, size * 1.6), msg, font=f, fill=t["text"], anchor="lm")
         return img
 
+    def loading(self, W, H, text, frac=None, base=None):
+        """A small card saying what ClearTerm is working on, with a bar, over `base` (the last
+        picture shown) or over nothing (an RGBA picture, clear everywhere but the card)."""
+        c = self.style.c
+        img = base.convert("RGBA") if base is not None else Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        size = max(11, min(17, H / 36))
+        big, small = self.f(size * 1.05, True), self.f(size * 0.95)
+        title = "ClearTerm is getting ready"
+        w = int(min(W - 2 * size, size * 28))   # the same width whatever it says, so it doesn't jump about
+        h = int(size * 5.2)
+        if w < size * 8 or h > H:
+            return img
+        x0, y0 = (W - w) // 2, int(min(H * 0.18, max(size, (H - h) / 2)))
+        layer = Image.new("RGB", (W, H), c["card"])
+        mask = Image.new("L", (W, H), 0)
+        # the card's shape goes in the mask; its contents are drawn on the layer
+        self.card(mask, (x0, y0, x0 + w, y0 + h), size * 0.7, 255, shadow=False)
+        self.card(layer, (x0, y0, x0 + w, y0 + h), size * 0.7, c["card"], outline=c["line"], width=1)
+        d = ImageDraw.Draw(layer)
+        pad = size * 1.2
+        d.text((x0 + pad, y0 + size * 1.35), title, font=big, fill=c["text"], anchor="lm")
+        line = text
+        while line and small.getlength(line) > w - 2 * pad:
+            line = line[:-2] + "\u2026" if len(line) > 2 else ""
+        d.text((x0 + pad, y0 + size * 2.75), line, font=small, fill=c["muted"], anchor="lm")
+        bx0, bx1, by = x0 + pad, x0 + w - pad, y0 + size * 4.0
+        bh = max(4, size * 0.45)
+        d.rounded_rectangle([bx0, by, bx1, by + bh], radius=bh / 2, fill=c["line"])
+        if frac is None:
+            # no idea how far: a short moving piece
+            import time as _t
+            t = (_t.perf_counter() * 0.6) % 1.0
+            a = bx0 + (bx1 - bx0) * max(0.0, t * 1.25 - 0.25)
+            b = bx0 + (bx1 - bx0) * min(1.0, t * 1.25)
+        else:
+            a, b = bx0, bx0 + (bx1 - bx0) * max(0.03, min(1.0, frac))
+        if b - a >= bh:
+            d.rounded_rectangle([a, by, b, by + bh], radius=bh / 2, fill=c["accent"])
+        img.paste(layer, (0, 0), mask)
+        return img
+
+
+def premultiply(img):
+    """RGBA picture -> premultiplied BGRA bytes, as Windows wants for a see-through window."""
+    a = np.asarray(img.convert("RGBA"), dtype=np.uint16)
+    out = np.empty(a.shape, dtype=np.uint8)
+    alpha = a[..., 3]
+    for i, j in ((0, 2), (1, 1), (2, 0)):
+        out[..., i] = (a[..., j] * alpha + 127) // 255
+    out[..., 3] = alpha
+    return out.tobytes()
+
 
 def _is_code_value(text):
     """A single token mixing letters and digits (DR-0110, SO-000146): shown in the code font."""
