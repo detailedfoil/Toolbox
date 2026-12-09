@@ -1,6 +1,8 @@
-# Puts the newest ClearTerm.exe on a fixed GitHub Release (tag "clearterm") so the Keyline page can link to it.
+# Puts the newest ClearTerm.exe and the Trade Counter Test Terminal on a fixed GitHub Release (tag "clearterm")
+# so the Keyline page can link to them.
 # Actions artifacts need a GitHub sign-in and expire after 90 days; a release download doesn't.
-# It copies the ClearTerm-Windows artifact from the newest successful "ClearTerm (Windows)" run.
+# It copies the ClearTerm-Windows artifact from the newest successful "ClearTerm (Windows)" run, and builds the
+# test terminal from that same commit (the build run makes it but doesn't keep it).
 name: ClearTerm release
 
 on:
@@ -23,7 +25,10 @@ concurrency:
 jobs:
   publish:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
     env:
       GH_TOKEN: ${{ github.token }}
       REPO: ${{ github.repository }}
@@ -44,26 +49,38 @@ jobs:
           echo "art=$art" >> "$GITHUB_OUTPUT"
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
-      - name: Download it
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.find.outputs.sha }}
+          path: src
+
+      - name: Build the test terminal
+        shell: cmd
+        run: src\desktop\test-terminal\build-windows.cmd
+
+      - name: Download ClearTerm
         run: |
           mkdir -p dl
           gh api "repos/$REPO/actions/artifacts/${{ steps.find.outputs.art }}/zip" > dl/art.zip
-          unzip -o dl/art.zip -d dl
+          7z x -y -odl dl/art.zip
           exe=$(find dl -name ClearTerm.exe | head -1)
           [ -s "$exe" ] || { echo "ClearTerm.exe missing from the artifact"; exit 1; }
           mv "$exe" ClearTerm.exe
-          ls -l ClearTerm.exe
+          cp src/desktop/test-terminal/TradeCounter-Test-Terminal.exe .
+          ls -l ClearTerm.exe TradeCounter-Test-Terminal.exe
 
       - name: Publish to the clearterm release
         run: |
           sha="${{ steps.find.outputs.sha }}"
           notes="ClearTerm for Windows: makes the green work terminal readable. Download ClearTerm.exe and double-click it.
 
+          TradeCounter-Test-Terminal.exe is a made-up green terminal to try ClearTerm on.
+
           Built from commit ${sha:0:7} by run https://github.com/$REPO/actions/runs/${{ steps.find.outputs.run }}. This release is replaced by every new successful build."
           if gh release view clearterm --repo "$REPO" >/dev/null 2>&1; then
-            gh release upload clearterm ClearTerm.exe --clobber --repo "$REPO"
+            gh release upload clearterm ClearTerm.exe TradeCounter-Test-Terminal.exe --clobber --repo "$REPO"
             gh release edit clearterm --notes "$notes" --repo "$REPO"
           else
-            gh release create clearterm ClearTerm.exe --repo "$REPO" --target "$sha" \
+            gh release create clearterm ClearTerm.exe TradeCounter-Test-Terminal.exe --repo "$REPO" --target "$sha" \
               --title "ClearTerm for Windows" --notes "$notes"
           fi
