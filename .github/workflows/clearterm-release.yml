@@ -1,0 +1,69 @@
+# Puts the newest ClearTerm.exe on a fixed GitHub Release (tag "clearterm") so the Keyline page can link to it.
+# Actions artifacts need a GitHub sign-in and expire after 90 days; a release download doesn't.
+# It copies the ClearTerm-Windows artifact from the newest successful "ClearTerm (Windows)" run.
+name: ClearTerm release
+
+on:
+  workflow_run:
+    workflows: ['ClearTerm (Windows)']
+    types: [completed]
+  push:
+    paths:
+      - '.github/workflows/clearterm-release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: clearterm-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Find the newest ClearTerm build
+        id: find
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_run" ]; then
+            run_id="${{ github.event.workflow_run.id }}"
+          else
+            run_id=$(gh api "repos/$REPO/actions/workflows/clearterm.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].id')
+          fi
+          [ -n "$run_id" ] && [ "$run_id" != "null" ] || { echo "No successful ClearTerm build yet"; exit 1; }
+          art=$(gh api "repos/$REPO/actions/runs/$run_id/artifacts" --jq '[.artifacts[] | select(.name=="ClearTerm-Windows" and .expired==false)][0].id')
+          [ -n "$art" ] && [ "$art" != "null" ] || { echo "Run $run_id has no ClearTerm-Windows artifact"; exit 1; }
+          sha=$(gh api "repos/$REPO/actions/runs/$run_id" --jq '.head_sha')
+          echo "run=$run_id" >> "$GITHUB_OUTPUT"
+          echo "art=$art" >> "$GITHUB_OUTPUT"
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - name: Download it
+        run: |
+          mkdir -p dl
+          gh api "repos/$REPO/actions/artifacts/${{ steps.find.outputs.art }}/zip" > dl/art.zip
+          unzip -o dl/art.zip -d dl
+          exe=$(find dl -name ClearTerm.exe | head -1)
+          [ -s "$exe" ] || { echo "ClearTerm.exe missing from the artifact"; exit 1; }
+          mv "$exe" ClearTerm.exe
+          ls -l ClearTerm.exe
+
+      - name: Publish to the clearterm release
+        run: |
+          sha="${{ steps.find.outputs.sha }}"
+          notes="ClearTerm for Windows: makes the green work terminal readable. Download ClearTerm.exe and double-click it.
+
+          Built from commit ${sha:0:7} by run https://github.com/$REPO/actions/runs/${{ steps.find.outputs.run }}. This release is replaced by every new successful build."
+          if gh release view clearterm --repo "$REPO" >/dev/null 2>&1; then
+            gh release upload clearterm ClearTerm.exe --clobber --repo "$REPO"
+            gh release edit clearterm --notes "$notes" --repo "$REPO"
+          else
+            gh release create clearterm ClearTerm.exe --repo "$REPO" --target "$sha" \
+              --title "ClearTerm for Windows" --notes "$notes"
+          fi
