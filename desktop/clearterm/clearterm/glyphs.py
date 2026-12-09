@@ -85,6 +85,25 @@ class PillowGlyphs:
             self._fonts[key] = int(ys[-1] - ys[0] + 1) if ys.size else 0
         return self._fonts[key]
 
+    def span(self, size, smooth=True):
+        key = ("span", size, smooth)
+        if key not in self._fonts:
+            self._fonts[key] = text_span(self, size, smooth)
+        return self._fonts[key]
+
+
+def text_span(source, size, smooth):
+    """Pixels from the top of a capital to the bottom of the deepest tail (g, j, p, q, y): every
+    terminal row is at least this tall, or its letters would run into the next row."""
+    top, bottom = None, None
+    for ch in "Hgjpqy":
+        a = source.draw(ch, size, smooth)
+        ys = np.nonzero(a.max(axis=1) > 100)[0]
+        if ys.size:
+            top = ys[0] if top is None else min(top, ys[0])
+            bottom = ys[-1] if bottom is None else max(bottom, ys[-1])
+    return int(bottom - top + 1) if top is not None else 0
+
 
 def glyph_sources():
     """[(name, source)] for every font available here, Windows GDI first where it works."""

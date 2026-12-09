@@ -2,6 +2,7 @@
 import numpy as np
 
 from . import api
+from ..glyphs import text_span
 from .dib import Dib
 
 # Fonts a Windows terminal is likely to use. Only the ones installed are offered.
@@ -38,6 +39,7 @@ class GdiGlyphs:
         self._fonts = {}
         self._dibs = {}
         self._caps = {}
+        self._spans = {}
 
     def _font(self, size, smooth):
         key = (size, smooth)
@@ -77,3 +79,9 @@ class GdiGlyphs:
             ys = np.nonzero(a.max(axis=1) > 100)[0]
             self._caps[key] = int(ys[-1] - ys[0] + 1) if ys.size else 0
         return self._caps[key]
+
+    def span(self, size, smooth=True):
+        key = (size, smooth)
+        if key not in self._spans:
+            self._spans[key] = text_span(self, size, smooth)
+        return self._spans[key]

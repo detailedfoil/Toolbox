@@ -330,12 +330,24 @@ def _popup(p, rnd):
         p.put(left + 3, top + 1 + i, line, "bright" if i == 0 else "fg")
 
 
+def _pick_font(seed, rnd):
+    """A font for the page. The page's words don't depend on which fonts this computer has (so a
+    seed is the same page on Windows and Linux): rnd moves on exactly as a choice of two would."""
+    r = rnd.getrandbits(2)
+    while r >= 2:
+        r = rnd.getrandbits(2)
+    names = sorted(_fonts())
+    if len(names) == 2:
+        return names[r]
+    return names[random.Random(seed * 31 + 7).randrange(len(names))]
+
+
 def make(seed):
     rnd = random.Random(seed)
     kind = rnd.choice(["menu", "form", "table", "table", "form+table", "report", "popup"])
     cols, rows = (132, 27) if kind == "report" or rnd.random() < 0.08 else (80, rnd.choice([24, 24, 25]))
     theme = rnd.choice(THEMES)
-    p = Page(seed, kind, cols, rows, theme, rnd.choice(sorted(_fonts())))
+    p = Page(seed, kind, cols, rows, theme, _pick_font(seed, rnd))
     p.chars = [[" "] * cols for _ in range(rows)]
     p.colour = [["fg"] * cols for _ in range(rows)]
     p.inverse = [[False] * cols for _ in range(rows)]

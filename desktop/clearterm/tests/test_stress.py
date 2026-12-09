@@ -4,7 +4,7 @@ import unittest
 import numpy as np
 
 from helpers import compare  # noqa: F401  (sets the path)
-from clearterm import stress
+from clearterm import glyphs, stress
 from clearterm.layout import analyse
 from clearterm.pipeline import Pipeline
 
@@ -66,6 +66,56 @@ class StressTest(unittest.TestCase):
     def test_prompt_is_not_a_key(self):
         page, scr, lay, _ = self.results[14]   # ENTER CHOICE: _
         self.assertNotIn("ENTER", [k.text for k, _ in lay.footer])
+
+
+
+class TwinsTest(unittest.TestCase):
+    """O and 0 drawn exactly alike: the word round them decides, or the cell stays unsure."""
+
+    def read(self, text, unsure=""):
+        from clearterm.ocr import Cell, _twins
+        row = [Cell(ch="O" if ch in "O0" else ch, ok=ch not in unsure) for ch in text]
+        _twins([row], {"O": "0"})
+        return "".join(c.ch if c.ok else "?" for c in row)
+
+    def test_words(self):
+        self.assertEqual(self.read("ORDER NO 100MM 2000 M10 X-10"), "ORDER NO 100MM 2000 M10 X-10")
+        self.assertEqual(self.read("E-00"), "E-??")
+        self.assertEqual(self.read("0 OO"), "? ??")         # nothing to go by
+        self.assertEqual(self.read("B4O0X", unsure="X"), "B40??")   # next to a digit; next to an unsure cell
+
+
+@unittest.skipUnless("Courier New" in glyphs.font_files(), "Courier New not here (it is on Windows)")
+class CourierNewTest(unittest.TestCase):
+    """Courier New, found by the Windows run: thin letters, a gap under each line as tall as a line,
+    and O and 0 drawn exactly alike at small sizes."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.pipe = Pipeline()
+        cls.results = {}
+        # 1: rows were split in half; 27: O and 0 the same picture; 23: a pop-up's double lines
+        # misled the row height; 36: a thin-lettered header bar; 55: a menu with blank lines
+        # between items; 25 then 26: the second page kept the first page's font
+        for seed in (1, 23, 27, 35, 36, 55, 25, 26):
+            page = stress.make(seed)
+            page.font = "Courier New"
+            cls.pipe.process(np.asarray(stress.draw(page).convert("RGB")))
+            scr = cls.pipe.last_screen
+            cls.results[seed] = (page, scr, compare(scr, page.truth) if scr.grid else (0, 0, 0, []))
+
+    def test_read_with_nothing_wrong(self):
+        for seed, (page, scr, (right, wrong, unsure, mistakes)) in self.results.items():
+            with self.subTest(seed=seed):
+                self.assertTrue(scr.readable, scr.font)
+                self.assertEqual(wrong, 0, mistakes[:5])
+                self.assertLess(unsure, 0.1 * max(1, right))
+
+    def test_whole_rows(self):
+        for seed, (page, scr, _) in self.results.items():
+            with self.subTest(seed=seed):
+                self.assertGreaterEqual(scr.grid.rows, page.rows - 1)
+                self.assertLessEqual(scr.grid.rows, page.rows + 1)
 
 
 if __name__ == "__main__":

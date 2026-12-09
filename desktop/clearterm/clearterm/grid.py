@@ -133,7 +133,7 @@ def uninvert(ink, threshold=INK):
         hole = ~area[2:-2, 2:-2]
         hole[hole.mean(axis=1) > 0.9, :] = False
         hole[:, hole.mean(axis=0) > 0.9] = False
-        if hole.sum() < max(30, 0.004 * area.size):
+        if hole.sum() < max(30, 0.0015 * area.size):   # thin letters (Courier New) leave few holes
             continue  # no letters in it: block graphics, leave them be
         if out is ink:
             out = ink.copy()
@@ -236,9 +236,9 @@ def _drop_long_runs(mask, limit, axis):
     return out if axis == 0 else out.T
 
 
-def refine_rows(mask, coarse):
+def refine_rows(mask, coarse, fixed=False):
     """Fine-tune the row height from where each line of text starts, and put the row edges in the
-    middle of the gap between lines."""
+    middle of the gap between lines. With fixed, the height stays as given."""
     clean = _drop_long_runs(mask, max(4, int(coarse * 0.8)), 0)
     rowp = clean.sum(axis=1)
     on = rowp > 0
@@ -249,7 +249,8 @@ def refine_rows(mask, coarse):
     if tops.size < 3:
         return None
     best = None
-    for period in np.arange(max(6.0, coarse - 1.5), coarse + 1.5, 0.01):
+    periods = [float(coarse)] if fixed else np.arange(max(6.0, coarse - 1.5), coarse + 1.5, 0.01)
+    for period in periods:
         k = np.rint((tops - tops[0]) / period)
         r = tops - tops[0] - k * period
         med = np.median(r)
@@ -386,13 +387,23 @@ def grid_candidates(ink, threshold=INK, limit=24):
     out = [best] if best else []
 
     def whole_too(g):
-        """The same grid at the nearest whole cell width: most terminals use one, and the gaps
-        between letters can mislead by a few hundredths. The font check picks the better one."""
+        """The same grid at the nearest whole cell size: a terminal's cells are whole pixels, and
+        the gaps between letters (or bits of box lines) can mislead by a fraction of a pixel,
+        which adds up over a screen. The font check picks the better one."""
+        if len(out) >= limit:
+            return
+        cw, x0, ch, y0 = g.cw, g.x0, g.ch, g.y0
         whole = float(round(g.cw))
-        if 0.004 < abs(g.cw - whole) <= 0.5 and len(out) < limit:
-            x0 = refine_cols(mask, whole, 0.0)
+        if 0.004 < abs(g.cw - whole) <= 0.5:
+            cw, x0 = whole, refine_cols(mask, whole, 0.0)
+        whole = float(round(g.ch))
+        if 0.004 < abs(g.ch - whole) <= 0.5:
+            fine = refine_rows(mask, whole, fixed=True)
+            if fine:
+                ch, y0 = fine
+        if (cw, ch) != (g.cw, g.ch):
             # tried first, so it wins a tie
-            out.insert(out.index(g), Grid(x0, g.y0, whole, g.ch, int((w - x0) // whole), int((h - g.y0) // g.ch)))
+            out.insert(out.index(g), Grid(x0, y0, cw, ch, int((w - x0) // cw), int((h - y0) // ch)))
 
     if best:
         whole_too(best)
