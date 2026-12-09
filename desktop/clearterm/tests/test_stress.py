@@ -9,11 +9,20 @@ from clearterm.layout import analyse
 from clearterm.pipeline import Pipeline
 
 
+def _note(page, scr, pipe):
+    """What went on, for the message when a page fails (the Windows run has other fonts)."""
+    from collections import Counter
+    unsure = Counter((page.truth[r][c] if r < len(page.truth) and c < len(page.truth[r]) else "~", cell.ch, cell.alts)
+                     for r, row in enumerate(scr.cells) for c, cell in enumerate(row) if not cell.ok)
+    return "page %s, read as %s, fit %.4f, grid %s, size %s, unsure %s" % (
+        page.font, scr.font, pipe.reader.fit, scr.grid, scr.rgb.shape[1::-1], unsure.most_common(6))
+
+
 class StressTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pipe = Pipeline()
-        cls.results = {}
+        cls.results, cls.notes = {}, {}
         # seeds picked to cover reverse-video bars, amber and blue screens, 132 columns, pop-ups,
         # dotted leaders, underscores and every style of key bar
         for seed in (2, 3, 6, 8, 11, 14, 18, 28, 38, 118, 150):
@@ -21,13 +30,15 @@ class StressTest(unittest.TestCase):
             cls.pipe.process(np.asarray(stress.draw(page).convert("RGB")))
             scr = cls.pipe.last_screen
             cls.results[seed] = (page, scr, cls.pipe.last_page, compare(scr, page.truth))
+            cls.notes[seed] = _note(page, scr, cls.pipe)
 
     def test_every_page_read_and_nothing_wrong(self):
         for seed, (page, scr, lay, (right, wrong, unsure, mistakes)) in self.results.items():
             with self.subTest(seed=seed):
-                self.assertTrue(scr.readable, scr.font)
-                self.assertEqual(wrong, 0, mistakes[:5])
-                self.assertLess(unsure, 0.1 * max(1, right))
+                note = self.notes[seed]
+                self.assertTrue(scr.readable, note)
+                self.assertEqual(wrong, 0, (mistakes[:5], note))
+                self.assertLess(unsure, 0.1 * max(1, right), note)
 
     def test_reverse_video_bars_read_as_text(self):
         page, scr, lay, _ = self.results[11]   # a header bar and a chosen row in reverse video
@@ -93,7 +104,7 @@ class CourierNewTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.pipe = Pipeline()
-        cls.results = {}
+        cls.results, cls.notes = {}, {}
         # 1: rows were split in half; 27: O and 0 the same picture; 23: a pop-up's double lines
         # misled the row height; 36: a thin-lettered header bar; 55: a menu with blank lines
         # between items; 25 then 26: the second page kept the first page's font
@@ -103,13 +114,15 @@ class CourierNewTest(unittest.TestCase):
             cls.pipe.process(np.asarray(stress.draw(page).convert("RGB")))
             scr = cls.pipe.last_screen
             cls.results[seed] = (page, scr, compare(scr, page.truth) if scr.grid else (0, 0, 0, []))
+            cls.notes[seed] = _note(page, scr, cls.pipe)
 
     def test_read_with_nothing_wrong(self):
         for seed, (page, scr, (right, wrong, unsure, mistakes)) in self.results.items():
             with self.subTest(seed=seed):
-                self.assertTrue(scr.readable, scr.font)
-                self.assertEqual(wrong, 0, mistakes[:5])
-                self.assertLess(unsure, 0.1 * max(1, right))
+                note = self.notes[seed]
+                self.assertTrue(scr.readable, note)
+                self.assertEqual(wrong, 0, (mistakes[:5], note))
+                self.assertLess(unsure, 0.1 * max(1, right), note)
 
     def test_whole_rows(self):
         for seed, (page, scr, _) in self.results.items():

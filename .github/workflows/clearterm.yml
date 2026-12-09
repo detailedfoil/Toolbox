@@ -46,6 +46,8 @@ jobs:
         run: python tools/win_check.py --terminal ..\test-terminal\TradeCounter-Test-Terminal.exe --out out
 
       - name: Read lots of made-up terminal pages drawn by Windows
+        # runs even when a unit test failed, so one run shows everything
+        if: always()
         env:
           CLEARTERM_LOG_PICTURES: '8'
         run: python tools/win_pages.py out\pages 80
