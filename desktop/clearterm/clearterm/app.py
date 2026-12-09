@@ -235,8 +235,9 @@ def panel(engine, settings, attach_title=None):
     root = tk.Tk()
     root.title("ClearTerm")
     root.resizable(False, False)
+    short = root.winfo_screenheight() < 900   # a small screen: keep the whole panel on it
     try:
-        root.tk.call("tk", "scaling", 1.4)
+        root.tk.call("tk", "scaling", 1.15 if short else 1.4)
     except Exception:
         pass
     pad = {"padx": 10, "pady": 4}
@@ -361,7 +362,7 @@ def panel(engine, settings, attach_title=None):
                                                                                  sticky="w")
     logf = ttk.Frame(frm)
     logf.grid(row=19, column=0, columnspan=3, sticky="we")
-    logbox = tk.Text(logf, height=7, width=66, wrap="word", font=("Consolas", 8), relief="solid",
+    logbox = tk.Text(logf, height=5 if short else 7, width=66, wrap="word", font=("Consolas", 8), relief="solid",
                      borderwidth=1, foreground="#333", background="#fbfbfb")
     sb = ttk.Scrollbar(logf, orient="vertical", command=logbox.yview)
     logbox.configure(yscrollcommand=sb.set, state="disabled")
