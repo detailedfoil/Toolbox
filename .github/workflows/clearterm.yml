@@ -60,7 +60,8 @@ jobs:
         if: always()
         run: >
           python -c "import base64,io,glob,os;from PIL import Image;
-          [print('PIC', os.path.basename(f), base64.b64encode((lambda b:(Image.open(f).convert('RGB').save(b,'JPEG',quality=88),b)[1])(io.BytesIO()).getvalue()).decode()) for f in sorted(glob.glob('out/*.png')) if os.path.basename(f).startswith(('after-','live-'))]"
+          [print('PIC', os.path.basename(f), base64.b64encode((lambda b:(Image.open(f).convert('RGB').save(b,'JPEG',quality=88),b)[1])(io.BytesIO()).getvalue()).decode()) for f in sorted(glob.glob('out/*.png')) if os.path.basename(f).startswith(('after-','live-'))];
+          [print('RAW', os.path.basename(f), base64.b64encode(open(f,'rb').read()).decode()) for f in ['out/win-1.png','out/win-3.png']]"
 
       - name: Keep ClearTerm.exe
         if: always()

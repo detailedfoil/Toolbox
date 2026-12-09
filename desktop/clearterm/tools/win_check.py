@@ -72,6 +72,18 @@ def main():
                    "font": scr.font, "right": right, "wrong": wrong, "unsure": unsure,
                    "readable": bool(scr.readable), "ms": round(ms), "mistakes": mistakes[:12],
                    "grid": scr.grid and [round(scr.grid.x0, 2), round(scr.grid.y0, 2), scr.grid.cw, scr.grid.ch]}
+            res["unsure_cells"] = ["%s>%s/%s %.4f" % (synth.truth(i)[r][c] if r < len(synth.truth(i)) and c < len(synth.truth(i)[r]) else "?",
+                                                      cell.ch, cell.alts, cell.score)
+                                   for r, row in enumerate(scr.cells) for c, cell in enumerate(row) if not cell.ok][:40]
+            fs = pipe.reader.sets[0] if pipe.reader.sets else None
+            if fs is not None:
+                near = {}
+                for ch in "LIS":
+                    if ch in fs.chars:
+                        j = fs.chars.index(ch)
+                        o = np.argsort(fs.apart[j])
+                        near[ch] = ["%s %.4f" % (fs.chars[k], fs.apart[j, k]) for k in o[:4]]
+                res["nearest_templates"] = near
             results.append(res)
             print(json.dumps(res, ensure_ascii=False))
             press_enter(hwnd)
