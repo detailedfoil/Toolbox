@@ -15,7 +15,10 @@ anonymised example to improve it).
 2. Open the terminal, press **Refresh**, pick the terminal in the list and press **Use this window**.
 3. Click the terminal. The tidy version appears over it after a moment (a second or two the very
    first time, while ClearTerm works out the terminal's font).
-4. **Ctrl + Alt + F8** shows or hides the overlay at any time (or use the button on the panel).
+4. **`** (the key left of 1) shows or hides the overlay while the terminal is the window in front.
+   It only does that there, so ` still types normally in every other program (untick "` key ... does it
+   too" on the panel if the terminal ever needs a `). **Ctrl + Alt + F8** works at any time, and so
+   does the button on the panel.
 
 The panel also has: colours (Easy on the eyes, White, Blue grey, High contrast), font (Arial,
 Segoe UI, Verdana, Tahoma, Calibri), text size and how often to check for changes. Your choices are

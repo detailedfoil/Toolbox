@@ -29,7 +29,7 @@ def settings_path():
 
 
 DEFAULTS = {"theme": theme.DEFAULT_THEME, "font": theme.DEFAULT_UI_FONT, "scale": 100, "refresh": 150,
-            "window": ""}
+            "window": "", "backtick": True}
 
 
 def load_settings():
@@ -63,6 +63,7 @@ class Engine:
         self.log = log
         self.pipe = Pipeline(self._style())
         self.overlay = Overlay(on_hotkey=self.toggle, exclude_from_capture=exclude)
+        self.overlay.backtick = bool(settings.get("backtick", True))
         self.capturer = Capturer(on_screen_mode=self.overlay.keep_out_of_screen_copies)
         self.target = None
         self.status = "Choose the terminal window, then press Use this window."
@@ -113,7 +114,7 @@ class Engine:
                     self.target = None
                     self.overlay.set_target(None)
                 elif not self.overlay.enabled:
-                    self.status = "Overlay off (Ctrl+Alt+F8 turns it back on)."
+                    self.status = "Overlay off (` or Ctrl+Alt+F8 turns it back on)."
                 elif not self.overlay.target_in_front():
                     self.status = "Waiting: click the terminal to bring it to the front."
                     last_img = None
@@ -268,19 +269,28 @@ def panel(engine, settings, attach_title=None):
 
     ttk.Separator(frm).grid(row=10, column=0, columnspan=3, sticky="we", pady=8)
     hk = "Ctrl + Alt + F8 shows or hides the overlay." if engine.overlay.hotkey_ok else \
-        "Ctrl + Alt + F8 is in use by another program: use the button above instead."
+        "Ctrl + Alt + F8 is in use by another program: use ` or the button above instead."
     ttk.Label(frm, text=hk).grid(row=11, column=0, columnspan=3, sticky="w")
+    bt_var = tk.BooleanVar(value=settings["backtick"])
+
+    def backtick_changed(*_):
+        settings["backtick"] = bool(bt_var.get())
+        engine.overlay.backtick = settings["backtick"]
+        save_settings(settings)
+
+    ttk.Checkbutton(frm, text="` key (left of 1) does it too, while the terminal is in front",
+                    variable=bt_var, command=backtick_changed).grid(row=12, column=0, columnspan=3, sticky="w")
 
     def snap():
         engine.snapshot_wanted = documents()
         engine.status = "Click the terminal: the next screen will be saved."
 
-    ttk.Button(frm, text="Save a snapshot (for tuning)", command=snap).grid(row=12, column=0, sticky="w", **pad)
+    ttk.Button(frm, text="Save a snapshot (for tuning)", command=snap).grid(row=13, column=0, sticky="w", **pad)
     status = ttk.Label(frm, text="", wraplength=460, foreground="#444")
-    status.grid(row=13, column=0, columnspan=3, sticky="w", pady=(8, 0))
+    status.grid(row=14, column=0, columnspan=3, sticky="w", pady=(8, 0))
     stats = ttk.Label(frm, text="", foreground="#888")
-    stats.grid(row=14, column=0, columnspan=3, sticky="w")
-    ttk.Label(frm, text="ClearTerm %s" % VERSION, foreground="#999").grid(row=15, column=0, sticky="w")
+    stats.grid(row=15, column=0, columnspan=3, sticky="w")
+    ttk.Label(frm, text="ClearTerm %s" % VERSION, foreground="#999").grid(row=16, column=0, sticky="w")
 
     def tick():
         status.config(text=engine.status)
