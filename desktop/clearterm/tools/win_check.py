@@ -83,6 +83,13 @@ def main():
             press_enter(hwnd)
         with open(os.path.join(args.out, "reader-results.json"), "w", encoding="utf-8") as f:
             json.dump(results, f, indent=1, ensure_ascii=False)
+        # the captures of screens read wrong, as PNG in the log (the uploaded pictures can't be
+        # reached from everywhere), so the grid and reverse-video steps can be tried elsewhere
+        import base64
+        for r in results:
+            if r["readable"] and r["wrong"]:
+                with open(os.path.join(args.out, "win-%d.png" % r["screen"]), "rb") as f:
+                    print("PNG win-%d.png %s" % (r["screen"], base64.b64encode(f.read()).decode()))
         wrong = sum(r["wrong"] for r in results if r["readable"])
         print("TOTAL wrong on readable screens:", wrong)
         print("Screens read: %d of %d" % (sum(r["readable"] for r in results), len(results)))
