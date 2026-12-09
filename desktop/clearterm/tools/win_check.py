@@ -81,8 +81,8 @@ def main():
                 for ch in "LIS":
                     if ch in fs.chars:
                         j = fs.chars.index(ch)
-                        o = np.argsort(fs.apart[j])
-                        near[ch] = ["%s %.4f" % (fs.chars[k], fs.apart[j, k]) for k in o[:4]]
+                        o = np.argsort(fs.apart[j, 4])
+                        near[ch] = ["%s %.4f" % (fs.chars[k], fs.apart[j, 4, k]) for k in o[:4]]
                 res["nearest_templates"] = near
                 # the first unsure cell in detail: distances to its nearest templates, and how far apart those are
                 rd = pipe.reader
@@ -97,7 +97,7 @@ def main():
                     b = o[0]
                     res["detail"] = {"cell": [r, hitc], "patch_shape": list(pch.shape), "HW": [rd.H, rd.W],
                                      "energy": float((v ** 2).sum() / fs.wsum),
-                                     "near": ["%s D=%.4f apart=%.4f t2=%.4f" % (fs.chars[j], D[j], fs.apart[b, j],
+                                     "near": ["%s D=%.4f apart=%.4f t2=%.4f" % (fs.chars[j], D[j], fs.apart[b, 4, j],
                                               fs.t2[j * 9 + 4] / fs.wsum) for j in o],
                                      "rows": ["".join("#" if x > 128 else ("+" if x > 40 else ".") for x in line) for line in pch]}
                     break

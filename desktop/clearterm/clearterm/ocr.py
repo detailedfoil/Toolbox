@@ -103,19 +103,30 @@ class FrameSet:
         self.vecs = np.stack(vecs).astype(np.float32)
         self.t2 = (self.vecs ** 2).sum(axis=1)
         self.wsum = float(_weights(h, w).sum())
-        # how different each pair of characters is (unshifted), to judge a close call fairly
-        k = len(SHIFTS)
-        centre = SHIFTS.index((0, 0))
-        base = self.vecs[centre::k]
-        b2 = (base ** 2).sum(axis=1)
-        d = (b2[:, None] + self.t2[None, :] - 2 * base @ self.vecs.T) / self.wsum
-        self.apart = np.maximum(d.reshape(len(chars), len(chars), k).min(axis=2), 0)
+        self._apart = None
 
-    def distances(self, P, p2):
-        """(cells, chars) mean weighted squared difference, best nudge for each."""
+    @property
+    def apart(self):
+        """apart[a, s, b]: how different character a, nudged by SHIFTS[s], is from character b at
+        its nearest nudge. Used to judge a close call fairly: a cell that is exactly a's picture
+        (nudged by s) can never be nearer to b than this. Worked out when first needed."""
+        if self._apart is None:
+            n, k = len(self.chars), len(SHIFTS)
+            out = np.empty((n, k, n), dtype=np.float32)
+            for a0 in range(0, n, 32):
+                a1 = min(n, a0 + 32)
+                A = self.vecs[a0 * k:a1 * k]
+                d = (self.t2[a0 * k:a1 * k, None] + self.t2[None, :] - 2 * A @ self.vecs.T) / self.wsum
+                out[a0:a1] = d.reshape(a1 - a0, k, n, k).min(axis=3)
+            self._apart = np.maximum(out, 0)
+        return self._apart
+
+    def distances(self, P, p2, nudges=False):
+        """(cells, chars) mean weighted squared difference, best nudge for each (and which nudge)."""
         d = (p2[:, None] + self.t2[None, :] - 2 * P @ self.vecs.T) / self.wsum
-        d = d.reshape(len(P), len(self.chars), len(SHIFTS)).min(axis=2)
-        return np.maximum(d, 0)
+        d = d.reshape(len(P), len(self.chars), len(SHIFTS))
+        best = np.maximum(d.min(axis=2), 0)
+        return (best, d.argmin(axis=2)) if nudges else best
 
 
 def _metrics(source, size, smooth):
@@ -367,7 +378,9 @@ class Reader:
             return [("?", False, 1.0, "")] * len(P)
         fs = self.sets[0]
         chars = fs.chars
-        D = np.concatenate([fs.distances(P[i:i + 256], p2[i:i + 256]) for i in range(0, len(P), 256)])
+        parts = [fs.distances(P[i:i + 256], p2[i:i + 256], nudges=True) for i in range(0, len(P), 256)]
+        D = np.concatenate([d for d, _ in parts])
+        S = np.concatenate([s for _, s in parts])
         order = np.argsort(D, axis=1)
         for i in range(len(P)):
             best = order[i, 0]
@@ -376,7 +389,7 @@ class Reader:
             second, dsecond, apart = "", np.inf, 1.0
             for j in order[i, 1:6]:
                 if not glyphs.same_meaning(chars[j], ch):
-                    second, dsecond, apart = chars[j], float(D[i, j]), float(fs.apart[best, j])
+                    second, dsecond, apart = chars[j], float(D[i, j]), float(fs.apart[best, S[i, best], j])
                     break
             # Trusted only when clearly nearer this character than the next one, judged against
             # how different those two characters are to begin with.
