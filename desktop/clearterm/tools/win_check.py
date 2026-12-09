@@ -84,6 +84,23 @@ def main():
                         o = np.argsort(fs.apart[j])
                         near[ch] = ["%s %.4f" % (fs.chars[k], fs.apart[j, k]) for k in o[:4]]
                 res["nearest_templates"] = near
+                # the first unsure cell in detail: distances to its nearest templates, and how far apart those are
+                rd = pipe.reader
+                for r, row in enumerate(scr.cells):
+                    hitc = next((c for c, cell in enumerate(row) if not cell.ok), None)
+                    if hitc is None:
+                        continue
+                    pch = scr.patch(r, hitc)
+                    v = rd._vector(pch, rd.H, rd.W)[None] * np.sqrt(__import__("clearterm.ocr", fromlist=["x"])._weights(rd.H, rd.W))
+                    D = fs.distances(v, (v ** 2).sum(axis=1))[0]
+                    o = np.argsort(D)[:8]
+                    b = o[0]
+                    res["detail"] = {"cell": [r, hitc], "patch_shape": list(pch.shape), "HW": [rd.H, rd.W],
+                                     "energy": float((v ** 2).sum() / fs.wsum),
+                                     "near": ["%s D=%.4f apart=%.4f t2=%.4f" % (fs.chars[j], D[j], fs.apart[b, j],
+                                              fs.t2[j * 9 + 4] / fs.wsum) for j in o],
+                                     "rows": ["".join("#" if x > 128 else ("+" if x > 40 else ".") for x in line) for line in pch]}
+                    break
             results.append(res)
             print(json.dumps(res, ensure_ascii=False))
             press_enter(hwnd)
