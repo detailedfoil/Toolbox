@@ -57,7 +57,13 @@
           "notebook_url": "https://notebook.google.com/notebook/7bbd60b6-468d-4ab9-8d09-f61004c9c587/artifact/cf448ca9-fbbd-4aff-b950-e0694f897683",
           "file": null
         },
-        "long": null
+        "long": {
+          "title": "BBC News PM · 9 December 2026",
+          "edition": "2026-12-09T15:55:00Z",
+          "duration_seconds": 523,
+          "notebook_url": "https://notebook.google.com/notebook/7bbd60b6-468d-4ab9-8d09-f61004c9c587/artifact/e1c75ca8-08bc-4d5b-8112-2ba1564e9d74",
+          "file": null
+        }
       }
     }
   },
