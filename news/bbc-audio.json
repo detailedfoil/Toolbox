@@ -27,7 +27,13 @@
           "notebook_url": "https://notebook.google.com/notebook/22927aea-bf28-42b9-b592-d025ae38fea9/artifact/8c0869cf-8524-436e-b3d1-95a4cc2993d2",
           "file": null
         },
-        "long": null
+        "long": {
+          "title": "BBC News morning briefing • 9 December 2026 • Ten stories",
+          "edition": "2026-12-09T05:55:00Z",
+          "duration_seconds": 3623,
+          "notebook_url": "https://notebook.google.com/notebook/22927aea-bf28-42b9-b592-d025ae38fea9/artifact/61f5f2da-2af2-4b83-94f7-795e674578e9",
+          "file": null
+        }
       }
     },
     "pm": {
@@ -88,6 +94,31 @@
         "url": "https://www.bbc.co.uk/news/articles/c9n70pm77246o",
         "topic": "University finances",
         "covered": "The National Audit Office warns that more universities may be unable to stay open over the coming year."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cmpdwp4pgvxvo",
+        "topic": "Louise Minchin’s recovery",
+        "covered": "Former BBC presenter discusses severe frostbite and her recovery after an Arctic challenge."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o",
+        "topic": "Iran public shutdown",
+        "covered": "Authorities announced closures amid flu and gas shortages."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cm4gn8j4j1pvo",
+        "topic": "Social care reform",
+        "covered": "Andy Burnham plans cross-party talks ahead of the review."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/c623j28p8zlko",
+        "topic": "AI revision ads",
+        "covered": "The advertising regulator banned adverts aimed at students after finding misleading claims."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cxj05pm6yrgjo",
+        "topic": "Manchester City disclosures",
+        "covered": "Disclosure of Andy Burnham’s meetings has been delayed over concerns that records may be incomplete."
       }
     ]
   }
