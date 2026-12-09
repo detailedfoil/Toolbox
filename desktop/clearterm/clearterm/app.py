@@ -361,7 +361,7 @@ def panel(engine, settings, attach_title=None):
                                                                                  sticky="w")
     logf = ttk.Frame(frm)
     logf.grid(row=19, column=0, columnspan=3, sticky="we")
-    logbox = tk.Text(logf, height=9, width=66, wrap="none", font=("Consolas", 8), relief="solid",
+    logbox = tk.Text(logf, height=7, width=66, wrap="word", font=("Consolas", 8), relief="solid",
                      borderwidth=1, foreground="#333", background="#fbfbfb")
     sb = ttk.Scrollbar(logf, orient="vertical", command=logbox.yview)
     logbox.configure(yscrollcommand=sb.set, state="disabled")
