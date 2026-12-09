@@ -43,7 +43,13 @@
       "notebook_url": "https://notebook.google.com/notebook/7bbd60b6-468d-4ab9-8d09-f61004c9c587/artifact/cf448ca9-fbbd-4aff-b950-e0694f897683",
       "file": null,
       "versions": {
-        "short": null,
+        "short": {
+          "title": "BBC News PM · 9 December 2026",
+          "edition": "2026-12-09T15:55:00Z",
+          "duration_seconds": 315,
+          "notebook_url": "https://notebook.google.com/notebook/7bbd60b6-468d-4ab9-8d09-f61004c9c587/artifact/de82d5a8-5dca-47c7-813a-1d1d43864afe",
+          "file": null
+        },
         "medium": {
           "title": "BBC News PM · 9 December 2026",
           "edition": "2026-12-09T15:55:00Z",
