@@ -18,7 +18,18 @@ CORNERS_BL, CORNERS_BR = set("└╚╘╙┗"), set("┘╝╛╜┛")
 BOX_CHARS = LINE_H | LINE_V | CORNERS_TL | CORNERS_TR | CORNERS_BL | CORNERS_BR | set("├┤┬┴┼╠╣╦╩╬╞╡╟╢")
 BLOCKS = set("█░▒▓▀▄■")
 RULE_CHARS = set("-–—─═=_")
-UNSURE = "\x00"
+UNSURE = "\x00"   # an unsure cell with no usable guess (box edges only)
+
+
+class Guess(str):
+    """An unsure cell: the reader's best guess at it. Layout reads it like any other character, so one
+    shaky letter doesn't break a menu or a table apart; it is still drawn from the terminal's own pixels."""
+
+
+def unsure(ch):
+    return ch == UNSURE or isinstance(ch, Guess)
+
+
 COVERED = "\x01"   # hidden behind a pop-up: a hard break between pieces
 
 KEY_WORDS = {"ENTER", "RETURN", "ESC", "ESCAPE", "TAB", "BACKSPACE", "BKSP", "HOME", "END", "PGUP",
@@ -40,14 +51,14 @@ class Piece:
     """A run of characters from one row of the grid."""
     row: int
     col: int
-    chars: list   # one per cell: the character, or UNSURE
+    chars: list   # one per cell: the character, or a Guess when the reader was unsure
     tone: str = "normal"
     inverse: bool = False
     cut: bool = False   # the rest is hidden behind a pop-up
 
     @property
     def text(self):
-        return "".join("?" if c == UNSURE else (" " if c == COVERED else c) for c in self.chars)
+        return "".join("?" if c == UNSURE else (" " if c == COVERED else str(c)) for c in self.chars)
 
     @property
     def end(self):
@@ -55,7 +66,7 @@ class Piece:
 
     @property
     def sure(self):
-        return UNSURE not in self.chars
+        return not any(unsure(c) for c in self.chars)
 
     def strip(self):
         a, b = 0, len(self.chars)
@@ -674,7 +685,7 @@ def _fill(G, area, cover, memory, key):
         seen = diff = 0
         for y, row in enumerate(grid):
             for x, ch in enumerate(row):
-                if hidden[y][x] or ch == UNSURE:
+                if hidden[y][x] or unsure(ch):
                     continue
                 if ch != " " or cand[y][x] != " ":
                     seen += 1
@@ -684,7 +695,8 @@ def _fill(G, area, cover, memory, key):
             break
     out = []
     for y, row in enumerate(grid):
-        out.append([(old[y][x] if usable else COVERED) if hidden[y][x] else ch for x, ch in enumerate(row)])
+        # an unsure cell from memory can't be drawn from today's pixels (the pop-up is there): its guess it is
+        out.append([(str(old[y][x]) if usable else COVERED) if hidden[y][x] else ch for x, ch in enumerate(row)])
     return out
 
 
@@ -693,11 +705,17 @@ def analyse(screen, memory=None):
     background be shown whole when the same screen was seen before the pop-up appeared."""
     rows, cols = screen.rows, screen.cols
     tone = _tones(screen)
-    G = [[(c.ch if c.ok else (" " if c.ch in BOX_CHARS and c.ch not in LINE_V else UNSURE)) for c in row]
-         for row in screen.cells]
+    def cell(c):
+        if c.ok:
+            return c.ch
+        if c.ch in BOX_CHARS:
+            return Guess("?") if c.ch in LINE_V else " "
+        return Guess(c.ch if c.ch.strip() else "?")
+
+    G = [[cell(c) for c in row] for row in screen.cells]
     T = [[tone(c.colour) if c.ch != " " else "normal" for c in row] for row in screen.cells]
     I = [[c.inverse for c in row] for row in screen.cells]
-    unsure = sum(1 for row in G for ch in row if ch == UNSURE)
+    n_unsure = sum(1 for row in G for ch in row if unsure(ch))
 
     # box edges are shapes, not data: a best guess at a line character is good enough for them
     B = [[(c.ch if (c.ok or c.ch in BOX_CHARS) else UNSURE) for c in row] for row in screen.cells]
@@ -736,4 +754,4 @@ def analyse(screen, memory=None):
         reg.tone = max(set(border_tones), key=border_tones.count)
         boxes.append(reg)
 
-    return Page(rows, cols, screen_region, boxes, footer, status, readable=screen.readable, unsure=unsure)
+    return Page(rows, cols, screen_region, boxes, footer, status, readable=screen.readable, unsure=n_unsure)

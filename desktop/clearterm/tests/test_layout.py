@@ -62,6 +62,29 @@ class LayoutTest(unittest.TestCase):
         self.assertEqual(p.boxes[1].blocks[0].data["piece"].text, "CONFIRM STOCK TRANSFER")
         self.assertEqual(kinds(p.boxes[0]), ["title", "fields", "keys"])  # the covered box, from memory
 
+    def test_a_few_unsure_letters_change_nothing(self):
+        """Real screens always have a shaky letter or two: they must not break menus, tables or boxes."""
+        import copy
+        import random
+        r = Reader()
+        screens = [r.read(np.asarray(synth.draw(i).convert("RGB"))) for i in (0, 2, 3, 4)]
+        for seed in range(4):
+            rnd = random.Random(seed)
+            mem = {}
+            pages = []
+            for s in screens:
+                s = copy.deepcopy(s)
+                spots = [(y, x) for y, row in enumerate(s.cells) for x, c in enumerate(row) if c.ch.isalnum()]
+                for y, x in rnd.sample(spots, 8):
+                    s.cells[y][x].ok = False
+                pages.append(analyse(s, mem))
+            with self.subTest(seed=seed):
+                self.assertEqual(kinds(pages[0].screen), ["title", "subtitle", "menu"])
+                self.assertEqual(kinds(pages[1].screen), ["title", "fields", "table", "fields"])
+                self.assertEqual(kinds(pages[2].boxes[0]), ["title", "fields", "keys"])
+                self.assertEqual(kinds(pages[3].boxes[0]), ["title", "fields", "keys"])
+                self.assertGreater(pages[0].unsure, 0)
+
     def test_ragged_ledger(self):
         t = next(b for b in self.pages[5].screen.blocks if b.kind == "table").data
         self.assertEqual([h.text for h in t["header"]],

@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from . import casing, theme
-from .layout import COVERED, UNSURE, Piece
+from .layout import COVERED, Piece, unsure
 
 _FONT_CACHE = {}
 
@@ -57,7 +57,7 @@ class Renderer:
 
     def runs(self, piece, mode):
         """[(text, unsure, col_start, col_end)] for a piece, with the casing applied."""
-        raw = "".join("\x00" if ch == UNSURE else (" " if ch == COVERED else ch) for ch in piece.chars)
+        raw = "".join("\x00" if unsure(ch) else (" " if ch == COVERED else ch) for ch in piece.chars)
         if mode == "sentence":
             cased = casing.sentence(raw)
         elif mode == "title":
@@ -327,11 +327,13 @@ class Renderer:
         keys = [b for b in blocks if b.kind == "keys"]
         body = [b for b in blocks if b.kind != "keys"]
         prev = None
+        self.in_box = True
         for b in body:
             if prev is not None:
                 y += base * (0.45 + min(0.6, 0.3 * max(0, b.row - prev - 1)))
             y += self.block(img, b, x0 + pad, y, w - 2 * pad, page, top_level=False)
             prev = b.row_end
+        self.in_box = False
         if keys:
             y += base * 0.9
             band = base * 2.5 * len(keys)
@@ -480,7 +482,7 @@ class Renderer:
         panel_w = min(w, sum(min(colw, labw[k] + size * 2.2 + max(
             [self.measure(row[k][1], size, bold=True) for row in rows if len(row) > k] or [0]) + size * 2)
             for k in range(ncols)))
-        if ncols > 1:
+        if ncols > 1 or getattr(self, "in_box", False):
             panel_w = w
         if img is not None:
             self.card(img, (x, y, x + panel_w, y + h), size * 0.6, c["card"], outline=c["line"])
