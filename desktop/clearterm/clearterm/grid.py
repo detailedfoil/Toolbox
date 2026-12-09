@@ -274,6 +274,11 @@ def grid_candidates(ink, threshold=INK, limit=24):
         return []
     h, w = mask.shape
     best = find_grid(ink, threshold)
+    if best:
+        cw = refine_width(mask, best.cw)
+        if abs(cw - best.cw) > 0.004:
+            x0 = refine_cols(mask, cw, 0.0)
+            best = Grid(x0, best.y0, cw, best.ch, int((w - x0) // cw), int((h - best.y0) // best.ch))
     out = [best] if best else []
     colp = mask.sum(axis=0)
     rowp = mask.sum(axis=1)

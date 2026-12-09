@@ -69,6 +69,10 @@ class Screen:
 
 
 SHIFTS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
+CENTRE = SHIFTS.index((0, 0))
+# A cell this close to a character's (nudged) picture is that picture, so a close call is judged
+# against that nudge. Anything less exact is judged against the unnudged picture, which is stricter.
+EXACT = 0.0015
 CALIBRATION_CHARS = glyphs.UPPER + glyphs.DIGITS + "-/.:£"
 
 
@@ -389,7 +393,7 @@ class Reader:
             second, dsecond, apart = "", np.inf, 1.0
             for j in order[i, 1:6]:
                 if not glyphs.same_meaning(chars[j], ch):
-                    second, dsecond, apart = chars[j], float(D[i, j]), float(fs.apart[best, S[i, best], j])
+                    second, dsecond, apart = chars[j], float(D[i, j]), float(fs.apart[best, S[i, best] if dbest <= EXACT else CENTRE, j])
                     break
             # Trusted only when clearly nearer this character than the next one, judged against
             # how different those two characters are to begin with.
