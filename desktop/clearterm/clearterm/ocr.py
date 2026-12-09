@@ -1,0 +1,421 @@
+"""Reads the characters on a terminal screenshot.
+
+1. grid.py finds the character cells.
+2. Each cell's ink is cropped to its outline and shrunk to a 12 x 16 picture, plus a few numbers for
+   where it sits (a full stop sits low, a hyphen in the middle, a quote high).
+3. Those are compared with pictures of every character in the fonts on this computer. The first
+   screen picks the font and size that fit best, and later screens use that font.
+4. A character is only trusted when it is close to one picture and clearly further from every other
+   (so 0 and O, 1 and I, 5 and S are told apart or left as "unsure"). Unsure cells keep their
+   original pixels, and the page shows those instead of a guess.
+
+Every cell picture that has been read before is remembered, so an unchanged screen costs almost
+nothing and a changed one only reads the new cells.
+"""
+from dataclasses import dataclass, field
+
+import numpy as np
+from PIL import Image
+
+from . import glyphs
+from .grid import INK, background, grid_candidates, ink_of, still_fits
+
+MAX_DIST = 0.03     # best match must be at least this close
+MIN_GAP = 0.003      # and this much closer than the best different character
+FONT_FIT = 0.012     # if the best font fits worse than this, it isn't the terminal's font
+BLOCK_CHARS = set(glyphs.BLOCKS)
+
+
+@dataclass
+class Cell:
+    ch: str = " "
+    ok: bool = True        # False = unsure, show the original pixels
+    score: float = 0.0
+    colour: tuple = (0, 0, 0)
+    inverse: bool = False
+    alts: str = ""         # the runner-up, for diagnostics
+
+
+@dataclass
+class Screen:
+    grid: object
+    cells: list            # rows of Cell
+    ink: np.ndarray        # the ink picture (for showing unsure cells)
+    rgb: np.ndarray
+    bg: tuple
+    font: str = ""
+    readable: bool = True
+    cap_top: float = 0.0   # where capital letters start in a cell, and how tall they are (pixels)
+    cap_h: float = 0.0
+
+    @property
+    def rows(self):
+        return len(self.cells)
+
+    @property
+    def cols(self):
+        return len(self.cells[0]) if self.cells else 0
+
+    def text(self, row):
+        return "".join(c.ch if c.ok else "?" for c in self.cells[row])
+
+    def lines(self):
+        return [self.text(r) for r in range(self.rows)]
+
+    def patch(self, row, col):
+        """The original ink of one cell (0-255), for drawing an unsure character as it was."""
+        x0, y0, x1, y1 = self.grid.cell_box(row, col)
+        return self.ink[max(0, y0):y1, max(0, x0):x1]
+
+
+SHIFTS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
+CALIBRATION_CHARS = glyphs.UPPER + glyphs.DIGITS + "-/.:£"
+
+
+def _weights(h, w):
+    """Edge columns count for less: wide letters in the next cell can spill into them."""
+    col = np.ones(w, dtype=np.float32)
+    col[0] = col[-1] = 0.25
+    if w > 6:
+        col[1] = col[-2] = 0.6
+    return np.tile(col, (h, 1)).reshape(-1)
+
+
+class FrameSet:
+    """Every character of one font at one size, drawn in a cell the size of the terminal's,
+    nudged a pixel each way, ready to compare with."""
+
+    def __init__(self, name, source, size, smooth, h, w, dx0, dy0, alphabet=glyphs.ALPHABET):
+        self.name, self.source, self.size, self.smooth = name, source, size, smooth
+        m = 2
+        sw = np.sqrt(_weights(h, w))
+        chars, vecs = [], []
+        for ch in alphabet:
+            img = source.draw_at(ch, size, smooth, w + 2 * m, h + 2 * m, m + dx0, m + dy0).astype(np.float32)
+            if img.max() < 60:
+                continue
+            img /= 255.0
+            chars.append(ch)
+            for dx, dy in SHIFTS:
+                win = img[m - dy:m - dy + h, m - dx:m - dx + w]
+                vecs.append(win.reshape(-1) * sw)
+        self.chars = chars
+        self.vecs = np.stack(vecs).astype(np.float32)
+        self.t2 = (self.vecs ** 2).sum(axis=1)
+        self.wsum = float(_weights(h, w).sum())
+        # how different each pair of characters is (unshifted), to judge a close call fairly
+        k = len(SHIFTS)
+        centre = SHIFTS.index((0, 0))
+        base = self.vecs[centre::k]
+        b2 = (base ** 2).sum(axis=1)
+        d = (b2[:, None] + self.t2[None, :] - 2 * base @ self.vecs.T) / self.wsum
+        self.apart = np.maximum(d.reshape(len(chars), len(chars), k).min(axis=2), 0)
+
+    def distances(self, P, p2):
+        """(cells, chars) mean weighted squared difference, best nudge for each."""
+        d = (p2[:, None] + self.t2[None, :] - 2 * P @ self.vecs.T) / self.wsum
+        d = d.reshape(len(P), len(self.chars), len(SHIFTS)).min(axis=2)
+        return np.maximum(d, 0)
+
+
+def _metrics(source, size, smooth):
+    """Where capital letters start (from the cell top) and their usual left edge."""
+    tops, lefts = [], []
+    for ch in "HEBDKLNR0":
+        a = source.draw_at(ch, size, smooth, size * 3, size * 3, 0, 0)
+        on = a > 100
+        ys = np.nonzero(on.any(axis=1))[0]
+        xs = np.nonzero(on.any(axis=0))[0]
+        if ys.size:
+            tops.append(ys[0])
+            lefts.append(xs[0])
+    return float(np.median(tops)), float(np.median(lefts))
+
+
+class Reader:
+    def __init__(self, sources=None):
+        self.sources = sources if sources is not None else glyphs.glyph_sources()
+        self.sets = []          # the chosen font at a few sizes
+        self.key = None         # what the sets were chosen for
+        self.cache = {}
+        self.font = ""
+        self.fit = 1.0          # how well the chosen font fits (lower is better)
+        self.grid = None        # the last grid found, reused while the window keeps its size
+        self.grid_key = None
+        self.grid_ink = 0
+        self.bad_frames = 0
+
+    # -- calibration -------------------------------------------------------------------------
+    def _size_for(self, source, cap_h, smooth):
+        best = None
+        for size in range(5, 96):
+            c = source.cap_height(size, smooth)
+            if best is None or abs(c - cap_h) < abs(best[1] - cap_h):
+                best = (size, c)
+            if c > cap_h + 2:
+                break
+        return best[0] if best else int(cap_h * 1.4)
+
+    def _make(self, name, source, size, smooth, alphabet=glyphs.ALPHABET):
+        top, left = _metrics(source, size, smooth)
+        dy0 = int(round(self.cap_top - top))
+        dx0 = int(round(self.left - left))
+        return FrameSet(name, source, size, smooth, self.H, self.W, dx0, dy0, alphabet)
+
+    def calibrate(self, P, p2):
+        """Choose the font, size and smoothing that best fit these cells."""
+        n = min(len(P), 160)
+        idx = np.linspace(0, len(P) - 1, n).astype(int)
+        best = None
+        for name, source in self.sources:
+            for smooth in getattr(source, "modes", (False, True)):
+                size = self._size_for(source, self.cap_h, smooth)
+                for s in (size - 1, size, size + 1):
+                    if s < 5:
+                        continue
+                    fs = self._make(name, source, s, smooth, CALIBRATION_CHARS)
+                    score = float(np.percentile(fs.distances(P[idx], p2[idx]).min(axis=1), 75))
+                    if best is None or score < best[0]:
+                        best = (score, name, source, s, smooth)
+        if best is None:
+            self.sets = []
+            return
+        score, name, source, s, smooth = best
+        self.fit = score
+        self.font = "%s %dpx%s" % (name, s, {False: "", True: " smooth"}.get(smooth, " " + str(smooth)))
+        self.sets = [self._make(name, source, s, smooth)]
+        self.cache = {}
+
+    # -- reading -----------------------------------------------------------------------------
+    @staticmethod
+    def _patches(ink, grid):
+        boxes, patches = [], []
+        for r in range(grid.rows):
+            for c in range(grid.cols):
+                x0, y0, x1, y1 = grid.cell_box(r, c)
+                p = ink[max(0, y0):y1, max(0, x0):x1]
+                if p.size == 0 or p.shape[1] < 4 or p[:, 1:-1].max() < INK:
+                    continue  # empty, or only a wide letter next door spilling over the edge
+                boxes.append((r, c, x0, y0, x1, y1))
+                patches.append(p)
+        return boxes, patches
+
+    @staticmethod
+    def _measure(patches, H, W):
+        """Where capital letters start in a cell, how tall they are and their usual left edge."""
+        tops, heights, lefts, wide = [], [], [], []
+        for p in patches:
+            on = p > max(INK, p.max() * 0.35)
+            ys = np.nonzero(on.any(axis=1))[0]
+            xs = np.nonzero(on.any(axis=0))[0]
+            tops.append(ys[0] if ys.size else 0)
+            heights.append(ys[-1] - ys[0] + 1 if ys.size else 0)
+            lefts.append(xs[0] if xs.size else 0)
+            wide.append(xs[-1] - xs[0] + 1 if xs.size else 0)
+        tops, heights, lefts, wide = map(np.array, (tops, heights, lefts, wide))
+        # leave out box lines and blocks, which fill the whole cell
+        ok = (heights < 0.92 * H) & (wide < 0.92 * W)
+        if ok.sum() < 3:
+            ok = np.ones_like(ok)
+        tall = ok & (heights >= 0.4 * H)
+        if not tall.any():
+            tall = ok
+        # capital letters all share one height, so the commonest tall height is theirs
+        cap_h = float(np.bincount(heights[tall]).argmax())
+        letters = tall & (np.abs(heights - cap_h) <= 1)
+        if not letters.any():
+            letters = tall
+        return cap_h, float(np.median(tops[letters])), float(np.median(lefts[letters]))
+
+    def _setup(self, grid, patches):
+        H, W = int(np.ceil(grid.ch)), int(np.ceil(grid.cw))
+        self.cap_h, self.cap_top, self.left = self._measure(patches, H, W)
+        self.H, self.W = H, W
+        return (H, W)
+
+    def _choose_grid(self, ink):
+        """Try each likely grid with the fonts, and keep the one the letters fit best."""
+        best = None
+        for g in grid_candidates(ink):
+            boxes, patches = self._patches(ink, g)
+            if len(patches) < 3:
+                continue
+            key = self._setup(g, patches)
+            sample = _letters(patches, self.H, self.W, 60)
+            P = np.stack([self._vector(p, self.H, self.W) for p in sample])
+            P *= np.sqrt(_weights(self.H, self.W))
+            self.calibrate(P, (P ** 2).sum(axis=1))
+            if best is None or self.fit < best[0]:
+                best = (self.fit, g, key, self.sets, self.font, (self.cap_h, self.cap_top, self.left, self.H, self.W))
+            if self.fit < FONT_FIT / 4:
+                break
+        if best is None:
+            return None
+        self.fit, grid, self.key, self.sets, self.font, m = best
+        self.cap_h, self.cap_top, self.left, self.H, self.W = m
+        self.cache = {}
+        return grid
+
+    def read(self, rgb):
+        bg = background(rgb)
+        ink = ink_of(rgb, bg)
+        amount = int((ink[::2, ::2] > INK).sum())
+        gkey = (rgb.shape, tuple(int(v) // 16 for v in bg))
+        if self.grid is not None and gkey == self.grid_key and self.bad_frames < 2 and still_fits(self.grid, ink):
+            grid = self.grid
+        else:
+            grid = self._choose_grid(ink)
+            self.grid, self.grid_key, self.grid_ink, self.bad_frames = grid, gkey, amount, 0
+        if grid is None:
+            return Screen(None, [], ink, rgb, tuple(bg), readable=False)
+        cells = [[Cell() for _ in range(grid.cols)] for _ in range(grid.rows)]
+        boxes, patches = self._patches(ink, grid)
+        if not patches:
+            return Screen(grid, cells, ink, rgb, tuple(bg))
+        H, W = int(np.ceil(grid.ch)), int(np.ceil(grid.cw))
+        key = (H, W)
+        if key != self.key:
+            self._setup(grid, patches)
+
+        for attempt in range(2):
+            self._read_cells(rgb, ink, cells, boxes, patches, H, W, key)
+            unsure = sum(1 for row in cells for cell in row if not cell.ok)
+            if attempt or unsure <= 0.2 * len(patches) or len(patches) < 20:
+                break
+            # Many unsure: perhaps a different font or size than before. Choose again, once, and
+            # keep the new choice only if it fits better.
+            saved = (self.sets, self.font, self.fit, self.cache, self.cap_h, self.cap_top, self.left)
+            self._setup(grid, patches)
+            sample = _letters(patches, H, W, 120)
+            P = np.stack([self._vector(p, H, W) for p in sample])
+            P *= np.sqrt(_weights(H, W))
+            old_fit = saved[2]
+            if self.sets:
+                fs = self.sets[0]
+                old_fit = float(np.percentile(fs.distances(P, (P ** 2).sum(axis=1)).min(axis=1), 75))
+            self.calibrate(P, (P ** 2).sum(axis=1))
+            if self.fit >= old_fit:
+                self.sets, self.font, self.fit, self.cache, self.cap_h, self.cap_top, self.left = saved
+                break
+            self.key = key
+            for row in cells:
+                for cell in row:
+                    cell.ch, cell.ok = " ", True
+        _dashes(cells)
+        unsure = sum(1 for row in cells for cell in row if not cell.ok)
+        total = max(1, len(patches))
+        self.bad_frames = self.bad_frames + 1 if unsure / total > 0.2 else 0
+        return Screen(grid, cells, ink, rgb, tuple(bg), font=self.font,
+                      readable=unsure / total < 0.35 and self.fit <= FONT_FIT,
+                      cap_top=self.cap_top, cap_h=self.cap_h)
+
+    def _read_cells(self, rgb, ink, cells, boxes, patches, H, W, key):
+        todo, rows = [], []
+        for i, ((r, c, x0, y0, x1, y1), p) in enumerate(zip(boxes, patches)):
+            cell = cells[r][c]
+            cell.colour = _colour(rgb, ink, x0, y0, x1, y1)
+            cell.inverse = (p > INK).mean() > 0.55
+            k = (p.shape, (p >> 5).tobytes())
+            hit = self.cache.get(k)
+            if hit is not None:
+                cell.ch, cell.ok, cell.score, cell.alts, cell.inverse = hit
+                continue
+            todo.append((i, k))
+            rows.append(self._vector(p, H, W))
+
+        if todo:
+            P = np.stack(rows)
+            sw = np.sqrt(_weights(H, W))
+            P *= sw
+            p2 = (P ** 2).sum(axis=1)
+            if not self.sets or self.key != key:
+                self.calibrate(P, p2)
+                self.key = key
+            results = self._match(P, p2)
+            if self.fit > FONT_FIT:
+                # None of the fonts here is the terminal's, so no reading can be trusted.
+                results = [(ch, False, d, alt) for ch, ok, d, alt in results]
+            for n, ((i, k), res) in enumerate(zip(todo, results)):
+                r, c = boxes[i][0], boxes[i][1]
+                cell = cells[r][c]
+                inverse = False
+                if cell.inverse and not (res[1] and res[0] in BLOCK_CHARS) and self.fit <= FONT_FIT:
+                    q = 1.0 - rows[n] / np.maximum(sw, 1e-6)
+                    Q = (np.clip(q, 0, 1) * sw)[None]
+                    inv = self._match(Q, (Q ** 2).sum(axis=1))[0]
+                    if inv[1] or not res[1]:
+                        res, inverse = inv, True
+                cell.ch, cell.ok, cell.score, cell.alts = res
+                cell.inverse = inverse
+                self.cache[k] = res + (inverse,)
+            if len(self.cache) > 20000:
+                self.cache.clear()
+
+    @staticmethod
+    def _vector(p, H, W):
+        out = np.zeros((H, W), dtype=np.float32)
+        h, w = min(H, p.shape[0]), min(W, p.shape[1])
+        out[:h, :w] = p[:h, :w]
+        peak = out.max()
+        if peak > 0:
+            out /= peak
+        return out.reshape(-1)
+
+    def _match(self, P, p2):
+        out = []
+        if not self.sets:
+            return [("?", False, 1.0, "")] * len(P)
+        fs = self.sets[0]
+        chars = fs.chars
+        D = np.concatenate([fs.distances(P[i:i + 256], p2[i:i + 256]) for i in range(0, len(P), 256)])
+        order = np.argsort(D, axis=1)
+        for i in range(len(P)):
+            best = order[i, 0]
+            ch = chars[best]
+            dbest = float(D[i, best])
+            second, dsecond, apart = "", np.inf, 1.0
+            for j in order[i, 1:6]:
+                if not glyphs.same_meaning(chars[j], ch):
+                    second, dsecond, apart = chars[j], float(D[i, j]), float(fs.apart[best, j])
+                    break
+            # Trusted only when clearly nearer this character than the next one, judged against
+            # how different those two characters are to begin with.
+            ok = dbest <= MAX_DIST and (dsecond - dbest) >= max(MIN_GAP, 0.4 * apart)
+            out.append((ch, ok, dbest, second))
+        return out
+
+
+def _letters(patches, H, W, n):
+    """Up to n cells spread over the screen, leaving out box lines and blocks (which fit any font)."""
+    keep = []
+    for p in patches:
+        on = p > max(INK, p.max() * 0.35)
+        ys = np.nonzero(on.any(axis=1))[0]
+        xs = np.nonzero(on.any(axis=0))[0]
+        if ys.size and (ys[-1] - ys[0] + 1) < 0.92 * H and (xs[-1] - xs[0] + 1) < 0.92 * W:
+            keep.append(p)
+    if len(keep) < 5:
+        keep = patches
+    return keep[::max(1, len(keep) // n)]
+
+
+def _dashes(cells):
+    """A box line and a dash can be the same picture: next to other line pieces it is a line."""
+    lines = set("─┌┐└┘├┤┬┴┼╒╕╘╛")
+    for row in cells:
+        for c, cell in enumerate(row):
+            if cell.ch in "─–—":
+                left = row[c - 1].ch if c > 0 else " "
+                right = row[c + 1].ch if c + 1 < len(row) else " "
+                cell.ch = "─" if (left in lines or left in "─–—") and (right in lines or right in "─–—") or \
+                    (left in lines or right in lines) else "–"
+
+
+def _colour(rgb, ink, x0, y0, x1, y1):
+    p = ink[max(0, y0):y1, max(0, x0):x1]
+    q = rgb[max(0, y0):y1, max(0, x0):x1]
+    m = p >= p.max() * 0.7
+    if not m.any():
+        return (0, 0, 0)
+    c = q[m].mean(axis=0)
+    return (int(c[0]), int(c[1]), int(c[2]))

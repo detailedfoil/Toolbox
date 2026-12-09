@@ -1,0 +1,72 @@
+# ClearTerm 2
+
+ClearTerm sits on top of the green work terminal and shows the same screen again, tidied up:
+white (or warm "easy on the eyes") background, clear black Arial text in normal lower case, proper
+tables, rounded boxes for pop-ups and little key caps for the F-key hints. You keep typing into the
+terminal as normal: ClearTerm never takes the keyboard and clicks go straight through it.
+
+Everything happens on your computer. Nothing is sent anywhere and nothing is saved, unless you press
+**Save a snapshot**, which puts two pictures in `Documents\ClearTerm` (handy for sending an
+anonymised example to improve it).
+
+## Using it
+
+1. Run `ClearTerm.exe` (no install, no admin rights). The ClearTerm panel opens.
+2. Open the terminal, press **Refresh**, pick the terminal in the list and press **Use this window**.
+3. Click the terminal. The tidy version appears over it after a moment (a second or two the very
+   first time, while ClearTerm works out the terminal's font).
+4. **Ctrl + Alt + F8** shows or hides the overlay at any time (or use the button on the panel).
+
+The panel also has: colours (Easy on the eyes, White, Blue grey, High contrast), font (Arial,
+Segoe UI, Verdana, Tahoma, Calibri), text size and how often to check for changes. Your choices are
+remembered (`%APPDATA%\ClearTerm\settings.json`).
+
+The overlay only shows while the terminal is the window in front, and it follows the terminal when
+you move or resize it.
+
+## What it changes and what it never changes
+
+- Headings, labels, menu items and descriptions go into sentence case: `CONCRETE LINTEL` becomes
+  "Concrete lintel", `STOCK ENQUIRY / BIN AVAILABILITY` becomes "Stock enquiry / Bin availability".
+- Anything with a digit in it stays exactly as the terminal shows it: codes, prices, quantities,
+  dates, sizes (`IV-0O01`, `£18.40`, `-001`, `110MM`, `SN8`). So do abbreviations (VAT, PVC, BSP).
+  Codes are shown in a typewriter font where 0 and O look different.
+- If ClearTerm isn't sure of a character, it does not guess: it shows the terminal's own pixels
+  for that word on a pale amber patch.
+- If it can't read a screen at all (a font it doesn't know, or text too tiny), it shows the
+  terminal's own picture in the new colours with a note at the top.
+
+## How it works (for whoever works on it next)
+
+| File | What it does |
+| --- | --- |
+| `clearterm/grid.py` | Finds the character grid (cell size and position) from the gaps between letters. |
+| `clearterm/ocr.py` | Reads each cell by comparing it with every character of the likely fonts, drawn by Windows itself (`win/gdiglyphs.py`). Picks the font that fits, trusts a character only when it is clearly nearer one shape than any other, and remembers cells it has read before. |
+| `clearterm/layout.py` | Turns the characters into a page: titles, pop-up boxes (and what's behind them, from memory), tables (even ragged ones), label/value fields, totals, menus, key hints, warnings. |
+| `clearterm/casing.py` | The lower-case rules. |
+| `clearterm/render.py`, `theme.py` | Draws the tidy page. Add a colour theme in `theme.py`. |
+| `clearterm/win/` | Windows parts: capture (`PrintWindow`, so the overlay never sees itself), the overlay window, Windows API declarations. |
+| `clearterm/app.py` | The control panel and the loop that keeps the overlay up to date. |
+| `clearterm/synth.py` | A copy of the Trade Counter Test Terminal's 8 screens drawn with Pillow, for tests on any computer. |
+
+Tests: `python -m unittest discover -s tests` (about a minute). `python tools/preview.py OUTDIR`
+saves before/after pictures of the 8 test screens. `python run_clearterm.py --selftest OUTDIR` does
+the same from the .exe.
+
+The GitHub workflow `.github/workflows/clearterm.yml` builds `ClearTerm.exe` on Windows, runs the
+tests, reads the real test terminal with Windows fonts (`tools/win_check.py`) and runs the .exe
+over it with real key presses and clicks (`tools/win_live.py`). The .exe and the pictures are
+attached to each run.
+
+To build the .exe yourself on Windows: install Python 3.12, then in this folder
+`pip install -r requirements.txt pyinstaller` and
+`pyinstaller --onefile --windowed --name ClearTerm run_clearterm.py`. It appears in `dist\`.
+
+## Still to check on a work PC
+
+- The real terminal's font: ClearTerm knows Consolas, Lucida Console, Courier New, Cascadia Mono,
+  Terminal, Fixedsys and a few more. A snapshot of the real screen will show whether it needs another.
+- Display scaling of 125% or 150%, and two monitors.
+- Work PCs can block unsigned programs; IT may need to allow it.
+- Remote desktop or Citrix windows may not hand their picture over; ClearTerm then copies the screen
+  instead (it keeps the overlay out of that copy on Windows 10 2004 and later).

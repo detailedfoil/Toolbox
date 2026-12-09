@@ -537,6 +537,11 @@ explain changes in plain English and say what they'll see.
       return it without replacing someone else's order. On phones the room code sits above the order counts.
       The rendered Chrome check lives in `.github/warehouse-shift/browser-online.py`. A shift on physical hardware is still pending.
       CI runs the 3D check with a pinned headless Chromium and its bundled SwiftShader software renderer.
+- `desktop/clearterm/`: ClearTerm 2, a Windows desktop overlay (Python, built into ClearTerm.exe by
+  `.github/workflows/clearterm.yml` on a Windows runner) that reads detailedfoil's green work terminal by
+  screen OCR and redraws it light, lower case and tidy. Not part of the website. Its README explains it;
+  `desktop/test-terminal/` is the fake terminal it is tested on. Run its tests with
+  `cd desktop/clearterm && python -m unittest discover -s tests`.
 - `.github/workflows/shelf-check.yml` (Mondays) and `counter-trial.yml` (every night) run
   `.github/shelf-check/check.mjs` and `.github/counter-trial/check.mjs` on GitHub. Both read prices with the
   shared `.github/lib/price-check.mjs` and commit the results to `tools/<tool>/data/prices.json`.
