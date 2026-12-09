@@ -1,39 +1,27 @@
 {
-  "title": "BBC News evening briefing • 8 December 2026",
-  "edition": "2026-12-08T15:55:00Z",
-  "duration_seconds": 823,
-  "notebook_url": "https://notebook.google.com/notebook/80ce4af9-6e14-4532-91d3-dfab32edf5d7/artifact/0db39c0e-c2b3-4fb2-94d1-0580310fb76c",
+  "title": "BBC News morning briefing • 9 December 2026",
+  "edition": "2026-12-09T05:55:00Z",
+  "duration_seconds": 1140,
+  "notebook_url": "https://notebook.google.com/notebook/22927aea-bf28-42b9-b592-d025ae38fea9/artifact/8c0869cf-8524-436e-b3d1-95a4cc2993d2",
   "file": null,
-  "period": "pm",
+  "period": "am",
   "briefings": {
     "am": {
-      "title": "BBC News morning briefing • 8 December 2026",
-      "edition": "2026-12-08T05:55:00Z",
-      "duration_seconds": 618,
-      "notebook_url": "https://notebook.google.com/notebook/0767c23f-3fc6-4240-b2cc-c0cb87566de8/artifact/b75631c4-6c94-4cc4-aa7e-815ee734fc31",
+      "title": "BBC News morning briefing • 9 December 2026",
+      "edition": "2026-12-09T05:55:00Z",
+      "duration_seconds": 1140,
+      "notebook_url": "https://notebook.google.com/notebook/22927aea-bf28-42b9-b592-d025ae38fea9/artifact/8c0869cf-8524-436e-b3d1-95a4cc2993d2",
       "file": null,
       "versions": {
-        "short": {
-          "title": "BBC News morning briefing • 8 December 2026 • Short",
-          "edition": "2026-12-08T05:55:00Z",
-          "duration_seconds": 245,
-          "notebook_url": "https://notebook.google.com/notebook/0767c23f-3fc6-4240-b2cc-c0cb87566de8/artifact/995e9148-cb24-4e76-a44d-652967c61de6",
-          "file": null
-        },
+        "short": null,
         "medium": {
-          "title": "BBC News morning briefing • 8 December 2026",
-          "edition": "2026-12-08T05:55:00Z",
-          "duration_seconds": 618,
-          "notebook_url": "https://notebook.google.com/notebook/0767c23f-3fc6-4240-b2cc-c0cb87566de8/artifact/b75631c4-6c94-4cc4-aa7e-815ee734fc31",
+          "title": "BBC News morning briefing • 9 December 2026",
+          "edition": "2026-12-09T05:55:00Z",
+          "duration_seconds": 1140,
+          "notebook_url": "https://notebook.google.com/notebook/22927aea-bf28-42b9-b592-d025ae38fea9/artifact/8c0869cf-8524-436e-b3d1-95a4cc2993d2",
           "file": null
         },
-        "long": {
-          "title": "BBC News morning briefing • 8 December 2026 • Ten stories",
-          "edition": "2026-12-08T05:55:00Z",
-          "duration_seconds": 1805,
-          "notebook_url": "https://notebook.google.com/notebook/0767c23f-3fc6-4240-b2cc-c0cb87566de8/artifact/e7452791-1408-4f8c-8739-8cf1879cb6b1",
-          "file": null
-        }
+        "long": null
       }
     },
     "pm": {
@@ -68,57 +56,32 @@
     }
   },
   "morning_baseline": {
-    "uk_date": "2026-12-08",
+    "uk_date": "2026-12-09",
     "stories": [
       {
-        "url": "https://www.bbc.co.uk/news/articles/ckn90qz0e4lyo",
-        "topic": "UK under-16 social media ban",
-        "covered": "BBC explains how the age restriction will work when enforced in May 2027, including scope and age checks."
+        "url": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o",
+        "topic": "Anthropic model restrictions",
+        "covered": "Anthropic restricts access to some new models amid cybersecurity concerns; the report covers defensive readiness."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/ck7v2qy6d2l1o",
-        "topic": "Southport George Cross",
-        "covered": "A girl is to receive the UK's highest civilian bravery award, becoming only the second child to receive it."
+        "url": "https://www.bbc.co.uk/news/articles/cq33gp6jex61o",
+        "topic": "Chatbot safety warnings",
+        "covered": "Doctors warn of risks for young people, and families call for more awareness."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cmz6q7e2g7y8o",
-        "topic": "Greater Manchester homelessness pledge",
-        "covered": "Councils and charities report challenges ahead of Andy Burnham’s Christmas deadline."
+        "url": "https://www.bbc.co.uk/news/articles/c6rmgpn9yyzjo",
+        "topic": "Thames water quality",
+        "covered": "E. coli spikes raise questions about the sewer project's river clean-up claims."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cq782zn2p104o",
-        "topic": "Nancy Grace Roman Space Telescope",
-        "covered": "NASA released the telescope’s first images."
+        "url": "https://www.bbc.co.uk/news/articles/cxvg2r6r9jgvo",
+        "topic": "Council reorganisation",
+        "covered": "Councils report costs and deferred decisions after reorganisation plans were paused."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cqy4j193jz18o",
-        "topic": "Avengers Doomsday UK fan event",
-        "covered": "Cast members attended the UK event without revealing plot details."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cm8x07r10gd4o",
-        "topic": "I’m A Celebrity series final",
-        "covered": "The 2026 series crowned a winner from its three finalists."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cmn503dlkgezo",
-        "topic": "Potential US shutdown and European troops",
-        "covered": "The Pentagon has drawn up plans to withdraw troops from Europe and halt Ukraine aid if a US government shutdown occurs."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/ck987mpr504do",
-        "topic": "Embryo research time limit",
-        "covered": "A report proposes allowing research on human embryos up to 30 days instead of 14."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cj5y177legd0o",
-        "topic": "AfD and Saxony-Anhalt",
-        "covered": "Opponents are trying to prevent the AfD from forming its first regional government."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cm174v8q74dqo",
-        "topic": "Only Murders in the Building London filming",
-        "covered": "Selena Gomez and her co-stars discuss filming in the London heatwave."
+        "url": "https://www.bbc.co.uk/news/articles/c9n70pm77246o",
+        "topic": "University finances",
+        "covered": "The National Audit Office warns that more universities may be unable to stay open over the coming year."
       }
     ]
   }
