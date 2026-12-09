@@ -1,50 +1,49 @@
 {
-  "updated_at": "2026-12-08T15:19:20.778Z",
+  "updated_at": "2026-12-09T07:21:44Z",
   "stories": [
     {
-      "title": "England and Wales to tighten consent rules in child rape cases",
-      "brief": "The government says the change will take effect in March 2027 and will cover cases involving adults and children under 16.",
+      "title": "Families remember those killed in Komyshuvakha",
+      "brief": "Relatives and friends told the BBC about people lost in a Russian attack on the Ukrainian village.",
       "paragraphs": [
-        "The BBC reports that the new rules will allow adults to be convicted of rape in cases involving children under 16 without prosecutors having to prove the child did not consent.",
-        "The report examines the case of a woman who was 14 at the time. The defendant was acquitted of rape but convicted of sexual activity with a child. The government plans to consult on how the change applies to close-in-age relationships."
+        "The BBC spoke with families about the lives of local residents, including people who worked in healthcare and emergency services.",
+        "Their accounts describe the people behind the headlines and what their loss means to the village."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cmlyex4p7v3lo"
+      "url": "https://www.bbc.co.uk/news/articles/cqj9mrgmmyw8o"
     },
     {
-      "title": "AfD’s Ulrich Siegmund elected premier of Saxony-Anhalt",
-      "brief": "The vote puts Germany’s far-right Alternative for Germany in charge of a state government for the first time since the Second World War.",
+      "title": "Saudi officials report injuries after Riyadh attack",
+      "brief": "Saudi officials say people were injured and a building was damaged in an attack they attributed to Yemen’s Houthi movement.",
       "paragraphs": [
-        "Siegmund secured 44 votes in the 83-seat state parliament after a second round of voting.",
-        "German Chancellor Friedrich Merz described the result as a turning point for the country."
+        "Authorities reported injuries in the Saudi capital. Saudi officials blamed the Houthis, a movement backed by Iran."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cj5y177legd0o"
+      "url": "https://www.bbc.co.uk/news/articles/cr782q4gv2glo"
     },
     {
-      "title": "Kiran Kaur detained after early release from prison",
-      "brief": "The Home Office says Kaur is being held under immigration powers while the government seeks to deport her.",
+      "title": "Anthropic tightens access to some Claude models",
+      "brief": "The AI company expanded its safeguards amid growing concern over the cybersecurity risks of advanced models.",
       "paragraphs": [
-        "Kaur was sentenced to three years for assisting her son after the killing of Henry Nowak. The Home Office confirmed she remains in custody after her release from the prison sentence.",
-        "Kaur has applied for bail. An immigration judge is due to hear the application."
+        "Anthropic says it has tightened safeguards on several newer Claude models and revised its rules for how customers may use them.",
+        "The changes come amid warnings from technology companies and security agencies that organisations should strengthen their defences."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cr0jx2pd6yy8o"
+      "url": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o"
     },
     {
-      "title": "Lauren Laverne to leave Desert Island Discs",
-      "brief": "Laverne’s last edition will air on 20 December, with actor Sigourney Weaver as her guest.",
+      "title": "Thames tests find continued spikes in E. coli",
+      "brief": "Water samples from central London raise questions about how much the new sewer tunnel has improved river water quality.",
       "paragraphs": [
-        "Laverne has hosted the Radio 4 programme since 2018. The BBC says it will announce her successor shortly.",
-        "She will continue presenting The One Show and her regular BBC Radio 6 Music slot."
+        "Researchers sampled the Thames weekly at three central London sites. Results shared with the BBC found repeated spikes in E. coli.",
+        "Tideway previously said the tunnel had improved water quality. The latest findings show that high bacterial readings still occur."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cq0742k85kz9o"
+      "url": "https://www.bbc.co.uk/news/articles/c6rmgpn9yyzjo"
     },
     {
-      "title": "Man admits murdering Milton Keynes security guard",
-      "brief": "Rory Wilson pleaded guilty at Aylesbury Crown Court to murdering Centre:MK security guard Gary Stanley.",
+      "title": "Councils report costs from stalled reorganisation",
+      "brief": "Local authorities say uncertainty over plans to merge councils has cost money and held up decisions.",
       "paragraphs": [
-        "Wilson is due to be sentenced on 15 January. He entered his plea by video link from prison.",
-        "The BBC reports that Wilson had previously been released on licence following a Parole Board decision."
+        "The plans would replace overlapping county and district councils with single authorities in many parts of England. Decisions in some areas have been paused amid legal challenges.",
+        "Essex County Council said the uncertainty had held up decisions including plans over who should manage local roads, pavements and streetlights."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/ckregpzn3572o"
+      "url": "https://www.bbc.co.uk/news/articles/cxvg2r6r9jgvo"
     }
   ]
 }
