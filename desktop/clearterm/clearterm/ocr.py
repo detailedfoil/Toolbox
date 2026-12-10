@@ -12,6 +12,7 @@
 Every cell picture that has been read before is remembered, so an unchanged screen costs almost
 nothing and a changed one only reads the new cells.
 """
+import os
 import time
 from dataclasses import dataclass, field
 
@@ -19,6 +20,7 @@ import numpy as np
 from PIL import Image
 
 from . import glyphs
+from . import learn
 from .grid import (INK, UNINVERT_BOX, Grid, background, grid_candidates, ink_of, refine_rows, solid_areas, still_fits,
                    uninvert)
 
@@ -38,6 +40,7 @@ class Cell:
     colour: tuple = (0, 0, 0)
     inverse: bool = False
     alts: str = ""         # the runner-up, for diagnostics
+    under: bool = False    # underlined
 
     def copy(self):
         c = Cell.__new__(Cell)
@@ -200,8 +203,14 @@ def _inked_cells(ink, xs, ys):
 
 
 class Reader:
-    def __init__(self, sources=None, bold=None):
+    def __init__(self, sources=None, bold=None, learner="default"):
         self.sources = sources if sources is not None else glyphs.glyph_sources()
+        # learns a font that isn't on this computer (see learn.py); None = never
+        if learner == "default":
+            learner = learn.Learner(learn.default_labeller()) if sources is None else None
+        self.learner = learner
+        self.learned = False    # reading with a learned font
+        self._pending = None
         # bold fonts, tried only when no ordinary one fits (made when first needed)
         self._bold = bold if bold is not None else ([] if sources is not None else None)
         self.sets = []          # the chosen font at a few sizes
@@ -543,6 +552,197 @@ class Reader:
         self.sources = plain   # ordinary fonts stay first: bold first made ordinary screens misfit
         return best
 
+    # -- a font learned from Windows' reader (learn.py) -----------------------------------------
+    def _learned_first(self, ink):
+        """A font learned before, for one of the likely grids: then nothing else needs trying."""
+        L = self.learner
+        if L is None or not L.folder and not L.fonts:
+            return None
+        for g in list(grid_candidates(ink))[:6]:
+            for gg, by_ul in self._phase_variants(ink, g):
+                H, W = int(np.ceil(gg.ch - 1e-6)), int(np.ceil(gg.cw - 1e-6))
+                if (H, W) not in L.fonts and not (L.folder and os.path.exists(L._path(H, W))):
+                    continue
+                font = L.font(H, W)
+                if font.known() < 20:
+                    continue
+                gg = self._align(ink, gg, by_ul)
+                cell_ink, _ = learn.strip_underlines(ink, gg)
+                boxes, patches = self._patches(cell_ink, gg)
+                if len(patches) < 10:
+                    continue
+                P = np.stack([self._vector(p, H, W) for p in patches]) * np.sqrt(_weights(H, W))
+                fs = font.frameset()
+                D = fs.distances(P, (P ** 2).sum(axis=1))
+                near = D.min(axis=1) <= learn.JOIN
+                named = np.array([ch != learn.UNKNOWN for ch in fs.chars])[D.argmin(axis=1)]
+                if (near & named).mean() >= 0.5:
+                    self._note("Using the font learned before (%d letters known, %d x %d cells of %.1f x %.1f px)"
+                               % (font.known(), gg.cols, gg.rows, gg.cw, gg.ch))
+                    self.learned, self.fit, self._pending = True, 0.0, None
+                    return gg
+        return None
+
+    def _phase_variants(self, ink, g):
+        """The grid, and the grid moved so lines along the bottom of rows (underlines) sit in the
+        bottom of their cells (tried first)."""
+        phase = learn.underline_phase(ink, g.cw, g.ch)
+        if phase is None:
+            yield g, False
+            return
+        y0 = phase + 1 - g.ch
+        while y0 - g.y0 > g.ch / 2:
+            y0 -= g.ch
+        while g.y0 - y0 > g.ch / 2:
+            y0 += g.ch
+        if abs(y0 - g.y0) < 0.5:
+            yield g, True
+            return
+        if abs(y0 - g.y0) <= 0.35 * g.ch:
+            yield Grid(g.x0, y0, g.cw, g.ch, g.cols, int((ink.shape[0] - y0) // g.ch)), True
+        yield g, False
+
+    def _align(self, ink, g, by_ul):
+        """Line the cells up the way the learned font's pictures were taken (letters the same
+        distance from the top and left of their cells), so the same letter always looks the same.
+        A screen with underlines says exactly where rows start: if the font was learned from
+        screens without, its pictures are moved to match."""
+        H, W = int(np.ceil(g.ch - 1e-6)), int(np.ceil(g.cw - 1e-6))
+        font = self.learner.font(H, W)
+        cell_ink, _ = learn.strip_underlines(ink, g)
+        _, patches = self._patches(cell_ink, g)
+        if len(patches) < 5:
+            return g
+        if font.cap_top is None:
+            font.cap_h, font.cap_top, font.left = self._measure(patches, H, W)
+            font.cap_src, font.changed = by_ul, True
+            return g
+        dx = dy = 0
+        if font.known() >= 20:
+            # move the cells a pixel or few each way, and keep where most cells look like letters
+            # already learned
+            fs = font.frameset()
+            named = np.array([ch != learn.UNKNOWN for ch in fs.chars])
+            best = None
+            for ddy in range(-4, 5):
+                for ddx in (-1, 0, 1):
+                    moved = Grid(g.x0 + ddx, g.y0 + ddy, g.cw, g.ch, g.cols, int((ink.shape[0] - g.y0 - ddy) // g.ch))
+                    ci, _ = learn.strip_underlines(ink, moved)
+                    _, ps = self._patches(ci, moved)
+                    if len(ps) < 5:
+                        continue
+                    ps = ps[::max(1, len(ps) // 80)]
+                    P = np.stack([self._vector(p, H, W) for p in ps]) * np.sqrt(_weights(H, W))
+                    D = fs.distances(P, (P ** 2).sum(axis=1))
+                    hits = float(((D.min(axis=1) <= learn.JOIN) & named[D.argmin(axis=1)]).mean())
+                    if best is None or hits > best[0] + 1e-9 or (abs(hits - best[0]) < 1e-9 and abs(ddy) + abs(ddx) < abs(best[1]) + abs(best[2])):
+                        best = (hits, ddy, ddx)
+            if best is not None and best[0] > 0.2:
+                _, dy, dx = best
+        else:
+            tops, heights, lefts = [], [], []
+            for p in patches:
+                on = p > max(INK, p.max() * 0.35)
+                ys = np.nonzero(on.any(axis=1))[0]
+                xs = np.nonzero(on.any(axis=0))[0]
+                if ys.size:
+                    tops.append(ys[0])
+                    heights.append(ys[-1] - ys[0] + 1)
+                    lefts.append(xs[0])
+            tops, heights, lefts = map(np.array, (tops, heights, lefts))
+            sel = np.abs(heights - font.cap_h) <= 1
+            if sel.sum() >= 5:
+                dy = int(round(float(np.median(tops[sel])) - font.cap_top))
+                dx = int(round(float(np.median(lefts[sel])) - font.left))
+        if dy and by_ul and not font.cap_src:
+            font.shift(dy)     # the font's pictures were a few pixels out: this screen says where
+            dy = 0
+        if by_ul and not font.cap_src:
+            font.cap_src, font.changed = True, True
+        if not dx and not dy:
+            return g
+        x0, y0 = g.x0 + dx, g.y0 + dy
+        return Grid(x0, y0, g.cw, g.ch, int((ink.shape[1] - x0) // g.cw), int((ink.shape[0] - y0) // g.ch))
+
+    def _learn_grid(self, ink, grid0):
+        """No font here fits: learn this one. Windows' reader reads the screen, and the grid its
+        words line up with best is the one."""
+        L = self.learner
+        if L.labeller is None:
+            if not getattr(self, "_said_no_labeller", False):
+                self._note("This terminal's font isn't one ClearTerm knows, and it can't learn it here: %s."
+                           % learn.why_no_labeller())
+                self._said_no_labeller = True
+            return None
+        self._step("Learning this terminal's font (Windows is reading the screen)", 0.95)
+        cands = list(grid_candidates(ink))[:8]
+        if not any(abs(g.cw - grid0.cw) < 0.01 and abs(g.ch - grid0.ch) < 0.01 for g in cands):
+            cands.append(grid0)
+        ref = cands[0]
+        words = L.words(ink, ref.cw, ref.ch)
+        letters = sum(len("".join(w[0].split())) for w in words)
+        if not words:
+            self._note("Learning the font: Windows' reader found no words on this screen.")
+            return None
+        # the words say how wide a letter is, whatever the gaps between letters say
+        cands = learn.cell_from_words(words, ink, cands) + cands
+        best = None
+        for g in cands:
+            for gg, by_ul in self._phase_variants(ink, g):
+                cell_ink, _ = learn.strip_underlines(ink, gg)
+                boxes, _ = self._patches(cell_ink, gg)
+                n = len(learn.words_to_cells(words, gg, {(b[0], b[1]) for b in boxes}))
+                if best is None or n > best[0]:
+                    best = (n, gg, by_ul)
+        n, g, by_ul = best
+        g = self._align(ink, g, by_ul)
+        self._note("Learning the font: Windows read %d letters; %d of them line up with %d x %d cells of %.1f x %.1f px"
+                   % (letters, n, g.cols, g.rows, g.cw, g.ch))
+        if n < max(10, 0.3 * letters):
+            self._note("  not enough to go on: showing the screen in clear colours instead")
+            return None
+        self.learned, self.fit = True, 0.0
+        self._pending = (words, g)
+        return g
+
+    def _learn_cells(self, ink, grid, boxes, patches, H, W):
+        """Group this screen's cells with the learned ones, ask Windows' reader about the screen if
+        much of it is new, and read with what is known."""
+        L = self.learner
+        font = L.font(H, W)
+        self._setup(grid, patches)
+        pics = [self._vector(p, H, W).reshape(H, W) for p in patches]
+        P = np.stack([q.reshape(-1) for q in pics]) * np.sqrt(_weights(H, W))
+        p2 = (P ** 2).sum(axis=1)
+        groups = font.groups(pics, P, p2)
+        labels = font.labels()
+        unnamed = sum(1 for g in groups if g is not None and labels[g] == learn.UNKNOWN)
+        pending = getattr(self, "_pending", None)
+        words = None
+        if pending is not None and pending[1] is grid:
+            words = pending[0]
+            self._pending = None
+        elif unnamed >= 3:
+            skey = hash(ink[::2, ::2].tobytes())
+            if L.may_read(skey):
+                self._step("Learning more letters (Windows is reading the screen)", None)
+                words = L.words(ink, grid.cw, grid.ch, skey)
+        if words:
+            where = {(b[0], b[1]): i for i, b in enumerate(boxes)}
+            before = font.known()
+            for r, c, ch in learn.words_to_cells(words, grid, set(where)):
+                g = groups[where[(r, c)]]
+                if g is not None:
+                    font.vote(g, r, c, ch)
+            if font.known() != before:
+                self._note("Learned font: %d letters and signs known" % font.known())
+            L.save()
+        fs = font.frameset()
+        if not self.sets or self.sets[0] is not fs:
+            self.sets, self.cache = [fs], {}
+        self.key, self.H, self.W, self.fit = (H, W), H, W, 0.0
+        self.font = "learned (%d known)" % font.known()
+
     def _colours(self, rgb, ink, bg):
         """Tell the fonts that care (Windows' own) the screen's usual text colour."""
         lit = ink > max(INK, int(ink.max()) * 0.8) if ink.size else None
@@ -639,12 +839,17 @@ class Reader:
         for r, c in order:
             cells[r][c] = Cell()
             has.pop((r, c), None)
+        under = set()
+        if self.learned and order:
+            ink, under = learn.strip_underlines(ink, grid, only=order)
         boxes, patches = self._patches(ink, grid, only=order)
         for b in boxes:
             has[(b[0], b[1])] = True
         H, W = self.key
         if boxes:
             self._read_cells(rgb, ink, cells, boxes, patches, H, W, self.key)
+        for r, c in under:
+            cells[r][c].under = True
         total = max(1, len(has))
         unsure = sum(1 for row in cells for cell in row if not cell.ok)
         if unsure > 0.2 * total and len(has) >= 20:
@@ -669,7 +874,8 @@ class Reader:
             cells[r][c].colour = colour
         _cursor(cells)
         unsure = sum(1 for row in cells for cell in row if not cell.ok)
-        self.bad_frames = self.bad_frames + 1 if unsure / total > 0.2 else 0
+        # (a font still being learned is unsure of a lot: that's no reason to start again)
+        self.bad_frames = 0 if self.learned else self.bad_frames + 1 if unsure / total > 0.2 else 0
         return Screen(grid, cells, ink, rgb, tuple(bg), font=self.font,
                       readable=unsure / total < 0.35 and self.fit <= FONT_FIT,
                       cap_top=self.cap_top, cap_h=self.cap_h)
@@ -694,25 +900,37 @@ class Reader:
             self._hush = self.grid is None and self.grid_key is not None
             self._note("Working out the terminal's font and text size (%s)" % why)
             t0 = time.perf_counter()
-            grid = self._choose_grid(ink)
+            self.learned = False
+            grid = self._learned_first(ink)
+            if grid is None:
+                grid = self._choose_grid(ink)
+                if grid is not None and self.fit > FONT_FIT and self.learner is not None:
+                    grid = self._learn_grid(ink, grid) or grid
             self._note("  took %.1f s" % (time.perf_counter() - t0))
             self._hush = False
             self.grid, self.grid_key, self.grid_ink, self.bad_frames = grid, gkey, amount, 0
         if grid is None:
             return Screen(None, [], ink, rgb, tuple(bg), readable=False)
         cells = [[Cell() for _ in range(grid.cols)] for _ in range(grid.rows)]
+        under = set()
+        if self.learned:
+            # underlines are taken off the letters (and noted), so a letter looks the same
+            # underlined or not
+            ink, under = learn.strip_underlines(ink, grid)
         boxes, patches = self._patches(ink, grid)
         if not patches:
             return Screen(grid, cells, ink, rgb, tuple(bg))
         H, W = int(np.ceil(grid.ch - 1e-6)), int(np.ceil(grid.cw - 1e-6))
         key = (H, W)
-        if key != self.key:
+        if self.learned:
+            self._learn_cells(ink, grid, boxes, patches, H, W)
+        elif key != self.key:
             self._setup(grid, patches)
 
         for attempt in range(2):
             self._read_cells(rgb, ink, cells, boxes, patches, H, W, key)
             unsure = sum(1 for row in cells for cell in row if not cell.ok)
-            if attempt or unsure <= 0.2 * len(patches) or len(patches) < 20:
+            if attempt or unsure <= 0.2 * len(patches) or len(patches) < 20 or self.learned:
                 break
             # Many unsure: perhaps a different font or size than before. Choose again, once, and
             # keep the new choice only if it fits better.
@@ -749,6 +967,9 @@ class Reader:
                             lum = q.astype(np.int32).sum(axis=1)
                             colour = tuple(int(v) for v in q[lum >= np.percentile(lum, 60)].mean(axis=0))
                         flips.append((r, c, colour))
+        for r, c in under:
+            if r < grid.rows and c < grid.cols:
+                cells[r][c].under = True
         if self.sets and self.fit <= FONT_FIT:
             # kept so the next screenshot need only read the cells that changed
             self._last = dict(
@@ -843,6 +1064,10 @@ class Reader:
             # which of the three it looks like, so only a near exact match counts
             if ch in SHADES and dbest > EXACT:
                 ok = False
+            if ch == learn.UNKNOWN:      # a learned group not named yet
+                ch, ok = "?", False
+            if second == learn.UNKNOWN:
+                second = ""
             out.append((ch, ok, dbest, second))
         return out
 
