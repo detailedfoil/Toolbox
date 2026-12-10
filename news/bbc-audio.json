@@ -43,7 +43,13 @@
       "notebook_url": "https://notebook.google.com/notebook/0f742f51-adc2-4a98-8c52-e78988d117c7/artifact/b84f1351-974f-4718-b51a-abc8303fa80e",
       "file": null,
       "versions": {
-        "short": null,
+        "short": {
+          "title": "BBC News evening briefing • 10 December 2026 • Short",
+          "edition": "2026-12-10T15:55:00Z",
+          "duration_seconds": 229,
+          "notebook_url": "https://notebook.google.com/notebook/0f742f51-adc2-4a98-8c52-e78988d117c7/artifact/178b2aed-5b38-4362-b8f2-1f644eda2506",
+          "file": null
+        },
         "medium": {
           "title": "BBC News evening briefing • 10 December 2026",
           "edition": "2026-12-10T15:55:00Z",
