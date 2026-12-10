@@ -133,7 +133,7 @@ function wazeUrl(destination,point){
 }
 const postcodeRevision={from:0,to:0};
 function resetMatches(side){matches[side]=null;$(side+'-pin-status').textContent='';postcodeRevision[side]++;$(side+'-match-wrap').hidden=true;$(side+'-postcode-status').textContent='';$(side+'-find').disabled=false;}
-function updatePostcodeTools(side){$(side+'-postcode').hidden=!postcodeIn(clean($(side).value))?.only;}
+function updatePostcodeTools(side){const value=clean($(side).value);$(side+'-postcode').hidden=value.length<3||!!pointFromText(value);}
 function postcodeCandidates(features,postcode){
  const out=[];
  for(const {properties:p={},geometry} of features){
@@ -156,18 +156,19 @@ function rememberedAddresses(postcode){
 }
 async function showPostcodeChoices(side,focus=false){
  const address=clean($(side).value), revision=postcodeRevision[side];
- if(!postcodeIn(address)?.only||busy)return;
+ if(address.length<3||busy)return;
+ const only=postcodeIn(address)?.only;
  const info=$(side+'-postcode-status'), button=$(side+'-find');
  button.disabled=true;info.textContent='Looking up addresses…';
  try{
   await resolve(side,address);
   if(revision!==postcodeRevision[side]||clean($(side).value)!==address)return;
   const list=matches[side]?.places||[];
-  info.textContent=list.some(p=>!p.approx)?'Choose an address below. Some properties may be missing.':'No individual address found. Use Royal Mail, or choose the postcode area for an estimate.';
+  info.textContent=list.some(p=>!p.approx)?(only?'Choose an address below. Some properties may be missing.':'Check the match below, or pick the entrance on the map.'):'Only an approximate match was found. Pick on map for a more precise location.';
   $(side+'-match-wrap').hidden=false;
   if(focus)$(side+'-match').focus();
  }catch(e){
-  if(revision===postcodeRevision[side]&&clean($(side).value)===address)info.textContent=e.message==='no place'?'Postcode not found. Check it in Royal Mail.':'Lookup unavailable. Try again or use Royal Mail.';
+  if(revision===postcodeRevision[side]&&clean($(side).value)===address)info.textContent=e.message==='no place'?(only?'Postcode not found. Check it in Royal Mail.':'Address not found. Add the town or postcode, or pick on the map.'):'Lookup unavailable. Try again or pick on the map.';
  }finally{
   if(revision===postcodeRevision[side])button.disabled=false;
  }
@@ -289,6 +290,7 @@ function editDrive(t){
   if(t.from==='Current location'&&start?.length===2&&start.every(Number.isFinite)){
    gpsStart={label:t.from,c:start,gps:true};fromModeUI('location');$('use-location').focus();
   }else{fromModeUI('custom');$('from').focus();}
+  updatePostcodeTools('from');updatePostcodeTools('to');
   $('record').textContent='Save changes';msg('Editing this drive.');
 }
 async function deleteDrive(t){
