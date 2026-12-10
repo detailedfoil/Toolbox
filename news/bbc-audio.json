@@ -27,7 +27,13 @@
           "notebook_url": "https://notebook.google.com/notebook/385d0493-6654-4328-b5bf-6cdfdacd85ca/artifact/9d75c016-3108-461c-aa1f-ace417e68912",
           "file": null
         },
-        "long": null
+        "long": {
+          "title": "BBC News morning briefing • 10 December 2026 • Ten stories",
+          "edition": "2026-12-10T05:55:00Z",
+          "duration_seconds": 1427,
+          "notebook_url": "https://notebook.google.com/notebook/385d0493-6654-4328-b5bf-6cdfdacd85ca/artifact/7a350465-a856-4ac1-9de5-fd298cbf3e37",
+          "file": null
+        }
       }
     },
     "pm": {
@@ -88,6 +94,31 @@
         "url": "https://www.bbc.co.uk/news/articles/c39m1gwwdlgo",
         "topic": "Investigation into unproven illness treatments",
         "covered": "A BBC investigation reported that a former Apprentice star made millions selling unproven treatments."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go",
+        "topic": "Nvidia pay and alleged spying investigations",
+        "covered": "Nvidia cut Jensen Huang’s pay to $1 and warned of possible fines as investigations continue."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/c6jeqpj7zvwjo",
+        "topic": "UK charges against Andrew Tate",
+        "covered": "UK prosecutors announced new charges against Andrew Tate, who is in custody in the US."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cm879qxlp57qo",
+        "topic": "Robert Pattinson on Bond and Dune",
+        "covered": "Pattinson discussed Bond at the UK premiere of Dune: Part Three."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cwzd92eprdr7o",
+        "topic": "Guildford pond police investigation",
+        "covered": "Surrey Police gave an update on their investigation into the death of a four-year-old."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/c6vg2zw3z7wqo",
+        "topic": "Hargreaves Lansdown customer data breach",
+        "covered": "National Insurance numbers and other personal information were compromised."
       }
     ]
   }
