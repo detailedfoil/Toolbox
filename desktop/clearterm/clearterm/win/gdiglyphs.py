@@ -36,8 +36,9 @@ def gdi_font_names():
 class GdiGlyphs:
     modes = (False, True, "cleartype")
 
-    def __init__(self, face):
+    def __init__(self, face, weight=400):
         self.face = face
+        self.weight = weight
         self._fonts = {}
         self._dibs = {}
         self._caps = {}
@@ -51,7 +52,8 @@ class GdiGlyphs:
         key = (size, smooth)
         f = self._fonts.get(key)
         if f is None:
-            f = self._fonts[key] = api.CreateFontW(-size, 0, 0, 0, 400, 0, 0, 0, 1, 0, 0, QUALITY[smooth], 49, self.face)
+            f = self._fonts[key] = api.CreateFontW(-size, 0, 0, 0, self.weight, 0, 0, 0, 1, 0, 0, QUALITY[smooth], 49,
+                                                           self.face)
         return f
 
     def _dib(self, w, h):
