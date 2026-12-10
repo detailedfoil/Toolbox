@@ -41,8 +41,8 @@
 <div id="from-custom" hidden><input id="from" aria-label="Starting address" maxlength="220" placeholder="Address, place or postcode" autocorrect="off" spellcheck="false"><select hidden id="from-place" aria-label="Choose a saved starting place"></select><div id="from-match-wrap" class="candidate" hidden><label for="from-match">Confirm starting place</label><select id="from-match"></select></div></div></div>
 <div><label for="to">To</label><input id="to" maxlength="220" placeholder="Address, place or postcode" autocorrect="off" spellcheck="false" required><select hidden id="to-place" aria-label="Choose a saved destination"></select><div id="to-match-wrap" class="candidate" hidden><label for="to-match">Confirm destination</label><select id="to-match"></select></div></div>
 </div><div class="fields"><label>Trip date<input id="date" type="date" required></label><label>Miles <span class="quiet">(optional)</span><input id="miles" type="number" min="0.01" max="25000" step="0.01" inputmode="decimal" placeholder="Auto-calculate"></label></div>
-<div class="actions trip-actions"><button type="submit" id="record" class="secondary">Record</button><button type="submit" id="maps">Maps and record</button></div>
-<p id="status" class="status" role="status" aria-live="polite"></p><a id="maps-only" target="_blank" rel="noopener noreferrer" hidden>Check the route in Google Maps without recording</a>
+<div class="actions trip-actions"><button type="submit" id="record" class="secondary">Record</button><button type="submit" id="maps">Waze and record</button></div>
+<p id="status" class="status" role="status" aria-live="polite"></p><a id="maps-only" target="_blank" rel="noopener noreferrer" hidden>Open destination in Waze without recording</a>
 </form></section>
 <section class="panel history-panel" id="history-panel" aria-labelledby="history-title">
   <header class="history-hero">
@@ -113,7 +113,12 @@ function btn(label,fn){const b=el('button',label);b.type='button';b.onclick=fn;r
 function option(label,value){const o=el('option',label);o.value=value;return o;}
 function msg(s,error=false,quiet=false){$('status').textContent=s;$('status').classList.toggle('error',error);$('status').classList.toggle('sr-only',quiet);}
 function localFailure(){msg('Could not save on this device. Check that browser storage is available and try again.',true);}
-function mapsUrl(a,b){const u=new URL('https://www.google.com/maps/dir/');u.search=new URLSearchParams({api:'1',origin:a,destination:b,travelmode:'driving'}).toString();return u.toString();}
+function wazeUrl(destination,point){
+ const u=new URL('https://waze.com/ul'), c=point||pointFromText(destination);
+ if(c){u.searchParams.set('ll',pointString(c));u.searchParams.set('navigate','yes');}
+ else u.searchParams.set('q',destination);
+ return u.toString();
+}
 function resetMatches(side){matches[side]=null;$(side+'-match-wrap').hidden=true;}
 function markRouteChanged(){routeRevision++;}
 function stopLocationRequest(){geoAttempt++;$('use-location').disabled=busy;$('use-location').textContent='Current location';}
@@ -559,7 +564,7 @@ function confirmAddresses({from,to,a,b,manual,n,viaMaps,editing,opener}){
   value.textContent=alias?alias+' · '+(routes[side]?.label||raw):routes[side]?.label||raw;
   value.hidden=useOptions[side];
  }
- go.textContent=viaMaps?'Confirm and open Maps':editing?'Save changes':'Record trip';
+ go.textContent=viaMaps?'Confirm and open Waze':editing?'Save changes':'Record trip';
  const info=$('confirm-meta');
  info.textContent=manual?milesText(n)+' entered manually.':(useOptions.from||useOptions.to?'Choose the matching location before recording.':'');
  info.hidden=!info.textContent;
@@ -600,7 +605,7 @@ async function handleTrip(action){
  const opener=action==='maps'?$('maps'):$('record');
  const routeChanged=()=>routeRevision!==revision||clean($('from').value)!==from||clean($('to').value)!==to||$('miles').value!==manual||editTrip!==currentId;
  const changedMessage=()=>msg('The trip changed while looking it up. Try again.');
- $('maps-only').textContent='Check the route in Google Maps without recording';$('maps-only').href=mapsUrl(origin?pointString(origin.c):from,to);$('maps-only').hidden=true;
+ $('maps-only').textContent='Open destination in Waze without recording';$('maps-only').href=wazeUrl(to);$('maps-only').hidden=true;
  try{
   if(manual&&(!Number.isFinite(n)||n<.01||n>25000)){msg('Enter a valid mileage greater than zero.',true);return;}
   busy=true;controls.forEach(button=>button.disabled=true);
@@ -620,7 +625,7 @@ async function handleTrip(action){
   if(!pair)return;
   if(routeChanged()||$('date').value!==date){changedMessage();return;}
   if(!manual){
-   [a,b]=pair;msg('Calculating one-way road mileage…');n=await roadMiles(a,b);
+   [a,b]=pair;$('maps-only').href=wazeUrl(to,b.c);msg('Calculating one-way road mileage…');n=await roadMiles(a,b);
    if(routeChanged()||$('date').value!==date){changedMessage();return;}
    points=[a.c,b.c];source='route';
   }
@@ -631,12 +636,12 @@ async function handleTrip(action){
    return {...latest,trips:[...latest.trips.filter(t=>t.id!==entry.id),entry]};
   });
   shownWeek=monday(date);renderHistory();resetTrip();msg('Recorded '+milesText(n)+(source==='route'?' (estimated).':'.'),false,true);
-  if(viaMaps){const a=$('maps-only');a.textContent='Open the recorded route in Google Maps';a.href=points?mapsUrl(pointString(points[0]),pointString(points[1])):mapsUrl(origin?pointString(origin.c):from,to);location.assign(a.href);}
+  if(viaMaps)location.assign(wazeUrl(to,points?.[1]));
  }catch(e){
   if(saveStarted){if(e.message==='trip removed')msg('That drive was deleted in another tab. Use Add drive manually to enter it again.',true);else localFailure();return;}
   if(e.message==='changed'||routeChanged()){changedMessage();return;}
-  if(e.side){const field=e.side==='from'?'From':'To';msg(e.message==='no place'?'Couldn’t find the '+field+' address. Try a full UK postcode or add the town.':'Couldn’t look up the '+field+' address right now. Try again or check Maps and enter the miles.',true);$(e.side).focus();}
-  else msg('Found both addresses, but couldn’t calculate the driving route. Check Maps and enter the miles.',true);
+  if(e.side){const field=e.side==='from'?'From':'To';msg(e.message==='no place'?'Couldn’t find the '+field+' address. Try a full UK postcode or add the town.':'Couldn’t look up the '+field+' address right now. Try again or check Waze and enter the miles.',true);$(e.side).focus();}
+  else msg('Found both addresses, but couldn’t calculate the driving route. Check Waze and enter the miles.',true);
   $('maps-only').hidden=false;
  }finally{busy=false;controls.forEach(button=>button.disabled=false);}
 }
