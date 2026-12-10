@@ -537,6 +537,14 @@ explain changes in plain English and say what they'll see.
       return it without replacing someone else's order. On phones the room code sits above the order counts.
       The rendered Chrome check lives in `.github/warehouse-shift/browser-online.py`. A shift on physical hardware is still pending.
       CI runs the 3D check with a pinned headless Chromium and its bundled SwiftShader software renderer.
+- `learn`: Product Learning (Keyline work, linked from `keyline.html`; any signed-in user). Built 10 Dec 2026 from the Marshalls
+  Kerb Guide PDF (May 2022); detailedfoil will add many more product categories. One JSON file per category in
+  `tools/learn/data/`, listed in `data/index.json`. Each has `sections` (types: text, terms, ranges, matrix, table, qa,
+  radius, flags; `gk` marks general knowledge that is NOT from the source, shown in an amber box), `cards` (flashcards) and
+  `quiz` (4 options, `answer` = index; options are shuffled on the page). A `table` with `quiz` / `card` templates makes extra
+  questions and Ref No. flashcards from its rows; rows marked `unsure` or `noQuiz` are left out. Anything in the source that
+  doesn't add up goes in the `flags` section ("Things to check"). `learn.js` is the logic (shared with
+  `.github/tests/learn.test.mjs`, which checks every category's shape), `app.js` the page. Progress (`learn-v1`) stays on the phone.
 - `desktop/clearterm/`: ClearTerm 2, a Windows desktop overlay (Python, built into ClearTerm.exe by
   `.github/workflows/clearterm.yml` on a Windows runner) that reads detailedfoil's green work terminal by
   screen OCR and redraws it light, lower case and tidy. Not part of the website. Its README explains it;

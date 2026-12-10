@@ -1,0 +1,442 @@
+{
+  "id": "kerbs",
+  "title": "Kerbs",
+  "source": "Marshalls Concrete Kerb Guide (May 2022, 4 pages)",
+  "intro": "Concrete kerbs, channels and edgings from the Marshalls Kerb Guide. Start with Words and shapes, then the ranges, then the Ref Nos. Anything marked General knowledge is not in the guide: it is common trade knowledge, worth checking before you quote it.",
+  "sections": [
+    {
+      "id": "basics",
+      "title": "The basics",
+      "type": "text",
+      "paras": [
+        "A kerb is the edge unit that holds paths and pavements in place or separates one surface from another. The guide calls it \"an integral yet underestimated feature of urban design\": the kerb changes the look of a job as well as holding it together.",
+        "Marshalls make every concrete kerb range in Britain. They run their own delivery fleet, so kerbs can go direct to site or through a merchant like us. The kerbs are 100% recyclable."
+      ],
+      "bullets": [
+        "Standard (British Standard) kerbs: plain, hydraulically pressed concrete for highways. Made to BS EN 1340:2003.",
+        "Aesthetic kerbs: better looking kerbs that match a paving range (Conservation X, Saxon).",
+        "Specialist kerbs: jobs a plain kerb can't do (Titan high containment, Bus Stop kerb).",
+        "Small element kerbs: small units that match block paving (Tegula kerb, Keykerb).",
+        "Channels and edgings: flat units for the road edge, and thin units for paths and gardens.",
+        "Supporting elements: tactile paving for crossings and hazards."
+      ]
+    },
+    {
+      "id": "words",
+      "title": "Words and shapes",
+      "type": "terms",
+      "intro": "The profile is the shape you see when you look at the end of a kerb. The letters after a size tell you the profile.",
+      "items": [
+        { "term": "Half Battered", "abbr": "HB", "shape": { "k": "HB", "w": 125, "h": 255 }, "text": "The top of the road side slopes back (a batter of 12.5° to 15° on the drawings) with a rounded top edge. The everyday road kerb. Sizes HB1 150 x 305, HB2 125 x 255, HB3 125 x 150." },
+        { "term": "Bullnosed", "abbr": "BN", "shape": { "k": "BN", "w": 125, "h": 255 }, "text": "A square block with the top front edge rounded off. Sizes BN1 150 x 305, BN2 125 x 255, BN3 125 x 150." },
+        { "term": "45° Splayed", "abbr": "SP", "shape": { "k": "SP", "w": 125, "h": 255 }, "text": "The top front corner is cut off at 45° (75 mm by 75 mm on the drawings). Sizes SP2 125 x 255, SP3 125 x 150." },
+        { "term": "Square channel", "abbr": "CS", "shape": { "k": "CS", "w": 255, "h": 125 }, "text": "A plain rectangular unit laid flat. CS1 255 x 125, CS 150 x 150, CS2 150 x 125." },
+        { "term": "Dished channel", "abbr": "CD", "shape": { "k": "CD", "w": 255, "h": 125 }, "text": "A channel with a shallow curved dish in its top." },
+        { "term": "Grooved channel", "abbr": "CG", "shape": { "k": "CG", "w": 252, "h": 75 }, "text": "A channel with small grooves along its top." },
+        { "term": "Edging", "abbr": "EF / EBN / ER", "shape": { "k": "ER", "w": 50, "h": 150 }, "text": "A thin unit, 50 or 75 mm thick. Flat top (EF), bullnosed (EBN) or round top (ER)." },
+        { "term": "Size, e.g. 125 x 255", "abbr": "W x H", "text": "Width x height in mm, as you look at the end. The drawings confirm it: an HB2 is 125 wide and 255 tall. A channel such as 255 x 125 CS1 is 255 wide and 125 deep (laid flat). Edgings: 50 x 150 is 50 thick and 150 tall." },
+        { "term": "Straight", "text": "An ordinary straight length. HB2, BN2 and SP2 also come in 600 mm lengths. The guide doesn't give the normal length of a straight." },
+        { "term": "Ancillary", "text": "The extra shapes that finish a run: droppers, centre stones, angles, quadrants, radius kerbs and transitions." },
+        { "term": "Dropper (drop kerb)", "text": "A kerb whose height tapers down along its length, e.g. 125 x 255/150 goes from 255 tall to 150 tall. Used where the kerb comes down, like at a driveway or crossing. Comes as left hand (LH) and right hand (RH). The guide draws the left hand one." },
+        { "term": "Centre stone", "text": "The low unit laid between a left and a right dropper, e.g. 125 x 150 Centre." },
+        { "term": "Transition", "text": "Changes from one profile to another along its length, e.g. Half Battered to Bullnosed (left hand) or Bullnosed to Half Battered (right hand)." },
+        { "term": "Angle", "text": "A 90° corner unit. External (convex) wraps round the outside of a corner; internal (concave) fits the inside. 125 x 255 with 305 mm legs." },
+        { "term": "Quadrant", "text": "A quarter round corner piece. 305 x 255 or 455 x 255." },
+        { "term": "Radius kerb", "text": "A curved kerb. External radius (convex) curves round the outside of a bend, internal radius (concave) the inside. Sold by the radius in metres." },
+        { "term": "Upstand", "text": "How much of the kerb sticks up above the paving. Keykerb Large: 100 to 125 mm. Keykerb Small: 25 to 50 mm." },
+        { "term": "BS EN 1340:2003", "text": "The standard concrete kerbs are made to. The guide's red dot means a traditional British Standard size, the orange dot a non-traditional size (both made to BS EN 1340), and a green dot means made to order." },
+        { "term": "Ex stock", "text": "In stock and ready to go, rather than made to order. The radius table's ticks mean ex stock." },
+        { "term": "Face length", "text": "The length of the face of a unit. The radius units are 780 mm unless the table says otherwise (some are 950 mm or 915 mm)." }
+      ]
+    },
+    {
+      "id": "ranges",
+      "title": "The ranges",
+      "type": "ranges",
+      "items": [
+        {
+          "name": "British Standard kerbs",
+          "family": "Standard",
+          "tagline": "The plain highway kerb",
+          "sizes": "HB, BN and SP kerbs, channels and edgings: see Sizes and Ref Nos",
+          "colours": ["Natural"],
+          "points": [
+            "Hydraulically pressed concrete, used in highway schemes across the UK for decades",
+            "Made to BS EN 1340:2003",
+            "A full suite of straights, radii, droppers, transitions and angle stones"
+          ]
+        },
+        {
+          "name": "Conservation X kerb",
+          "family": "Aesthetic",
+          "tagline": "Modern look, slightly wider than a British Standard kerb",
+          "sizes": "255 x 205 mm and 145 x 255 mm",
+          "colours": ["Charcoal", "Cream", "Silver Grey"],
+          "profiles": ["Bullnosed (BN)"],
+          "points": [
+            "Lightly textured surface with exposed granite aggregate",
+            "For areas where a more attractive kerb is wanted",
+            "Matches the Conservation X paving collection"
+          ]
+        },
+        {
+          "name": "Saxon kerb",
+          "family": "Aesthetic",
+          "tagline": "A premium alternative to the British Standard kerb",
+          "sizes": "125 x 255 mm",
+          "colours": ["Natural"],
+          "profiles": ["Half Battered (HB2)"],
+          "points": [
+            "Textured, durable face",
+            "Excellent slip resistance",
+            "Matches the Saxon paving range"
+          ]
+        },
+        {
+          "name": "Titan kerb",
+          "family": "Specialist",
+          "tagline": "High containment kerb system",
+          "colours": ["Smooth Grey"],
+          "points": [
+            "Clearly marks where traffic can and can't go",
+            "Redirects errant traffic back onto its path",
+            "Protects vulnerable street features such as pedestrian refuges"
+          ]
+        },
+        {
+          "name": "Bus Stop kerb",
+          "family": "Specialist",
+          "tagline": "Variable height bus stop kerb system",
+          "colours": ["Smooth Grey"],
+          "points": [
+            "A two-piece system for easy, safe access onto buses of different heights",
+            "The smooth, angle faced kerb can be set at different heights to meet the lowest step of local buses",
+            "An optional rumble channel helps drivers pull in as close to the kerb as possible"
+          ]
+        },
+        {
+          "name": "Tegula kerb",
+          "family": "Small element",
+          "tagline": "Small unit kerb setts with an aged look",
+          "colours": ["Traditional", "Pennant Grey"],
+          "profiles": ["45° Splayed (SP)"],
+          "points": [
+            "One profile with six different laying configurations",
+            "Often used to make steps and drainage channels in paved areas",
+            "Traditional aged finish; matches the Tegula block range"
+          ]
+        },
+        {
+          "name": "Keykerb®",
+          "family": "Small element",
+          "tagline": "Small unit kerb to match Keyblok paving",
+          "colours": ["Charcoal"],
+          "profiles": ["KL: Half Battered (KL HB), Bullnosed (KL BN), Half Battered laid flat (KL HBF)", "KS: 45° Splayed (KS SP), Bullnosed (KS BN)"],
+          "points": [
+            "Two sizes: Keykerb Large (KL) and Keykerb Small (KS)",
+            "KL: one dual purpose unit with Bullnosed and Half Battered sides, 100 to 125 mm upstand, can be laid flat",
+            "KS: one dual purpose unit with 45° Splayed and Bullnosed sides, for a 25 to 50 mm upstand",
+            "A full set of radii, droppers and angle stones"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "matrix",
+      "title": "Which shapes each range has",
+      "type": "matrix",
+      "intro": "From the guide's table \"Kerb profiles available for each range\".",
+      "cols": ["Saxon", "Conservation X", "Titan", "Bus Stop", "Keykerb", "Tegula"],
+      "rows": [
+        { "group": "Straights", "label": "Half Battered (HB)", "has": [1, 0, 0, 0, 0, 0] },
+        { "group": "Straights", "label": "Wider / Squarer", "has": [0, 1, 0, 0, 0, 0] },
+        { "group": "Ancillary", "label": "Droppers", "has": [1, 1, 1, 1, 0, 0] },
+        { "group": "Ancillary", "label": "Chamfer droppers", "has": [0, 1, 0, 0, 0, 0] },
+        { "group": "Ancillary", "label": "Centre stones", "has": [1, 1, 0, 0, 0, 0] },
+        { "group": "Ancillary", "label": "Chamfer centre stones", "has": [0, 1, 0, 0, 0, 0] },
+        { "group": "Ancillary", "label": "Internal angles", "has": [1, 0, 1, 0, 1, 0] },
+        { "group": "Ancillary", "label": "External angles", "has": [1, 1, 1, 0, 1, 0] },
+        { "group": "Ancillary", "label": "Quadrants", "has": [1, 1, 1, 0, 0, 0] },
+        { "group": "Ancillary", "label": "Internal radius", "has": [1, 1, 1, 0, 1, 0] },
+        { "group": "Ancillary", "label": "External radius", "has": [1, 1, 1, 1, 1, 0] },
+        { "group": "Ancillary", "label": "Small unit", "has": [0, 0, 0, 0, 1, 1] },
+        { "group": "Specialist", "label": "High containment", "has": [0, 0, 1, 0, 0, 0] },
+        { "group": "Specialist", "label": "High containment transition", "has": [0, 0, 1, 0, 0, 0] },
+        { "group": "Specialist", "label": "High containment quadrant", "has": [0, 0, 1, 0, 0, 0] },
+        { "group": "Specialist", "label": "High containment internal radius", "has": [0, 0, 1, 0, 0, 0] },
+        { "group": "Specialist", "label": "High containment external radius", "has": [0, 0, 1, 0, 0, 0] },
+        { "group": "Specialist", "label": "Variable height", "has": [0, 0, 0, 1, 0, 0] },
+        { "group": "Specialist", "label": "Variable height channel", "has": [0, 0, 0, 1, 0, 0] },
+        { "group": "Specialist", "label": "Variable height transition", "has": [0, 0, 0, 1, 0, 0] },
+        { "group": "Specialist", "label": "Variable height radius", "has": [0, 0, 0, 1, 0, 0] },
+        { "group": "Channels & edgings", "label": "Edgings", "has": [1, 1, 0, 0, 0, 0] },
+        { "group": "Other", "label": "Kerb steps", "has": [1, 1, 0, 0, 0, 0] }
+      ]
+    },
+    {
+      "id": "codes",
+      "title": "Sizes and Ref Nos",
+      "type": "table",
+      "intro": "Standard kerbs, channels and edgings (British Standard range, Natural). Weights are approximate. Tap a row for more. Search by size, letters or Ref No.",
+      "key": { "t": "Traditional British Standard size", "n": "Non-traditional size (still BS EN 1340)", "o": "Made to order" },
+      "quiz": [
+        { "ask": "What is the Ref No. of the {name}?", "field": "ref" },
+        { "ask": "About how much does one {name} weigh?", "field": "kg", "suffix": " kg" }
+      ],
+      "card": { "front": "Ref No. for the {name}?", "back": "{ref}" },
+      "rows": [
+        { "group": "Half Battered kerbs", "name": "150 x 305 HB1 straight", "ref": "RK0100000", "kg": 97, "qty": 12, "pack": 1169, "std": "t", "shape": { "k": "HB", "w": 150, "h": 305 } },
+        { "group": "Half Battered kerbs", "name": "125 x 255 HB2 straight", "ref": "RK0300000", "kg": 66, "qty": 16, "pack": 1056, "std": "t", "note": "Also in 600 mm lengths. The guide calls HB2 the popular profile.", "shape": { "k": "HB", "w": 125, "h": 255 } },
+        { "group": "Half Battered kerbs", "name": "125 x 150 HB3 straight", "ref": "RK0500000", "kg": 40, "qty": 12, "pack": 631, "std": "t", "note": "Check: 12 x 40 kg is 480 kg, not the 631 kg pack weight printed. 16 a pack would fit better.", "packUnsure": true, "shape": { "k": "HB", "w": 125, "h": 150 } },
+        { "group": "Half Battered kerbs", "name": "125 x 255/178 HB drop kerb 1:12, left hand", "ref": "RK4330010", "kg": 59, "std": "n" },
+        { "group": "Half Battered kerbs", "name": "125 x 255/178 HB drop kerb 1:12, right hand", "ref": "RK4330020", "kg": 59, "std": "n" },
+        { "group": "Half Battered kerbs", "name": "125 x 255/150 HB drop kerb 1:9, left hand (DL1)", "ref": "RK4300010", "kg": 56, "std": "t" },
+        { "group": "Half Battered kerbs", "name": "125 x 255/150 HB drop kerb 1:9, right hand (DR)", "ref": "RK4300020", "kg": 56, "std": "t" },
+        { "group": "Half Battered kerbs", "name": "125 x 255 transition HB to BN, left hand", "ref": "RK5050010", "kg": 69, "std": "n" },
+        { "group": "Half Battered kerbs", "name": "125 x 255 transition BN to HB, right hand", "ref": "RK5050020", "kg": 69, "std": "n" },
+        { "group": "Half Battered kerbs", "name": "125 x 255 transition HB to 45° SP, left hand (TL)", "ref": "RK5070010", "kg": 69, "std": "t" },
+        { "group": "Half Battered kerbs", "name": "125 x 255 transition 45° SP to HB, right hand (TR)", "ref": "RK5070020", "kg": 69, "std": "t" },
+        { "group": "Half Battered kerbs", "name": "125 x 255 HBXA external angle", "ref": "RK5100000", "kg": 36, "std": "t" },
+        { "group": "Half Battered kerbs", "name": "125 x 255 HBIA internal angle", "ref": "RK5100100", "kg": 36, "std": "t" },
+        { "group": "Half Battered kerbs", "name": "305 x 255 QHB quadrant", "ref": "RK4720000", "kg": 43, "std": "t" },
+        { "group": "Half Battered kerbs", "name": "455 x 255 QHB quadrant", "ref": "RK4710000", "kg": 99, "std": "t" },
+
+        { "group": "Bullnosed kerbs", "name": "150 x 305 BN1 straight", "ref": "RK0150000", "kg": 102, "qty": 16, "pack": 1227, "std": "n", "note": "Check: 16 x 102 kg is 1,632 kg, not the 1,227 kg pack weight printed. 12 a pack would fit better. Same Ref No. as the 305 x 150 bullnosed channel.", "packUnsure": true, "shape": { "k": "BN", "w": 150, "h": 305 } },
+        { "group": "Bullnosed kerbs", "name": "125 x 255 BN2 straight", "ref": "RK0350000", "kg": 69, "qty": 16, "pack": 1104, "std": "n", "note": "Also in 600 mm lengths. Same Ref No. as the 255 x 125 bullnosed channel.", "shape": { "k": "BN", "w": 125, "h": 255 } },
+        { "group": "Bullnosed kerbs", "name": "125 x 150 BN3 straight", "ref": "RK0550000", "kg": 42, "qty": 16, "pack": 676, "std": "t", "note": "Same Ref No. as the 125 x 150 centre stone.", "shape": { "k": "BN", "w": 125, "h": 150 } },
+        { "group": "Bullnosed kerbs", "name": "125 x 255/150 BN drop kerb, left hand", "ref": "RK4350010", "kg": 59, "std": "n" },
+        { "group": "Bullnosed kerbs", "name": "125 x 255/150 BN drop kerb, right hand", "ref": "RK4350020", "kg": 59, "std": "n" },
+        { "group": "Bullnosed kerbs", "name": "125 x 255 BNXA external (convex) angle", "ref": "RK5150000", "kg": 37, "std": "t" },
+        { "group": "Bullnosed kerbs", "name": "125 x 255 BNIA internal (concave) angle", "ref": "RK5150100", "kg": 37, "std": "t" },
+        { "group": "Bullnosed kerbs", "name": "305 x 255 QBN quadrant", "ref": "RK4820000", "kg": 45, "std": "t" },
+
+        { "group": "45° Splayed kerbs", "name": "125 x 255 SP2 straight", "ref": "RK0400000", "kg": 64, "qty": 15, "pack": 960, "std": "n", "note": "Also in 600 mm lengths.", "shape": { "k": "SP", "w": 125, "h": 255 } },
+        { "group": "45° Splayed kerbs", "name": "125 x 150 SP3 straight", "ref": "RK0600000", "kg": 36, "qty": 16, "pack": 576, "std": "n", "shape": { "k": "SP", "w": 125, "h": 150 } },
+        { "group": "45° Splayed kerbs", "name": "125 x 255/150 SP drop kerb, left hand (DL2)", "ref": "RK4400010", "kg": 52, "std": "t" },
+        { "group": "45° Splayed kerbs", "name": "125 x 255/150 SP drop kerb, right hand (DR2)", "ref": "RK4400020", "kg": 52, "std": "t" },
+        { "group": "45° Splayed kerbs", "name": "125 x 150 centre stone", "ref": "RK0550000", "kg": 42, "std": "n", "note": "Same Ref No. and weight as the 125 x 150 BN3 straight.", "noQuiz": true },
+        { "group": "45° Splayed kerbs", "name": "305 x 255 QSP quadrant", "ref": "RK4920000", "kg": 41, "std": "t" },
+
+        { "group": "Channels", "name": "255 x 125 CS1 square channel", "ref": "RK3050000", "kg": 70, "qty": 16, "pack": 1120, "std": "t", "shape": { "k": "CS", "w": 255, "h": 125 } },
+        { "group": "Channels", "name": "150 x 150 CS square channel", "ref": "RK3150000", "kg": 51, "qty": 18, "pack": 929, "std": "n", "shape": { "k": "CS", "w": 150, "h": 150 } },
+        { "group": "Channels", "name": "150 x 125 CS2 square channel", "ref": "RK3200000", "kg": 42, "qty": 16, "pack": 676, "std": "t", "shape": { "k": "CS", "w": 150, "h": 125 } },
+        { "group": "Channels", "name": "305 x 150 CBN bullnosed channel", "ref": "RK0150000", "kg": 102, "std": "n", "note": "Same Ref No. and weight as the 150 x 305 BN1 kerb: it looks like the same unit laid on its side.", "noQuiz": true, "shape": { "k": "BNF", "w": 305, "h": 150 } },
+        { "group": "Channels", "name": "255 x 125 CBN bullnosed channel", "ref": "RK0350000", "kg": 70, "std": "n", "note": "Same Ref No. as the 125 x 255 BN2 kerb (69 kg): it looks like the same unit laid on its side.", "noQuiz": true, "shape": { "k": "BNF", "w": 255, "h": 125 } },
+        { "group": "Channels", "name": "305 x 150 CD dished channel", "ref": "RK3550000", "kg": 81, "qty": 12, "pack": 972, "std": "n", "shape": { "k": "CD", "w": 305, "h": 150, "m": 25, "d": 50 } },
+        { "group": "Channels", "name": "305 x 90 CD dished channel", "ref": "RK3620000", "kg": 70, "qty": 20, "pack": 1400, "std": "n", "note": "Check: the name says 90 mm deep but the drawing is marked 125.", "unsure": true, "shape": { "k": "CD", "w": 305, "h": 125, "m": 50, "d": 25 } },
+        { "group": "Channels", "name": "255 x 125 CD dished channel", "ref": "RK3600000", "kg": 62, "qty": 16, "pack": 1003, "std": "t", "shape": { "k": "CD", "w": 255, "h": 125, "m": 25, "d": 25 } },
+        { "group": "Channels", "name": "150 x 100 CD dished channel", "ref": "RK366000", "kg": 31, "qty": 20, "pack": 620, "std": "n", "note": "Check: this Ref No. has one digit fewer than the others.", "unsure": true, "shape": { "k": "CD", "w": 150, "h": 100, "m": 25, "d": 25 } },
+        { "group": "Channels", "name": "230 x 75 CD dished channel", "ref": "RK3640000", "kg": 33, "qty": 26, "pack": 867, "std": "n", "shape": { "k": "CDV", "w": 230, "h": 75, "m": 38, "d": 13 } },
+        { "group": "Channels", "name": "150 x 100 CG grooved channel", "ref": "RK368000", "kg": 33, "qty": 20, "pack": 660, "std": "n", "note": "Check: this Ref No. has one digit fewer than the others.", "unsure": true, "shape": { "k": "CG", "w": 150, "h": 100, "n": 3 } },
+        { "group": "Channels", "name": "255 x 75 CG grooved channel", "ref": "RK372000", "kg": 39, "qty": 24, "pack": 936, "std": "n", "note": "Check: this Ref No. has one digit fewer than the others. The drawing is 252 mm wide.", "unsure": true, "shape": { "k": "CG", "w": 252, "h": 75, "n": 4 } },
+
+        { "group": "Edgings", "name": "50 x 150 EF flat top edging", "ref": "ED500015", "kg": 15, "shape": { "k": "EF", "w": 50, "h": 150 } },
+        { "group": "Edgings", "name": "50 x 200 EF flat top edging", "ref": "ED500025", "kg": 19, "std": "t", "shape": { "k": "EF", "w": 50, "h": 200 } },
+        { "group": "Edgings", "name": "50 x 250 EF flat top edging", "ref": "ED500035", "kg": 25, "shape": { "k": "EF", "w": 50, "h": 250 } },
+        { "group": "Edgings", "name": "50 x 150 EBN bullnosed edging", "ref": "ED510015", "kg": 16, "shape": { "k": "EBN", "w": 50, "h": 150 } },
+        { "group": "Edgings", "name": "50 x 200 EBN bullnosed edging", "ref": "ED510025", "kg": 20, "std": "t", "shape": { "k": "EBN", "w": 50, "h": 200 } },
+        { "group": "Edgings", "name": "50 x 250 EBN bullnosed edging", "ref": "ED510035", "kg": 27, "std": "o", "shape": { "k": "EBN", "w": 50, "h": 250 } },
+        { "group": "Edgings", "name": "50 x 150 ER round top edging", "ref": "ED520015", "kg": 15, "shape": { "k": "ER", "w": 50, "h": 150 } },
+        { "group": "Edgings", "name": "75 x 200 ER round top edging", "ref": "ED520030", "kg": 34, "note": "Check: the guide prints ED520030 for both this and the 50 x 200 ER.", "unsure": true, "shape": { "k": "ER", "w": 75, "h": 200 } },
+        { "group": "Edgings", "name": "75 x 230 ER round top edging", "ref": "ED520035", "kg": 39, "std": "t", "shape": { "k": "ER", "w": 75, "h": 230 } },
+        { "group": "Edgings", "name": "50 x 200 ER round top edging", "ref": "ED520030", "kg": 20, "note": "Check: the guide prints ED520030 for both this and the 75 x 200 ER.", "unsure": true, "shape": { "k": "ER", "w": 50, "h": 200 } }
+      ]
+    },
+    {
+      "id": "patterns",
+      "title": "Patterns that help you remember",
+      "type": "qa",
+      "intro": "Worked out from the drawings and Ref Nos, not written in the guide. Handy for remembering; check anything important.",
+      "items": [
+        { "q": "The 1, 2, 3 in HB1, HB2, HB3", "a": "1 is the big one (150 x 305), 2 the middle (125 x 255), 3 the small (125 x 150). The same goes for BN1/BN2/BN3 and SP2/SP3." },
+        { "q": "Ref Nos for straights", "a": "RK01 HB1, RK015 BN1, RK03 HB2, RK035 BN2, RK04 SP2, RK05 HB3, RK055 BN3, RK06 SP3. Half Battered then Bullnosed share the first number, Bullnosed adds a 5." },
+        { "q": "Left hand and right hand Ref Nos", "a": "Every pair ends in 010 for left hand and 020 for right hand, e.g. RK4330010 / RK4330020." },
+        { "q": "Edging Ref Nos", "a": "ED50 flat top, ED51 bullnosed, ED52 round top. Then 0015 = 150 tall, 0025 = 200, 0035 = 250 (or 230 for round top)." },
+        { "q": "The Half Battered slope", "a": "On HB1, HB2 and HB3 the sloping part is the top 100 mm: the drawings show the straight front face as 205, 155 and 50 mm." },
+        { "q": "Why 255/178 for 1:12 and 255/150 for 1:9?", "a": "Over a length of about 915 mm a 1:12 slope drops about 76 mm (255 to 178) and a 1:9 slope about 102 mm (255 to 150). The radius table gives droppers a 915 mm face length." },
+        { "q": "Radius kerbs per quarter circle", "a": "Two for every metre of radius: 1 m needs 2, 6 m needs 12, 12 m needs 24 (0.6 m needs 1)." }
+      ]
+    },
+    {
+      "id": "radius",
+      "title": "Radius kerbs and the calculator",
+      "type": "radius",
+      "intro": "Quarter circles can be made by cutting units with a 780 mm face length. The units below are 780 mm face length unless it says otherwise. For radii over 12 m, straight units can be used.",
+      "radii": [0.6, 1, 2, 3, 4, 5, 6, 8, 10, 12],
+      "perQuarter": [1, 2, 4, 6, 8, 10, 12, 16, 20, 24],
+      "rows": [
+        { "type": "Kerb: external radius", "size": "150 x 305 HB1", "kg": 84.9, "at": [2, 3, 6, 10] },
+        { "type": "Kerb: external radius", "size": "150 x 305 BN", "kg": 87.2, "at": [2, 3, 6, 10] },
+        { "type": "Kerb: external radius", "size": "125 x 255 HB2", "kg": 62.0, "at": [0.6, 1, 2, 3, 4, 6, 8, 10, 12], "long": { "0.6": 950, "12": 950 } },
+        { "type": "Kerb: external radius", "size": "125 x 255 BN", "kg": 64.0, "at": [1, 2, 3, 4, 6, 8, 10, 12] },
+        { "type": "Kerb: external radius", "size": "125 x 255 SP", "kg": 53.0, "at": [1, 2, 3, 4, 5, 6, 8, 10] },
+        { "type": "Kerb: external radius", "size": "125 x 150 HB3", "kg": 34.0, "at": [3, 4, 5, 6, 8, 10] },
+        { "type": "Kerb: external radius", "size": "125 x 150 BN", "kg": 35.5, "at": [2, 3, 4, 6, 8, 10] },
+        { "type": "Dropper: external radius", "size": "125 x 255/ HB to BN", "kg": 52.5, "at": [4, 6, 8], "long": { "4": 915, "6": 915, "8": 915 }, "dropper": true },
+        { "type": "Channel: external radius", "size": "255 x 125 CS1", "kg": 64.0, "at": [3, 4, 5, 6, 8] },
+        { "type": "Kerb: internal radius", "size": "125 x 255 HB2", "kg": 62.0, "at": [0.6, 3, 4, 6, 8, 10, 12], "long": { "0.6": 950, "12": 950 } },
+        { "type": "Kerb: internal radius", "size": "125 x 255 BN", "kg": 64.0, "at": [6, 10] },
+        { "type": "Kerb: internal radius", "size": "125 x 150 BN", "kg": 53.0, "at": [3, 4, 6, 8, 10] }
+      ],
+      "formula": "Radius = (A² + B²) ÷ 2B. Stretch a line across the curve: A is half the line's length, B is the gap from the middle of the line to the curve."
+    },
+    {
+      "id": "tactile",
+      "title": "Tactile paving",
+      "type": "text",
+      "paras": [
+        "Tactile paving warns blind and partially sighted people of hazards such as gradient changes, road crossings and cycleways. It is vital to lay the right paving in these places, including where kerbs are used. Marshalls' range in the guide:"
+      ],
+      "bullets": [
+        "Blister paving: Natural, Buff, Red, Charcoal",
+        "Blister block: Buff, Red",
+        "Hazard warning: Natural, Buff, Red, Charcoal",
+        "Cycleway: Natural, Buff",
+        "Cycle demarcation: Natural",
+        "Directional guidance: Buff",
+        "Lozenge paving: Buff",
+        "Platform edge: Buff",
+        "Lambeth deterrent: Natural",
+        "Barface: Natural"
+      ],
+      "gk": {
+        "title": "Where each one goes",
+        "paras": [
+          "Not in the kerb guide. From the Government's Guidance on the use of tactile paving surfaces (2021): blister paving goes at dropped kerb crossings, red at controlled crossings (zebra, pelican, puffin) and buff or a contrasting colour at uncontrolled ones. Hazard warning (corduroy) goes at the top and bottom of steps and at level crossings. Platform edge paving is for railway platforms, lozenge for on-street tram platforms. Cycleway paving marks the cycle and pedestrian sides of a shared path, with cycle demarcation as the line between them. Directional guidance leads people along a route."
+        ],
+        "link": "https://www.gov.uk/government/publications/guidance-on-the-use-of-tactile-paving-surfaces"
+      }
+    },
+    {
+      "id": "choose",
+      "title": "How to choose",
+      "type": "qa",
+      "items": [
+        { "q": "Standard road or pavement edge", "a": "British Standard kerbs. 125 x 255 HB2 is the popular one; use BN or SP if the job calls for that shape." },
+        { "q": "A nicer looking kerb to match the paving", "a": "Conservation X (matches Conservation X paving; wider, granite aggregate) or Saxon (matches Saxon paving; HB2 shape, slip resistant)." },
+        { "q": "Edging block paving", "a": "Keykerb for Keyblok: Large (KL) for a 100 to 125 mm upstand, Small (KS) for 25 to 50 mm. Tegula kerb for Tegula block." },
+        { "q": "Steps or a drainage channel in paving", "a": "Tegula kerb is often used for both. Saxon and Conservation X also have kerb steps." },
+        { "q": "Stop vehicles mounting a refuge or island", "a": "Titan high containment kerb." },
+        { "q": "A bus stop", "a": "Bus Stop kerb: set at a height to meet the bus step, with an optional rumble channel." },
+        { "q": "Lowering the kerb for a crossing or driveway", "a": "Left and right hand droppers with centre stones between. HB droppers come in 1:12 (255/178) and 1:9 (255/150); BN and SP droppers are 255/150." },
+        { "q": "Changing profile along the run", "a": "A transition: HB to BN, or HB to 45° SP (each in left and right hand)." },
+        { "q": "A corner", "a": "Square corner: external or internal angle. Rounded corner: a quadrant (305 or 455). Bigger curve: radius kerbs, or straights over 12 m." },
+        { "q": "Garden path or lawn edge", "a": "Edgings: 50 mm thick flat top (EF), bullnosed (EBN), or round top (ER, 50 or 75 mm thick)." },
+        { "q": "Channel along a road edge", "a": "Square, bullnosed, dished or grooved channels.", "gk": "General knowledge: channels are laid flat in front of the kerb to carry surface water to the drains." }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Customer questions",
+      "type": "qa",
+      "items": [
+        { "q": "What's the difference between half battered and bullnosed?", "a": "Half battered slopes back at the top of the road side. Bullnosed is square with just the top edge rounded." },
+        { "q": "How heavy is a standard kerb?", "a": "A 125 x 255 HB2 is about 66 kg; 16 to a pack, about 1,056 kg a pack. The big HB1 is about 97 kg." },
+        { "q": "Do you do shorter kerbs?", "a": "HB2, BN2 and SP2 also come in 600 mm lengths." },
+        { "q": "How many radius kerbs for a quarter circle?", "a": "Two per metre of radius: a 6 m radius needs 12. Over 12 m, use straights." },
+        { "q": "How do I work out the radius of a curve?", "a": "Measure across the curve (half of it is A) and the gap from the middle of that line to the curve (B). Radius = (A² + B²) ÷ 2B. The calculator in Radius kerbs does it." },
+        { "q": "Are they British made?", "a": "Yes: all Marshalls concrete kerb ranges are made in Britain, and they're 100% recyclable." },
+        { "q": "Can it go straight to site?", "a": "Marshalls have their own fleet and can deliver direct to site or via a merchant." },
+        { "q": "What colours does Conservation X come in?", "a": "Charcoal, Cream and Silver Grey." },
+        { "q": "Which kerb is best for slip resistance?", "a": "Saxon: the guide says its textured face has excellent slip resistance." },
+        { "q": "What standard are they made to?", "a": "BS EN 1340:2003." },
+        { "q": "What does 125 x 255 mean?", "a": "125 mm wide by 255 mm tall, looking at the end of the kerb." },
+        { "q": "Who do I ask for more detail?", "a": "Marshalls Technical Office 0370 411 2233. The guide prints the sales office as 0345 203 0600 (and once as 0345 302 0600, see Things to check)." }
+      ]
+    },
+    {
+      "id": "flags",
+      "title": "Things to check",
+      "type": "flags",
+      "intro": "Places where the guide doesn't add up or isn't clear. Worth asking a colleague or Marshalls before relying on them.",
+      "items": [
+        "125 x 150 HB3: pack of 12 at 40 kg each would be 480 kg, but the pack weight printed is 631 kg. 16 a pack fits better.",
+        "150 x 305 BN1: pack of 16 at 102 kg each would be 1,632 kg, but the pack weight printed is 1,227 kg. 12 a pack fits better.",
+        "The Bullnosed \"Transition\" (HB to BN / BN to HB) is printed as RK4300010 / RK4300020, the same Ref Nos as the HB 1:9 drop kerbs. The Transitions section gives HB to BN as RK5050010 / RK5050020, which is probably right.",
+        "ED520030 is printed for both the 75 x 200 and the 50 x 200 round top edging.",
+        "RK366000 (150 x 100 CD), RK368000 (150 x 100 CG) and RK372000 (255 x 75 CG) have 6 digits where every other Ref No. has 7.",
+        "305 x 90 CD dished channel: the drawing is marked 125 tall, not 90.",
+        "Some Ref Nos are shared: RK0150000 (150 x 305 BN1 and 305 x 150 bullnosed channel), RK0350000 (125 x 255 BN2 and 255 x 125 bullnosed channel), RK0550000 (125 x 150 BN3 and 125 x 150 centre stone). These look like the same unit used two ways, but check.",
+        "Edgings: only some rows have a dot (traditional size or made to order), so the others' status isn't shown.",
+        "Radius table: the 125 x 150 BN internal radius is listed at 53.0 kg, but the external one is 35.5 kg.",
+        "The sales phone number is printed three ways: 0345 302 0600 (page 2), 0345 203 0600 and 0345 2030600 (page 4).",
+        "The guide doesn't give the normal length of a straight kerb, only that some come in 600 mm too. (General knowledge: British Standard straights are usually 914 or 915 mm long.)",
+        "Sizes and Ref Nos for the aesthetic, specialist and small element ranges (Saxon, Conservation X, Titan, Bus Stop, Tegula, Keykerb) aren't in this guide."
+      ]
+    }
+  ],
+  "cards": [
+    { "front": "What does HB stand for?", "back": "Half Battered" },
+    { "front": "What does BN stand for?", "back": "Bullnosed" },
+    { "front": "What does SP stand for?", "back": "45° Splayed" },
+    { "front": "What does CS stand for?", "back": "Channel Square (square channel)" },
+    { "front": "What do CD and CG stand for?", "back": "Dished channel and grooved channel" },
+    { "front": "EF, EBN and ER are…", "back": "Edgings: flat top, bullnosed and round top" },
+    { "front": "Size of HB1, HB2 and HB3", "back": "150 x 305, 125 x 255, 125 x 150" },
+    { "front": "In 125 x 255, which number is the height?", "back": "255 (125 wide, 255 tall)" },
+    { "front": "Which straights also come in 600 mm lengths?", "back": "HB2, BN2 and SP2" },
+    { "front": "What standard are the kerbs made to?", "back": "BS EN 1340:2003" },
+    { "front": "Red dot / orange dot / green dot", "back": "Traditional British Standard size / non-traditional size / made to order" },
+    { "front": "What's a dropper?", "back": "A kerb that tapers down in height along its length (e.g. 255 to 150), for crossings and driveways. Left and right hand." },
+    { "front": "What goes between two droppers?", "back": "Centre stones" },
+    { "front": "What does a transition do?", "back": "Changes from one profile to another, e.g. HB to BN" },
+    { "front": "Angle vs quadrant", "back": "Angle: a square 90° corner. Quadrant: a quarter round corner (305 or 455)." },
+    { "front": "External vs internal radius", "back": "External (convex) goes round the outside of a curve, internal (concave) the inside" },
+    { "front": "Radius kerbs per quarter circle at 6 m", "back": "12 (two per metre of radius)" },
+    { "front": "Above what radius can you use straights?", "back": "Over 12 m" },
+    { "front": "Face length of most radius units", "back": "780 mm (some 950 or 915 mm)" },
+    { "front": "Radius formula", "back": "(A² + B²) ÷ 2B. A = half the chord, B = the rise" },
+    { "front": "HB drop kerb gradients", "back": "1:12 (125 x 255/178) and 1:9 (125 x 255/150)" },
+    { "front": "Conservation X: sizes", "back": "255 x 205 mm and 145 x 255 mm" },
+    { "front": "Conservation X: colours", "back": "Charcoal, Cream, Silver Grey" },
+    { "front": "Conservation X: what makes it special?", "back": "Slightly wider than a BS kerb, lightly textured with exposed granite aggregate, matches Conservation X paving. Bullnosed." },
+    { "front": "Saxon kerb: size and profile", "back": "125 x 255, HB2 profile. Natural." },
+    { "front": "Which kerb has excellent slip resistance?", "back": "Saxon" },
+    { "front": "Titan kerb is for…", "back": "High containment: redirecting errant traffic and protecting things like pedestrian refuges" },
+    { "front": "Bus Stop kerb: two features", "back": "Variable height to meet the bus step, and an optional rumble channel so drivers pull in close" },
+    { "front": "Tegula kerb: profile and uses", "back": "45° Splayed, six laying configurations; often used for steps and drainage channels" },
+    { "front": "Tegula kerb colours", "back": "Traditional and Pennant Grey" },
+    { "front": "Keykerb matches which paving?", "back": "Keyblok" },
+    { "front": "Keykerb Large (KL)", "back": "Dual purpose BN / HB unit, 100 to 125 mm upstand, can be laid flat" },
+    { "front": "Keykerb Small (KS)", "back": "Dual purpose 45° SP / BN unit, 25 to 50 mm upstand" },
+    { "front": "Which ranges are aesthetic?", "back": "Conservation X and Saxon" },
+    { "front": "Which ranges are specialist?", "back": "Titan and Bus Stop" },
+    { "front": "Which ranges are small element?", "back": "Tegula kerb and Keykerb" },
+    { "front": "What is tactile paving for?", "back": "Warning blind and partially sighted people of hazards: gradient changes, road crossings, cycleways" },
+    { "front": "Tactile blister paving colours", "back": "Natural, Buff, Red, Charcoal" },
+    { "front": "Weight of one 125 x 255 HB2", "back": "About 66 kg (16 a pack, 1,056 kg)" },
+    { "front": "Left hand / right hand Ref No. endings", "back": "…010 left hand, …020 right hand" }
+  ],
+  "quiz": [
+    { "q": "What does HB mean on a kerb?", "options": ["Half Battered", "High Bullnose", "Heavy Base", "Half Bevelled"], "answer": 0 },
+    { "q": "Which size is an HB2?", "options": ["125 x 255", "150 x 305", "125 x 150", "255 x 125"], "answer": 0 },
+    { "q": "In \"150 x 305 HB1\", what is 305?", "options": ["The height in mm", "The width in mm", "The length in mm", "The weight in kg"], "answer": 0 },
+    { "q": "The top corner of a 45° Splayed kerb is…", "options": ["Cut off at 45°", "Rounded off", "Sloped back at 12.5° to 15°", "Left square"], "answer": 0 },
+    { "q": "Which of these does NOT also come in 600 mm lengths?", "options": ["HB1", "HB2", "BN2", "SP2"], "answer": 0 },
+    { "q": "What goes between a left and right hand dropper?", "options": ["Centre stones", "Quadrants", "Transitions", "Angles"], "answer": 0 },
+    { "q": "A customer needs to change from half battered to bullnosed along a run. They need…", "options": ["A transition", "A dropper", "A quadrant", "An internal angle"], "answer": 0 },
+    { "q": "A rounded corner piece of kerb is a…", "options": ["Quadrant", "External angle", "Centre stone", "Dropper"], "answer": 0 },
+    { "q": "How many radius kerbs make a quarter circle at a 4 m radius?", "options": ["8", "4", "6", "10"], "answer": 0 },
+    { "q": "Over what radius can straight kerbs be used instead of radius kerbs?", "options": ["12 m", "6 m", "8 m", "20 m"], "answer": 0 },
+    { "q": "Radius units are usually what face length?", "options": ["780 mm", "600 mm", "915 mm", "1000 mm"], "answer": 0 },
+    { "q": "A line across a curve is 6 m long and the curve is 0.5 m from its middle. What's the radius?", "options": ["9.25 m", "6.5 m", "12 m", "18 m"], "answer": 0, "explain": "A = 3, B = 0.5. (9 + 0.25) ÷ 1 = 9.25 m." },
+    { "q": "Which standard are Marshalls concrete kerbs made to?", "options": ["BS EN 1340:2003", "BS 7533", "BS EN 1338", "BS 8500"], "answer": 0 },
+    { "q": "On the guide, a green dot means…", "options": ["Made to order", "Traditional BS size", "Non-traditional BS size", "Recyclable"], "answer": 0 },
+    { "q": "Which kerb has exposed granite aggregate and is slightly wider than a BS kerb?", "options": ["Conservation X", "Saxon", "Titan", "Keykerb"], "answer": 0 },
+    { "q": "Which colours does Conservation X come in?", "options": ["Charcoal, Cream, Silver Grey", "Natural only", "Traditional, Pennant Grey", "Buff, Red, Charcoal"], "answer": 0 },
+    { "q": "Which kerb uses the HB2 profile and has excellent slip resistance?", "options": ["Saxon", "Conservation X", "Tegula", "Bus Stop"], "answer": 0 },
+    { "q": "Which kerb protects pedestrian refuges by redirecting errant traffic?", "options": ["Titan", "Bus Stop", "Saxon", "Keykerb"], "answer": 0 },
+    { "q": "What helps a bus driver pull in close with the Bus Stop kerb?", "options": ["An optional rumble channel", "A dished channel", "A high containment transition", "Tactile blister paving"], "answer": 0 },
+    { "q": "Which kerb is often used to make steps and drainage channels in paving?", "options": ["Tegula kerb", "Titan kerb", "Bus Stop kerb", "HB1"], "answer": 0 },
+    { "q": "Keykerb is made to go with which paving?", "options": ["Keyblok", "Tegula", "Saxon", "Conservation X"], "answer": 0 },
+    { "q": "Which Keykerb gives a 25 to 50 mm upstand?", "options": ["Keykerb Small (KS)", "Keykerb Large (KL)", "Both", "Neither"], "answer": 0 },
+    { "q": "Keykerb Large is a dual purpose unit with which two profiles?", "options": ["Bullnosed and Half Battered", "45° Splayed and Bullnosed", "Half Battered and 45° Splayed", "Square and Dished"], "answer": 0 },
+    { "q": "Which ranges does the guide call \"small element\" kerbs?", "options": ["Tegula and Keykerb", "Saxon and Conservation X", "Titan and Bus Stop", "HB and BN"], "answer": 0 },
+    { "q": "Which range has chamfer droppers and chamfer centre stones?", "options": ["Conservation X", "Saxon", "Titan", "Keykerb"], "answer": 0 },
+    { "q": "Tactile paving is there to…", "options": ["Warn visually impaired people of hazards", "Stop weeds growing", "Help water drain", "Slow down traffic"], "answer": 0 },
+    { "q": "Which HB drop kerb has a 1:12 gradient?", "options": ["125 x 255/178", "125 x 255/150", "125 x 150", "150 x 305"], "answer": 0 },
+    { "q": "Left hand Ref Nos end in…", "options": ["010", "020", "000", "100"], "answer": 0 },
+    { "q": "What are edgings mostly?", "options": ["50 or 75 mm thick units", "150 mm wide kerbs", "Laid flat channels", "Curved kerbs"], "answer": 0 },
+    { "q": "Where are all Marshalls concrete kerb ranges made?", "options": ["Britain", "Ireland", "Europe", "China"], "answer": 0 }
+  ]
+}
