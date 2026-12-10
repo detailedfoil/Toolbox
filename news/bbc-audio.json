@@ -1,39 +1,27 @@
 {
-  "title": "BBC News PM · 9 December 2026",
-  "edition": "2026-12-09T15:55:00Z",
-  "duration_seconds": 1093,
-  "notebook_url": "https://notebook.google.com/notebook/7bbd60b6-468d-4ab9-8d09-f61004c9c587/artifact/cf448ca9-fbbd-4aff-b950-e0694f897683",
+  "title": "BBC News morning briefing • 10 December 2026",
+  "edition": "2026-12-10T05:55:00Z",
+  "duration_seconds": 1173,
+  "notebook_url": "https://notebook.google.com/notebook/385d0493-6654-4328-b5bf-6cdfdacd85ca/artifact/9d75c016-3108-461c-aa1f-ace417e68912",
   "file": null,
-  "period": "pm",
+  "period": "am",
   "briefings": {
     "am": {
-      "title": "BBC News morning briefing • 9 December 2026",
-      "edition": "2026-12-09T05:55:00Z",
-      "duration_seconds": 1140,
-      "notebook_url": "https://notebook.google.com/notebook/22927aea-bf28-42b9-b592-d025ae38fea9/artifact/8c0869cf-8524-436e-b3d1-95a4cc2993d2",
+      "title": "BBC News morning briefing • 10 December 2026",
+      "edition": "2026-12-10T05:55:00Z",
+      "duration_seconds": 1173,
+      "notebook_url": "https://notebook.google.com/notebook/385d0493-6654-4328-b5bf-6cdfdacd85ca/artifact/9d75c016-3108-461c-aa1f-ace417e68912",
       "file": null,
       "versions": {
-        "short": {
-          "title": "BBC News morning briefing • 9 December 2026 • Short",
-          "edition": "2026-12-09T05:55:00Z",
-          "duration_seconds": 381,
-          "notebook_url": "https://notebook.google.com/notebook/22927aea-bf28-42b9-b592-d025ae38fea9/artifact/004dbbd5-64fe-46c6-bae8-d120fb8794a5",
-          "file": null
-        },
+        "short": null,
         "medium": {
-          "title": "BBC News morning briefing • 9 December 2026",
-          "edition": "2026-12-09T05:55:00Z",
-          "duration_seconds": 1140,
-          "notebook_url": "https://notebook.google.com/notebook/22927aea-bf28-42b9-b592-d025ae38fea9/artifact/8c0869cf-8524-436e-b3d1-95a4cc2993d2",
+          "title": "BBC News morning briefing • 10 December 2026",
+          "edition": "2026-12-10T05:55:00Z",
+          "duration_seconds": 1173,
+          "notebook_url": "https://notebook.google.com/notebook/385d0493-6654-4328-b5bf-6cdfdacd85ca/artifact/9d75c016-3108-461c-aa1f-ace417e68912",
           "file": null
         },
-        "long": {
-          "title": "BBC News morning briefing • 9 December 2026 • Ten stories",
-          "edition": "2026-12-09T05:55:00Z",
-          "duration_seconds": 3623,
-          "notebook_url": "https://notebook.google.com/notebook/22927aea-bf28-42b9-b592-d025ae38fea9/artifact/61f5f2da-2af2-4b83-94f7-795e674578e9",
-          "file": null
-        }
+        "long": null
       }
     },
     "pm": {
@@ -68,57 +56,32 @@
     }
   },
   "morning_baseline": {
-    "uk_date": "2026-12-09",
+    "uk_date": "2026-12-10",
     "stories": [
       {
-        "url": "https://www.bbc.co.uk/news/articles/cmg46px4gee7o",
-        "topic": "Anthropic model restrictions",
-        "covered": "Anthropic restricts access to some new models amid cybersecurity concerns; the report covers defensive readiness."
+        "url": "https://www.bbc.co.uk/weather/articles/c95y1ez21rmjo",
+        "topic": "Met Office 2027 global heat forecast",
+        "covered": "The Met Office says 2027 is virtually certain to become the hottest year on record, with El Niño contributing to the forecast."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cq33gp6jex61o",
-        "topic": "Chatbot safety warnings",
-        "covered": "Doctors warn of risks for young people, and families call for more awareness."
+        "url": "https://www.bbc.co.uk/news/articles/cmx201vnwxdpo",
+        "topic": "England maternity overhaul",
+        "covered": "Plans include giving every pregnant woman in England a named midwife."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/c6rmgpn9yyzjo",
-        "topic": "Thames water quality",
-        "covered": "E. coli spikes raise questions about the sewer project's river clean-up claims."
+        "url": "https://www.bbc.co.uk/news/articles/ck868dxzxpgyo",
+        "topic": "Eisenkot coalition and Israeli parliamentary vote",
+        "covered": "Israel's parliament was due to vote on a new government that would replace Benjamin Netanyahu with Gadi Eisenkot."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cxvg2r6r9jgvo",
-        "topic": "Council reorganisation",
-        "covered": "Councils report costs and deferred decisions after reorganisation plans were paused."
+        "url": "https://www.bbc.co.uk/news/articles/cqj3kpkxyp08o",
+        "topic": "BBC funding and licence fee options",
+        "covered": "The BBC faces a funding decision, with future arrangements and the licence fee under discussion."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/c9n70pm77246o",
-        "topic": "University finances",
-        "covered": "The National Audit Office warns that more universities may be unable to stay open over the coming year."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cmpdwp4pgvxvo",
-        "topic": "Louise Minchin’s recovery",
-        "covered": "Former BBC presenter discusses severe frostbite and her recovery after an Arctic challenge."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cm04w2vdw7d0o",
-        "topic": "Iran public shutdown",
-        "covered": "Authorities announced closures amid flu and gas shortages."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cm4gn8j4j1pvo",
-        "topic": "Social care reform",
-        "covered": "Andy Burnham plans cross-party talks ahead of the review."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/c623j28p8zlko",
-        "topic": "AI revision ads",
-        "covered": "The advertising regulator banned adverts aimed at students after finding misleading claims."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cxj05pm6yrgjo",
-        "topic": "Manchester City disclosures",
-        "covered": "Disclosure of Andy Burnham’s meetings has been delayed over concerns that records may be incomplete."
+        "url": "https://www.bbc.co.uk/news/articles/c39m1gwwdlgo",
+        "topic": "Investigation into unproven illness treatments",
+        "covered": "A BBC investigation reported that a former Apprentice star made millions selling unproven treatments."
       }
     ]
   }
