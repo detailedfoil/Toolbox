@@ -114,3 +114,10 @@ test('profile drawings are SVG for every shape used', () => {
     assert.doesNotMatch(svg, /NaN|undefined/);
   }
 });
+
+test('every flashcard front and quiz question is a full question (detailedfoil, 10 Dec 2026: "Angle size" was unclear)', () => {
+  for (const { cat } of cats) {
+    for (const c of cat.cards) assert.match(c.front, /\?$/, 'flashcard: ' + c.front);
+    for (const q of cat.quiz) assert.match(q.q, /\?$/, 'quiz: ' + q.q);
+  }
+});

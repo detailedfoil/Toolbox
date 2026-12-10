@@ -1541,91 +1541,91 @@
       "back": "45° Splayed"
     },
     {
-      "front": "What does CS stand for?",
+      "front": "What does CS stand for on a channel?",
       "back": "Channel Square (square channel)"
     },
     {
-      "front": "What do CD and CG stand for?",
+      "front": "What do CD and CG stand for on a channel?",
       "back": "Dished channel and grooved channel"
     },
     {
-      "front": "EF, EBN and ER are…",
+      "front": "What are EF, EBN and ER?",
       "back": "Edgings: flat top, bullnosed and round top"
     },
     {
-      "front": "Size of HB1, HB2 and HB3",
+      "front": "What sizes are the HB1, HB2 and HB3 kerbs?",
       "back": "150 x 305, 125 x 255, 125 x 150"
     },
     {
-      "front": "In 125 x 255, which number is the height?",
+      "front": "In a kerb size like 125 x 255, which number is the height?",
       "back": "255 (125 wide, 255 tall)"
     },
     {
-      "front": "Which straights also come in 600 mm lengths?",
+      "front": "Which straight kerbs also come in shorter 600 mm lengths?",
       "back": "HB2, BN2 and SP2"
     },
     {
-      "front": "What standard are the kerbs made to?",
+      "front": "What standard are Marshalls concrete kerbs made to?",
       "back": "BS EN 1340:2003"
     },
     {
-      "front": "Red dot / orange dot / green dot",
+      "front": "In the kerb guide, what do the red, orange and green dots mean?",
       "back": "Traditional British Standard size / non-traditional size / made to order"
     },
     {
-      "front": "What's a dropper?",
+      "front": "What is a dropper (drop kerb)?",
       "back": "A kerb that tapers down in height along its length (e.g. 255 to 150), for crossings and driveways. Left and right hand."
     },
     {
-      "front": "What goes between two droppers?",
+      "front": "What do you lay between a left hand and a right hand dropper?",
       "back": "Centre stones"
     },
     {
-      "front": "What does a transition do?",
+      "front": "What does a transition kerb do?",
       "back": "Changes from one profile to another, e.g. HB to BN"
     },
     {
-      "front": "Angle vs quadrant",
+      "front": "What is the difference between an angle kerb and a quadrant?",
       "back": "Angle: a square 90° corner. Quadrant: a quarter round corner (305 or 455)."
     },
     {
-      "front": "External vs internal radius",
+      "front": "What is the difference between an external and an internal radius kerb?",
       "back": "External (convex) goes round the outside of a curve, internal (concave) the inside"
     },
     {
-      "front": "Radius kerbs per quarter circle at 6 m",
+      "front": "How many radius kerbs make a quarter circle at a 6 m radius?",
       "back": "12 (two per metre of radius)"
     },
     {
-      "front": "Above what radius can you use straights?",
+      "front": "Above what radius can you use straight kerbs instead of radius kerbs?",
       "back": "Over 12 m"
     },
     {
-      "front": "Face length of most radius units",
+      "front": "What face length are most radius kerbs?",
       "back": "780 mm (some 950 or 915 mm)"
     },
     {
-      "front": "Radius formula",
+      "front": "How do you work out the radius of a curve?",
       "back": "(A² + B²) ÷ 2B. A = half the chord, B = the rise"
     },
     {
-      "front": "HB drop kerb gradients",
+      "front": "What gradients do the Half Battered drop kerbs come in?",
       "back": "1:12 (125 x 255/178) and 1:9 (125 x 255/150)"
     },
     {
-      "front": "Conservation X: sizes",
+      "front": "What sizes does the Conservation X kerb come in?",
       "back": "255 x 205 mm and 145 x 255 mm"
     },
     {
-      "front": "Conservation X: colours",
+      "front": "What colours does the Conservation X kerb come in?",
       "back": "Charcoal, Cream, Silver Grey"
     },
     {
-      "front": "Conservation X: what makes it special?",
+      "front": "What makes the Conservation X kerb different from a standard kerb?",
       "back": "Slightly wider than a BS kerb, lightly textured with exposed granite aggregate, matches Conservation X paving. Bullnosed."
     },
     {
-      "front": "Saxon kerb: size and profile",
+      "front": "What size and profile is the Saxon kerb?",
       "back": "125 x 255, HB2 profile. Natural."
     },
     {
@@ -1633,43 +1633,43 @@
       "back": "Saxon"
     },
     {
-      "front": "Titan kerb is for…",
+      "front": "What is the Titan kerb used for?",
       "back": "High containment: redirecting errant traffic and protecting things like pedestrian refuges"
     },
     {
-      "front": "Bus Stop kerb: two features",
+      "front": "What are the two main features of the Bus Stop kerb?",
       "back": "Variable height to meet the bus step, and an optional rumble channel so drivers pull in close"
     },
     {
-      "front": "Tegula kerb: profile and uses",
+      "front": "What profile is the Tegula kerb, and what is it often used for?",
       "back": "45° Splayed, six laying configurations; often used for steps and drainage channels"
     },
     {
-      "front": "Tegula kerb colours",
+      "front": "What colours does the Tegula kerb come in?",
       "back": "Traditional and Pennant Grey"
     },
     {
-      "front": "Keykerb matches which paving?",
+      "front": "Which paving is Keykerb made to match?",
       "back": "Keyblok"
     },
     {
-      "front": "Keykerb Large (KL)",
+      "front": "What is Keykerb Large (KL) like?",
       "back": "Dual purpose BN / HB unit, 100 to 125 mm upstand, can be laid flat"
     },
     {
-      "front": "Keykerb Small (KS)",
+      "front": "What is Keykerb Small (KS) like?",
       "back": "Dual purpose 45° SP / BN unit, 25 to 50 mm upstand"
     },
     {
-      "front": "Which ranges are aesthetic?",
+      "front": "Which kerb ranges does the guide call aesthetic?",
       "back": "Conservation X and Saxon"
     },
     {
-      "front": "Which ranges are specialist?",
+      "front": "Which kerb ranges does the guide call specialist?",
       "back": "Titan and Bus Stop"
     },
     {
-      "front": "Which ranges are small element?",
+      "front": "Which kerb ranges does the guide call small element?",
       "back": "Tegula kerb and Keykerb"
     },
     {
@@ -1677,11 +1677,11 @@
       "back": "Warning blind and partially sighted people of hazards: gradient changes, road crossings, cycleways"
     },
     {
-      "front": "Tactile blister paving colours",
+      "front": "What colours does tactile blister paving come in?",
       "back": "Natural, Buff, Red, Charcoal"
     },
     {
-      "front": "Weight of one 125 x 255 HB2",
+      "front": "About how much does one 125 x 255 HB2 kerb weigh?",
       "back": "About 66 kg (16 a pack, 1,056 kg)"
     },
     {
@@ -1693,23 +1693,23 @@
       "back": "Half Battered (HB)"
     },
     {
-      "front": "Edging thicknesses",
+      "front": "How thick are the edgings?",
       "back": "50 mm (flat top, bullnosed, round top) or 75 mm (some round top)"
     },
     {
-      "front": "Quadrant sizes",
+      "front": "What sizes do the quadrant kerbs come in?",
       "back": "305 x 255 and 455 x 255"
     },
     {
-      "front": "Angle size",
-      "back": "125 x 255 with 305 mm legs, external or internal"
+      "front": "What size are the angle kerbs (the 90° corner pieces)?",
+      "back": "125 x 255 mm, with each leg 305 mm long. External for the outside of a corner, internal for the inside."
     },
     {
-      "front": "Centre stone size",
+      "front": "What size is a centre stone?",
       "back": "125 x 150"
     },
     {
-      "front": "Square channel sizes",
+      "front": "What sizes do the square channels come in?",
       "back": "CS1 255 x 125, CS 150 x 150, CS2 150 x 125"
     }
   ],
@@ -1725,7 +1725,7 @@
       "answer": 0
     },
     {
-      "q": "Which size is an HB2?",
+      "q": "What size is an HB2 kerb?",
       "options": [
         "125 x 255",
         "150 x 305",
@@ -1745,7 +1745,7 @@
       "answer": 0
     },
     {
-      "q": "The top corner of a 45° Splayed kerb is…",
+      "q": "What has been done to the top corner of a 45° Splayed kerb?",
       "options": [
         "Cut off at 45°",
         "Rounded off",
@@ -1755,7 +1755,7 @@
       "answer": 0
     },
     {
-      "q": "Which of these does NOT also come in 600 mm lengths?",
+      "q": "Which of these straight kerbs does NOT also come in 600 mm lengths?",
       "options": [
         "HB1",
         "HB2",
@@ -1765,7 +1765,7 @@
       "answer": 0
     },
     {
-      "q": "What goes between a left and right hand dropper?",
+      "q": "What do you lay between a left hand and a right hand dropper?",
       "options": [
         "Centre stones",
         "Quadrants",
@@ -1775,7 +1775,7 @@
       "answer": 0
     },
     {
-      "q": "A customer needs to change from half battered to bullnosed along a run. They need…",
+      "q": "A customer needs to change from half battered to bullnosed along a kerb run. What do they need?",
       "options": [
         "A transition",
         "A dropper",
@@ -1785,7 +1785,7 @@
       "answer": 0
     },
     {
-      "q": "A rounded corner piece of kerb is a…",
+      "q": "What is a quarter round corner piece of kerb called?",
       "options": [
         "Quadrant",
         "External angle",
@@ -1815,7 +1815,7 @@
       "answer": 0
     },
     {
-      "q": "Radius units are usually what face length?",
+      "q": "What face length are most radius kerbs?",
       "options": [
         "780 mm",
         "600 mm",
@@ -1846,7 +1846,7 @@
       "answer": 0
     },
     {
-      "q": "On the guide, a green dot means…",
+      "q": "In the kerb guide, what does a green dot next to a product mean?",
       "options": [
         "Made to order",
         "Traditional BS size",
@@ -1866,7 +1866,7 @@
       "answer": 0
     },
     {
-      "q": "Which colours does Conservation X come in?",
+      "q": "What colours does the Conservation X kerb come in?",
       "options": [
         "Charcoal, Cream, Silver Grey",
         "Natural only",
@@ -1956,7 +1956,7 @@
       "answer": 0
     },
     {
-      "q": "Which range has chamfer droppers and chamfer centre stones?",
+      "q": "Which kerb range has chamfer droppers and chamfer centre stones?",
       "options": [
         "Conservation X",
         "Saxon",
@@ -1966,7 +1966,7 @@
       "answer": 0
     },
     {
-      "q": "Tactile paving is there to…",
+      "q": "What is tactile paving for?",
       "options": [
         "Warn visually impaired people of hazards",
         "Stop weeds growing",
@@ -1976,7 +1976,7 @@
       "answer": 0
     },
     {
-      "q": "Which HB drop kerb has a 1:12 gradient?",
+      "q": "Which Half Battered drop kerb has a 1:12 gradient?",
       "options": [
         "125 x 255/178",
         "125 x 255/150",
@@ -1986,11 +1986,11 @@
       "answer": 0
     },
     {
-      "q": "What are edgings mostly?",
+      "q": "What are edgings?",
       "options": [
-        "50 or 75 mm thick units",
+        "Thin units, 50 or 75 mm thick",
         "150 mm wide kerbs",
-        "Laid flat channels",
+        "Channels laid flat",
         "Curved kerbs"
       ],
       "answer": 0
@@ -2006,7 +2006,7 @@
       "answer": 0
     },
     {
-      "q": "Which size is an HB1?",
+      "q": "What size is an HB1 kerb?",
       "options": [
         "150 x 305",
         "125 x 255",
@@ -2016,7 +2016,7 @@
       "answer": 0
     },
     {
-      "q": "Which size is an HB3?",
+      "q": "What size is an HB3 kerb?",
       "options": [
         "125 x 150",
         "125 x 255",
@@ -2056,7 +2056,7 @@
       "answer": 0
     },
     {
-      "q": "A customer wants a square 90° corner in a kerb run. They need…",
+      "q": "A customer wants a square 90° corner in a kerb run. What do they need?",
       "options": [
         "An angle",
         "A quadrant",
@@ -2066,7 +2066,7 @@
       "answer": 0
     },
     {
-      "q": "Which part goes round the outside of a curve?",
+      "q": "Which radius kerb goes round the outside of a curve?",
       "options": [
         "External radius",
         "Internal radius",
@@ -2076,7 +2076,7 @@
       "answer": 0
     },
     {
-      "q": "What size is the larger quadrant?",
+      "q": "What size is the larger quadrant kerb?",
       "options": [
         "455 x 255",
         "305 x 255",
@@ -2086,7 +2086,7 @@
       "answer": 0
     },
     {
-      "q": "Which HB drop kerb goes from 255 down to 150?",
+      "q": "Which Half Battered drop kerb goes from 255 mm down to 150 mm tall?",
       "options": [
         "The 1:9 one",
         "The 1:12 one",
