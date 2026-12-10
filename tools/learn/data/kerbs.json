@@ -1461,10 +1461,6 @@
           "a": "Half battered slopes back at the top of the road side. Bullnosed is square with just the top edge rounded."
         },
         {
-          "q": "How heavy is a standard kerb?",
-          "a": "A 125 x 255 HB2 is about 66 kg; 16 to a pack, about 1,056 kg a pack. The big HB1 is about 97 kg."
-        },
-        {
           "q": "Do you do shorter kerbs?",
           "a": "HB2, BN2 and SP2 also come in 600 mm lengths."
         },
@@ -1679,10 +1675,6 @@
     {
       "front": "What colours does tactile blister paving come in?",
       "back": "Natural, Buff, Red, Charcoal"
-    },
-    {
-      "front": "About how much does one 125 x 255 HB2 kerb weigh?",
-      "back": "About 66 kg (16 a pack, 1,056 kg)"
     },
     {
       "front": "Which shape has the top front corner cut off at 45°?",
