@@ -1,10 +1,10 @@
 {
-  "title": "BBC News morning briefing • 10 December 2026",
-  "edition": "2026-12-10T05:55:00Z",
-  "duration_seconds": 1173,
-  "notebook_url": "https://notebook.google.com/notebook/385d0493-6654-4328-b5bf-6cdfdacd85ca/artifact/9d75c016-3108-461c-aa1f-ace417e68912",
+  "title": "BBC News evening briefing • 10 December 2026",
+  "edition": "2026-12-10T15:55:00Z",
+  "duration_seconds": 611,
+  "notebook_url": "https://notebook.google.com/notebook/0f742f51-adc2-4a98-8c52-e78988d117c7/artifact/b84f1351-974f-4718-b51a-abc8303fa80e",
   "file": null,
-  "period": "am",
+  "period": "pm",
   "briefings": {
     "am": {
       "title": "BBC News morning briefing • 10 December 2026",
@@ -37,33 +37,21 @@
       }
     },
     "pm": {
-      "title": "BBC News PM · 9 December 2026",
-      "edition": "2026-12-09T15:55:00Z",
-      "duration_seconds": 1093,
-      "notebook_url": "https://notebook.google.com/notebook/7bbd60b6-468d-4ab9-8d09-f61004c9c587/artifact/cf448ca9-fbbd-4aff-b950-e0694f897683",
+      "title": "BBC News evening briefing • 10 December 2026",
+      "edition": "2026-12-10T15:55:00Z",
+      "duration_seconds": 611,
+      "notebook_url": "https://notebook.google.com/notebook/0f742f51-adc2-4a98-8c52-e78988d117c7/artifact/b84f1351-974f-4718-b51a-abc8303fa80e",
       "file": null,
       "versions": {
-        "short": {
-          "title": "BBC News PM · 9 December 2026",
-          "edition": "2026-12-09T15:55:00Z",
-          "duration_seconds": 315,
-          "notebook_url": "https://notebook.google.com/notebook/7bbd60b6-468d-4ab9-8d09-f61004c9c587/artifact/de82d5a8-5dca-47c7-813a-1d1d43864afe",
-          "file": null
-        },
+        "short": null,
         "medium": {
-          "title": "BBC News PM · 9 December 2026",
-          "edition": "2026-12-09T15:55:00Z",
-          "duration_seconds": 1093,
-          "notebook_url": "https://notebook.google.com/notebook/7bbd60b6-468d-4ab9-8d09-f61004c9c587/artifact/cf448ca9-fbbd-4aff-b950-e0694f897683",
+          "title": "BBC News evening briefing • 10 December 2026",
+          "edition": "2026-12-10T15:55:00Z",
+          "duration_seconds": 611,
+          "notebook_url": "https://notebook.google.com/notebook/0f742f51-adc2-4a98-8c52-e78988d117c7/artifact/b84f1351-974f-4718-b51a-abc8303fa80e",
           "file": null
         },
-        "long": {
-          "title": "BBC News PM · 9 December 2026",
-          "edition": "2026-12-09T15:55:00Z",
-          "duration_seconds": 523,
-          "notebook_url": "https://notebook.google.com/notebook/7bbd60b6-468d-4ab9-8d09-f61004c9c587/artifact/e1c75ca8-08bc-4d5b-8112-2ba1564e9d74",
-          "file": null
-        }
+        "long": null
       }
     }
   },
