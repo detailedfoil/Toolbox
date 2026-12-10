@@ -21,8 +21,13 @@ ALPHABET = UPPER + DIGITS + PUNCT + BOXES + BLOCKS + LOWER
 SAME = [set("-−–"), set("─–—"), set("═="), set("|│"), set("'’"), set("\"″")]
 
 
+# The terminal's block cursor, found by the reader (ocr._cursor) and drawn by the page as a marker.
+# It hides whatever is under it, so it matches any character when checking a reading.
+CURSOR = "▮"
+
+
 def same_meaning(a, b):
-    if a == b:
+    if a == b or a == CURSOR or b == CURSOR:
         return True
     return any(a in g and b in g for g in SAME)
 

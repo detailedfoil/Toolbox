@@ -19,11 +19,13 @@ import numpy as np
 from PIL import Image
 
 from . import glyphs
-from .grid import INK, Grid, background, grid_candidates, ink_of, refine_rows, still_fits, uninvert
+from .grid import (INK, UNINVERT_BOX, Grid, background, grid_candidates, ink_of, refine_rows, solid_areas, still_fits,
+                   uninvert)
 
 MAX_DIST = 0.03     # best match must be at least this close
 MIN_GAP = 0.003      # and this much closer than the best different character
 FONT_FIT = 0.012     # if the best font fits worse than this, it isn't the terminal's font
+SAME_FONT_FIT = 0.001   # the font already chosen, fitting this well again, is kept without trying the rest
 BLOCK_CHARS = set(glyphs.BLOCKS)
 SHADES = set("░▒▓")
 
@@ -36,6 +38,11 @@ class Cell:
     colour: tuple = (0, 0, 0)
     inverse: bool = False
     alts: str = ""         # the runner-up, for diagnostics
+
+    def copy(self):
+        c = Cell.__new__(Cell)
+        c.__dict__.update(self.__dict__)
+        return c
 
 
 @dataclass
@@ -174,6 +181,24 @@ def _metrics(source, size, smooth):
     return float(np.median(tops)), float(np.median(lefts))
 
 
+def _inked_cells(ink, xs, ys):
+    """(row, col) of every cell whose box has a pixel of ink in it, in reading order."""
+    h, w = ink.shape
+    lit = ink >= INK
+    xs, ys = np.clip(xs, 0, w), np.clip(ys, 0, h)
+    if not lit.any() or len(xs) < 2 or len(ys) < 2:
+        return []
+    # ink per band of rows, then per cell (a cell cut off at the picture's edge has no ink)
+    cum = np.zeros((h + 1, w), dtype=np.int32)
+    np.cumsum(lit, axis=0, dtype=np.int32, out=cum[1:])
+    bands = cum[ys[1:]] - cum[ys[:-1]]
+    cum2 = np.zeros((bands.shape[0], w + 1), dtype=np.int32)
+    np.cumsum(bands, axis=1, dtype=np.int32, out=cum2[:, 1:])
+    per = cum2[:, xs[1:]] - cum2[:, xs[:-1]]
+    rr, cc = np.nonzero(per > 0)
+    return list(zip(rr.tolist(), cc.tolist()))
+
+
 class Reader:
     def __init__(self, sources=None, bold=None):
         self.sources = sources if sources is not None else glyphs.glyph_sources()
@@ -190,6 +215,7 @@ class Reader:
         self.bad_frames = 0
         self.on_step = None     # on_step(text, fraction): what it is working on, while it works it out
         self.on_note = None     # on_note(text): a line for the log
+        self._last = None       # the last screen read, for reading only what changed
         self._span = (0.0, 1.0)
         self._hush = False      # a blank screen tried again: say nothing new
 
@@ -239,6 +265,8 @@ class Reader:
         n = min(len(P), 160)
         idx = np.linspace(0, len(P) - 1, n).astype(int)
         Pi, p2i = P[idx], p2[idx]
+        if self._same_font_again(Pi, p2i):
+            return
         first = []
         lo, hi = self._span
         for j, (name, source) in enumerate(self.sources):
@@ -274,34 +302,69 @@ class Reader:
         self.sets = [fs]
         self.cache = {}
 
+    def _same_font_again(self, Pi, p2i):
+        """The terminal nearly always keeps its font, so when the cells have to be measured again
+        (the window changed size, a new screen) try the font already chosen first, at the sizes
+        that fit, and keep it straight away if it fits almost exactly. Saves trying every font."""
+        if not self.sets:
+            return False
+        old = self.sets[0]
+        source = next((src for name, src in self.sources if name == old.name and src is old.source), None)
+        if source is None:
+            return False
+        best = None
+        for s in self._sizes_for(source, self.cap_h, old.smooth):
+            c = source.cap_height(s, old.smooth)
+            if s < 5 or c < 6 or abs(c - self.cap_h) > 1:
+                continue
+            if hasattr(source, "span") and source.span(s, old.smooth) > self.H + 1:
+                continue
+            fs = self._make(old.name, source, s, old.smooth)
+            keep = np.array([ch not in "█░▒▓▀▄■" for ch in fs.chars])
+            score = float(np.percentile(fs.distances(Pi, p2i)[:, keep].min(axis=1), 75))
+            if best is None or score < best[0]:
+                best = (score, s, fs)
+        if best is None or best[0] > SAME_FONT_FIT:
+            return False
+        score, s, fs = best
+        self.fit = score
+        self.font = "%s %dpx%s" % (old.name, s, {False: "", True: " smooth"}.get(old.smooth, " " + str(old.smooth)))
+        self.sets = [fs]
+        self.cache = {}
+        return True
+
     # -- reading -----------------------------------------------------------------------------
     @staticmethod
-    def _patches(ink, grid):
+    def _patches(ink, grid, only=None):
         boxes, patches = [], []
-        for r in range(grid.rows):
-            for c in range(grid.cols):
-                x0, y0, x1, y1 = grid.cell_box(r, c)
-                p = ink[max(0, y0):y1, max(0, x0):x1]
-                if p.size == 0 or p.shape[1] < 4 or p[:, 1:-1].max() < INK:
-                    continue  # empty, or only a wide letter next door spilling over the edge
-                # a wide letter's smoothed edge (M and W in Courier New with ClearType) can reach
-                # further in: ink only at the left, touching the letter next door, is that
-                cols = np.nonzero(p.max(axis=0) >= INK)[0]
-                if (cols[-1] < max(2, int(0.35 * p.shape[1])) and x0 > 0
-                        and ink[max(0, y0):y1, x0 - 1].max() >= INK):
-                    continue
-                # the same for the top of a letter in the row below poking a pixel or two up (or a
-                # tail from the row above poking down), when the cell has nothing else in it
-                rows = np.nonzero(p.max(axis=1) >= INK)[0]
-                edge = max(2, int(0.12 * p.shape[0]))
-                narrow = cols[-1] - cols[0] + 1 < 0.6 * p.shape[1]   # not an underscore or a line
-                if (narrow and rows[0] >= p.shape[0] - edge and y1 < ink.shape[0]
-                        and ink[y1, max(0, x0):x1].max() >= INK):
-                    continue
-                if narrow and rows[-1] < edge and y0 > 0 and ink[y0 - 1, max(0, x0):x1].max() >= INK:
-                    continue
-                boxes.append((r, c, x0, y0, x1, y1))
-                patches.append(p)
+        if only is None:
+            # a quick first look: a cell with no ink anywhere in its box has nothing to read
+            xs = [int(np.floor(grid.x0 + c * grid.cw + 0.5)) for c in range(grid.cols + 1)]
+            ys = [int(np.floor(grid.y0 + r * grid.ch + 0.5)) for r in range(grid.rows + 1)]
+            only = _inked_cells(ink, xs, ys)
+        for r, c in only:
+            x0, y0, x1, y1 = grid.cell_box(r, c)
+            p = ink[max(0, y0):y1, max(0, x0):x1]
+            if p.size == 0 or p.shape[1] < 4 or p[:, 1:-1].max() < INK:
+                continue  # empty, or only a wide letter next door spilling over the edge
+            # a wide letter's smoothed edge (M and W in Courier New with ClearType) can reach
+            # further in: ink only at the left, touching the letter next door, is that
+            cols = np.nonzero(p.max(axis=0) >= INK)[0]
+            if (cols[-1] < max(2, int(0.35 * p.shape[1])) and x0 > 0
+                    and ink[max(0, y0):y1, x0 - 1].max() >= INK):
+                continue
+            # the same for the top of a letter in the row below poking a pixel or two up (or a
+            # tail from the row above poking down), when the cell has nothing else in it
+            rows = np.nonzero(p.max(axis=1) >= INK)[0]
+            edge = max(2, int(0.12 * p.shape[0]))
+            narrow = cols[-1] - cols[0] + 1 < 0.6 * p.shape[1]   # not an underscore or a line
+            if (narrow and rows[0] >= p.shape[0] - edge and y1 < ink.shape[0]
+                    and ink[y1, max(0, x0):x1].max() >= INK):
+                continue
+            if narrow and rows[-1] < edge and y0 > 0 and ink[y0 - 1, max(0, x0):x1].max() >= INK:
+                continue
+            boxes.append((r, c, x0, y0, x1, y1))
+            patches.append(p)
         return boxes, patches
 
     @staticmethod
@@ -500,8 +563,121 @@ class Reader:
         return changed
 
     def read(self, rgb):
+        """A Screen for a terminal screenshot. When only a few cells changed since the last one
+        (a key typed, the cursor moved), only those cells and their neighbours are read again;
+        everything else is the same as reading the whole screen would give."""
+        quick = self._read_quick(rgb)
+        if quick is not None:
+            return quick
+        self._last = None
+        return self._read_full(rgb)
+
+    def _read_quick(self, rgb):
+        last = self._last
+        if (last is None or rgb.shape != last["rgb"].shape or self.grid is not last["grid"]
+                or self.key != last["key"] or not self.sets or self.bad_frames):
+            return None
+        grid = self.grid
         bg = background(rgb)
-        ink, flipped = uninvert(ink_of(rgb, bg))
+        if tuple(bg.astype(np.int16)) != last["bg16"]:
+            return None
+        xs, ys = last["xs"], last["ys"]
+        h, w = rgb.shape[:2]
+        changed = []
+        d = (rgb != last["rgb"]).reshape(h, -1)
+        rows = np.flatnonzero(np.count_nonzero(d, axis=1))
+        if rows.size:
+            b0, b1 = int(rows[0]), int(rows[-1]) + 1
+            band = d[b0:b1].reshape(b1 - b0, w, -1)
+            pix = band.max(axis=2)          # pixels that changed, in the rows that did
+            cols = np.flatnonzero(pix.max(axis=0))
+            if b0 < max(0, ys[0]) or b1 > min(h, ys[-1]) or cols[0] < max(0, xs[0]) or cols[-1] >= min(w, xs[-1]):
+                return None    # something changed outside the letters' area
+            changed = _inked_cells(pix.view(np.uint8) * 255, xs, [y - b0 for y in ys])
+        if len(changed) > 0.15 * grid.rows * grid.cols:
+            return None
+        todo = set()
+        for r, c in changed:
+            for dr in (-1, 0, 1):
+                for dc in (-1, 0, 1):
+                    if 0 <= r + dr < grid.rows and 0 <= c + dc < grid.cols:
+                        todo.add((r + dr, c + dc))
+        ink = last["ink"]
+        lit_count = last["lit"]
+        if todo:
+            r0, r1 = min(r for r, _ in todo), max(r for r, _ in todo)
+            c0, c1 = min(c for _, c in todo), max(c for _, c in todo)
+            iy0, iy1 = max(0, ys[r0]), min(h, ys[r1 + 1])
+            ix0, ix1 = max(0, xs[c0]), min(w, xs[c1 + 1])
+            # reverse video is worked out from the area round each bar: if a bar (or a solid
+            # area) is anywhere near the change, read the whole screen
+            kh, kw = UNINVERT_BOX
+            cy0, cy1 = max(0, iy0 - 2 * kh), min(h, iy1 + 2 * kh)
+            cx0, cx1 = max(0, ix0 - 2 * kw), min(w, ix1 + 2 * kw)
+            if last["flipped"][cy0:cy1, cx0:cx1].any():
+                return None
+            for (ay0, ax0, ay1, ax1) in last["areas"]:
+                if ay0 - kh < iy1 and iy0 < ay1 + kh and ax0 - kw < ix1 and ix0 < ax1 + kw:
+                    return None
+            raw_old = last["raw"][cy0:cy1, cx0:cx1]
+            raw_new = ink_of(rgb[cy0:cy1, cx0:cx1], bg)
+            if solid_areas(raw_old > INK) or solid_areas(raw_new > INK):
+                return None
+            lit_count += int((raw_new > INK).sum()) - int((raw_old > INK).sum())
+            if (lit_count / float(h * w) < 0.02) != (last["lit"] / float(h * w) < 0.02):
+                return None
+            ink = ink.copy()
+            ink[iy0:iy1, ix0:ix1] = raw_new[iy0 - cy0:iy1 - cy0, ix0 - cx0:ix1 - cx0]
+            raw = last["raw"].copy()
+            raw[cy0:cy1, cx0:cx1] = raw_new
+        else:
+            raw = last["raw"]
+        snap = last["cells"]
+        cells = [[c.copy() for c in row] for row in snap]
+        has = dict(last["has"])
+        order = sorted(todo)
+        for r, c in order:
+            cells[r][c] = Cell()
+            has.pop((r, c), None)
+        boxes, patches = self._patches(ink, grid, only=order)
+        for b in boxes:
+            has[(b[0], b[1])] = True
+        H, W = self.key
+        if boxes:
+            self._read_cells(rgb, ink, cells, boxes, patches, H, W, self.key)
+        total = max(1, len(has))
+        unsure = sum(1 for row in cells for cell in row if not cell.ok)
+        if unsure > 0.2 * total and len(has) >= 20:
+            return None   # let the full read check whether the font changed
+        # what each cell read as on its own, before the row and page checks, for next time
+        if todo:
+            snap = list(snap)
+            for r in {r for r, _ in todo}:
+                snap[r] = list(snap[r])
+            for r, c in todo:
+                snap[r][c] = cells[r][c].copy()
+        last.update(rgb=rgb, ink=ink, raw=raw, lit=lit_count, cells=snap, has=has)
+        return self._finish(rgb, ink, bg, grid, cells, last["flips"], total)
+
+    def _finish(self, rgb, ink, bg, grid, cells, flips, total):
+        """The checks that look at whole rows and the page, then the Screen."""
+        _dashes(cells)
+        if self.sets:
+            _twins(cells, self.sets[0].twins)
+        for r, c, colour in flips:
+            cells[r][c].inverse = True
+            cells[r][c].colour = colour
+        _cursor(cells)
+        unsure = sum(1 for row in cells for cell in row if not cell.ok)
+        self.bad_frames = self.bad_frames + 1 if unsure / total > 0.2 else 0
+        return Screen(grid, cells, ink, rgb, tuple(bg), font=self.font,
+                      readable=unsure / total < 0.35 and self.fit <= FONT_FIT,
+                      cap_top=self.cap_top, cap_h=self.cap_h)
+
+    def _read_full(self, rgb):
+        bg = background(rgb)
+        raw = ink_of(rgb, bg)
+        ink, flipped = uninvert(raw)
         self.flipped = flipped
         if self._colours(rgb, ink, bg) and self.grid is not None:
             self.grid_key = None   # new colours: choose the font (and grid) again
@@ -559,28 +735,30 @@ class Reader:
             for row in cells:
                 for cell in row:
                     cell.ch, cell.ok = " ", True
-        _dashes(cells)
-        if self.sets:
-            _twins(cells, self.sets[0].twins)
+        flips = []
         if flipped.any():
             for r in range(grid.rows):
                 for c in range(grid.cols):
                     x0, y0, x1, y1 = grid.cell_box(r, c)
                     cy, cx = min(flipped.shape[0] - 1, max(0, (y0 + y1) // 2)), min(flipped.shape[1] - 1, max(0, (x0 + x1) // 2))
                     if flipped[cy, cx]:
-                        cell = cells[r][c]
-                        cell.inverse = True
                         # its colour is the bar's (the letters are holes in it)
+                        colour = cells[r][c].colour
                         q = rgb[max(0, y0):y1, max(0, x0):x1].reshape(-1, 3)
                         if q.size:
                             lum = q.astype(np.int32).sum(axis=1)
-                            cell.colour = tuple(int(v) for v in q[lum >= np.percentile(lum, 60)].mean(axis=0))
-        unsure = sum(1 for row in cells for cell in row if not cell.ok)
-        total = max(1, len(patches))
-        self.bad_frames = self.bad_frames + 1 if unsure / total > 0.2 else 0
-        return Screen(grid, cells, ink, rgb, tuple(bg), font=self.font,
-                      readable=unsure / total < 0.35 and self.fit <= FONT_FIT,
-                      cap_top=self.cap_top, cap_h=self.cap_h)
+                            colour = tuple(int(v) for v in q[lum >= np.percentile(lum, 60)].mean(axis=0))
+                        flips.append((r, c, colour))
+        if self.sets and self.fit <= FONT_FIT:
+            # kept so the next screenshot need only read the cells that changed
+            self._last = dict(
+                rgb=rgb, ink=ink, raw=raw, flipped=flipped, any_flip=bool(flipped.any()),
+                lit=int((raw > INK).sum()), areas=solid_areas(raw > INK), bg16=tuple(bg.astype(np.int16)), grid=grid, key=self.key,
+                xs=[int(np.floor(grid.x0 + c * grid.cw + 0.5)) for c in range(grid.cols + 1)],
+                ys=[int(np.floor(grid.y0 + r * grid.ch + 0.5)) for r in range(grid.rows + 1)],
+                cells=[[c.copy() for c in row] for row in cells], flips=flips,
+                has={(b[0], b[1]): True for b in boxes})
+        return self._finish(rgb, ink, bg, grid, cells, flips, max(1, len(patches)))
 
     def _read_cells(self, rgb, ink, cells, boxes, patches, H, W, key):
         todo, rows = [], []
@@ -667,6 +845,23 @@ class Reader:
                 ok = False
             out.append((ch, ok, dbest, second))
         return out
+
+
+def _cursor(cells):
+    """The terminal's block cursor: one solid cell on its own (a lit cell with nothing cut out of
+    it, or a full block) with no lit cell either side, so not part of a bar or a block graphic.
+    It becomes glyphs.CURSOR, which the page draws as a marker where you are typing."""
+    for row in cells:
+        n = len(row)
+        for c, cell in enumerate(row):
+            if not ((cell.inverse and cell.ch == " ") or (cell.ok and cell.ch == "█")):
+                continue
+            lit = False
+            for cc in (c - 1, c + 1):
+                if 0 <= cc < n and (row[cc].inverse or row[cc].ch in BLOCK_CHARS):
+                    lit = True
+            if not lit:
+                cell.ch, cell.ok, cell.inverse = glyphs.CURSOR, True, False
 
 
 def _inverse_space(p):

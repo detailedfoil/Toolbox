@@ -43,6 +43,8 @@ you move or resize it.
   Codes are shown in a typewriter font where 0 and O look different.
 - If ClearTerm isn't sure of a character, it does not guess: it shows the terminal's own pixels
   for that word on a pale amber patch.
+- The terminal's block cursor (where you are typing) is shown as a small coloured bar in the same
+  place on the tidy page, and moves as soon as the terminal's does.
 - If it can't read a screen at all (a font it doesn't know, or text too tiny), it shows the
   terminal's own picture in the new colours with a note at the top.
 
@@ -52,6 +54,7 @@ you move or resize it.
 | --- | --- |
 | `clearterm/grid.py` | Finds the character grid (cell size and position) from the gaps between letters. |
 | `clearterm/ocr.py` | Reads each cell by comparing it with every character of the likely fonts, drawn by Windows itself (`win/gdiglyphs.py`). Picks the font that fits, trusts a character only when it is clearly nearer one shape than any other, and remembers cells it has read before. |
+| (speed) | `ocr.Reader.read` only reads the cells that changed since the last screenshot (and their neighbours), unless a reverse-video bar is nearby, the colours changed or many cells changed; the result is checked to be identical to a full read (`tests/test_speed.py`). `app.py` looks again within 10 ms of a key press (`GetLastInputInfo`, which says when, never which key) and every 30 ms for 1.5 s after it, so typing shows straight away; the refresh setting only applies while nothing happens. `render.py` keeps the rounded shapes and text widths it has made. |
 | `clearterm/layout.py` | Turns the characters into a page: titles, pop-up boxes (and what's behind them, from memory), tables (even ragged ones), label/value fields, totals, menus, key hints, warnings. |
 | `clearterm/casing.py` | The lower-case rules. |
 | `clearterm/render.py`, `theme.py` | Draws the tidy page. Add a colour theme in `theme.py`. |

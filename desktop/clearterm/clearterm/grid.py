@@ -10,6 +10,7 @@ from dataclasses import dataclass
 import numpy as np
 
 INK = 40  # a pixel this far from the background colour counts as ink
+UNINVERT_BOX = (7, 21)  # the box uninvert() looks round each pixel with (rows, columns)
 
 
 @dataclass
@@ -39,19 +40,31 @@ def background(rgb):
 
 def ink_of(rgb, bg):
     """How far each pixel is from the background, 0-255 (the brightest channel difference)."""
-    return np.abs(rgb.astype(np.int16) - bg.astype(np.int16)).max(axis=2).astype(np.uint8)
+    if rgb.dtype != np.uint8:
+        return np.abs(rgb.astype(np.int16) - bg.astype(np.int16)).max(axis=2).astype(np.uint8)
+    # a lookup table per channel: the same numbers as the sum above, several times quicker
+    v = np.arange(256, dtype=np.int16)
+    b = bg.astype(np.int16)
+    out = np.abs(v - b[0]).astype(np.uint8)[rgb[:, :, 0]]
+    np.maximum(out, np.abs(v - b[1]).astype(np.uint8)[rgb[:, :, 1]], out=out)
+    np.maximum(out, np.abs(v - b[2]).astype(np.uint8)[rgb[:, :, 2]], out=out)
+    return out
 
 
 def _box_mean(a, kh, kw):
-    """The mean of `a` over a kh x kw box round each pixel (edges count as 0)."""
+    """The mean of a 0/1 mask over a kh x kw box round each pixel (edges count as 0)."""
     h, w = a.shape
-    I = np.zeros((h + 1, w + 1), dtype=np.float64)
-    I[1:, 1:] = a.cumsum(0).cumsum(1)
     y0 = np.clip(np.arange(h) - kh // 2, 0, h)
     y1 = np.clip(np.arange(h) + kh - kh // 2, 0, h)
     x0 = np.clip(np.arange(w) - kw // 2, 0, w)
     x1 = np.clip(np.arange(w) + kw - kw // 2, 0, w)
-    return (I[y1][:, x1] - I[y0][:, x1] - I[y1][:, x0] + I[y0][:, x0]) / float(kh * kw)
+    # sum down, then across, in whole numbers: exact, and much quicker than a full table of sums
+    c = np.zeros((h + 1, w), dtype=np.int32)
+    np.cumsum(a, axis=0, dtype=np.int32, out=c[1:])
+    rows = c[y1] - c[y0]
+    r = np.zeros((h, w + 1), dtype=np.int32)
+    np.cumsum(rows, axis=1, dtype=np.int32, out=r[:, 1:])
+    return (r[:, x1] - r[:, x0]) / float(kh * kw)
 
 
 def _solid_areas(solid, min_run):
@@ -98,6 +111,16 @@ def _solid_areas(solid, min_run):
     return list(boxes.values())
 
 
+def solid_areas(lit):
+    """The areas of a 0/1 picture that are mostly lit (letters cover a third of their cells at most,
+    so such an area is a bar or a block), before they are grown back to their edges."""
+    kh, kw = UNINVERT_BOX
+    solid = _box_mean(lit, kh, kw) >= 0.62
+    if not solid.any():
+        return []
+    return _solid_areas(solid, kw)
+
+
 def uninvert(ink, threshold=INK):
     """Reverse video (light bars or cells with dark letters, as on header bars and chosen rows)
     flipped back to light letters on the background, so the rest of ClearTerm sees ordinary text.
@@ -109,12 +132,12 @@ def uninvert(ink, threshold=INK):
     if lit.mean() < 0.02:
         return ink, mask
     # letters cover a third of their cells at most, so an area mostly lit is a bar or a block
-    kh, kw = 7, 21
-    solid = _box_mean(lit.astype(np.float32), kh, kw) >= 0.62
-    if not solid.any():
+    kh, kw = UNINVERT_BOX
+    areas = solid_areas(lit)
+    if not areas:
         return ink, mask
     out = ink
-    for (y0, x0, y1, x1) in _solid_areas(solid, kw):
+    for (y0, x0, y1, x1) in areas:
         # the box filter shaved kh/2, kw/2 off each edge: grow back while the edge is still lit
         for _ in range(kh // 2 + 1):
             if y0 > 0 and lit[y0 - 1, x0:x1].mean() > 0.4:
@@ -222,18 +245,24 @@ def find_grid(ink, threshold=INK):
 
 def _drop_long_runs(mask, limit, axis):
     """Mask without straight runs longer than `limit` along `axis` (box-drawing lines)."""
-    m = mask if axis == 0 else mask.T
-    run = np.zeros(m.shape[1], dtype=np.int32)
-    runs = np.zeros(m.shape, dtype=np.int32)
-    for i in range(m.shape[0]):
-        run = np.where(m[i], run + 1, 0)
-        runs[i] = run
-    # spread each run's full length back over the run
-    full = runs.copy()
-    for i in range(m.shape[0] - 2, -1, -1):
-        full[i] = np.where(m[i] & m[i + 1], full[i + 1], full[i])
-    out = m & (full < limit)
-    return out if axis == 0 else out.T
+    # each line of pixels along `axis`, with a gap either end, laid end to end
+    t = mask.T if axis == 0 else mask
+    n, length = t.shape
+    padded = np.zeros((n, length + 2), dtype=np.int8)
+    padded[:, 1:-1] = t
+    flat = padded.reshape(-1)
+    d = np.diff(flat)
+    starts = np.nonzero(d == 1)[0] + 1
+    ends = np.nonzero(d == -1)[0] + 1
+    long = (ends - starts) >= limit
+    if not long.any():
+        return mask.copy()
+    mark = np.zeros(flat.size + 1, dtype=np.int32)
+    np.add.at(mark, starts[long], 1)
+    np.add.at(mark, ends[long], -1)
+    gone = (np.cumsum(mark[:-1]) > 0).reshape(n, length + 2)[:, 1:-1]
+    gone = gone.T if axis == 0 else gone
+    return mask & ~gone
 
 
 def refine_rows(mask, coarse, fixed=False):
