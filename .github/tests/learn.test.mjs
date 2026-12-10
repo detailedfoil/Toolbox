@@ -65,6 +65,9 @@ test('kerbs: no Ref No. memorising in the flashcards or quiz (detailedfoil, 10 D
   assert.equal(new Set(cards.map((c) => c.id)).size, cards.length, 'two flashcards have the same id');
   for (const c of cards) assert.doesNotMatch(c.front + ' ' + c.back, refs, c.front);
   for (const q of kerbs.quiz) assert.doesNotMatch(q.q + ' ' + q.options.join(' '), refs, q.q);
+  // weights aren't relevant either: no card or question asks for one (a weight can still be a wrong option)
+  for (const c of cards) assert.doesNotMatch(c.front + ' ' + c.back, /\bkg\b|weigh|heavy/i, c.front);
+  for (const q of kerbs.quiz) assert.doesNotMatch(q.q + ' ' + q.options[q.answer], /\bkg\b|weigh|heavy/i, q.q);
 });
 
 test('a table with quiz and card templates makes questions and cards from its rows, leaving out unsure ones', () => {
