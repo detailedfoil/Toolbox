@@ -77,10 +77,20 @@ jobs:
           TradeCounter-Test-Terminal.exe is a made-up green terminal to try ClearTerm on.
 
           Built from commit ${sha:0:7} by run https://github.com/$REPO/actions/runs/${{ steps.find.outputs.run }}. This release is replaced by every new successful build."
+          # ClearTerm-version.json is what the panel's Update button reads. It goes up after the exe, so it
+          # never points at an exe that isn't there yet.
+          version=$(sed -n 's/^VERSION = "\(.*\)"/\1/p' src/desktop/clearterm/clearterm/app.py)
+          size=$(stat -c %s ClearTerm.exe)
+          hash=$(sha256sum ClearTerm.exe | cut -d' ' -f1)
+          printf '{"version": "%s", "build": "%s", "date": "%s", "size": %s, "sha256": "%s"}\n' \
+            "$version" "$sha" "$(date -u '+%-d %b %Y %H:%M UTC')" "$size" "$hash" > ClearTerm-version.json
+          cat ClearTerm-version.json
           if gh release view clearterm --repo "$REPO" >/dev/null 2>&1; then
             gh release upload clearterm ClearTerm.exe TradeCounter-Test-Terminal.exe --clobber --repo "$REPO"
+            gh release upload clearterm ClearTerm-version.json --clobber --repo "$REPO"
             gh release edit clearterm --notes "$notes" --repo "$REPO"
           else
             gh release create clearterm ClearTerm.exe TradeCounter-Test-Terminal.exe --repo "$REPO" --target "$sha" \
               --title "ClearTerm for Windows" --notes "$notes"
+            gh release upload clearterm ClearTerm-version.json --clobber --repo "$REPO"
           fi

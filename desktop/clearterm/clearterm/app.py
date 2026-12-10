@@ -4,7 +4,8 @@
     ClearTerm.exe --attach "Trade"        starts on the first window whose title contains "Trade"
     ClearTerm.exe --selftest OUTDIR       draws the built-in test screens to OUTDIR and exits
 
-Everything runs on this computer. Nothing is sent anywhere, and nothing from the terminal is saved
+Everything runs on this computer. Nothing from the terminal is sent anywhere (the only thing ClearTerm asks the
+internet for is whether there's a newer ClearTerm.exe, see update.py), and nothing from the terminal is saved
 unless you press "Save a snapshot", which writes two pictures to Documents\\ClearTerm.
 """
 import argparse
@@ -17,10 +18,11 @@ import time
 import traceback
 
 from . import theme
+from . import update
 from .pipeline import Pipeline
 from .render import Style, premultiply
 
-VERSION = "2.2.0"
+VERSION = "2.3.0"
 REFRESH = [100, 150, 250, 400, 800]
 # For this long after a key press (or a change on the screen) the terminal is checked this often,
 # so what you type shows straight away; the refresh setting only applies while nothing happens.
@@ -73,7 +75,8 @@ class Engine:
         self._card_t = 0.0
         self._busy_t0 = 0.0
         self._grab = None       # the size of the picture being read, and the picture last shown
-        self.say("ClearTerm %s, Python %s, %s" % (VERSION, sys.version.split()[0], _windows_version()))
+        self.say("ClearTerm %s (build %s), Python %s, %s" % (VERSION, update.BUILD[:7], sys.version.split()[0],
+                                                           _windows_version()))
         self.pipe = Pipeline(self._style())
         self.pipe.reader.on_step = self._on_step
         self.pipe.reader.on_note = self.say
@@ -270,7 +273,7 @@ def panel(engine, settings, attach_title=None):
     frm.grid()
 
     ttk.Label(frm, text="ClearTerm", font=("Segoe UI", 15, "bold")).grid(row=0, column=0, columnspan=3, sticky="w")
-    ttk.Label(frm, text="Makes the terminal easy to read. Nothing leaves this computer.").grid(
+    ttk.Label(frm, text="Makes the terminal easy to read. Nothing from the terminal leaves this computer.").grid(
         row=1, column=0, columnspan=3, sticky="w", pady=(0, 8))
 
     ttk.Label(frm, text="Terminal window").grid(row=2, column=0, sticky="w")
@@ -404,6 +407,35 @@ def panel(engine, settings, attach_title=None):
     where = engine.log.name if engine.log is not None and hasattr(engine.log, "name") else ""
     ttk.Label(frm, text="ClearTerm %s%s" % (VERSION, ("    log also saved to " + where) if where else ""),
               foreground="#999").grid(row=20, column=0, columnspan=3, sticky="w", pady=(4, 0))
+
+    # Updates: a line saying whether this is the newest ClearTerm, and a button to check or update.
+    upd = Updater(engine)
+    upd_lbl = ttk.Label(frm, text="", wraplength=330, foreground="#444")
+    upd_lbl.grid(row=21, column=0, columnspan=2, sticky="w", pady=(4, 0))
+    upd_btn_var = tk.StringVar(value="Check for updates")
+
+    def upd_click():
+        if upd.state == "new":
+            title = ""
+            if engine.target:
+                try:
+                    title = api.window_text(engine.target)
+                except Exception:
+                    title = ""
+            upd.install(title, quit_app=lambda: setattr(upd, "quit", True))   # tick() closes us
+        else:
+            upd.check()
+
+    upd_btn = ttk.Button(frm, textvariable=upd_btn_var, command=upd_click)
+    upd_btn.grid(row=21, column=2, sticky="e", pady=(4, 0))
+
+    def quit_for_update():
+        engine.say("closing so the new ClearTerm can take over")
+        engine.stop()
+        try:
+            root.destroy()
+        finally:
+            os._exit(0)
     shown = [0]
 
     def show_log():
@@ -436,10 +468,24 @@ def panel(engine, settings, attach_title=None):
                     bar.stop()
                     bar.configure(mode="determinate")
                 bar["value"] = 100 * busy[1]
+        elif upd.state == "downloading":
+            status.config(text="Downloading the new ClearTerm... %d%%" % (100 * upd.frac))
+            bar.grid()
+            if str(bar.cget("mode")) != "determinate":
+                bar.stop()
+                bar.configure(mode="determinate")
+            bar["value"] = 100 * upd.frac
         else:
             status.config(text=engine.status)
             bar.stop()
             bar.grid_remove()
+        if upd.quit:
+            quit_for_update()
+            return
+        upd_lbl.config(text=upd.text, foreground="#0a6b2d" if upd.state == "new" else "#444")
+        upd_btn_var.set(upd.button)
+        upd_btn.state(["disabled"] if upd.state in ("checking", "downloading", "installing", "source")
+                      else ["!disabled"])
         stats.config(text=engine.stats)
         on_var.set("Turn overlay off" if engine.overlay.enabled else "Turn overlay on")
         show_log()
@@ -463,7 +509,90 @@ def panel(engine, settings, attach_title=None):
                 api.SetForegroundWindow(h)
                 break
     tick()
+    root.after(4000, upd.check_quietly)
     root.mainloop()
+
+
+class Updater:
+    """The panel's update line and button; the slow parts run on their own thread."""
+
+    def __init__(self, engine):
+        self.engine = engine
+        self.exe = update.own_exe()
+        self.info = None
+        self.frac = 0.0
+        self.quit = False   # set from the update thread; the panel's tick() then closes ClearTerm
+        if self.exe is None:
+            self.state = "source"
+            self.text = "Version %s (running from the source: updates only work in ClearTerm.exe)." % VERSION
+        else:
+            self.state = "idle"
+            self.text = getattr(engine, "update_note", None) or "Version %s, build %s." % (VERSION, update.BUILD[:7])
+
+    @property
+    def button(self):
+        return {"new": "Update now", "checking": "Checking...", "downloading": "Downloading...",
+                "installing": "Restarting..."}.get(self.state, "Check for updates")
+
+    def _thread(self, fn):
+        threading.Thread(target=fn, name="update", daemon=True).start()
+
+    def check_quietly(self):
+        self.check(quiet=True)
+
+    def check(self, quiet=False):
+        if self.state in ("source", "checking", "downloading", "installing"):
+            return
+        self.state = "checking"
+        if not quiet:
+            self.text = "Checking for a newer ClearTerm..."
+
+        def run():
+            try:
+                newer, info = update.check(self.exe)
+                self.info = info
+                if newer:
+                    self.state = "new"
+                    self.text = "A newer ClearTerm is ready: %s." % update.describe(info)
+                    self.engine.say("update available: %s" % update.describe(info))
+                else:
+                    self.state = "idle"
+                    self.text = "Version %s: this is the newest ClearTerm." % VERSION
+                    self.engine.say("checked for updates: this is the newest")
+            except Exception as e:
+                self.state = "idle"
+                msg = update.friendly(e)
+                self.engine.say("update check: %s (%s)" % (msg, e))
+                self.text = ("Version %s, build %s." % (VERSION, update.BUILD[:7])) if quiet else msg
+        self._thread(run)
+
+    def install(self, window_title, quit_app):
+        if self.state != "new" or not self.info:
+            return
+        self.state = "downloading"
+        self.frac = 0.0
+        self.text = "Downloading %s..." % update.describe(self.info)
+        self.engine.say("downloading update %s" % update.describe(self.info))
+
+        def progress(f):
+            self.frac = f
+
+        def run():
+            try:
+                new = update.download(self.info, self.exe, progress=progress)
+                self.engine.say("download checked (%d bytes), restarting" % int(self.info["size"]))
+                self.state = "installing"
+                self.text = "Restarting into the new ClearTerm..."
+                args = ["--attach", window_title] if window_title else []
+                update.start_swap(new, self.exe, args)
+                time.sleep(0.3)
+                quit_app()
+            except Exception as e:
+                self.state = "new"
+                msg = update.friendly(e)
+                self.engine.say("update failed: %s (%s)" % (msg, e))
+                self.text = msg
+        self._thread(run)
 
 
 def selftest(out):
@@ -487,9 +616,15 @@ def main(argv=None):
     p.add_argument("--exclude-from-capture", action="store_true",
                    help="keep the overlay out of screenshots and screen sharing")
     p.add_argument("--selftest", metavar="OUTDIR")
+    p.add_argument("--finish-update", metavar="EXE", help=argparse.SUPPRESS)
+    p.add_argument("--updated", action="store_true", help=argparse.SUPPRESS)
+    p.add_argument("--update-failed", action="store_true", help=argparse.SUPPRESS)
     a = p.parse_args(argv)
     if a.selftest:
         return selftest(a.selftest)
+    if a.finish_update:   # this is the downloaded copy: put itself in place of the old one and start it
+        update.finish_update(a.finish_update, ["--attach", a.attach] if a.attach else [])
+        return 0
     if sys.platform != "win32":
         print("ClearTerm's overlay needs Windows. Try --selftest OUTDIR.")
         return 2
@@ -505,6 +640,16 @@ def main(argv=None):
         except Exception:
             log = None
     engine = Engine(settings, log=log, exclude=a.exclude_from_capture)
+    if a.updated:
+        engine.say("updated to ClearTerm %s (build %s)" % (VERSION, update.BUILD[:7]))
+        engine.update_note = "Updated: this is ClearTerm %s, build %s." % (VERSION, update.BUILD[:7])
+    if a.update_failed:
+        engine.say("the update couldn't replace ClearTerm.exe (it was still in use or the folder is locked), "
+                   "so this is the old version. Try Update now again.")
+        engine.update_note = "The update couldn't replace ClearTerm.exe, so this is still the old one. Try again."
+    exe = update.own_exe()
+    if exe and os.path.basename(exe).lower() != update.NEW_NAME.lower():
+        threading.Thread(target=update.cleanup, args=(exe,), name="cleanup", daemon=True).start()
     if a.exit_after:
         def later():
             time.sleep(a.exit_after)
