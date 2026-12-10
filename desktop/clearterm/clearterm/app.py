@@ -20,8 +20,12 @@ from . import theme
 from .pipeline import Pipeline
 from .render import Style, premultiply
 
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 REFRESH = [100, 150, 250, 400, 800]
+# For this long after a key press (or a change on the screen) the terminal is checked this often,
+# so what you type shows straight away; the refresh setting only applies while nothing happens.
+HOT_SECONDS = 1.5
+HOT_EVERY = 0.03
 
 
 def settings_path():
@@ -143,8 +147,24 @@ class Engine:
             except Exception:
                 pass
 
+    def _wait(self, t0, hot_until):
+        """Sleep until the next look at the terminal, waking early when a key is pressed."""
+        now = time.perf_counter()
+        every = HOT_EVERY if now < hot_until else self.settings["refresh"] / 1000.0
+        end = t0 + max(every, 0.01)
+        tick = self.api.last_input_tick()
+        while self.running:
+            left = end - time.perf_counter()
+            if left <= 0:
+                return False
+            time.sleep(min(0.01, left))
+            t = self.api.last_input_tick()
+            if t != tick:
+                return True   # a key or the mouse: look now, and keep looking often for a moment
+
     def _loop(self):
         last_img = None
+        hot_until = 0.0
         while self.running:
             t0 = time.perf_counter()
             try:
@@ -175,6 +195,8 @@ class Engine:
                         finally:
                             self._grab, self.busy = None, None
                         if img is not last_img:
+                            # more may be on its way (a screen drawn in parts): look again soon
+                            hot_until = max(hot_until, time.perf_counter() + 0.3)
                             last_img = img
                             bgra = img.convert("RGBA").tobytes("raw", "BGRA")
                             self.overlay.show_frame(bgra, img.width, img.height)
@@ -191,8 +213,11 @@ class Engine:
             except Exception:
                 self.status = "Something went wrong reading the screen (see the log)."
                 self.say(traceback.format_exc())
-            wait = self.settings["refresh"] / 1000.0 - (time.perf_counter() - t0)
-            time.sleep(max(0.02, wait))
+            try:
+                if self._wait(t0, hot_until):
+                    hot_until = time.perf_counter() + HOT_SECONDS
+            except Exception:
+                time.sleep(0.05)
 
     def _snapshot(self, rgb, img):
         from PIL import Image

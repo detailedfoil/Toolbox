@@ -41,6 +41,21 @@ def _f(dll, name, res, *args):
     return fn
 
 
+class LASTINPUTINFO(ctypes.Structure):
+    _fields_ = [("cbSize", W.UINT), ("dwTime", W.DWORD)]
+
+
+GetLastInputInfo = _f(user32, "GetLastInputInfo", W.BOOL, ctypes.POINTER(LASTINPUTINFO))
+
+
+def last_input_tick():
+    """When a key was last pressed or the mouse last moved anywhere (a tick count; it only says
+    when, never which key), or None."""
+    info = LASTINPUTINFO()
+    info.cbSize = ctypes.sizeof(LASTINPUTINFO)
+    return int(info.dwTime) if GetLastInputInfo(ctypes.byref(info)) else None
+
+
 GetModuleHandleW = _f(kernel32, "GetModuleHandleW", W.HMODULE, W.LPCWSTR)
 GetCurrentThreadId = _f(kernel32, "GetCurrentThreadId", W.DWORD)
 RegisterClassExW = _f(user32, "RegisterClassExW", W.ATOM, ctypes.POINTER(WNDCLASSEXW))

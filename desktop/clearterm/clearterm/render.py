@@ -12,9 +12,22 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from . import casing, theme
+from .glyphs import CURSOR
 from .layout import COVERED, Piece, unsure
 
 _FONT_CACHE = {}
+_LENGTHS = {}
+
+
+def _length(font, text):
+    """font.getlength, remembered (pages are measured before they are drawn, often twice)."""
+    key = (id(font), text)
+    n = _LENGTHS.get(key)
+    if n is None:
+        if len(_LENGTHS) > 20000:
+            _LENGTHS.clear()
+        n = _LENGTHS[key] = font.getlength(text)
+    return n
 
 
 def _font(path, size):
@@ -23,6 +36,44 @@ def _font(path, size):
     if f is None:
         f = _FONT_CACHE[key] = ImageFont.truetype(path, size)
     return f
+
+
+_MASKS = {}
+
+
+def _rounded_mask(w, h, radius, inset=0):
+    """A smooth-cornered rectangle mask, drawn at double size and shrunk (kept: drawing it again
+    for every row and key cap was a good part of the time a page took)."""
+    key = (w, h, radius, inset)
+    m = _MASKS.get(key)
+    if m is None:
+        if len(_MASKS) > 600:
+            _MASKS.clear()
+        s = 2
+        big = Image.new("L", (w * s, h * s), 0)
+        if inset:
+            box = [inset * s, inset * s, w * s - 1 - inset * s, h * s - 1 - inset * s]
+            r = max(1, (radius - inset)) * s
+        else:
+            box, r = [0, 0, w * s - 1, h * s - 1], radius * s
+        ImageDraw.Draw(big).rounded_rectangle(box, radius=r, fill=255)
+        m = _MASKS[key] = big.resize((w, h), Image.LANCZOS)
+    return m
+
+
+_SHADOWS = {}
+
+
+def _shadow(w, h, radius, pad):
+    key = (w, h, radius, pad)
+    sh = _SHADOWS.get(key)
+    if sh is None:
+        if len(_SHADOWS) > 100:
+            _SHADOWS.clear()
+        sh = Image.new("L", (w + 2 * pad, h + 2 * pad), 0)
+        ImageDraw.Draw(sh).rounded_rectangle([pad, pad + 4, pad + w, pad + h + 4], radius=radius, fill=70)
+        sh = _SHADOWS[key] = sh.filter(ImageFilter.GaussianBlur(radius * 0.7 + 3))
+    return sh
 
 
 class Style:
@@ -99,14 +150,31 @@ class Renderer:
             if unsure:
                 x += self._pixels(img, piece, a, b, x, base, size, colour)
                 continue
+            if CURSOR in text:
+                for i, part in enumerate(text.split(CURSOR)):
+                    if i:
+                        x += self._cursor(d, x, base, size)
+                    if part:
+                        if d is not None:
+                            d.text((x, base), part, font=font, fill=colour, anchor="ls")
+                        x += _length(font, part)
+                continue
             if d is not None:
                 d.text((x, base), text, font=font, fill=colour, anchor="ls")
-            x += font.getlength(text)
+            x += _length(font, text)
         if piece.cut:
             if d is not None:
                 d.text((x, base), "…", font=font, fill=self.style.c["muted"], anchor="ls")
             x += font.getlength("…")
         return x - x0
+
+    def _cursor(self, d, x, base, size):
+        """Where the terminal's cursor is: a solid rounded bar in the accent colour. Returns its width."""
+        w = max(3, size * 0.55)
+        if d is not None:
+            d.rounded_rectangle([x + 1, base - size * 0.8, x + w - 1, base + size * 0.12],
+                                radius=max(1, size * 0.1), fill=self.style.c["accent"])
+        return w
 
     def _pixels(self, img, piece, a, b, x, base, size, colour):
         """Draw cells a..b of a piece from the terminal's own pixels (the reader wasn't sure)."""
@@ -140,26 +208,15 @@ class Renderer:
         x0, y0, x1, y1 = [int(round(v)) for v in box]
         if shadow:
             pad = int(radius * 1.6) + 6
-            sh = Image.new("L", (x1 - x0 + 2 * pad, y1 - y0 + 2 * pad), 0)
-            ImageDraw.Draw(sh).rounded_rectangle([pad, pad + 4, pad + x1 - x0, pad + y1 - y0 + 4],
-                                                 radius=radius, fill=70)
-            sh = sh.filter(ImageFilter.GaussianBlur(radius * 0.7 + 3))
-            img.paste((20, 20, 20), (x0 - pad, y0 - pad), sh)
-        # draw at double size and shrink, so the corners are smooth
-        s = 2
+            img.paste((20, 20, 20), (x0 - pad, y0 - pad), _shadow(x1 - x0, y1 - y0, radius, pad))
+        # drawn at double size and shrunk, so the corners are smooth
         w, h = x1 - x0, y1 - y0
         if w <= 0 or h <= 0:
             return
-        big = Image.new("L", (w * s, h * s), 0)
-        bd = ImageDraw.Draw(big)
-        bd.rounded_rectangle([0, 0, w * s - 1, h * s - 1], radius=radius * s, fill=255)
-        outer = big.resize((w, h), Image.LANCZOS)
+        outer = _rounded_mask(w, h, radius)
         if outline is not None:
             img.paste(outline, (x0, y0), outer)
-            inner = Image.new("L", (w * s, h * s), 0)
-            ImageDraw.Draw(inner).rounded_rectangle([width * s, width * s, w * s - 1 - width * s, h * s - 1 - width * s],
-                                                    radius=max(1, (radius - width)) * s, fill=255)
-            img.paste(fill, (x0, y0), inner.resize((w, h), Image.LANCZOS))
+            img.paste(fill, (x0, y0), _rounded_mask(w, h, radius, width))
         else:
             img.paste(fill, (x0, y0), outer)
 
