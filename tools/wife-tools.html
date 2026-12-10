@@ -33,14 +33,15 @@
 .confirm-route{border-radius:13px;background:#ffe7f3;border:1px solid #efbed9;padding:11px}.confirm-stop{display:grid;grid-template-columns:12px minmax(0,1fr);gap:8px;align-items:start;padding:5px 0}.confirm-stop+ .confirm-stop{border-top:1px solid #efbed9;margin-top:5px;padding-top:9px}.confirm-dot{display:block;width:9px;height:9px;border-radius:50%;border:2px solid #ab165f;margin-top:4px}.confirm-stop+ .confirm-stop .confirm-dot{background:#ab165f}
 .confirm-endpoint{color:#8b2b61;font-size:.75rem;font-weight:740}.confirm-value{margin:2px 0 0;font-weight:650;font-size:.92rem;overflow-wrap:anywhere}.confirm-route select{margin-bottom:0}.confirm-footer{display:grid;grid-template-columns:1fr 1.65fr;gap:8px;margin-top:13px}.confirm-footer .secondary{color:#68123f;background:#f8d5e9}.confirm-footer button{line-height:1.2}.confirm-meta{font-size:.8rem;color:#73415e;margin:8px 0 0}
 .postcode-tools{margin:3px 0 8px}.postcode-tools button{background:#f9d8e9;color:#68123f;padding:7px 10px}.postcode-tools a{display:inline-block;margin:6px 0 0;color:#741449}.postcode-result{margin:3px 0;color:#73415e;font-size:.8rem}
+.pin-link{background:transparent;color:#7a1b50;padding:4px 0;min-height:40px;text-decoration:underline;text-underline-offset:3px;font-size:.81rem}.pin-link:hover{color:#b32372}.pin-note{font-size:.8rem;color:#73415e;margin:0 0 3px}.pin-dialog{width:min(530px,calc(100% - 24px))}.pin-map{height:clamp(180px,40dvh,340px);border-radius:12px;border:1px solid #e8b0cd;background:#f1e5ec;overflow:hidden}.pin-dialog .confirm-footer{margin-top:8px}.pin-name{margin-top:10px;font-size:.85rem}.pin-name input{margin-bottom:0}.pin-cross{color:#aa165d;font-weight:900;text-align:center;font-size:24px;line-height:24px}
 </style></head><body><main>
 <h1 class="sr-only">Wife Tools</h1>
 <section class="panel" aria-labelledby="mileage-title"><h2 id="mileage-title">Mileage tracker</h2>
 <form id="trip"><div class="fields route-fields">
 <div><span class="from-label" id="from-label">From</span>
 <div class="from-modes" role="group" aria-labelledby="from-label"><button type="button" class="location-button" id="use-location" aria-pressed="false">Current location</button><button type="button" class="location-button" id="custom-origin" aria-pressed="false" aria-expanded="false" aria-controls="from-custom">Custom</button></div>
-<div id="from-custom" hidden><input id="from" aria-label="Starting address" maxlength="220" placeholder="Address, place or postcode" autocorrect="off" spellcheck="false"><select hidden id="from-place" aria-label="Choose a saved starting place"></select><div id="from-postcode" class="postcode-tools" hidden><button type="button" id="from-find">Find addresses</button> <a href="https://www.royalmail.com/find-a-postcode" target="_blank" rel="noopener noreferrer">Royal Mail address finder</a><p class="postcode-result" id="from-postcode-status" role="status"></p></div><div id="from-match-wrap" class="candidate" hidden><label for="from-match">Confirm starting place</label><select id="from-match"></select></div></div></div>
-<div><label for="to">To</label><input id="to" maxlength="220" placeholder="Address, place or postcode" autocorrect="off" spellcheck="false" required><select hidden id="to-place" aria-label="Choose a saved destination"></select><div id="to-postcode" class="postcode-tools" hidden><button type="button" id="to-find">Find addresses</button> <a href="https://www.royalmail.com/find-a-postcode" target="_blank" rel="noopener noreferrer">Royal Mail address finder</a><p class="postcode-result" id="to-postcode-status" role="status"></p></div><div id="to-match-wrap" class="candidate" hidden><label for="to-match">Confirm destination</label><select id="to-match"></select></div></div>
+<div id="from-custom" hidden><input id="from" aria-label="Starting address" maxlength="220" placeholder="Address, place or postcode" autocorrect="off" spellcheck="false"><select hidden id="from-place" aria-label="Choose a saved starting place"></select><div id="from-postcode" class="postcode-tools" hidden><button type="button" id="from-find">Find addresses</button> <a href="https://www.royalmail.com/find-a-postcode" target="_blank" rel="noopener noreferrer">Royal Mail address finder</a><p class="postcode-result" id="from-postcode-status" role="status"></p></div><button type="button" id="from-pin" class="pin-link">Pick on map</button><p id="from-pin-status" class="pin-note" role="status"></p><div id="from-match-wrap" class="candidate" hidden><label for="from-match">Confirm starting place</label><select id="from-match"></select></div></div></div>
+<div><label for="to">To</label><input id="to" maxlength="220" placeholder="Address, place or postcode" autocorrect="off" spellcheck="false" required><select hidden id="to-place" aria-label="Choose a saved destination"></select><div id="to-postcode" class="postcode-tools" hidden><button type="button" id="to-find">Find addresses</button> <a href="https://www.royalmail.com/find-a-postcode" target="_blank" rel="noopener noreferrer">Royal Mail address finder</a><p class="postcode-result" id="to-postcode-status" role="status"></p></div><button type="button" id="to-pin" class="pin-link">Pick on map</button><p id="to-pin-status" class="pin-note" role="status"></p><div id="to-match-wrap" class="candidate" hidden><label for="to-match">Confirm destination</label><select id="to-match"></select></div></div>
 </div><div class="fields"><label>Trip date<input id="date" type="date" required></label><label>Miles <span class="quiet">(optional)</span><input id="miles" type="number" min="0.01" max="25000" step="0.01" inputmode="decimal" placeholder="Auto-calculate"></label></div>
 <div class="actions trip-actions"><button type="submit" id="record" class="secondary">Record</button><button type="submit" id="maps">Waze and record</button></div>
 <p id="status" class="status" role="status" aria-live="polite"></p><a id="maps-only" hidden>Open destination in Waze without recording</a>
@@ -66,6 +67,16 @@
   </div>
   <p id="confirm-meta" class="confirm-meta" hidden></p>
   <div class="confirm-footer"><button type="button" class="secondary" id="confirm-back">Go back</button><button type="submit" id="confirm-go">Record trip</button></div>
+ </form>
+</dialog>
+<dialog class="confirm-trip pin-dialog" id="pin-dialog" aria-labelledby="pin-title">
+ <form class="confirm-body" id="pin-form">
+  <header class="confirm-header"><p class="confirm-kicker">Set location</p><h2 id="pin-title">Pick on map</h2><p class="quiet" id="pin-address"></p></header>
+  <div id="pin-map" class="pin-map" tabindex="0" aria-label="Map. Use arrow keys to pan and plus or minus to zoom."></div>
+  <p id="pin-instructions" class="pin-note" role="status">Loading map…</p>
+  <button id="pin-center" type="button" class="pin-link" disabled>Use centre of map</button>
+  <label class="pin-name">Save as a place (optional)<input id="pin-name" maxlength="60" placeholder="e.g. Office"></label>
+  <div class="confirm-footer"><button id="pin-cancel" class="secondary" type="button">Cancel</button><button id="pin-use" type="submit" disabled>Use this pin</button></div>
  </form>
 </dialog>
 <dialog class="export-dialog" id="export-dialog" aria-labelledby="export-title">
@@ -121,7 +132,7 @@ function wazeUrl(destination,point){
  return u.toString();
 }
 const postcodeRevision={from:0,to:0};
-function resetMatches(side){matches[side]=null;postcodeRevision[side]++;$(side+'-match-wrap').hidden=true;$(side+'-postcode-status').textContent='';$(side+'-find').disabled=false;}
+function resetMatches(side){matches[side]=null;$(side+'-pin-status').textContent='';postcodeRevision[side]++;$(side+'-match-wrap').hidden=true;$(side+'-postcode-status').textContent='';$(side+'-find').disabled=false;}
 function updatePostcodeTools(side){$(side+'-postcode').hidden=!postcodeIn(clean($(side).value))?.only;}
 function postcodeCandidates(features,postcode){
  const out=[];
@@ -207,7 +218,7 @@ function pointString(c){return [c[1],c[0]].join(',');}
 function showPlaces(){const list=$('places');list.replaceChildren();
  for(const side of ['from','to']){const picker=$(side+'-place');picker.replaceChildren(option('Choose saved place…',''),...state.places.map(p=>option(p.name,p.id)));picker.hidden=!state.places.length;}
  if(!state.places.length){list.append(el('li','No places saved yet.','quiet'));return;}
- for(const p of state.places){const li=el('li',undefined,'line'), info=el('div'), buttons=el('div',undefined,'buttons');info.append(el('strong',p.name),el('div',pointFromText(p.address)?'GPS pin · '+p.address:p.address,'quiet'));buttons.append(btn('Edit',()=>{stopPlaceLocation();$('place-status').textContent='';$('place-name').value=p.name;$('place-address').value=p.address;editPlace=p.id;$('place-save').textContent='Save changes';$('place-cancel').hidden=false;$('place-name').focus();}),btn('Delete',async()=>{if(!confirm('Delete this saved place? Its past drives will stay in the log.'))return;try{await mutate(latest=>({...latest,places:latest.places.filter(x=>x.id!==p.id)}));if(editPlace===p.id)resetPlace();showPlaces();$('place-status').textContent='Place deleted.';}catch{$('place-status').textContent='Could not save that change on this device.';}}));li.append(info,buttons);list.append(li);}
+ for(const p of state.places){const li=el('li',undefined,'line'), info=el('div'), buttons=el('div',undefined,'buttons');info.append(el('strong',p.name),el('div',p.point?'Map pin · '+p.address:pointFromText(p.address)?'GPS pin · '+p.address:p.address,'quiet'));buttons.append(btn('Edit',()=>{stopPlaceLocation();$('place-status').textContent='';$('place-name').value=p.name;$('place-address').value=p.address;editPlace=p.id;$('place-save').textContent='Save changes';$('place-cancel').hidden=false;$('place-name').focus();}),btn('Delete',async()=>{if(!confirm('Delete this saved place? Its past drives will stay in the log.'))return;try{await mutate(latest=>({...latest,places:latest.places.filter(x=>x.id!==p.id)}));if(editPlace===p.id)resetPlace();showPlaces();$('place-status').textContent='Place deleted.';}catch{$('place-status').textContent='Could not save that change on this device.';}}));li.append(info,buttons);list.append(li);}
 }
 function resetPlace(){stopPlaceLocation();editPlace='';$('place').reset();$('place-save').textContent='Save place';$('place-cancel').hidden=true;}
 function stopPlaceLocation(){
@@ -243,6 +254,8 @@ $('place').onsubmit=async e=>{
   await mutate(latest=>{
    if(editing&&!latest.places.some(p=>p.id===editing))throw Error('place removed');
    if(latest.places.some(p=>p.id!==editing&&p.name.toLowerCase()===name.toLowerCase()))throw Error('place duplicate');
+   const oldPlace=latest.places.find(p=>p.id===editing);
+   if(oldPlace?.address===address&&validPin(oldPlace.point))place.point=oldPlace.point;
    return {...latest,places:[...latest.places.filter(p=>p.id!==place.id),place].sort((a,b)=>a.name.localeCompare(b.name))};
   });
   if(editPlace===editing&&clean($('place-name').value)===name&&tidy($('place-address').value)===address)resetPlace();
@@ -250,7 +263,7 @@ $('place').onsubmit=async e=>{
  }catch(e){status.textContent=e.message==='place removed'?'That place was deleted in another tab. Use Cancel edit to start again.':e.message==='place duplicate'?'That name is already saved.':'Could not save that place on this device.';}
  finally{button.disabled=false;}
 };
-for(const side of ['from','to']){$(side).oninput=()=>{fieldsChanged(side);updatePostcodeTools(side);};$(side+'-place').onchange=e=>{const p=state.places.find(x=>x.id===e.target.value);if(p){$(side).value=p.address;fieldsChanged(side);updatePostcodeTools(side);}e.target.value='';};}
+for(const side of ['from','to']){$(side).oninput=()=>{fieldsChanged(side);updatePostcodeTools(side);};$(side+'-place').onchange=e=>{const p=state.places.find(x=>x.id===e.target.value);if(p){$(side).value=p.address;fieldsChanged(side);updatePostcodeTools(side);if(validPin(p.point))applyRoutePin(side,p.address,p.point);}e.target.value='';};}
 function resetTrip(){stopLocationRequest();gpsStart=null;customDraft='';fromModeUI('');markRouteChanged();editTrip='';$('from').value='';$('to').value='';$('date').value=today();$('miles').value='';for(const side of ['from','to']){resetMatches(side);updatePostcodeTools(side);}$('maps-only').hidden=true;$('record').textContent='Record';}
 const dayKey=d=>d.toISOString().slice(0,10);
 const utcDay=s=>new Date(s+'T00:00:00Z');
@@ -547,6 +560,8 @@ function pointFromText(value){
 async function choices(address){
  const point=pointFromText(address);
  if(point)return [{label:'GPS pin · '+point[1].toFixed(6)+', '+point[0].toFixed(6),c:point}];
+ const savedPin=state.places.find(p=>validPin(p.point)&&tidy(p.address).toLowerCase()===tidy(address).toLowerCase());
+ if(savedPin&&!postcodeIn(tidy(address))?.only)return [{label:savedPin.address,c:savedPin.point,pinned:true}];
  const part=addressParts(address),{postcode,street,house,roadName,town,bareRoad}=part;
  const key=postcode?.only?'postcode:'+postcode.compact:part.a.toLowerCase();
  if(!postcode?.only&&cache.has(key))return cache.get(key);
@@ -554,7 +569,7 @@ async function choices(address){
  const lookupPostcode=async()=>{try{return await postcodePlace(postcode);}catch(e){if(e.status!==404)unavailable=true;return null;}};
  const search=async(params,focus,local)=>{try{return await photon(params,focus,local);}catch{unavailable=true;return [];}};
  if(postcode?.only){
-  const known=rememberedAddresses(postcode);
+  const known=[...state.places.filter(p=>validPin(p.point)&&postcodeIn(tidy(p.address))?.compact===postcode.compact).map(p=>({label:p.name+' · '+p.address,c:p.point,confirm:true,pinned:true})),...rememberedAddresses(postcode)];
   let mapped=cache.get(key);
   if(!mapped){
    anchor=await lookupPostcode();
@@ -650,7 +665,7 @@ async function handleTrip(action){
   if(side==='from'&&gpsStart)continue;
   const typed=tidy($(side).value);
   const saved=state.places.find(p=>tidy(p.name).toLowerCase()===typed.toLowerCase());
-  if(saved&&saved.address!==$(side).value){$(side).value=saved.address;fieldsChanged(side);}
+  if(saved&&saved.address!==$(side).value){$(side).value=saved.address;fieldsChanged(side);if(validPin(saved.point))applyRoutePin(side,saved.address,saved.point);}
  }
  const from=clean($('from').value),to=clean($('to').value),date=$('date').value,manual=$('miles').value;
  const currentId=editTrip,old=state.trips.find(t=>t.id===currentId),revision=routeRevision,origin=gpsStart&&from===gpsStart.label?gpsStart:null;
@@ -668,6 +683,7 @@ async function handleTrip(action){
   busy=true;controls.forEach(button=>button.disabled=true);
   let a=origin,b=null;
   if(manual){
+   a=a||routePin('from',from);b=routePin('to',to);
    if(old&&old.from===from&&old.to===to&&old.miles===n){source=old.source;points=old.coords||null;}
   }else{
    msg('Finding addresses…');
@@ -696,7 +712,7 @@ async function handleTrip(action){
   shownWeek=monday(date);renderHistory();resetTrip();msg('Recorded '+milesText(n)+(source==='route'?' (estimated).':'.'),false,!viaMaps);
   if(viaMaps){
    const link=$('maps-only');
-   link.href=wazeUrl(to,points?.[1]);link.textContent='Open Waze app';link.hidden=false;
+   link.href=wazeUrl(to,points?.[1]||b?.c);link.textContent='Open Waze app';link.hidden=false;
    // Browsers may drop tap activation during route lookup or a queued storage lock.
    // Keep a direct app link available without saving the trip a second time.
    if(navigator.userActivation?.isActive!==false){
@@ -706,11 +722,92 @@ async function handleTrip(action){
  }catch(e){
   if(saveStarted){if(e.message==='trip removed')msg('That drive was deleted in another tab. Use Add drive manually to enter it again.',true);else localFailure();return;}
   if(e.message==='changed'||routeChanged()){changedMessage();return;}
-  if(e.side){const field=e.side==='from'?'From':'To';msg(e.message==='no place'?'Couldn’t find the '+field+' address. Try a full UK postcode or add the town.':'Couldn’t look up the '+field+' address right now. Try again or check Waze and enter the miles.',true);$(e.side).focus();}
+  if(e.side){const field=e.side==='from'?'From':'To';msg(e.message==='no place'?'Couldn’t find the '+field+' address. Try a full UK postcode, add the town, or tap Pick on map.':'Couldn’t look up the '+field+' address right now. Try again, pick on the map, or enter the miles.',true);$(e.side).focus();}
   else msg('Found both addresses, but couldn’t calculate the driving route. Check Waze and enter the miles.',true);
   $('maps-only').hidden=false;
  }finally{busy=false;controls.forEach(button=>button.disabled=false);}
 }
+function validPin(c){return Array.isArray(c)&&c.length===2&&c.every(Number.isFinite)&&Math.abs(c[0])<=180&&Math.abs(c[1])<=90;}
+function routePin(side,address){
+ const m=matches[side];const v=$(side+'-match').value;
+ const p=m?.address===address&&v!==''?m.places[Number(v)]:null;
+ return p?.pinned?p:null;
+}
+function applyRoutePin(side,address,c){
+ resetMatches(side);markRouteChanged();
+ const label=address||pointString(c),picker=$(side+'-match');
+ matches[side]={address:label,places:[{label,c,pinned:true}]};picker.replaceChildren(option(label,'0'));picker.value='0';
+ $(side+'-pin-status').textContent='Using the map pin for this address.';
+}
+let leafletReady;
+function loadPinMap(){
+ if(leafletReady)return leafletReady;
+ leafletReady=new Promise((resolve,reject)=>{
+  const js=document.createElement('script'),css=document.createElement('link');
+  const root='https://unpkg.com/leaflet@1.9.4/dist/leaflet.';
+  const timer=setTimeout(()=>fail(),10000);let count=0,settled=false;
+  function fail(){if(settled)return;settled=true;clearTimeout(timer);js.remove();css.remove();reject(Error('map unavailable'));}
+  function ready(){if(settled||++count!==2)return;clearTimeout(timer);if(!window.L){fail();return;}settled=true;resolve(window.L);}
+  Object.assign(css,{rel:'stylesheet',href:root+'css',integrity:'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=',crossOrigin:'anonymous',onload:ready,onerror:fail});
+  Object.assign(js,{src:root+'js',integrity:'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=',crossOrigin:'anonymous',onload:ready,onerror:fail});
+  document.head.append(css,js);
+ }).catch(e=>{leafletReady=null;throw e;});
+ return leafletReady;
+}
+async function startMapPin(side){
+ if(busy)return;
+ const dialog=$('pin-dialog'), field=$(side), address=clean(field.value), opener=$(side+'-pin');
+ if(dialog.open)return;
+ const name=$('pin-name'), use=$('pin-use'), center=$('pin-center'), form=$('pin-form'), info=$('pin-instructions'), host=$('pin-map');
+ let map=null,chosen=null,mark=null,active=true,saving=false,interacted=false;
+ name.value='';use.disabled=true;center.disabled=true;host.hidden=false;info.textContent='Loading map…';
+ $('pin-address').textContent=(side==='from'?'From: ':'To: ')+(address||'Choose a location');
+ $('pin-cancel').disabled=false;
+ $('pin-cancel').onclick=()=>{if(!saving)dialog.close();};
+ dialog.oncancel=e=>{if(saving)e.preventDefault();};
+ dialog.onclose=()=>{active=false;map?.remove();form.onsubmit=null;center.onclick=null;opener.focus();};
+ form.onsubmit=async e=>{
+  e.preventDefault();if(!active||saving||!validPin(chosen))return;
+  const label=address||pointString(chosen), savedName=clean(name.value);
+  saving=true;use.disabled=true;$('pin-cancel').disabled=true;
+  try{
+   if(savedName){
+    await mutate(latest=>{
+     if(latest.places.some(p=>p.name.toLowerCase()===savedName.toLowerCase()))throw Error('duplicate');
+     return {...latest,places:[...latest.places,{id:id(),name:savedName,address:label,point:[...chosen]}].sort((a,b)=>a.name.localeCompare(b.name))};
+    });
+    showPlaces();
+   }
+   if(side==='from'){stopLocationRequest();gpsStart=null;fromModeUI('custom');}
+   field.value=label;updatePostcodeTools(side);applyRoutePin(side,label,chosen);msg('');dialog.close();
+  }catch(e){info.textContent=e.message==='duplicate'?'That name is already saved. Use another name or leave it blank.':'Could not save on this device. Leave the name blank to use the pin just for this trip.';}
+  finally{saving=false;use.disabled=!chosen;$('pin-cancel').disabled=false;}
+ };
+ dialog.showModal();
+ const activeMatch=matches[side];
+ const match=activeMatch?.address===address?activeMatch.places[Number($(side+'-match').value||0)]:null;
+ const lookup=address&&!match?choices(address).then(rows=>rows[0]).catch(()=>null):Promise.resolve(match);
+ try{
+  const L=await loadPinMap();if(!active)return;
+  const c=match?.c||localFocus.c;
+  map=L.map(host,{maxZoom:19,scrollWheelZoom:false}).setView([c[1],c[0]],match?17:13);
+  const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'}).addTo(map);
+  tiles.on('tileerror',()=>{if(active&&!chosen)info.textContent='Some map tiles didn’t load. Use a visible street or try again.';});
+  const choose=p=>{
+   if(!active||saving)return;
+   interacted=true;chosen=[Number(p.lng.toFixed(6)),Number(p.lat.toFixed(6))];if(!validPin(chosen)){chosen=null;use.disabled=true;return;}
+   if(mark)mark.setLatLng(p);else mark=L.circleMarker(p,{radius:8,color:'#fff',weight:3,fillColor:'#ab165f',fillOpacity:1,interactive:false}).addTo(map);
+   info.textContent='Pin placed. Tap elsewhere to move it.';use.disabled=false;
+  };
+  map.on('dragstart zoomstart',()=>{interacted=true;});
+  map.on('click',e=>choose(e.latlng));center.onclick=()=>choose(map.getCenter());center.disabled=false;
+  info.textContent='Zoom in and tap the entrance or road access.';
+  requestAnimationFrame(()=>{if(active)map.invalidateSize();});
+  const nearby=await lookup;
+  if(active&&!interacted&&validPin(nearby?.c)){map.setView([nearby.c[1],nearby.c[0]],nearby.approx==='postcode'?16:17);}
+ }catch{if(active){map?.remove();map=null;host.hidden=true;info.textContent='Map unavailable. Close this and try again, or enter the miles manually.';}}
+}
+for(const side of ['from','to'])$(side+'-pin').onclick=()=>startMapPin(side);
 $('trip').onsubmit=e=>{e.preventDefault();return handleTrip(e.submitter?.id||'record');};
 resetTrip();showPlaces();renderHistory();
 </script></body></html>
