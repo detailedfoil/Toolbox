@@ -1,0 +1,12 @@
+{
+  "note": "The list of categories on the Product Learning page. To add one: put its file in this folder and add an entry here (newest at the bottom).",
+  "categories": [
+    {
+      "id": "kerbs",
+      "title": "Kerbs",
+      "blurb": "Concrete kerbs, channels and edgings: profiles, sizes, Ref Nos and how to choose.",
+      "file": "kerbs.json",
+      "icon": "kerb"
+    }
+  ]
+}
