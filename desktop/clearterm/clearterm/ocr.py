@@ -203,11 +203,9 @@ def _inked_cells(ink, xs, ys):
 
 
 class Reader:
-    def __init__(self, sources=None, bold=None, learner="default"):
+    def __init__(self, sources=None, bold=None, learner=None):
         self.sources = sources if sources is not None else glyphs.glyph_sources()
         # learns a font that isn't on this computer (see learn.py); None = never
-        if learner == "default":
-            learner = learn.Learner(learn.default_labeller()) if sources is None else None
         self.learner = learner
         self.learned = False    # reading with a learned font
         self._pending = None
@@ -623,7 +621,7 @@ class Reader:
             # already learned
             fs = font.frameset()
             named = np.array([ch != learn.UNKNOWN for ch in fs.chars])
-            best = None
+            tries = []
             for ddy in range(-4, 5):
                 for ddx in (-1, 0, 1):
                     moved = Grid(g.x0 + ddx, g.y0 + ddy, g.cw, g.ch, g.cols, int((ink.shape[0] - g.y0 - ddy) // g.ch))
@@ -635,10 +633,14 @@ class Reader:
                     P = np.stack([self._vector(p, H, W) for p in ps]) * np.sqrt(_weights(H, W))
                     D = fs.distances(P, (P ** 2).sum(axis=1))
                     hits = float(((D.min(axis=1) <= learn.JOIN) & named[D.argmin(axis=1)]).mean())
-                    if best is None or hits > best[0] + 1e-9 or (abs(hits - best[0]) < 1e-9 and abs(ddy) + abs(ddx) < abs(best[1]) + abs(best[2])):
-                        best = (hits, ddy, ddx)
-            if best is not None and best[0] > 0.2:
-                _, dy, dx = best
+                    tries.append((hits, ddy, ddx))
+            # letters are matched a pixel either way, so several places in a row match about as
+            # well: the middle of them is where the font's pictures were taken
+            top = max((t[0] for t in tries), default=0.0)
+            if top > 0.2:
+                good = [t for t in tries if t[0] >= top - 0.03]
+                dy = int(round(float(np.median([t[1] for t in good]))))
+                dx = int(round(float(np.median([t[2] for t in good]))))
         else:
             tops, heights, lefts = [], [], []
             for p in patches:
@@ -676,7 +678,9 @@ class Reader:
             return None
         self._step("Learning this terminal's font (Windows is reading the screen)", 0.95)
         cands = list(grid_candidates(ink))[:8]
-        if not any(abs(g.cw - grid0.cw) < 0.01 and abs(g.ch - grid0.ch) < 0.01 for g in cands):
+        if not cands:
+            return None
+        if grid0 is not None and not any(abs(g.cw - grid0.cw) < 0.01 and abs(g.ch - grid0.ch) < 0.01 for g in cands):
             cands.append(grid0)
         ref = cands[0]
         words = L.words(ink, ref.cw, ref.ch)
@@ -873,6 +877,8 @@ class Reader:
             cells[r][c].inverse = True
             cells[r][c].colour = colour
         _cursor(cells)
+        if self.learned:
+            _underlines(cells)
         unsure = sum(1 for row in cells for cell in row if not cell.ok)
         # (a font still being learned is unsure of a lot: that's no reason to start again)
         self.bad_frames = 0 if self.learned else self.bad_frames + 1 if unsure / total > 0.2 else 0
@@ -904,7 +910,7 @@ class Reader:
             grid = self._learned_first(ink)
             if grid is None:
                 grid = self._choose_grid(ink)
-                if grid is not None and self.fit > FONT_FIT and self.learner is not None:
+                if self.learner is not None and (grid is None or self.fit > FONT_FIT):
                     grid = self._learn_grid(ink, grid) or grid
             self._note("  took %.1f s" % (time.perf_counter() - t0))
             self._hush = False
@@ -1070,6 +1076,27 @@ class Reader:
                 second = ""
             out.append((ch, ok, dbest, second))
         return out
+
+
+def _underlines(cells):
+    """On screens that draw lines as underlined spaces, a line that runs into words (headings like
+    ____Order System____, CONTACT__DETAILS____) is an underline, not underscores: its cells become
+    underlined spaces, so the words read as words. A line with no words touching it stays a line."""
+    def letter(cell):
+        return cell.ch not in (" ", "_") or not cell.ok
+    for row in cells:
+        c, n = 0, len(row)
+        while c < n:
+            if not (row[c].ok and row[c].ch == "_"):
+                c += 1
+                continue
+            end = c
+            while end < n and row[end].ok and row[end].ch == "_":
+                end += 1
+            if (c > 0 and letter(row[c - 1])) or (end < n and letter(row[end])):
+                for cell in row[c:end]:
+                    cell.ch, cell.under = " ", True
+            c = end
 
 
 def _cursor(cells):

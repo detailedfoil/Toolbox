@@ -209,6 +209,8 @@ def main():
             with open(log, encoding="utf-8") as f:
                 text = f.read()
             report["log_says_chose_font"] = "Chose " in text
+            # Windows' own text reader loaded in the built ClearTerm.exe (it learns unknown fonts)
+            report["windows_reader_ready"] = "text reader is ready" in text
             print("---- ClearTerm log ----")
             print(text[-6000:].encode("ascii", "replace").decode())
         except OSError as e:
@@ -221,6 +223,7 @@ def main():
         term.kill()
     # the quick check before a download goes up: it opened, read the terminal, and stayed out of the way
     ok = (report.get("panel_opened") and report.get("log_says_chose_font") is True
+          and report.get("windows_reader_ready") is True
           and any(s["enter_reached_terminal"] for s in report.get("steps", [])))
     print("QUICK CHECK %s" % ("PASSED" if ok else "FAILED"))
     return 0 if ok else 1

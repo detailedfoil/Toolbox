@@ -15,7 +15,7 @@ What the real screens have, and these copy:
   - a block cursor after the prompt
   - 80 columns, and 132 for the Open Order Report
 
-    python tools/work_pages.py OUTDIR
+    python tools/work_pages.py OUTDIR [ROUNDS]
 
 writes OUTDIR/NN-name.png (the made-up screen), NN-name.jpg (it beside ClearTerm's picture) and
 prints how each was read.
@@ -381,10 +381,23 @@ SCREENS = [order_entry, service_menu, main_menu, sales_menu, customer, open_orde
 
 # -- drawing -----------------------------------------------------------------------------------
 _native = {}
+STANDIN = os.path.join(HERE, "..", "tests", "fixtures", "standin-font.npz")
+
+
+def _load_standin():
+    """The stand-in font's letters, kept in the tests' fixtures so every computer draws the same
+    pages (made from Liberation Mono 12 px with no smoothing: python tools/work_pages.py --make-font)."""
+    if not _native and os.path.exists(STANDIN):
+        with np.load(STANDIN) as z:
+            chars = str(z["chars"])
+            bits = np.unpackbits(z["glyphs"], axis=-1)[:, :, :NW].astype(bool)
+        for ch, g in zip(chars, bits):
+            _native[ch] = g
 
 
 def native(ch):
     """The stand-in screen font's own picture of one character (NW x NH, True = lit)."""
+    _load_standin()
     g = _native.get(ch)
     if g is None:
         a = np.zeros((NH, NW), bool)
@@ -404,7 +417,7 @@ def native(ch):
                 a[mid_y:, mid_x] = True
             if "u" in parts:
                 a[:mid_y + 1, mid_x] = True
-        elif ch != " ":
+        elif ch != " " and os.path.exists(PIXEL_FONT):
             f = ImageFont.truetype(PIXEL_FONT, 12)
             im = Image.new("L", (NW, NH), 0)
             d = ImageDraw.Draw(im)
@@ -413,6 +426,21 @@ def native(ch):
             a = np.asarray(im) > 0
         g = _native[ch] = a
     return g
+
+
+def make_font():
+    from clearterm import glyphs
+    _native.clear()
+    chars = sorted(set(glyphs.UPPER + glyphs.LOWER + glyphs.DIGITS + "-/.,:;()[]&%+*#'\"?!=<>_@$|\\{}~^`"))
+    arr = []
+    for ch in chars:
+        f = ImageFont.truetype(PIXEL_FONT, 12)
+        im = Image.new("L", (NW, NH), 0)
+        d = ImageDraw.Draw(im)
+        d.fontmode = "1"
+        d.text((0, 0), ch, font=f, fill=255)
+        arr.append(np.asarray(im) > 0)
+    np.savez_compressed(STANDIN, chars=np.array("".join(chars)), glyphs=np.packbits(np.stack(arr), axis=-1))
 
 
 def draw(p, sx=1.5, sy=2.0, margin=(10, 6), cursor=True):
@@ -449,8 +477,32 @@ def draw(p, sx=1.5, sy=2.0, margin=(10, 6), cursor=True):
 SCALES = {80: (1.5, 2.0), 132: (1.0, 2.0)}
 
 
+def _font(size, bold=False):
+    for path in (("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else
+                  "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
+                 os.path.join(os.environ.get("WINDIR", r"C:\Windows"), "Fonts", "arialbd.ttf" if bold else "arial.ttf")):
+        if os.path.exists(path):
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default()
+
+
+def side_by_side(src, out, title, note):
+    w, h = src.size
+    gap, top = 20, 66
+    img = Image.new("RGB", (2 * w + 3 * gap, h + top + gap), (232, 232, 232))
+    img.paste(src.convert("RGB"), (gap, top))
+    img.paste(out.convert("RGB"), (2 * gap + w, top))
+    d = ImageDraw.Draw(img)
+    d.text((gap, 10), title, font=_font(20, True), fill=(25, 25, 25))
+    d.text((gap, 38), note, font=_font(17), fill=(70, 70, 70))
+    d.text((2 * gap + w, 10), "ClearTerm", font=_font(20, True), fill=(25, 25, 25))
+    if img.width > 2400:
+        img = img.resize((2400, int(img.height * 2400 / img.width)), Image.LANCZOS)
+    return img
+
+
 def main():
-    from green_pages import check, side_by_side   # noqa: E402
+    from green_pages import check   # noqa: E402
     from clearterm.pipeline import Pipeline
     from clearterm.render import Style
     out = sys.argv[1]
@@ -463,6 +515,8 @@ def main():
     pipe.reader.learner.min_gap = 0
     pipe.reader.on_note = lambda t: print("   log:", t)
     rounds = int(sys.argv[2]) if len(sys.argv) > 2 else 1
+    pics = int(os.environ.get("CLEARTERM_LOG_PICTURES", "0") or 0)
+    total = [0, 0, 0, 0, 0]     # pages, read, right, wrong, unsure
     for rnd_i in range(rounds):
         for i, maker in enumerate(SCREENS):
             rnd = random.Random(500 + i + 100 * rnd_i)
@@ -472,6 +526,10 @@ def main():
             res = pipe.process(rgb)
             scr = pipe.last_screen
             read = pipe.last_page is not None
+            for row in (scr.cells if scr.grid is not None else []):
+                for cell in row:      # an underlined space is what the made-up page calls "_"
+                    if cell.under and cell.ch == " ":
+                        cell.ch = "_"
             right, wrong, unsure, mistakes = check(scr, p.truth) if scr.grid is not None else (0, 0, 0, [])
             verdict = ("NOT READ (shown as it is)" if not read else
                        "%d WRONG" % wrong if wrong else "read, %d unsure" % unsure if unsure else "read perfectly")
@@ -481,8 +539,25 @@ def main():
                 os.path.join(out, name + ".jpg"), quality=86)
             print("%d.%d %-24s %-26s right %4d wrong %3d unsure %4d  font %s %s" % (
                 rnd_i, i + 1, p.kind, verdict, right, wrong, unsure, scr.font, mistakes[:5] if wrong else ""))
+            for k, v in enumerate((1, int(read), right, wrong, unsure)):
+                total[k] += v
+            if rnd_i == rounds - 1 and pics > 0:
+                # the job log is easier to reach than the uploaded pictures from some places
+                import base64
+                import io
+                pics -= 1
+                im = Image.open(os.path.join(out, name + ".jpg")).convert("RGB")
+                im.thumbnail((1800, 1800))
+                b = io.BytesIO()
+                im.save(b, "JPEG", quality=80)
+                print("PIC %s.jpg %s" % (name, base64.b64encode(b.getvalue()).decode()))
+    print("TOTAL work screens %d, read %d, right %d, wrong %d, unsure %d" % tuple(total))
+    return 1 if total[3] else 0
 
 
 if __name__ == "__main__":
     sys.path.insert(0, HERE)
-    main()
+    if sys.argv[1:] == ["--make-font"]:
+        make_font()
+    else:
+        sys.exit(main())

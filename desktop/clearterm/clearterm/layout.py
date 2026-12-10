@@ -233,6 +233,16 @@ def _find_boxes(G, rows, cols):
             c2 = c + 1
             while c2 < cols and (at(r, c2) in LINE_H or at(r, c2) == UNSURE or at(r, c2) in "┬╤╦"):
                 c2 += 1
+            if at(r, c2) not in CORNERS_TR and c2 - c >= 3:
+                # a title in the top line (──── Invoice Details ────): the line carries on after it
+                c3 = c2
+                while c3 < cols and at(r, c3) not in CORNERS_TR and at(r, c3) not in CORNERS_TL \
+                        and at(r, c3) not in LINE_V:
+                    c3 += 1
+                span = [at(r, x) for x in range(c + 1, c3)]
+                lines = sum(1 for ch in span if ch in LINE_H)
+                if at(r, c3) in CORNERS_TR and at(r, c3 - 1) in LINE_H and lines >= 0.5 * len(span):
+                    c2 = c3
             if at(r, c2) not in CORNERS_TR or c2 - c < 3:
                 continue
             r2 = r + 1
@@ -353,6 +363,25 @@ def _parse_keys(segs):
     return out, rest
 
 
+def _pipe_bar(line):
+    """The options in a bar like | Finish | Next | Goto | sOrt | (the work screens' key bar), or
+    None."""
+    t = line.text.strip()
+    if not t.startswith("|") or t.count("|") < 3:
+        return None
+    out, start = [], None
+    for i, c in enumerate(line.chars + ["|"]):
+        if c == "|":
+            if start is not None:
+                p = line.sub(start, i).strip()
+                if p.chars:
+                    out.append(p)
+            start = i + 1
+    if len(out) < 2 or any(len(p.chars) > 24 or not p.sure for p in out):
+        return None
+    return out
+
+
 def _key_hints(piece):
     hints, rest = _parse_keys(piece.split())
     return hints if hints and not rest else None
@@ -470,6 +499,9 @@ def _classify(r, segs, kind):
     text = line.text.strip()
     if _is_rule(text):
         return [Block("rule", r, r)]
+    bar = _pipe_bar(line)
+    if bar:
+        return [Block("keys", r, r, {"hints": [(p, None) for p in bar], "inline": False})]
     hints, rest = _parse_keys(segs)
     if hints:
         out = [Block("keys", r, r, {"hints": hints, "inline": bool(rest)})]
@@ -829,8 +861,14 @@ def analyse(screen, memory=None):
         Gb = [[" "] * cols for _ in range(rows)]
         for y, row in enumerate(sub):
             Gb[t + 1 + y][l + 1:l + 1 + len(row)] = row
+        # a title written in the box's top line is its first line
+        title = [" " if ch in LINE_H else ch for ch in G[t][l + 1:r]]
+        first = t + 1
+        if "".join(str(ch) for ch in title).strip():
+            Gb[t][l + 1:r] = title
+            first = t
         reg = Region("box", t, l, b, r, d)
-        reg.blocks = parse_region(Gb, T, I, t + 1, l + 1, b - 1, r - 1, "box")
+        reg.blocks = parse_region(Gb, T, I, first, l + 1, b - 1, r - 1, "box")
         border_tones = [T[t][x] for x in range(l, r + 1)]
         reg.tone = max(set(border_tones), key=border_tones.count)
         boxes.append(reg)

@@ -32,6 +32,12 @@ jobs:
           CLEARTERM_PILLOW: '1'
         run: python -m unittest discover -s tests -v
 
+      - name: Learn the work font with Windows' own text reader (made-up copies of the work screens)
+        if: always()
+        env:
+          CLEARTERM_LOG_PICTURES: '8'
+        run: python tools/work_pages.py out\work 2
+
       - name: Build the test terminal
         if: always()
         working-directory: desktop/test-terminal

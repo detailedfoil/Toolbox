@@ -10,7 +10,7 @@ from .render import Renderer, Style
 
 
 class Pipeline:
-    def __init__(self, style=None, sources=None, learner="default"):
+    def __init__(self, style=None, sources=None, learner=None):
         self.reader = Reader(sources, learner=learner)
         self.renderer = Renderer(style or Style())
         self.memory = {}

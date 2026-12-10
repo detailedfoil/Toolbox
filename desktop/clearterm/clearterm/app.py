@@ -22,7 +22,7 @@ from . import update
 from .pipeline import Pipeline
 from .render import Style, premultiply
 
-VERSION = "2.3.0"
+VERSION = "2.4.0"
 REFRESH = [100, 150, 250, 400, 800]
 # For this long after a key press (or a change on the screen) the terminal is checked this often,
 # so what you type shows straight away; the refresh setting only applies while nothing happens.
@@ -33,6 +33,21 @@ HOT_EVERY = 0.03
 def settings_path():
     base = os.environ.get("APPDATA") or os.path.expanduser("~")
     return os.path.join(base, "ClearTerm", "settings.json")
+
+
+def learned_dir():
+    """Where fonts ClearTerm has learned are kept (letter pictures only, never screen text)."""
+    base = os.environ.get("APPDATA") or os.path.expanduser("~")
+    return os.path.join(base, "ClearTerm", "learned")
+
+
+def _learner():
+    """Learns a terminal font ClearTerm doesn't have, with Windows' own text reader."""
+    try:
+        from . import learn
+        return learn.Learner(learn.default_labeller(), folder=learned_dir())
+    except Exception:
+        return None
 
 
 DEFAULTS = {"theme": theme.DEFAULT_THEME, "font": theme.DEFAULT_UI_FONT, "scale": 100, "refresh": 150,
@@ -77,7 +92,13 @@ class Engine:
         self._grab = None       # the size of the picture being read, and the picture last shown
         self.say("ClearTerm %s (build %s), Python %s, %s" % (VERSION, update.BUILD[:7], sys.version.split()[0],
                                                            _windows_version()))
-        self.pipe = Pipeline(self._style())
+        learner = _learner()
+        self.pipe = Pipeline(self._style(), learner=learner)
+        if learner is not None and learner.labeller is not None:
+            self.say("Windows' text reader is ready (to learn a terminal font ClearTerm doesn't have)")
+        else:
+            from . import learn
+            self.say("Can't learn new terminal fonts here: %s" % learn.why_no_labeller())
         self.pipe.reader.on_step = self._on_step
         self.pipe.reader.on_note = self.say
         self.overlay = Overlay(on_hotkey=self.toggle, exclude_from_capture=exclude)

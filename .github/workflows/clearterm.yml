@@ -48,7 +48,8 @@ jobs:
           pyinstaller --noconfirm --onefile --windowed --name ClearTerm
           --hidden-import clearterm.win.api --hidden-import clearterm.win.capture
           --hidden-import clearterm.win.overlay --hidden-import clearterm.win.gdiglyphs
-          --hidden-import clearterm.build_info
+          --hidden-import clearterm.build_info --hidden-import clearterm.win.winocr
+          --collect-all winrt
           --exclude-module matplotlib --exclude-module scipy
           run_clearterm.py
 
