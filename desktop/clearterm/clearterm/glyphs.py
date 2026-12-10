@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 LOWER = "abcdefghijklmnopqrstuvwxyz"
 DIGITS = "0123456789"
-PUNCT = "-/.,:;()[]&%+*#'\"?!=<>_@£$€°×½¼¾″éÉèÈàçÇ−–→←↑↓·|\\{}~^"
+PUNCT = "-/.,:;()[]&%+*#'\"?!=<>_@£$€°×½¼¾″éÉèÈàçÇ−–→←↑↓·|\\{}~^`¦¬§±"
 BOXES = "│─┌┐└┘├┤┬┴┼║═╔╗╚╝╠╣╦╩╬╒╕╘╛╓╖╙╜"
 BLOCKS = "█░▒▓▀▄■"
 ALPHABET = UPPER + DIGITS + PUNCT + BOXES + BLOCKS + LOWER
@@ -39,10 +39,19 @@ CANDIDATES = {
 }
 
 
-def font_files():
+# Bold, for a terminal set to a bold font: only tried when no ordinary font fits (slower to choose).
+BOLD_CANDIDATES = {
+    "Consolas Bold": ["consolab.ttf"],
+    "Courier New Bold": ["courbd.ttf"],
+    "DejaVu Sans Mono Bold": ["/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf"],
+    "Liberation Mono Bold": ["/usr/share/fonts/truetype/liberation/LiberationMono-Bold.ttf"],
+}
+
+
+def font_files(bold=False):
     """{name: path} for every candidate font found on this computer."""
     found = {}
-    for name, files in CANDIDATES.items():
+    for name, files in (BOLD_CANDIDATES if bold else CANDIDATES).items():
         for f in files:
             path = f if os.path.isabs(f) else os.path.join(WINDOWS_FONTS, f)
             if os.path.exists(path):
@@ -105,17 +114,19 @@ def text_span(source, size, smooth):
     return int(bottom - top + 1) if top is not None else 0
 
 
-def glyph_sources():
+def glyph_sources(bold=False):
     """[(name, source)] for every font available here, Windows GDI first where it works."""
     out = []
     if sys.platform == "win32" and not os.environ.get("CLEARTERM_PILLOW"):
         try:
             from .win.gdiglyphs import GdiGlyphs, gdi_font_names
             for name in gdi_font_names():
-                out.append((name, GdiGlyphs(name)))
+                if bold and name in ("Terminal", "Fixedsys", "Courier"):
+                    continue   # old screen fonts: Windows only fattens them
+                out.append((name + " Bold", GdiGlyphs(name, 700)) if bold else (name, GdiGlyphs(name)))
         except Exception:  # pragma: no cover - only on Windows
             pass
     if not out:
-        for name, path in font_files().items():
+        for name, path in font_files(bold).items():
             out.append((name, PillowGlyphs(path)))
     return out

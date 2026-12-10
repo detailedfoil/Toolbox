@@ -25,6 +25,7 @@ MAX_DIST = 0.03     # best match must be at least this close
 MIN_GAP = 0.003      # and this much closer than the best different character
 FONT_FIT = 0.012     # if the best font fits worse than this, it isn't the terminal's font
 BLOCK_CHARS = set(glyphs.BLOCKS)
+SHADES = set("░▒▓")
 
 
 @dataclass
@@ -174,8 +175,10 @@ def _metrics(source, size, smooth):
 
 
 class Reader:
-    def __init__(self, sources=None):
+    def __init__(self, sources=None, bold=None):
         self.sources = sources if sources is not None else glyphs.glyph_sources()
+        # bold fonts, tried only when no ordinary one fits (made when first needed)
+        self._bold = bold if bold is not None else ([] if sources is not None else None)
         self.sets = []          # the chosen font at a few sizes
         self.key = None         # what the sets were chosen for
         self.cache = {}
@@ -242,8 +245,8 @@ class Reader:
             self._step("Trying the %s font" % name, lo + (hi - lo) * 0.8 * j / max(1, len(self.sources)))
             for smooth in getattr(source, "modes", (False, True)):
                 for s in self._sizes_for(source, self.cap_h, smooth):
-                    if s < 5:
-                        continue
+                    if s < 5 or source.cap_height(s, smooth) < 6:
+                        continue   # capitals under 6 pixels: bits of letters fit those as well as letters
                     # a row too short for the font's own letters is half a real row (a terminal
                     # with wide line spacing can look like one with a blank line after each line)
                     if hasattr(source, "span") and source.span(s, smooth) > self.H + 1:
@@ -287,6 +290,16 @@ class Reader:
                 if (cols[-1] < max(2, int(0.35 * p.shape[1])) and x0 > 0
                         and ink[max(0, y0):y1, x0 - 1].max() >= INK):
                     continue
+                # the same for the top of a letter in the row below poking a pixel or two up (or a
+                # tail from the row above poking down), when the cell has nothing else in it
+                rows = np.nonzero(p.max(axis=1) >= INK)[0]
+                edge = max(2, int(0.12 * p.shape[0]))
+                narrow = cols[-1] - cols[0] + 1 < 0.6 * p.shape[1]   # not an underscore or a line
+                if (narrow and rows[0] >= p.shape[0] - edge and y1 < ink.shape[0]
+                        and ink[y1, max(0, x0):x1].max() >= INK):
+                    continue
+                if narrow and rows[-1] < edge and y0 > 0 and ink[y0 - 1, max(0, x0):x1].max() >= INK:
+                    continue
                 boxes.append((r, c, x0, y0, x1, y1))
                 patches.append(p)
         return boxes, patches
@@ -313,6 +326,13 @@ class Reader:
             tall = ok
         # capital letters all share one height, so the commonest tall height is theirs
         cap_h = float(np.bincount(heights[tall]).argmax())
+        # ...unless the page is mostly lower case: then the commonest is the height of a, e, n, o.
+        # Capitals, digits and b d h k l stand on the same line as those but reach higher.
+        common = tall & (np.abs(heights - cap_h) <= 1)
+        foot = np.median((tops + heights)[common])
+        higher = tall & (np.abs(tops + heights - foot) <= 1) & (heights >= 1.2 * cap_h)
+        if higher.sum() >= max(5, 0.1 * common.sum()):
+            cap_h = float(np.bincount(heights[higher]).argmax())
         letters = tall & (np.abs(heights - cap_h) <= 1)
         if not letters.any():
             letters = tall
@@ -357,6 +377,7 @@ class Reader:
         if not cands:
             self._note("No letters found on the screen yet (it may be blank).")
         n = len(cands)
+        tried = []
         for i, g in enumerate(cands):
             # the fonts get 90% of the bar; the last checks the rest
             self._span = (0.9 * i / n, 0.9 * (i + 1) / n)
@@ -368,6 +389,7 @@ class Reader:
                 continue
             self._note("  try %d of %d: %d x %d cells of %.1f x %.1f px: best font %s, fit %.4f"
                        % (i + 1, n, g.cols, g.rows, g.cw, g.ch, res[4], res[0]))
+            tried.append(res)
             if best is None or res[0] < best[0]:
                 best = res
             if res[0] < FONT_FIT / 4:
@@ -375,6 +397,27 @@ class Reader:
         self._span = (0.9, 1.0)
         if best is None:
             return None
+        if best[0] > FONT_FIT:
+            best = self._try_bold(ink, tried, best)
+        if best[0] > FONT_FIT:
+            # Nothing fits. Letters that fill their cells (m, w, M, W in Liberation Mono) leave no clear
+            # gap between columns, so the column edges can be a pixel out, and every letter is cut in
+            # two. Try the closest few a pixel either way.
+            self._step("Trying the closest layouts a pixel either way", 0.9)
+            for res in sorted(tried, key=lambda t: t[0])[:3]:
+                g = res[1]
+                for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                    x0, y0 = g.x0 + dx, g.y0 + dy
+                    if x0 < -g.cw / 2 or y0 < -g.ch / 2:
+                        continue
+                    moved = Grid(x0, y0, g.cw, g.ch, int((ink.shape[1] - x0) // g.cw), int((ink.shape[0] - y0) // g.ch))
+                    r2 = self._fit_grid(ink, moved)
+                    if r2 is not None and r2[0] < best[0]:
+                        self._note("  moved %+d, %+d px: %d x %d cells, best font %s, fit %.4f"
+                                   % (dx, dy, moved.cols, moved.rows, r2[4], r2[0]))
+                        best = r2
+                if best[0] <= FONT_FIT:
+                    break
         self._step("Lining up the rows", 0.9)
         # A font with wide line spacing (Courier New) leaves a gap under every line as tall as a
         # line, so half the real row height fits just as well, with a blank row after each line.
@@ -415,6 +458,28 @@ class Reader:
                        "showing the screen in clear colours instead" % (self.font, self.fit, FONT_FIT))
         return grid
 
+    def _try_bold(self, ink, tried, best):
+        """The terminal may be set to a bold font: try the closest layouts with bold fonts."""
+        if self._bold is None:
+            self._bold = glyphs.glyph_sources(bold=True)
+            colours = next((src.colours for _, src in self.sources if getattr(src, "colours", None)), None)
+            for _, src in self._bold:
+                if colours and hasattr(src, "set_colours"):
+                    src.set_colours(*colours)
+        if not self._bold:
+            return best
+        self._step("Trying bold fonts", 0.95)
+        plain, self.sources = self.sources, self._bold
+        for res in sorted(tried, key=lambda t: t[0])[:3]:
+            r2 = self._fit_grid(ink, res[1])
+            if r2 is not None and r2[0] < best[0]:
+                self._note("  bold: %d x %d cells, best font %s, fit %.4f" % (res[1].cols, res[1].rows, r2[4], r2[0]))
+                best = r2
+            if best[0] <= FONT_FIT:
+                break
+        self.sources = plain   # ordinary fonts stay first: bold first made ordinary screens misfit
+        return best
+
     def _colours(self, rgb, ink, bg):
         """Tell the fonts that care (Windows' own) the screen's usual text colour."""
         lit = ink > max(INK, int(ink.max()) * 0.8) if ink.size else None
@@ -427,7 +492,7 @@ class Reader:
             if np.abs(fg - bg).max() < 60:
                 fg = None
         changed = False
-        for _, source in self.sources:
+        for _, source in self.sources + (self._bold or []):
             if hasattr(source, "set_colours"):
                 changed |= bool(source.set_colours(fg, bg if fg is not None else None))
         if changed:
@@ -596,6 +661,10 @@ class Reader:
             # Trusted only when clearly nearer this character than the next one, judged against
             # how different those two characters are to begin with.
             ok = dbest <= MAX_DIST and (dsecond - dbest) >= max(MIN_GAP, 0.4 * apart)
+            # shading is a fine pattern of dots: anything drawn over it (scanlines, a glow) changes
+            # which of the three it looks like, so only a near exact match counts
+            if ch in SHADES and dbest > EXACT:
+                ok = False
             out.append((ch, ok, dbest, second))
         return out
 

@@ -176,3 +176,44 @@ class InverseSpaceTest(unittest.TestCase):
         dot[18:21, 5:8] = 0   # a full stop cut out of the bar
         self.assertFalse(_inverse_space(dot))
         self.assertFalse(_inverse_space(np.zeros((26, 12), np.uint8)))
+
+
+class GreenPagesTest(unittest.TestCase):
+    """Awkward green-on-black screens from tools/green_pages.py: mostly lower case, a bold font,
+    and shading under scanlines (which must never be read wrong)."""
+
+    @classmethod
+    def setUpClass(cls):
+        import os
+        sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
+        import green_pages
+        cls.g = green_pages
+        if not all(os.path.exists(green_pages.FONT_FILES[f]) for f in
+                   ("Liberation Mono", "Liberation Mono Bold", "DejaVu Sans Mono")):
+            raise unittest.SkipTest("needs the Liberation and DejaVu fonts")
+
+    def page(self, i):
+        import random
+        g = self.g
+        rnd = random.Random(1000 + i - 1)
+        maker, look = g.SCREENS[(i - 1) % len(g.SCREENS)], g.LOOKS[((i - 1) * 7) % len(g.LOOKS)]
+        p = maker(i - 1, rnd)
+        pipe = Pipeline()
+        pipe.process(np.asarray(g.draw(p, look, g.GREENS[(i - 1) % len(g.GREENS)], rnd)))
+        return pipe, g.check(pipe.last_screen, p.truth)
+
+    def test_mostly_lower_case(self):
+        pipe, (right, wrong, unsure, mistakes) = self.page(29)
+        self.assertIsNotNone(pipe.last_page)
+        self.assertEqual((wrong, unsure), (0, 0), mistakes[:5])
+
+    def test_bold_font(self):
+        pipe, (right, wrong, unsure, mistakes) = self.page(8)
+        self.assertIsNotNone(pipe.last_page)
+        self.assertIn("Bold", pipe.last_screen.font)
+        self.assertEqual(wrong, 0, mistakes[:5])
+
+    def test_shading_under_scanlines_never_wrong(self):
+        pipe, (right, wrong, unsure, mistakes) = self.page(11)
+        if pipe.last_page is not None:
+            self.assertEqual(wrong, 0, mistakes[:5])
