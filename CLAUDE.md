@@ -542,7 +542,7 @@ explain changes in plain English and say what they'll see.
   `tools/learn/data/`, listed in `data/index.json`. Each has `sections` (types: text, terms, ranges, matrix, table, qa,
   radius, flags; `gk` marks general knowledge that is NOT from the source, shown in an amber box), `cards` (flashcards) and
   `quiz` (4 options, `answer` = index; options are shuffled on the page). A `table` with `quiz` / `card` templates makes extra
-  questions and Ref No. flashcards from its rows; rows marked `unsure` or `noQuiz` are left out. Anything in the source that
+  questions and Ref No. flashcards from its rows; rows marked `unsure` or `noQuiz` are left out. detailedfoil (10 Dec 2026): learning the Ref codes isn't important for now, so no category quizzes or flashcards Ref Nos (no `quiz` / `card` on the Ref No. table, which is a look-up only); practise shapes, ranges, uses, sizes and how to choose. Anything in the source that
   doesn't add up goes in the `flags` section ("Things to check"). `learn.js` is the logic (shared with
   `.github/tests/learn.test.mjs`, which checks every category's shape), `app.js` the page. Progress (`learn-v1`) stays on the phone.
 - `desktop/clearterm/`: ClearTerm 2, a Windows desktop overlay (Python, built into ClearTerm.exe by

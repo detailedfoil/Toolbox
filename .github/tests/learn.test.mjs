@@ -57,18 +57,26 @@ test('a quiz is 10 questions, none repeated, each with one right answer among fo
   }
 });
 
-test('kerbs: made-up questions use the table and leave out Ref Nos the guide is unsure of', () => {
+test('kerbs: no Ref No. memorising in the flashcards or quiz (detailedfoil, 10 Dec 2026: not important for now)', () => {
   const kerbs = cats.find((c) => c.entry.id === 'kerbs').cat;
-  const made = L.tableQuestions(kerbs);
-  const hb2 = made.find((q) => q.q === 'What is the Ref No. of the 125 x 255 HB2 straight?');
-  assert.equal(hb2.right, 'RK0300000');
-  assert.ok(!hb2.wrong.includes('RK0300000'));
-  const weight = made.find((q) => q.q === 'About how much does one 150 x 305 HB1 straight weigh?');
-  assert.equal(weight.right, '97 kg');
-  for (const bad of ['ED520030', 'RK366000', 'RK368000', 'RK372000']) assert.ok(!made.some((q) => q.right === bad), bad + ' is flagged unsure and should not be asked');
+  const refs = /\b(RK|ED)\d{6,7}\b|Ref No/;
+  assert.equal(L.tableQuestions(kerbs).length, 0);
   const cards = L.cards(kerbs);
   assert.equal(new Set(cards.map((c) => c.id)).size, cards.length, 'two flashcards have the same id');
-  assert.ok(cards.some((c) => c.deck === 'codes' && c.back === 'RK0100000'));
+  for (const c of cards) assert.doesNotMatch(c.front + ' ' + c.back, refs, c.front);
+  for (const q of kerbs.quiz) assert.doesNotMatch(q.q + ' ' + q.options.join(' '), refs, q.q);
+});
+
+test('a table with quiz and card templates makes questions and cards from its rows, leaving out unsure ones', () => {
+  const rows = ['A', 'B', 'C', 'D', 'E'].map((x, i) => ({ group: 'g', name: 'unit ' + x, ref: 'R' + i, kg: 10 + i }));
+  rows.push({ group: 'g', name: 'unit F', ref: 'R9', kg: 99, unsure: true });
+  const cat = { sections: [{ type: 'table', rows, quiz: [{ ask: 'Ref of {name}?', field: 'ref' }, { ask: 'Weight of {name}?', field: 'kg', suffix: ' kg' }], card: { front: '{name}', back: '{ref}' } }], cards: [], quiz: [] };
+  const made = L.tableQuestions(cat);
+  assert.equal(made.length, 10);
+  const q = made.find((m) => m.q === 'Ref of unit B?');
+  assert.equal(q.right, 'R1'); assert.ok(!q.wrong.includes('R1') && !q.wrong.includes('R9'));
+  assert.equal(made.find((m) => m.q === 'Weight of unit A?').right, '10 kg');
+  assert.equal(L.cards(cat).length, 5);
 });
 
 test('kerbs: the figures match the guide', () => {
