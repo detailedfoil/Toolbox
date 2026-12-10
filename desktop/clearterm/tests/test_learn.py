@@ -143,6 +143,25 @@ class ShapesTest(unittest.TestCase):
         self.assertEqual(labels[3], learn.UNKNOWN)
 
 
+    def test_misreadings_windows_makes_are_caught(self):
+        """Windows' reader called a dotted 0 an 8, a | an I, and an m something accented."""
+        def big(ch):
+            return np.kron(wp.native(ch).astype(np.float32), np.ones((2, 2), np.float32))
+        letters = "EHTPRN"
+        pics = [big(c) for c in letters] + [big("0"), big("8"), big("|"), big("I")]
+        votes = [Counter(c * 3) for c in letters] + [Counter("888"), Counter("888"), Counter("III"), Counter("III")]
+        labels = learn.checked_labels(pics, votes, [""] * len(pics))
+        self.assertEqual(labels[:6], list(letters))
+        self.assertEqual(labels[6], learn.UNKNOWN)      # the dotted 0 isn't pinched like an 8
+        self.assertEqual(labels[7], "8")
+        self.assertEqual(labels[8], "|")                # goes below the line: not an I
+        self.assertEqual(labels[9], "I")
+        g = Grid(0, 0, 12, 28, 10, 1)
+        filled = {(0, c) for c in range(10)}
+        got = learn.words_to_cells([("Item", 1, 3, 46, 20), ("mañ", 60, 3, 34, 20)], g, filled)
+        self.assertEqual("".join(ch for _, _, ch in got), "Item")
+
+
 class LearnTest(unittest.TestCase):
     def test_learns_from_a_good_reader(self):
         res = run(pages([1, 2]), Switch())

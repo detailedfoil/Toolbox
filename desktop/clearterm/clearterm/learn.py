@@ -34,6 +34,9 @@ JOIN = 0.004         # a cell this close to a group's picture (at its best nudge
 MIN_VOTES, AGREE = 2, 0.8
 TWINS = set("0OoDQ1Il|i!S5sB8Z2z")
 TWIN_VOTES, TWIN_AGREE = 3, 0.9
+# what a terminal can show: a word Windows reads with anything else in it (an accented letter, say)
+# was misread, and teaches nothing
+SHOWN = set(chr(c) for c in range(33, 127)) | set("£€¬")
 MAX_GROUPS = 900
 SHIFTS = [(dx, dy) for dy in (-1, 0, 1) for dx in (-1, 0, 1)]
 CENTRE = SHIFTS.index((0, 0))
@@ -113,23 +116,34 @@ def _height(pic):
 
 
 def _rows(pic):
-    """Each row's number of strokes and where its ink starts and ends: the same for a letter drawn
-    a pixel wider or narrower (a font stretched to a window draws a letter slightly differently in
-    odd and even columns), different for different letters."""
+    """Each row's number of strokes, where its ink starts and ends, and where each stroke starts
+    and ends: the same for a letter drawn a pixel wider or narrower (a font stretched to a window
+    draws a letter slightly differently in odd and even columns), different for different letters."""
     on = pic > 0.45
     out = []
     for r in on:
-        xs = np.nonzero(r)[0]
         d = np.diff(np.concatenate(([0], r.astype(np.int8), [0])))
-        out.append((int((d == 1).sum()), int(xs[0]) if xs.size else -9, int(xs[-1]) if xs.size else -9))
+        starts, ends = np.nonzero(d == 1)[0], np.nonzero(d == -1)[0] - 1
+        runs = tuple(zip(starts.tolist(), ends.tolist()))
+        out.append((len(runs), runs[0][0] if runs else -9, runs[-1][1] if runs else -9, runs))
     return out
 
 
 def alike(ra, rb):
-    """Same strokes in every row, each end within a pixel (and the whole a pixel up or down)."""
+    """Same strokes in every row, each stroke's ends within a pixel, moved the same way wherever
+    they are in the same place (a stretched column moves every stroke edge in it alike, while a u
+    and an n, say, differ by a pixel here and there), and the whole a pixel up or down."""
     def same(a, b):
-        return all(x[0] == y[0] and abs(x[1] - y[1]) <= 1 and abs(x[2] - y[2]) <= 1 for x, y in zip(a, b))
-    empty = (0, -9, -9)
+        moved = {}
+        for x, y in zip(a, b):
+            if x[0] != y[0]:
+                return False
+            for k, ((s0, e0), (s1, e1)) in enumerate(zip(x[3], y[3])):
+                for side, p, q in ((0, s0, s1), (1, e0, e1)):
+                    if abs(p - q) > 1 or moved.setdefault((side, p), q - p) != q - p:
+                        return False
+        return True
+    empty = (0, -9, -9, ())
     return (same(ra, rb) or same(ra[1:] + [empty], rb) or same([empty] + ra[:-1], rb))
 
 
@@ -140,6 +154,43 @@ def _verdict(c):
     total = sum(c.values())
     need, agree = (TWIN_VOTES, TWIN_AGREE) if ch in TWINS else (MIN_VOTES, AGREE)
     return ch if n >= need and n / total >= agree else UNKNOWN
+
+
+def _waist(pic):
+    """Pinched in the middle like an 8: a row in the middle of the letter with one stroke that
+    doesn't reach either side (a 0 with a dot or bar in it reaches both sides, or has gaps)."""
+    on = pic > 0.45
+    ys = np.nonzero(on.any(axis=1))[0]
+    xs = np.nonzero(on.any(axis=0))[0]
+    if ys.size < 5 or xs.size < 3:
+        return False
+    h = ys[-1] - ys[0] + 1
+    for y in range(ys[0] + int(0.3 * h), ys[0] + int(np.ceil(0.7 * h))):
+        row = on[y]
+        d = np.diff(np.concatenate(([0], row.astype(np.int8), [0])))
+        if (d == 1).sum() == 1:
+            a = np.nonzero(row)[0]
+            if a[0] > xs[0] and a[-1] < xs[-1]:
+                return True
+    return False
+
+
+def _bar(pic, cap_h, base):
+    """A plain upright bar taller than the capitals that goes below the line: |."""
+    on = pic > 0.45
+    ys = np.nonzero(on.any(axis=1))[0]
+    if ys.size == 0 or ys[-1] <= base + 1 or ys.size < 1.1 * cap_h:
+        return False
+    lefts, rights = [], []
+    for y in range(ys[0], ys[-1] + 1):
+        row = on[y]
+        d = np.diff(np.concatenate(([0], row.astype(np.int8), [0])))
+        if (d == 1).sum() != 1:
+            return False
+        a = np.nonzero(row)[0]
+        lefts.append(a[0])
+        rights.append(a[-1])
+    return max(lefts) - min(lefts) <= 1 and max(rights) - min(rights) <= 1 and max(r - l for l, r in zip(lefts, rights)) <= 0.3 * pic.shape[1]
 
 
 def checked_labels(pics, votes, fixed):
@@ -191,6 +242,20 @@ def checked_labels(pics, votes, fixed):
             tall = _height(pics[i])[0] >= 0.88 * cap_h
             if (ch in SMALL_LIKE and tall) or (ch in TALL_LIKE and not tall):
                 out[i] = UNKNOWN
+    # letters a shape says can't be right
+    bottoms = [_height(pics[i])[1] for i, ch in enumerate(out) if ch in CAPS]
+    base = float(np.median(bottoms)) if len(bottoms) >= 3 else None
+    for i, ch in enumerate(out):
+        if fixed[i]:
+            continue
+        if ch == "8" and not _waist(pics[i]):
+            out[i] = UNKNOWN            # an 8 is pinched in the middle (a dotted 0 isn't)
+        elif ch in "0O" and _waist(pics[i]):
+            out[i] = UNKNOWN
+        elif ch in "Il1i!" and base is not None and _height(pics[i])[1] > base + 1:
+            out[i] = UNKNOWN            # these sit on the line; | goes below it
+        if base is not None and cap_h is not None and out[i] in (UNKNOWN, "I", "l", "1") and _bar(pics[i], cap_h, base):
+            out[i] = "|"
     # different letters called the same: groups of the same weight with different numbers of
     # strokes in their rows (0 and 6, say) can't be one letter
     def counts(i):
@@ -562,7 +627,7 @@ def words_to_cells(words, grid, filled):
     out = []
     for text, x, y, w, h in words:
         text = "".join(text.split())
-        if not text or len(text) > 80 or h > 1.6 * grid.ch:
+        if not text or len(text) > 80 or h > 1.6 * grid.ch or not set(text) <= SHOWN:
             continue
         r = int((y + h / 2 - grid.y0) // grid.ch)
         lo = int(np.ceil((x - 0.3 * grid.cw - grid.x0) / grid.cw - 0.5))
