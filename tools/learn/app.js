@@ -199,7 +199,7 @@
 
   /* ---------- Flashcards ---------- */
   function cardsView(cat) {
-    var all = L.cards(cat), p = prog(cat.id), deck = p.deck || 'all', onlyNew = p.onlyNew !== false;
+    var all = L.cards(cat), p = prog(cat.id), hasCodes = all.some(function (c) { return c.deck === 'codes'; }), deck = hasCodes ? (p.deck || 'all') : 'all', onlyNew = p.onlyNew !== false;
     var queue = [], cur = null, flipped = false;
     function inDeck(c) { return deck === 'all' || c.deck === deck; }
     function counts() { var d = all.filter(inDeck); return { total: d.length, known: d.filter(function (c) { return p.known[c.id]; }).length }; }
@@ -211,7 +211,7 @@
     function draw() {
       var n = counts();
       var html = tabs(cat, 'cards') +
-        '<div class="deckbar"><select id="fc-deck" aria-label="Which cards"><option value="all">All cards</option><option value="words">Words and ranges</option><option value="codes">Ref Nos</option></select>' +
+        '<div class="deckbar">' + (hasCodes ? '<select id="fc-deck" aria-label="Which cards"><option value="all">All cards</option><option value="words">Words and ranges</option><option value="codes">Ref Nos</option></select>' : '') +
         '<label class="check"><input type="checkbox" id="fc-new"' + (onlyNew ? ' checked' : '') + '> Skip ones I know</label></div>' +
         '<div class="meter"><span style="width:' + (n.total ? Math.round(n.known / n.total * 100) : 0) + '%"></span></div><p class="small muted">' + n.known + ' of ' + n.total + ' known</p>';
       if (cur) {
@@ -223,8 +223,8 @@
         html += '<div class="panel done"><p class="big">' + (n.known === n.total ? 'All ' + n.total + ' known. Well done!' : 'End of this go.') + '</p><div class="btns"><button class="btn" id="fc-restart">Go again</button>' + (n.known ? '<button class="btn ghost" id="fc-reset">Forget what I know</button>' : '') + '</div></div>';
       }
       app.innerHTML = html;
-      var sel = document.getElementById('fc-deck'); sel.value = deck;
-      sel.addEventListener('change', function () { deck = sel.value; p.deck = deck; setProg(cat.id, p); start(); });
+      var sel = document.getElementById('fc-deck'); if (sel) sel.value = deck;
+      if (sel) sel.addEventListener('change', function () { deck = sel.value; p.deck = deck; setProg(cat.id, p); start(); });
       document.getElementById('fc-new').addEventListener('change', function (e) { onlyNew = e.target.checked; p.onlyNew = onlyNew; setProg(cat.id, p); start(); });
       var flip = function () { flipped = !flipped; draw(); };
       on('fc-card', flip); on('fc-flip', flip);
