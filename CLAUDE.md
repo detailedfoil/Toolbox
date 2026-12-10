@@ -548,7 +548,9 @@ explain changes in plain English and say what they'll see.
 - `desktop/clearterm/`: ClearTerm 2, a Windows desktop overlay (Python, built into ClearTerm.exe by
   `.github/workflows/clearterm.yml` on a Windows runner) that reads detailedfoil's green work terminal by
   screen OCR and redraws it light, lower case and tidy. Not part of the website. Its README explains it;
-  `desktop/test-terminal/` is the fake terminal it is tested on. Run its tests with
+  `desktop/test-terminal/` is the fake terminal it is tested on. Since 2.4 it learns a font it doesn't have (the real work terminal,
+  wIntegrate, uses its own raster font) with Windows' own text reader (`clearterm/learn.py`); `tools/work_pages.py`
+  holds made-up copies of detailedfoil's 8 real work screens (his photos have real customer details: never commit them). Run its tests with
   `cd desktop/clearterm && python -m unittest discover -s tests`. The download goes up as soon as the build and a
   quick check pass (detailedfoil, 9 Dec 2026: it's only for him, so the long checks shouldn't hold it up); the long
   Windows checks are in `clearterm-checks.yml` ("ClearTerm full test"), run by hand only when he asks for a full test

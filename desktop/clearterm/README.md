@@ -76,6 +76,7 @@ you move or resize it.
 | `clearterm/grid.py` | Finds the character grid (cell size and position) from the gaps between letters. |
 | `clearterm/ocr.py` | Reads each cell by comparing it with every character of the likely fonts, drawn by Windows itself (`win/gdiglyphs.py`). Picks the font that fits, trusts a character only when it is clearly nearer one shape than any other, and remembers cells it has read before. |
 | (speed) | `ocr.Reader.read` only reads the cells that changed since the last screenshot (and their neighbours), unless a reverse-video bar is nearby, the colours changed or many cells changed; the result is checked to be identical to a full read (`tests/test_speed.py`). `app.py` looks again within 10 ms of a key press (`GetLastInputInfo`, which says when, never which key) and every 30 ms for 1.5 s after it, so typing shows straight away; the refresh setting only applies while nothing happens. `render.py` keeps the rounded shapes and text widths it has made. |
+| `clearterm/learn.py`, `win/winocr.py` | Learns a terminal font ClearTerm doesn't have (the work terminal is wIntegrate, whose old sessions use its own blocky raster font, "IBSfont", which can't be downloaded). Windows' own text reader (Windows.Media.Ocr: built in, offline) reads the screen; its words are matched to the cells; cells that look alike are grouped and each group is named by vote (at least 2 readings, 80% agreeing; look-alikes like O/0, l/1, S/5 need more). Line pieces and underscores are known by shape alone. A name that doesn't suit the shape (a small o called O) or clashes with another group's is dropped, so a misreading never shows: an unknown cell keeps its original pixels. The learned letter pictures (never any screen text) are kept in `%APPDATA%\ClearTerm\learned` and used straight away next time. Underlines are taken off the letters and drawn as a line. `tools/work_pages.py OUTDIR 2` runs made-up copies of the 8 real work screens (drawn in a blocky stand-in font) through it; `tests/test_learn.py` does the same with pretend readers. Only the app (and those) learn: a plain `Pipeline()` never does. |
 | `clearterm/layout.py` | Turns the characters into a page: titles, pop-up boxes (and what's behind them, from memory), tables (even ragged ones), label/value fields, totals, menus, key hints, warnings. |
 | `clearterm/casing.py` | The lower-case rules. |
 | `clearterm/render.py`, `theme.py` | Draws the tidy page. Add a colour theme in `theme.py`. |
@@ -108,7 +109,10 @@ To build the .exe yourself on Windows: install Python 3.12, then in this folder
 ## Still to check on a work PC
 
 - The real terminal's font: ClearTerm knows Consolas, Lucida Console, Courier New, Cascadia Mono,
-  Terminal, Fixedsys and a few more. A snapshot of the real screen will show whether it needs another.
+  Terminal, Fixedsys and a few more, and learns any other with Windows' own text reader (since 2.4).
+  Photos of the real screens (10 Dec 2026) show a blocky raster font with tall cells, bold bright text,
+  underlined headings and lines, a box with its title in the top line and a `| Finish | Next |` key bar.
+  A real screenshot (not a photo) is still needed to confirm the learning works on it.
 - Display scaling of 125% or 150%, and two monitors.
 - Work PCs can block unsigned programs; IT may need to allow it.
 - Remote desktop or Citrix windows may not hand their picture over; ClearTerm then copies the screen
