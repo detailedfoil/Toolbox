@@ -5,7 +5,7 @@ white (or warm "easy on the eyes") background, clear black Arial text in normal 
 tables, rounded boxes for pop-ups and little key caps for the F-key hints. You keep typing into the
 terminal as normal: ClearTerm never takes the keyboard and clicks go straight through it.
 
-Everything happens on your computer. Nothing is sent anywhere and nothing is saved, unless you press
+Everything happens on your computer. Nothing from the terminal is sent anywhere and nothing is saved, unless you press
 **Save a snapshot**, which puts two pictures in `Documents\ClearTerm` (handy for sending an
 anonymised example to improve it).
 
@@ -30,6 +30,27 @@ The bottom of the panel is a log of what ClearTerm is doing (which layouts and f
 what it chose, and any errors). **Copy log** copies it, to paste into a message when something goes
 wrong. It never holds the terminal's text. It is also saved to `%APPDATA%\ClearTerm\log.txt`,
 started afresh each time ClearTerm opens.
+
+## Updating
+
+Under the log the panel shows which ClearTerm this is. A few seconds after it opens it asks the download
+page whether there's a newer one (the only thing ClearTerm ever asks the internet; nothing about the
+terminal goes with it). **Check for updates** asks again. When there is a newer one the line turns green
+and the button says **Update now**: press it and ClearTerm downloads the new `ClearTerm.exe`, checks it
+is exactly the one on the download page, closes, swaps itself for the new one and opens again on the same
+terminal window. The panel then says "Updated".
+
+If the download fails or doesn't match (no internet, or the work network blocks GitHub), the old
+ClearTerm is left exactly as it was and the panel says why. ClearTerm has to be able to write to its own
+folder to update: if it can't, move `ClearTerm.exe` to your Desktop or Documents. This only works from
+version 2.3 on: an older ClearTerm has to be downloaded once by hand.
+
+How it works (for whoever changes it): the release workflow puts `ClearTerm-version.json` (version,
+commit, size and SHA-256 of the exe) beside `ClearTerm.exe` on the `clearterm` release, and the build
+writes the commit into `clearterm/build_info.py`. `clearterm/update.py` compares the published SHA-256
+with the running exe's own, downloads to `ClearTerm-update.exe`, and starts that with
+`--finish-update`; it copies itself over `ClearTerm.exe` once the old one has closed and starts it with
+`--updated`. Tests: `tests/test_update.py`.
 
 The overlay only shows while the terminal is the window in front, and it follows the terminal when
 you move or resize it.

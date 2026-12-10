@@ -39,11 +39,16 @@ jobs:
         shell: cmd
         run: build-windows.cmd
 
+      - name: Stamp the build (the panel's update check shows it)
+        shell: bash
+        run: echo "BUILD = \"${{ github.event.pull_request.head.sha || github.sha }}\"" > clearterm/build_info.py
+
       - name: Build ClearTerm.exe
         run: >
           pyinstaller --noconfirm --onefile --windowed --name ClearTerm
           --hidden-import clearterm.win.api --hidden-import clearterm.win.capture
           --hidden-import clearterm.win.overlay --hidden-import clearterm.win.gdiglyphs
+          --hidden-import clearterm.build_info
           --exclude-module matplotlib --exclude-module scipy
           run_clearterm.py
 
