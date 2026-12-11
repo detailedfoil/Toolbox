@@ -554,8 +554,9 @@ explain changes in plain English and say what they'll see.
   and shown as "best guess": Northampton/B... and North/Worcs/B... = Birmingham, Northampton/N... = Nuneaton, Northampton/W... and
   Swindon/Bristol/W... = Worcester (detailedfoil: "kinda work out" those). Shared areas show the closest branch first (detailedfoil:
   "the closest one is the one that should be prioritised, but show both"): the typed postcode (or its district) is looked up on
-  postcodes.io and measured in a straight line to each branch's town centre (`lat`/`lng` in coverage.json are town centres, not the
-  branch addresses). Offline it still works, in map order. `window.BranchFinder` (`lookup`, `build`) is there for other tools; a link
+  postcodes.io and measured in a straight line to each branch's site (`lat`/`lng` in coverage.json: the 12 branches with an `address`
+  from Keyline's ISO 9001 site list, placed by hand to about half a mile; Basingstoke, Willesden, Portsmouth and the guessed ones are
+  town centres). A branch's `code` (4-digit site number, from detailedfoil's branch code finder) shows after its name when present. Offline it still works, in map order. `window.BranchFinder` (`lookup`, `build`) is there for other tools; a link
   `postcode-finder.html#q=SL6` opens a search. Central London (EC, WC, W1) and anything else no map colours says "isn't on the maps".
 - `desktop/clearterm/`: ClearTerm 2, a Windows desktop overlay (Python, built into ClearTerm.exe by
   `.github/workflows/clearterm.yml` on a Windows runner) that reads detailedfoil's green work terminal by

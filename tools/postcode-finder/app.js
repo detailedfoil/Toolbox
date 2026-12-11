@@ -12,6 +12,8 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function dot(colour) { return '<span class="dot" style="background:' + esc(colour) + '"></span>'; }
   function colourOf(name) { return (cov.branches[name] || {}).colour || '#888'; }
+  // "Milton Keynes 1234": the branch's site number when coverage.json has one (detailedfoil, 11 Dec 2026)
+  function code(name) { var c = (cov.branches[name] || {}).code; return c ? ' <span class="code">' + esc(c) + '</span>' : ''; }
   function about(m) { return m < 1 ? 'under a mile' : 'about ' + Math.round(m) + (Math.round(m) === 1 ? ' mile' : ' miles'); }
 
   // Where a postcode or district is, from postcodes.io. Remembered for the visit.
@@ -55,12 +57,12 @@
     var bs = res.branches, shared = bs.length > 1, near = bs[0].miles != null;
     var h = '<div class="panel result">';
     h += '<p class="eyebrow">' + esc(res.query.postcode || res.district) + (res.query.postcode ? ' · district ' + esc(res.district) : '') + '</p>';
-    h += '<h2>' + (shared ? 'Shared by ' + bs.length + ' branches' : 'Served by ' + esc(bs[0].name)) + '</h2>';
+    h += '<h2>' + (shared ? 'Shared by ' + bs.length + ' branches' : 'Served by ' + esc(bs[0].name) + code(bs[0].name)) + '</h2>';
     h += '<ol class="branches">';
     bs.forEach(function (b, i) {
       var first = i === 0 && shared && near;
       h += '<li class="br' + (first ? ' first' : '') + '">' + dot(b.colour) +
-        '<span class="bn"><a href="#q=' + encodeURIComponent(b.name) + '">' + esc(b.name) + '</a>' +
+        '<span class="bn"><a href="#q=' + encodeURIComponent(b.name) + '">' + esc(b.name) + code(b.name) + '</a>' +
         (b.guess ? ' <span class="guess" title="' + esc(cov.guessNote) + '">best guess</span>' : '') +
         (first || b.miles != null ? '<span class="sub">' + (first ? '<span class="badge">Closest</span>' : '') +
           (b.miles != null ? '<span class="mi">' + about(b.miles) + '</span>' : '') + '</span>' : '') + '</span></li>';
@@ -109,7 +111,8 @@
 
   function branch(res) {
     var d = res.districts, b = cov.branches[res.branch];
-    var h = '<div class="panel result"><p class="eyebrow">' + dot(b.colour) + 'Branch</p><h2>' + esc(res.branch) + '</h2>';
+    var h = '<div class="panel result"><p class="eyebrow">' + dot(b.colour) + 'Branch</p><h2>' + esc(res.branch) + code(res.branch) + '</h2>';
+    if (b.address) h += '<p class="small muted">' + esc(b.address) + '</p>';
     if (b.noMap) h += '<p class="small muted">' + esc(res.branch) + ' has no map of its own here: these are the districts other branches’ maps share with it.</p>';
     if (d.only.length) h += '<h3>Only ' + esc(res.branch) + ' (' + d.only.length + ')</h3>' + grid(d.only, false);
     if (d.shared.length) h += '<h3>Shared (' + d.shared.length + ')</h3><p class="small muted">The dots are the other branches.</p>' + grid(d.shared, true);
