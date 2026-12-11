@@ -433,6 +433,21 @@ class Renderer:
             return 0
         return fn(img, b, x, y, w, page)
 
+    def blk_columns(self, img, b, x, y, w, page):
+        """Two columns side by side, each laid out on its own."""
+        gap = self.base * 1.5
+        cw = (w - gap) / 2
+        tallest = 0
+        for k, blocks in enumerate(b.data["cols"]):
+            cy, prev = 0, None
+            for blk in blocks:
+                if prev is not None:
+                    cy += self.base * (0.45 + min(0.6, 0.3 * max(0, blk.row - prev - 1)))
+                cy += self.block(img, blk, x + k * (cw + gap), y + cy, cw, page, top_level=False)
+                prev = blk.row_end
+            tallest = max(tallest, cy)
+        return tallest
+
     def blk_title(self, img, b, x, y, w, page):
         size = self.base * 1.25
         level = b.data.get("level")
@@ -532,8 +547,11 @@ class Renderer:
         return h
 
     def blk_menu(self, img, b, x, y, w, page):
-        size = self.base * 1.05
         items = b.data["items"]
+        if len(items) > 6 or any(it.get("code") for it in items) or \
+                any(not isinstance(it["key"], str) or len(it["key"]) > 2 for it in items):
+            return self._menu_list(img, items, x, y, w)
+        size = self.base * 1.05
         c = self.style.c
         row_h = size * 2.25
         width = min(w, max(self.measure(it["label"], size) for it in items) + size * 6)
@@ -550,6 +568,53 @@ class Renderer:
                 d.text((x + size * 0.6 + r, cy), it["key"], font=self.f(size * 0.85, True), fill=c["accent"], anchor="mm")
                 self.draw_piece(img, it["label"], x + size * 0.6 + 2 * r + size * 0.7, cy + size * 0.36, size, c["text"])
         return len(items) * row_h - size * 0.35
+
+    def _menu_list(self, img, items, x, y, w):
+        """A long menu as one tidy list: every option the same, number, words, and its short code
+        (the letters typed to jump to it) in a small tag on the right."""
+        size = self.base
+        c = self.style.c
+        row_h = size * 1.75
+        keyw = max(self.f(size * 0.8, True).getlength(it["key"]) if isinstance(it["key"], str)
+                   else self.measure(it["key"], size * 0.8, bold=True) for it in items)
+        badge = max(size * 1.55, keyw + size * 0.8)
+        codes = [it.get("code") for it in items]
+        code_w = max([self.measure(p, size * 0.78, mono=True, mode="exact") for p in codes if p] or [0])
+        label_w = max(self.measure(it["label"], size, bold=True) for it in items)
+        pad = size * 0.8
+        width = min(w, pad + badge + size * 0.7 + label_w + (size * 1.5 + code_w + size * 0.9 if code_w else 0) + pad)
+        width = max(width, min(w, size * 20))
+        h = row_h * len(items) + size * 0.5
+        if img is not None:
+            self.card(img, (x, y, x + width, y + h), size * 0.6, c["card"], outline=c["line"])
+            d = ImageDraw.Draw(img)
+            for i, it in enumerate(items):
+                top = y + size * 0.25 + i * row_h
+                cy = top + row_h / 2
+                if it.get("selected"):
+                    self.card(img, (x + size * 0.3, top + 1, x + width - size * 0.3, top + row_h - 1),
+                              size * 0.4, c["select"])
+                elif i:
+                    d.line([(x + pad, top), (x + width - pad, top)], fill=c["line"])
+                bx = x + pad
+                d.rounded_rectangle([bx, cy - badge * 0.42, bx + badge, cy + badge * 0.42], radius=badge * 0.3,
+                                    fill=c["accent_soft"])
+                key = it["key"]
+                if isinstance(key, str):
+                    d.text((bx + badge / 2, cy), key, font=self.f(size * 0.8, True), fill=c["accent"], anchor="mm")
+                else:
+                    kw = self.measure(key, size * 0.8, bold=True)
+                    self.draw_piece(img, key, bx + (badge - kw) / 2, cy + size * 0.28, size * 0.8, c["accent"], bold=True)
+                tone = self.tone_colour(it["label"].tone, c["text"])
+                self.draw_piece(img, it["label"], bx + badge + size * 0.7, cy + size * 0.36, size, tone, bold=True)
+                code = it.get("code")
+                if code is not None:
+                    tw = self.measure(code, size * 0.78, mono=True, mode="exact")
+                    tx = x + width - pad - tw - size * 0.45
+                    self.card(img, (tx - size * 0.45, cy - size * 0.62, tx + tw + size * 0.45, cy + size * 0.62),
+                              size * 0.3, c["chip"], outline=c["line"])
+                    self.draw_piece(img, code, tx, cy + size * 0.3, size * 0.78, c["muted"], mono=True, mode="exact")
+        return h
 
     def blk_fields(self, img, b, x, y, w, page):
         rows = b.data["rows"]

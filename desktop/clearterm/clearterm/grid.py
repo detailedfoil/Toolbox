@@ -121,6 +121,39 @@ def solid_areas(lit):
     return _solid_areas(solid, kw)
 
 
+def _bar_rows(area, kw):
+    """Where the bar is in each pixel row of a lit area: its lit runs joined over the dark gaps of
+    letters, kept where long. Two bars of different widths one above the other join into one area,
+    and only the bars are flipped, not the box round both. A letter at the very end of a bar (an
+    underscore in its first cell, say) leaves a dark gap at the area's edge, which counts as bar."""
+    out = np.zeros_like(area)
+    w = area.shape[1]
+    gap, need = kw // 2, 2 * kw
+    for y in range(area.shape[0]):
+        row = area[y]
+        if not row.any():
+            continue
+        d = np.diff(np.concatenate(([0], row.view(np.int8), [0])))
+        segs = []
+        starts, ends = np.nonzero(d == 1)[0], np.nonzero(d == -1)[0]
+        a, b = starts[0], ends[0]
+        for s0, e0 in zip(starts[1:], ends[1:]):
+            if s0 - b <= gap:
+                b = e0
+                continue
+            segs.append([a, b])
+            a, b = s0, e0
+        segs.append([a, b])
+        if segs[0][0] <= gap:
+            segs[0][0] = 0
+        if segs[-1][1] >= w - gap:
+            segs[-1][1] = w
+        for a, b in segs:
+            if b - a >= need:
+                out[y, a:b] = True
+    return out
+
+
 def uninvert(ink, threshold=INK):
     """Reverse video (light bars or cells with dark letters, as on header bars and chosen rows)
     flipped back to light letters on the background, so the rest of ClearTerm sees ordinary text.
@@ -133,7 +166,10 @@ def uninvert(ink, threshold=INK):
         return ink, mask
     # letters cover a third of their cells at most, so an area mostly lit is a bar or a block
     kh, kw = UNINVERT_BOX
-    areas = solid_areas(lit)
+    solid = _box_mean(lit, kh, kw) >= 0.62
+    if not solid.any():
+        return ink, mask
+    areas = _solid_areas(solid, kw)
     if not areas:
         return ink, mask
     out = ink
@@ -162,8 +198,10 @@ def uninvert(ink, threshold=INK):
             out = ink.copy()
         region = ink[y0:y1, x0:x1].astype(np.int16)
         level = int(np.median(region[area]))
-        out[y0:y1, x0:x1] = np.clip(level - region, 0, 255).astype(np.uint8)
-        mask[y0:y1, x0:x1] = True
+        bar = _bar_rows(area, kw)
+        flipped = np.clip(level - region, 0, 255).astype(np.uint8)
+        out[y0:y1, x0:x1] = np.where(bar, flipped, ink[y0:y1, x0:x1])
+        mask[y0:y1, x0:x1] = bar
     return out, mask
 
 
