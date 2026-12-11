@@ -38,6 +38,11 @@ KEY_WORDS = {"ENTER", "RETURN", "ESC", "ESCAPE", "TAB", "BACKSPACE", "BKSP", "HO
              "F11", "F12"}
 KEY_RE = re.compile(r"^(F\d{1,2}|(CTRL|ALT|SHIFT)[+-]\w+|SHIFT-F\d{1,2}|PF\d{1,2})$")
 MENU_RE = re.compile(r"^(\d{1,2}|[A-Z])([.)]|\s)\s*(\S.*)$")
+# a menu option with a short code in front: EPOS.  1. SALES ORDER PROCESSING
+CODE_MENU_RE = re.compile(r"^([A-Za-z#][A-Za-z.#]{1,5})\s+([\d#]{1,2})[.)#]\s+(\S.*)$")
+# dashes or = round a line, only to make it stand out: ----- Some heading ----- or -= MENU =-
+DECOR_L = re.compile(r"^[-=─═_*~]{2,}\s*")
+DECOR_R = re.compile(r"\s*[-=─═_*~]{2,}$")
 STATUS_RE = re.compile(r"^(SCREEN|PAGE|PG)\s*\d+\s*(/|OF)\s*\d+$")
 ALERT_WORDS = re.compile(r"\b(WARNING|ERROR|FAILED|FAILURE|DENIED|INVALID|NOT FOUND|REFUSED|REJECTED|"
                          r"CANNOT|UNABLE|INSUFFICIENT|OVERRIDE|ALERT|STOP|LOCKED|OUT OF STOCK)\b")
@@ -481,6 +486,18 @@ def parse_region(G, T, I, top, left, bottom, right, kind):
                     continue
         i += 1
 
+    # ---- two columns side by side (a menu down the left, other options on the right) ------------
+    for i0, i1, c in _columns(lines, used):
+        halves = ([], [])
+        for idx in range(i0, i1 + 1):
+            r, p, segs = lines[idx]
+            for k, part in enumerate(([sg for sg in segs if sg.col < c], [sg for sg in segs if sg.col >= c])):
+                if part:
+                    halves[k].extend(_classify(r, part, kind))
+            used.add(idx)
+        cols = [_group(sorted(h, key=lambda b: b.row)) for h in halves]
+        blocks.append(Block("columns", lines[i0][0], lines[i1][0], {"cols": cols, "split": c}))
+
     # ---- everything else, line by line ----------------------------------------------------------
     for idx, (r, p, segs) in enumerate(lines):
         if idx in used or not segs:
@@ -493,12 +510,88 @@ def parse_region(G, T, I, top, left, bottom, right, kind):
     return blocks
 
 
+def _columns(lines, used):
+    """[(first line, last line, column)] of stretches where the text is in two columns: three or
+    more lines with a piece starting in the same column after a wide gap, and the lines round them
+    that keep to one side of it."""
+    starts = {}
+    for idx, (r, p, segs) in enumerate(lines):
+        if idx in used:
+            continue
+        for a, b in zip(segs, segs[1:]):
+            if b.col - a.end >= 6:
+                starts.setdefault(b.col, []).append(idx)
+    out = []
+    taken = set()
+    for c, idxs in sorted(starts.items(), key=lambda kv: -len(kv[1])):
+        idxs = sorted(set(idxs) | set(starts.get(c - 1, [])) | set(starts.get(c + 1, [])))
+        if len(idxs) < 3 or idxs[-1] - idxs[0] > 2 * len(idxs) or taken & set(idxs):
+            continue
+
+        def fits(idx):
+            r, p, segs = lines[idx]
+            return idx not in used and bool(segs) and not _is_rule(p.text) and \
+                all(sg.end <= c - 2 or sg.col >= c - 1 for sg in segs)
+        if not all(fits(i) for i in range(idxs[0], idxs[-1] + 1)):
+            continue
+        i0, i1 = idxs[0], idxs[-1]
+        while i0 - 1 >= 0 and fits(i0 - 1):
+            i0 -= 1
+        while i1 + 1 < len(lines) and fits(i1 + 1):
+            i1 += 1
+        # either side must hold more than a line: one stray word far right isn't a column
+        left = sum(1 for i in range(i0, i1 + 1) if any(sg.col < c for sg in lines[i][2]))
+        right = sum(1 for i in range(i0, i1 + 1) if any(sg.col >= c - 1 for sg in lines[i][2]))
+        if left < 2 or right < 3:
+            continue
+        out.append((i0, i1, c))
+        taken |= set(range(i0, i1 + 1))
+    return out
+
+
+def _undecorate(line):
+    """A line with the dashes or = round it taken off: (the rest, whether it had them both sides),
+    or None if it has none."""
+    t = line.text
+    lead = len(t) - len(t.lstrip())
+    body = t.strip()
+    ml, mr = DECOR_L.match(body), DECOR_R.search(body)
+    if not ml and not mr:
+        return None
+    a = lead + (ml.end() if ml else 0)
+    b = lead + (mr.start() if mr else len(body))
+    if b - a < 2 or not any(ch.isalnum() for ch in t[a:b]):
+        return None
+    return line.sub(a, b).strip(), bool(ml and mr)
+
+
 def _classify(r, segs, kind):
     """The block(s) for one line of a region, given its pieces."""
     line = join_pieces(segs)
     text = line.text.strip()
     if _is_rule(text):
         return [Block("rule", r, r)]
+    und = _undecorate(line)
+    if und:
+        rest, both = und
+        if both and len(rest.split()) == 1:
+            return [Block("subtitle", r, r, {"piece": rest})]
+        return _classify(r, rest.split(), kind)
+    lead = len(line.text) - len(line.text.lstrip())
+    # an unsure letter (#) can be anything there: a shaky number doesn't break the menu up
+    probe = "".join("#" if unsure(ch) else (" " if ch == COVERED else str(ch)) for ch in line.chars)
+    m = CODE_MENU_RE.match(probe.strip())
+    if m and len(segs) <= 3 and not m.group(3)[:1].isdigit() and any(ch.isalpha() for ch in m.group(3)) \
+            and (any(ch.isalpha() for ch in m.group(1)) or "#" in m.group(1)):
+        code = line.sub(lead + m.start(1), lead + m.end(1))
+        label = line.sub(lead + m.start(3), len(line.chars)).strip()
+        for sg in segs:   # the words' own colour, not the code's
+            if sg.col <= label.col < sg.end:
+                label.tone = sg.tone
+        # not sure of the number: it stays in the menu, drawn from the terminal's own pixels
+        key = m.group(2) if "#" not in m.group(2) else line.sub(lead + m.start(2), lead + m.end(2))
+        return [Block("menu", r, r, {"key": key, "label": label, "code": code,
+                                     "selected": line.inverse})]
     bar = _pipe_bar(line)
     if bar:
         return [Block("keys", r, r, {"hints": [(p, None) for p in bar], "inline": False})]
@@ -529,6 +622,17 @@ def _classify(r, segs, kind):
                     continue
             parts.append(s)
         return [Block("alert", r, r, {"parts": parts, "level": level, "graphic": decorated})] if parts else []
+    # an option picked by typing its code: CPW.. Change your Password
+    cm = re.match(r"^([A-Za-z#]{2,5})(\.{1,3})\s+(\S.*)$", probe.strip())
+    if cm and len(segs) <= 2 and sum(ch.isalpha() for ch in cm.group(3)) >= 2 and cm.group(1).upper() == cm.group(1):
+        key = cm.group(1) if "#" not in cm.group(1) else line.sub(lead + cm.start(1), lead + cm.end(1))
+        label = line.sub(lead + cm.start(3), len(line.chars)).strip()
+        return [Block("menu", r, r, {"key": key, "label": label, "selected": line.inverse})]
+    pm = re.match(r"^([\d#]{1,2})[.)]\s+(\S.*)$", probe.strip())
+    if pm and "#" in pm.group(1) and len(segs) <= 2 and sum(ch.isalpha() for ch in pm.group(2)) >= 2:
+        key = line.sub(lead + pm.start(1), lead + pm.end(1))
+        label = line.sub(lead + pm.start(2), len(line.chars)).strip()
+        return [Block("menu", r, r, {"key": key, "label": label, "selected": line.inverse})]
     m = MENU_RE.match(text)
     if m and len(segs) <= 2 and not m.group(3)[:1].isdigit() and \
             (len(segs) == 1 or _label_like(segs[-1].text)) and (m.group(2) in ".)" or len(segs) == 2):
@@ -629,7 +733,10 @@ def _group(blocks):
     for b in out:
         if b.kind == "menu" and len(b.data["items"]) == 1:
             it = b.data["items"][0]
-            b = Block("text", b.row, b.row_end, {"parts": [it["label"]], "prefix": it["key"]})
+            if isinstance(it["key"], str):
+                b = Block("text", b.row, b.row_end, {"parts": [it["label"]], "prefix": it["key"]})
+            else:
+                b = Block("text", b.row, b.row_end, {"parts": [it["key"], it["label"]]})
         final.append(b)
     return final
 

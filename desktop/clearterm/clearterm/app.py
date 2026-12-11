@@ -22,7 +22,7 @@ from . import update
 from .pipeline import Pipeline
 from .render import Style, premultiply
 
-VERSION = "2.4.0"
+VERSION = "2.4.1"
 REFRESH = [100, 150, 250, 400, 800]
 # For this long after a key press (or a change on the screen) the terminal is checked this often,
 # so what you type shows straight away; the refresh setting only applies while nothing happens.

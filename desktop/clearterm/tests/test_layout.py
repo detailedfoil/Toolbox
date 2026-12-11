@@ -112,3 +112,54 @@ class LayoutTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def _screen(page, unsure=()):
+    """A Screen straight from a made-up work page's text (no reading), dim text in a dim colour."""
+    from clearterm.ocr import Cell, Screen
+    cells = []
+    for r, line in enumerate(page.chars):
+        row = []
+        for c, ch in enumerate(line):
+            col = (62, 160, 62) if page.colour[r][c] == "dim" else (150, 255, 110)
+            row.append(Cell(ch=ch, ok=(r, c) not in unsure, colour=col, inverse=page.inverse[r][c]))
+        cells.append(row)
+    return Screen(None, cells, np.zeros((10, 10), np.uint8), np.zeros((10, 10, 3), np.uint8), (4, 6, 4))
+
+
+class WorkScreensLayoutTest(unittest.TestCase):
+    """The menus on the work terminal (made-up copies of detailedfoil's photos)."""
+
+    def setUp(self):
+        import os
+        import random
+        import sys
+        sys.path.insert(0, os.path.join(ROOT, "tools"))
+        import work_pages
+        self.wp, self.rnd = work_pages, random.Random(3)
+
+    def test_menu_with_codes_is_one_list(self):
+        p = self.wp.main_menu(self.rnd)
+        # a shaky number and a shaky code letter don't break it up
+        page = analyse(_screen(p, unsure={(12, 31), (13, 24)}))
+        menus = [b for b in page.screen.blocks if b.kind == "menu"]
+        self.assertEqual(len(menus), 1)
+        items = menus[0].data["items"]
+        self.assertEqual(len(items), 16)
+        self.assertEqual(items[0]["key"], "1")
+        self.assertEqual(items[0]["code"].text, "EPOS.")
+        self.assertEqual(items[0]["label"].text, "SALES ORDER PROCESSING")
+        self.assertNotIsInstance(items[7]["key"], str)       # the shaky 8 is kept as pixels
+        # the dashes and = round the headings are taken off
+        texts = [b.data["piece"].text for b in page.screen.blocks if b.kind == "subtitle"]
+        self.assertIn("POS MAIN MENU", texts)
+
+    def test_two_columns_side_by_side(self):
+        p = self.wp.service_menu(self.rnd)
+        page = analyse(_screen(p))
+        cols = next(b for b in page.screen.blocks if b.kind == "columns").data["cols"]
+        left = next(b for b in cols[0] if b.kind == "menu")
+        right = next(b for b in cols[1] if b.kind == "menu")
+        self.assertEqual(len(left.data["items"]), 16)
+        self.assertEqual([it["key"] for it in right.data["items"]], ["CPW", "OFF", "DIS"])
+        self.assertEqual(right.data["items"][1]["label"].text, "Logoff")
