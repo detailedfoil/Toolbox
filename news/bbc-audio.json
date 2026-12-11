@@ -27,7 +27,13 @@
           "notebook_url": "https://notebook.google.com/notebook/466207b2-8eb9-4e38-a7a5-73289b6003be/artifact/b92c40ed-88cc-41da-945e-e566a267697d",
           "file": null
         },
-        "long": null
+        "long": {
+          "title": "BBC News morning briefing • 11 December 2026 • Ten stories",
+          "edition": "2026-12-11T05:55:00Z",
+          "duration_seconds": 2342,
+          "notebook_url": "https://notebook.google.com/notebook/466207b2-8eb9-4e38-a7a5-73289b6003be/artifact/76411fe9-d9d2-436c-80a9-ad5165ba8517",
+          "file": null
+        }
       }
     },
     "pm": {
@@ -88,6 +94,31 @@
         "url": "https://www.bbc.co.uk/weather/articles/cv36gywrn4w8o",
         "topic": "White Christmas forecast",
         "covered": "Forecasters assessed the chances of a UK white Christmas and the uncertainty two weeks out."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cy74l0vgjz4o",
+        "topic": "Eamonn Holmes tributes",
+        "covered": "Tributes followed the death of Eamonn Holmes aged 67."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cky97rvwd9eyo",
+        "topic": "Petrol price blackspots",
+        "covered": "The CMA found petrol up to 12p a litre more expensive in less competitive local markets."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cw8dv2r19ev3o",
+        "topic": "Covid fraud recovery",
+        "covered": "MPs warned more than £9bn lost to Covid fraud remains unrecovered."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cvglr3gj8dlgo",
+        "topic": "Putin annual phone-in",
+        "covered": "Putin held his annual phone-in and gave little detail on peace talks."
+      },
+      {
+        "url": "https://www.bbc.co.uk/sport/boxing/articles/cw62p18q0mzjo",
+        "topic": "Fury–Joshua Cardiff bout",
+        "covered": "The Cardiff bout and what it means for British boxing."
       }
     ]
   }
