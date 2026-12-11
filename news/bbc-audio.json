@@ -57,7 +57,13 @@
           "notebook_url": "https://notebook.google.com/notebook/e479e90b-b7d4-4d81-a9fa-94eabf6416b6/artifact/5697dab8-32e7-4bc7-ad66-73e675872c03",
           "file": null
         },
-        "long": null
+        "long": {
+          "title": "BBC News evening briefing • 11 December 2026 • Long",
+          "edition": "2026-12-11T15:55:00Z",
+          "duration_seconds": 2636,
+          "notebook_url": "https://notebook.google.com/notebook/e479e90b-b7d4-4d81-a9fa-94eabf6416b6/artifact/0e407a08-56d5-47ca-881b-af6795ab795c",
+          "file": null
+        }
       }
     }
   },
