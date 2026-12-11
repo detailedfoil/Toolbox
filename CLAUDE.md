@@ -545,6 +545,18 @@ explain changes in plain English and say what they'll see.
   questions and Ref No. flashcards from its rows; rows marked `unsure` or `noQuiz` are left out. detailedfoil (10 Dec 2026): learning the Ref codes isn't important for now, so no category quizzes or flashcards Ref Nos (no `quiz` / `card` on the Ref No. table, which is a look-up only); practise shapes, ranges, uses, sizes and how to choose. Weights aren't relevant either (detailedfoil, same day): no weight cards or questions; the look-up table can still show them. Every flashcard front and quiz question is a full question that makes sense on its own ("What size are the angle kerbs?", never "Angle size"; a test checks they end in ?). Anything in the source that
   doesn't add up goes in the `flags` section ("Things to check"). `learn.js` is the logic (shared with
   `.github/tests/learn.test.mjs`, which checks every category's shape), `app.js` the page. Progress (`learn-v1`) stays on the phone.
+- `postcode-finder`: Postcode Finder (Keyline, linked from `keyline.html`). Built 11 Dec 2026 from detailedfoil's photos of the 2024
+  branch coverage maps (13 maps, one per branch: Ashford, Basingstoke, Braintree, Canning Town, Hayes, Milton Keynes, Northampton,
+  Northfleet, Norwich, Portsmouth, Reading, Swindon, Willesden). `data/coverage.json` keeps each map as it is on the wall: its
+  colours (`areas`) with the legend's label, the branches it names and the postcode districts in that colour; a district on several
+  maps is served by every branch any of them names (`build` in `finder.js`, shared with `.github/tests/postcode-finder.test.mjs`).
+  A "/" in a legend = two branches (detailedfoil). Legend names cut off on the photos are best guesses, listed in an area's `guess`
+  and shown as "best guess": Northampton/B... and North/Worcs/B... = Birmingham, Northampton/N... = Nuneaton, Northampton/W... and
+  Swindon/Bristol/W... = Worcester (detailedfoil: "kinda work out" those). Shared areas show the closest branch first (detailedfoil:
+  "the closest one is the one that should be prioritised, but show both"): the typed postcode (or its district) is looked up on
+  postcodes.io and measured in a straight line to each branch's town centre (`lat`/`lng` in coverage.json are town centres, not the
+  branch addresses). Offline it still works, in map order. `window.BranchFinder` (`lookup`, `build`) is there for other tools; a link
+  `postcode-finder.html#q=SL6` opens a search. Central London (EC, WC, W1) and anything else no map colours says "isn't on the maps".
 - `desktop/clearterm/`: ClearTerm 2, a Windows desktop overlay (Python, built into ClearTerm.exe by
   `.github/workflows/clearterm.yml` on a Windows runner) that reads detailedfoil's green work terminal by
   screen OCR and redraws it light, lower case and tidy. Not part of the website. Its README explains it;
