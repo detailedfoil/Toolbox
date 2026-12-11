@@ -1,39 +1,27 @@
 {
-  "title": "BBC News evening briefing • 10 December 2026",
-  "edition": "2026-12-10T15:55:00Z",
-  "duration_seconds": 611,
-  "notebook_url": "https://notebook.google.com/notebook/0f742f51-adc2-4a98-8c52-e78988d117c7/artifact/b84f1351-974f-4718-b51a-abc8303fa80e",
+  "title": "BBC News morning briefing • 11 December 2026",
+  "edition": "2026-12-11T05:55:00Z",
+  "duration_seconds": 1317,
+  "notebook_url": "https://notebook.google.com/notebook/466207b2-8eb9-4e38-a7a5-73289b6003be/artifact/b92c40ed-88cc-41da-945e-e566a267697d",
   "file": null,
-  "period": "pm",
+  "period": "am",
   "briefings": {
     "am": {
-      "title": "BBC News morning briefing • 10 December 2026",
-      "edition": "2026-12-10T05:55:00Z",
-      "duration_seconds": 1173,
-      "notebook_url": "https://notebook.google.com/notebook/385d0493-6654-4328-b5bf-6cdfdacd85ca/artifact/9d75c016-3108-461c-aa1f-ace417e68912",
+      "title": "BBC News morning briefing • 11 December 2026",
+      "edition": "2026-12-11T05:55:00Z",
+      "duration_seconds": 1317,
+      "notebook_url": "https://notebook.google.com/notebook/466207b2-8eb9-4e38-a7a5-73289b6003be/artifact/b92c40ed-88cc-41da-945e-e566a267697d",
       "file": null,
       "versions": {
-        "short": {
-          "title": "BBC News morning briefing • 10 December 2026 • Short",
-          "edition": "2026-12-10T05:55:00Z",
-          "duration_seconds": 221,
-          "notebook_url": "https://notebook.google.com/notebook/385d0493-6654-4328-b5bf-6cdfdacd85ca/artifact/19c787a4-391f-4d2d-8ec5-43f3b7d33ab3",
-          "file": null
-        },
+        "short": null,
         "medium": {
-          "title": "BBC News morning briefing • 10 December 2026",
-          "edition": "2026-12-10T05:55:00Z",
-          "duration_seconds": 1173,
-          "notebook_url": "https://notebook.google.com/notebook/385d0493-6654-4328-b5bf-6cdfdacd85ca/artifact/9d75c016-3108-461c-aa1f-ace417e68912",
+          "title": "BBC News morning briefing • 11 December 2026",
+          "edition": "2026-12-11T05:55:00Z",
+          "duration_seconds": 1317,
+          "notebook_url": "https://notebook.google.com/notebook/466207b2-8eb9-4e38-a7a5-73289b6003be/artifact/b92c40ed-88cc-41da-945e-e566a267697d",
           "file": null
         },
-        "long": {
-          "title": "BBC News morning briefing • 10 December 2026 • Ten stories",
-          "edition": "2026-12-10T05:55:00Z",
-          "duration_seconds": 1427,
-          "notebook_url": "https://notebook.google.com/notebook/385d0493-6654-4328-b5bf-6cdfdacd85ca/artifact/7a350465-a856-4ac1-9de5-fd298cbf3e37",
-          "file": null
-        }
+        "long": null
       }
     },
     "pm": {
@@ -68,57 +56,32 @@
     }
   },
   "morning_baseline": {
-    "uk_date": "2026-12-10",
+    "uk_date": "2026-12-11",
     "stories": [
       {
-        "url": "https://www.bbc.co.uk/weather/articles/c95y1ez21rmjo",
-        "topic": "Met Office 2027 global heat forecast",
-        "covered": "The Met Office says 2027 is virtually certain to become the hottest year on record, with El Niño contributing to the forecast."
+        "url": "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o",
+        "topic": "Eisenkot’s first cabinet meeting",
+        "covered": "Gadi Eisenkot chaired his first cabinet meeting after replacing Benjamin Netanyahu."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cmx201vnwxdpo",
-        "topic": "England maternity overhaul",
-        "covered": "Plans include giving every pregnant woman in England a named midwife."
+        "url": "https://www.bbc.co.uk/news/articles/c3n0lvylpgevo",
+        "topic": "Passport data investigation",
+        "covered": "The UK government is investigating possible passport-data exposure; the extent is not verified."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/ck868dxzxpgyo",
-        "topic": "Eisenkot coalition and Israeli parliamentary vote",
-        "covered": "Israel's parliament was due to vote on a new government that would replace Benjamin Netanyahu with Gadi Eisenkot."
+        "url": "https://www.bbc.co.uk/news/articles/c8dx1ppy9e0zo",
+        "topic": "English A&E corridor care",
+        "covered": "Half of reported corridor care cases last month were at 26 of 120 hospital trusts."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cqj3kpkxyp08o",
-        "topic": "BBC funding and licence fee options",
-        "covered": "The BBC faces a funding decision, with future arrangements and the licence fee under discussion."
+        "url": "https://www.bbc.co.uk/news/articles/c6782k9gx8e5o",
+        "topic": "MND risk in professional football",
+        "covered": "A study reported higher motor neurone disease risk among professional footballers; absolute risk remained low."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/c39m1gwwdlgo",
-        "topic": "Investigation into unproven illness treatments",
-        "covered": "A BBC investigation reported that a former Apprentice star made millions selling unproven treatments."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cw62pd2vdv0go",
-        "topic": "Nvidia pay and alleged spying investigations",
-        "covered": "Nvidia cut Jensen Huang’s pay to $1 and warned of possible fines as investigations continue."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/c6jeqpj7zvwjo",
-        "topic": "UK charges against Andrew Tate",
-        "covered": "UK prosecutors announced new charges against Andrew Tate, who is in custody in the US."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cm879qxlp57qo",
-        "topic": "Robert Pattinson on Bond and Dune",
-        "covered": "Pattinson discussed Bond at the UK premiere of Dune: Part Three."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cwzd92eprdr7o",
-        "topic": "Guildford pond police investigation",
-        "covered": "Surrey Police gave an update on their investigation into the death of a four-year-old."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/c6vg2zw3z7wqo",
-        "topic": "Hargreaves Lansdown customer data breach",
-        "covered": "National Insurance numbers and other personal information were compromised."
+        "url": "https://www.bbc.co.uk/weather/articles/cv36gywrn4w8o",
+        "topic": "White Christmas forecast",
+        "covered": "Forecasters assessed the chances of a UK white Christmas and the uncertainty two weeks out."
       }
     ]
   }
