@@ -1,49 +1,50 @@
 {
-  "updated_at": "2026-12-10T15:23:44.711Z",
+  "updated_at": "2026-12-11T07:24:06.172Z",
   "stories": [
     {
-      "title": "UK suspends visitor visas for Eritrean nationals",
-      "brief": "The Home Office has paused the issue of UK visitor visas to Eritrean nationals in a dispute over returns.",
+      "title": "UK investigates possible exposure of passport data",
+      "brief": "The government is investigating whether British nationals’ passport data was exposed, including records reportedly belonging to Harry and Meghan.",
       "paragraphs": [
-        "The change applies to the visitor visa route. The Home Office says it took the step after Eritrea refused to accept the return of nationals it says have no right to remain in the UK.",
-        "The government says it will keep the suspension in place until Eritrea shows sustained cooperation on returns."
+        "A security researcher shared redacted documents that he says belong to the Duke and Duchess of Sussex. The BBC also reported possible exposure of former prime ministers’ passport records.",
+        "The government says it is looking into a potential breach involving international databases. The scope of the exposure has not been confirmed."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cw772ynrdl03o"
+      "url": "https://www.bbc.co.uk/news/articles/c3n0lvylpgevo"
     },
     {
-      "title": "Flu puts nearly 5,800 patients in English hospital beds",
-      "brief": "NHS figures put flu hospitalisations in England at their highest level since this series began in 2021.",
+      "title": "Israel’s new prime minister holds first cabinet meeting",
+      "brief": "Gadi Eisenkot chaired his first cabinet meeting after replacing Benjamin Netanyahu as Israel’s prime minister.",
       "paragraphs": [
-        "The latest NHS figures show 5,793 hospital beds occupied by patients with flu in the week ending 6 December.",
-        "The NHS is warning of a difficult winter as the rise puts more pressure on hospital beds."
+        "The former military chief takes over from Israel’s longest-serving prime minister. He told ministers his government would work for people who did not vote for it as well as those who did.",
+        "US President Donald Trump congratulated Eisenkot after the change of government."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/ck782yeq4nw5o"
+      "url": "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o"
     },
     {
-      "title": "UK life expectancy reaches a new high",
-      "brief": "UK life expectancy at birth reached 83.3 years for women and 79.4 for men, but local figures vary widely.",
+      "title": "Corridor care concentrated at 26 NHS trusts in England",
+      "brief": "Half of the reported cases last month were at 26 of England’s 120 hospital trusts.",
       "paragraphs": [
-        "The Office for National Statistics measured the figures over 2023 to 2025. Both UK estimates are above their pre-pandemic levels.",
-        "Blackpool had the lowest male life expectancy, at 74.2 years. Glasgow City had the lowest female figure, at 79.1."
+        "The figures show how unevenly the practice is spread across England. Corridor care means treating patients in places not designed for care, such as corridors or waiting areas.",
+        "The government has asked hospital leaders to draw up plans to end the practice, with a national ambition to eliminate it by December 2028."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cmrlgwj2w19eo"
+      "url": "https://www.bbc.co.uk/news/articles/c8dx1ppy9e0zo"
     },
     {
-      "title": "Danish comedian describes fallout from TV hoax",
-      "brief": "Rasmus Wallbridge says he felt angry and embarrassed when he learned that a TV production had deceived him.",
+      "title": "UK economy flat in October",
+      "brief": "The UK economy recorded no month-on-month growth in October 2026.",
       "paragraphs": [
-        "The Danish comedian had been led to believe he was making his own film, but the setup was part of a television prank. He has now spoken about the experience.",
-        "Broadcaster TV 2 pulled the series from its streaming service and apologised to Wallbridge and others who took part."
+        "Output rose in production and construction, but a fall in services offset the gains. Services make up the largest part of the UK economy.",
+        "October followed growth of 0.2% in September, according to the monthly figures."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c59vw2yyp737o"
+      "url": "https://www.bbc.co.uk/news/articles/c34gnyrvexzpo"
     },
     {
-      "title": "BBC investigates health claims made for Belief Coding",
-      "brief": "The BBC examined whether a wellness business founded by former Apprentice contestant Jessica Cunningham can substantiate its claims.",
+      "title": "Study finds higher motor neurone disease risk in professional footballers",
+      "brief": "Researchers estimated that professional footballers faced roughly twice the lifetime risk of motor neurone disease as the general population.",
       "paragraphs": [
-        "The investigation looked at claims that the programme could help people with a range of illnesses. Experts consulted by the BBC disputed the claim that the approach is backed by science."
+        "The study looked at players whose careers fell between 1946 and 2015. Most professional footballers do not develop the condition.",
+        "The research found an association, not proof that playing football causes the disease."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c39m1gwwdlgo"
+      "url": "https://www.bbc.co.uk/news/articles/c6782k9gx8e5o"
     }
   ]
 }
