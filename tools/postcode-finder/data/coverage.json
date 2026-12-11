@@ -1,0 +1,111 @@
+{
+ "title": "Branch coverage by postcode district",
+ "source": "The 2024 branch coverage maps on the office wall (13 maps, one per branch, photographed 11 Dec 2026). A name like \"Hayes/Reading\" means both branches serve that area.",
+ "locations": "Each branch is placed at its town centre (approximate), used only to say which branch is closest.",
+ "guessNote": "The end of this name is cut off on the map, so it's a best guess.",
+ "branches": {
+  "Northampton": {"lat": 52.2405, "lng": -0.9027, "colour": "#2f5fd0"},
+  "Milton Keynes": {"lat": 52.0406, "lng": -0.7594, "colour": "#1a8a9a"},
+  "Reading": {"lat": 51.4543, "lng": -0.9781, "colour": "#d9b44a"},
+  "Basingstoke": {"lat": 51.2665, "lng": -1.0924, "colour": "#6fae6a"},
+  "Swindon": {"lat": 51.5558, "lng": -1.7797, "colour": "#7fb2e0"},
+  "Norwich": {"lat": 52.6309, "lng": 1.2974, "colour": "#e06a8e"},
+  "Braintree": {"lat": 51.8784, "lng": 0.5527, "colour": "#9a4fc2"},
+  "Canning Town": {"lat": 51.5147, "lng": 0.0083, "colour": "#3fa35b"},
+  "Willesden": {"lat": 51.5468, "lng": -0.2381, "colour": "#b59ad8"},
+  "Hayes": {"lat": 51.5127, "lng": -0.4211, "colour": "#d9443a"},
+  "Northfleet": {"lat": 51.4407, "lng": 0.327, "colour": "#5a2fa0"},
+  "Portsmouth": {"lat": 50.8198, "lng": -1.088, "colour": "#3d5fb0"},
+  "Ashford": {"lat": 51.1465, "lng": 0.875, "colour": "#7ec4c0"},
+  "Peterborough": {"lat": 52.5695, "lng": -0.2405, "colour": "#e0a030", "noMap": 1},
+  "Ferndown": {"lat": 50.807, "lng": -1.899, "colour": "#e89ab0", "noMap": 1},
+  "Bristol": {"lat": 51.4545, "lng": -2.5879, "colour": "#c86a8a", "noMap": 1},
+  "Worcester": {"lat": 52.192, "lng": -2.22, "colour": "#d98a4a", "noMap": 1},
+  "Birmingham": {"lat": 52.4862, "lng": -1.8904, "colour": "#6a9a7a", "noMap": 1},
+  "Nuneaton": {"lat": 52.523, "lng": -1.4652, "colour": "#4a8ad9", "noMap": 1}
+ },
+ "maps": [
+  {"map": "Northampton", "areas": [
+   {"label": "Northampton", "branches": ["Northampton"], "districts": ["CV21", "CV22", "CV23", "CV47", "LE8", "LE16", "LE17", "NN1", "NN2", "NN3", "NN4", "NN5", "NN6", "NN7", "NN8", "NN9", "NN10", "NN11", "NN14", "NN15", "NN16", "NN18", "NN29"]},
+   {"label": "Northampton/MK", "branches": ["Northampton", "Milton Keynes"], "districts": ["NN12", "OX16", "OX17"]},
+   {"label": "Northampton/Peterborough", "branches": ["Northampton", "Peterborough"], "districts": ["LE15", "NN17"]},
+   {"label": "Northampton/B...", "branches": ["Northampton", "Birmingham"], "districts": ["CV1", "CV2", "CV3", "CV4", "CV5", "CV6", "CV7", "CV8", "CV12", "LE10"], "guess": ["Birmingham"]},
+   {"label": "Northampton/N...", "branches": ["Northampton", "Nuneaton"], "districts": ["LE2", "LE9", "LE18", "LE19"], "guess": ["Nuneaton"]},
+   {"label": "Northampton/W...", "branches": ["Northampton", "Worcester"], "districts": ["CV31", "CV32", "CV33", "CV34"], "guess": ["Worcester"]},
+   {"label": "North/Worcs/B...", "branches": ["Northampton", "Worcester", "Birmingham"], "districts": ["CV35"], "guess": ["Birmingham"]}
+  ]},
+  {"map": "Milton Keynes", "areas": [
+   {"label": "Milton Keynes", "branches": ["Milton Keynes"], "districts": ["LU1", "LU2", "LU3", "LU4", "LU5", "LU6", "LU7", "MK1", "MK2", "MK3", "MK4", "MK5", "MK6", "MK7", "MK8", "MK9", "MK10", "MK11", "MK12", "MK13", "MK14", "MK15", "MK16", "MK17", "MK18", "MK19", "MK40", "MK41", "MK42", "MK43", "MK44", "MK45", "MK46", "NN13", "OX27", "SG5", "SG15", "SG16", "SG17", "SG18", "SG19"]},
+   {"label": "MK/Peterborough", "branches": ["Milton Keynes", "Peterborough"], "districts": ["PE19"]},
+   {"label": "MK/Northampton", "branches": ["Milton Keynes", "Northampton"], "districts": ["NN12", "OX16", "OX17"]},
+   {"label": "MK/Braintree", "branches": ["Milton Keynes", "Braintree"], "districts": ["SG1", "SG2", "SG4"]},
+   {"label": "MK/Hayes", "branches": ["Milton Keynes", "Hayes"], "districts": ["HP1", "HP2", "HP3", "HP4", "HP5", "HP6"]},
+   {"label": "MK/Reading", "branches": ["Milton Keynes", "Reading"], "districts": ["HP17", "HP18", "HP19", "HP20", "HP21", "HP22", "HP23", "HP27", "OX25", "OX26"]},
+   {"label": "MK/Reading/Hayes", "branches": ["Milton Keynes", "Reading", "Hayes"], "districts": ["HP7", "HP8", "HP9", "HP15", "HP16"]},
+   {"label": "MK/Swindon", "branches": ["Milton Keynes", "Swindon"], "districts": ["OX15"]}
+  ]},
+  {"map": "Reading", "areas": [
+   {"label": "Reading", "branches": ["Reading"], "districts": ["HP10", "HP11", "HP12", "HP13", "HP14", "HP17", "HP18", "HP19", "HP20", "HP21", "HP27", "OX1", "OX2", "OX3", "OX4", "OX5", "OX9", "OX10", "OX33", "OX39", "OX44", "OX49", "RG1", "RG2", "RG3", "RG4", "RG5", "RG6", "RG7", "RG8", "RG9", "RG10", "RG12", "RG14", "RG18", "RG19", "RG20", "RG30", "RG31", "RG41", "RG42", "RG45"]},
+   {"label": "Reading/MK", "branches": ["Reading", "Milton Keynes"], "districts": ["HP22", "OX25", "OX26"]},
+   {"label": "Reading/Hayes", "branches": ["Reading", "Hayes"], "districts": ["KT15", "KT16", "SL4", "SL5", "SL6", "SL7", "SL8", "TW20"]},
+   {"label": "Reading/Basingstoke", "branches": ["Reading", "Basingstoke"], "districts": ["GU18", "GU19", "GU20", "GU21", "GU22", "GU23", "GU24", "GU25", "RG40"]},
+   {"label": "Reading/MK/Hayes", "branches": ["Reading", "Milton Keynes", "Hayes"], "districts": ["HP7", "HP8", "HP9", "HP15", "HP16"]},
+   {"label": "Reading/Swindon", "branches": ["Reading", "Swindon"], "districts": ["OX11", "OX12", "OX13", "OX14", "OX20", "OX28", "OX29", "RG17"]}
+  ]},
+  {"map": "Basingstoke", "areas": [
+   {"label": "Basingstoke", "branches": ["Basingstoke"], "districts": ["GU1", "GU2", "GU3", "GU4", "GU5", "GU6", "GU7", "GU8", "GU9", "GU10", "GU11", "GU12", "GU14", "GU15", "GU16", "GU17", "GU26", "GU27", "GU30", "GU33", "GU34", "GU35", "GU46", "GU47", "GU51", "GU52", "RG21", "RG22", "RG23", "RG24", "RG25", "RG26", "RG27", "RG28", "RG29", "SO20", "SO21", "SO22", "SO23", "SO24", "SP4", "SP9", "SP10", "SP11"]},
+   {"label": "Basingstoke/Reading", "branches": ["Basingstoke", "Reading"], "districts": ["GU18", "GU19", "GU20", "GU21", "GU22", "GU23", "GU24", "GU25", "RG45"]},
+   {"label": "Basingstoke/Ferndown", "branches": ["Basingstoke", "Ferndown"], "districts": ["SO51"]}
+  ]},
+  {"map": "Swindon", "areas": [
+   {"label": "Swindon", "branches": ["Swindon"], "districts": ["GL5", "GL6", "GL7", "GL8", "GL10", "OX18", "SN1", "SN2", "SN3", "SN4", "SN5", "SN6", "SN7", "SN8", "SN9", "SN10", "SN11", "SN12", "SN13", "SN14", "SN15", "SN16", "SN25", "SN26"]},
+   {"label": "Swindon/Bristol/W...", "branches": ["Swindon", "Bristol", "Worcester"], "districts": ["GL1", "GL2"], "guess": ["Worcester"]},
+   {"label": "Swindon/Worcester", "branches": ["Swindon", "Worcester"], "districts": ["GL3", "GL4", "GL50", "GL51", "GL52", "GL53", "GL54", "OX7"]},
+   {"label": "Swindon/Reading", "branches": ["Swindon", "Reading"], "districts": ["OX11", "OX12", "OX13", "OX14", "OX28", "OX29", "RG17"]},
+   {"label": "Swindon/Worcest...", "branches": ["Swindon", "Worcester"], "districts": ["OX15"]}
+  ]},
+  {"map": "Norwich", "areas": [
+   {"label": "Norwich", "branches": ["Norwich"], "districts": ["IP18", "IP19", "IP20", "IP21", "IP22", "IP23", "IP24", "IP25", "IP26", "IP27", "NR1", "NR2", "NR3", "NR4", "NR5", "NR6", "NR7", "NR8", "NR9", "NR10", "NR11", "NR12", "NR13", "NR14", "NR15", "NR16", "NR17", "NR18", "NR19", "NR20", "NR21", "NR22", "NR23", "NR24", "NR25", "NR26", "NR27", "NR28", "NR29", "NR30", "NR31", "NR32", "NR33", "NR34", "NR35", "PE31", "PE32", "PE36"]},
+   {"label": "Norwich/Peterborough", "branches": ["Norwich", "Peterborough"], "districts": ["PE30", "PE33", "PE34", "PE37"]},
+   {"label": "Norwich/Braintree", "branches": ["Norwich", "Braintree"], "districts": ["IP6", "IP12", "IP13", "IP14", "IP15", "IP16", "IP17", "IP28", "IP29", "IP30", "IP31", "IP32", "IP33"]}
+  ]},
+  {"map": "Braintree", "areas": [
+   {"label": "Braintree", "branches": ["Braintree"], "districts": ["CB8", "CB9", "CB10", "CB11", "CB21", "CB22", "CM0", "CM1", "CM2", "CM3", "CM4", "CM5", "CM6", "CM7", "CM8", "CM9", "CM11", "CM12", "CM15", "CM17", "CM21", "CM22", "CM23", "CM24", "CM77", "CO1", "CO2", "CO3", "CO4", "CO5", "CO6", "CO7", "CO8", "CO9", "CO10", "CO11", "CO12", "CO13", "CO14", "CO15", "CO16", "IP1", "IP2", "IP3", "IP4", "IP5", "IP7", "IP8", "IP9", "IP10", "IP11", "IP30", "SG7", "SG8", "SG9", "SG10", "SG11", "SG12", "SG13", "SG14", "SS0", "SS1", "SS2", "SS3", "SS4", "SS5", "SS6", "SS7", "SS8", "SS9", "SS10", "SS11", "SS12", "SS13", "SS14", "SS15", "SS16", "SS17"]},
+   {"label": "Braintree/Norwich", "branches": ["Braintree", "Norwich"], "districts": ["IP6", "IP12", "IP13", "IP14", "IP15", "IP16", "IP17", "IP28", "IP29", "IP31", "IP32", "IP33"]},
+   {"label": "Braintree/Peterborough", "branches": ["Braintree", "Peterborough"], "districts": ["CB1", "CB2", "CB3", "CB4", "CB5", "CB23"]},
+   {"label": "Braintree/Canning Town", "branches": ["Braintree", "Canning Town"], "districts": ["CM13", "CM14", "CM16", "CM18", "CM19", "CM20", "EN10", "EN11", "RM3", "RM4"]},
+   {"label": "Braintree/MK", "branches": ["Braintree", "Milton Keynes"], "districts": ["SG1", "SG2", "SG4"]},
+   {"label": "Braintree/Canning Town (2nd colour)", "branches": ["Braintree", "Canning Town"], "districts": ["EN7", "EN8", "EN9"]}
+  ]},
+  {"map": "Canning Town", "areas": [
+   {"label": "Canning Town", "branches": ["Canning Town"], "districts": ["E1", "E1W", "E2", "E3", "E4", "E5", "E6", "E7", "E8", "E9", "E10", "E11", "E12", "E13", "E14", "E15", "E16", "E17", "E18", "E20", "EN1", "EN2", "EN3", "EN7", "EN8", "EN9", "IG1", "IG2", "IG3", "IG4", "IG5", "IG6", "IG7", "IG8", "IG9", "IG10", "IG11", "N1", "N4", "N5", "N7", "N8", "N9", "N13", "N15", "N16", "N17", "N18", "N19", "N21", "N22", "RM1", "RM2", "RM5", "RM6", "RM7", "RM8", "RM9", "RM10", "RM11", "RM12", "RM13", "RM14", "RM15", "RM16", "RM17", "RM18", "RM19", "RM20"]},
+   {"label": "Canning Town/Braintree", "branches": ["Canning Town", "Braintree"], "districts": ["CM13", "CM14", "CM16", "CM18", "CM19", "CM20", "EN10", "EN11", "RM3", "RM4"]}
+  ]},
+  {"map": "Willesden", "areas": [
+   {"label": "Willesden", "branches": ["Willesden"], "districts": ["AL1", "AL4", "AL5", "AL6", "AL7", "AL8", "AL9", "AL10", "EN1", "EN2", "EN3", "EN4", "EN5", "EN6", "N2", "N3", "N4", "N5", "N6", "N7", "N8", "N10", "N11", "N12", "N13", "N14", "N19", "N20", "N21", "N22", "NW1", "NW2", "NW3", "NW4", "NW5", "NW6", "NW8", "NW9", "NW10", "NW11"]},
+   {"label": "Willesden/Hayes", "branches": ["Willesden", "Hayes"], "districts": ["AL2", "HA0", "HA1", "HA2", "HA3", "HA4", "HA5", "HA6", "HA7", "HA8", "HA9", "NW7", "SW1A", "SW1E", "SW1H", "SW1P", "SW1V", "SW1W", "SW1X", "SW1Y", "SW2", "SW3", "SW4", "SW5", "SW6", "SW7", "SW8", "SW9", "SW10", "SW11", "SW12", "SW13", "SW14", "SW15", "SW16", "SW17", "SW18", "SW19", "SW20", "UB5", "UB6", "UB9", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12", "W13", "W14", "WD6", "WD7"]},
+   {"label": "Willesden/Canning Town", "branches": ["Willesden", "Canning Town"], "districts": ["N1", "N9", "N15", "N16", "N17", "N18"]}
+  ]},
+  {"map": "Hayes", "areas": [
+   {"label": "Hayes", "branches": ["Hayes"], "districts": ["AL2", "AL3", "KT1", "KT2", "KT3", "KT4", "KT5", "KT6", "KT7", "KT8", "KT9", "KT10", "KT11", "KT12", "KT13", "KT14", "KT17", "KT18", "KT19", "KT20", "KT21", "KT22", "KT23", "KT24", "SL0", "SL3", "SL9", "SM1", "SM2", "SM3", "SM4", "SM5", "SM6", "SM7", "TW1", "TW2", "TW3", "TW4", "TW5", "TW6", "TW7", "TW8", "TW9", "TW10", "TW11", "TW12", "TW13", "TW14", "TW15", "TW16", "TW17", "TW18", "TW19", "UB1", "UB2", "UB3", "UB4", "UB7", "UB8", "UB9", "UB10", "UB11", "WD3", "WD4", "WD5", "WD6", "WD7", "WD17", "WD18", "WD19", "WD23", "WD24", "WD25"]},
+   {"label": "Hayes/Willesden", "branches": ["Hayes", "Willesden"], "districts": ["HA0", "HA1", "HA2", "HA3", "HA4", "HA5", "HA6", "HA7", "HA8", "HA9", "SW1A", "SW1E", "SW1H", "SW1P", "SW1V", "SW1W", "SW1X", "SW1Y", "SW2", "SW3", "SW4", "SW5", "SW6", "SW7", "SW8", "SW9", "SW10", "SW11", "SW12", "SW13", "SW14", "SW15", "SW16", "SW17", "SW18", "SW19", "SW20", "UB5", "UB6", "W2", "W3", "W4", "W5", "W6", "W7", "W8", "W9", "W10", "W11", "W12", "W13", "W14"]},
+   {"label": "Hayes/MK", "branches": ["Hayes", "Milton Keynes"], "districts": ["HP1", "HP2", "HP3", "HP4"]},
+   {"label": "Hayes/MK/Reading", "branches": ["Hayes", "Milton Keynes", "Reading"], "districts": ["HP5", "HP6", "HP7", "HP8", "HP9", "HP15", "HP16"]},
+   {"label": "Hayes/Basingstoke", "branches": ["Hayes", "Basingstoke"], "districts": ["GU23"]},
+   {"label": "Hayes/Reading", "branches": ["Hayes", "Reading"], "districts": ["KT15", "KT16", "SL1", "SL2", "SL4", "SL5", "SL6", "SL8", "TW20"]}
+  ]},
+  {"map": "Northfleet", "areas": [
+   {"label": "Northfleet", "branches": ["Northfleet"], "districts": ["BR1", "BR2", "BR3", "BR4", "BR5", "BR6", "BR7", "BR8", "CR0", "CR2", "CR3", "CR5", "CR6", "CR7", "CR8", "CR9", "DA1", "DA2", "DA3", "DA4", "DA5", "DA6", "DA7", "DA8", "DA9", "DA10", "DA11", "DA12", "DA13", "DA14", "DA15", "DA16", "DA17", "DA18", "ME1", "ME2", "ME3", "ME4", "ME5", "ME6", "ME7", "ME8", "ME9", "ME10", "ME11", "ME12", "ME13", "ME14", "ME15", "ME16", "ME17", "ME18", "ME19", "ME20", "RH1", "RH2", "RH3", "RH4", "RH5", "RH6", "RH7", "RH8", "RH9", "RH10", "RH11", "RH15", "RH16", "RH17", "RH18", "RH19", "SE1", "SE2", "SE3", "SE4", "SE5", "SE6", "SE7", "SE8", "SE9", "SE10", "SE11", "SE12", "SE13", "SE14", "SE15", "SE16", "SE17", "SE18", "SE19", "SE20", "SE21", "SE22", "SE23", "SE24", "SE25", "SE26", "SE27", "SE28", "TN1", "TN2", "TN3", "TN4", "TN6", "TN7", "TN8", "TN9", "TN10", "TN11", "TN13", "TN14", "TN15", "TN16", "TN22"]},
+   {"label": "Northfleet/Ashford", "branches": ["Northfleet", "Ashford"], "districts": ["TN12"]},
+   {"label": "Northfleet/Portsmouth", "branches": ["Northfleet", "Portsmouth"], "districts": ["BN7", "BN8", "BN9", "BN10"]}
+  ]},
+  {"map": "Portsmouth", "areas": [
+   {"label": "Portsmouth", "branches": ["Portsmouth"], "districts": ["BN1", "BN2", "BN3", "BN5", "BN6", "BN11", "BN12", "BN13", "BN14", "BN15", "BN16", "BN17", "BN18", "BN41", "BN42", "BN43", "BN44", "BN45", "GU28", "GU29", "GU31", "GU32", "PO1", "PO2", "PO3", "PO4", "PO5", "PO6", "PO7", "PO8", "PO9", "PO10", "PO11", "PO12", "PO13", "PO14", "PO15", "PO16", "PO17", "PO18", "PO19", "PO20", "PO21", "PO22", "RH13", "RH14", "RH20", "SO14", "SO15", "SO16", "SO17", "SO18", "SO19", "SO30", "SO31", "SO32", "SO50", "SO52", "SO53"]},
+   {"label": "Portsmouth/Northfleet", "branches": ["Portsmouth", "Northfleet"], "districts": ["BN7", "BN8", "BN9", "BN10"]}
+  ]},
+  {"map": "Ashford", "areas": [
+   {"label": "Ashford", "branches": ["Ashford"], "districts": ["BN20", "BN21", "BN22", "BN23", "BN24", "BN25", "BN26", "BN27", "CT4", "CT15", "CT16", "CT17", "CT18", "CT19", "CT20", "CT21", "TN1", "TN2", "TN3", "TN4", "TN5", "TN17", "TN18", "TN19", "TN20", "TN21", "TN23", "TN24", "TN25", "TN26", "TN27", "TN28", "TN29", "TN30", "TN31", "TN32", "TN33", "TN34", "TN35", "TN36", "TN37", "TN38", "TN39", "TN40"]},
+   {"label": "Ashford/Northfleet", "branches": ["Ashford", "Northfleet"], "districts": ["CT1", "CT2", "CT3", "CT5", "CT6", "CT7", "CT8", "CT9", "CT10", "CT11", "CT12", "CT13", "CT14", "TN12"]}
+  ]}
+ ]
+}
