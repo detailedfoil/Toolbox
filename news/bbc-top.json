@@ -1,24 +1,6 @@
 {
-  "updated_at": "2026-12-11T07:24:06.172Z",
+  "updated_at": "2026-12-11T15:24:37.971Z",
   "stories": [
-    {
-      "title": "UK investigates possible exposure of passport data",
-      "brief": "The government is investigating whether British nationals’ passport data was exposed, including records reportedly belonging to Harry and Meghan.",
-      "paragraphs": [
-        "A security researcher shared redacted documents that he says belong to the Duke and Duchess of Sussex. The BBC also reported possible exposure of former prime ministers’ passport records.",
-        "The government says it is looking into a potential breach involving international databases. The scope of the exposure has not been confirmed."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/c3n0lvylpgevo"
-    },
-    {
-      "title": "Israel’s new prime minister holds first cabinet meeting",
-      "brief": "Gadi Eisenkot chaired his first cabinet meeting after replacing Benjamin Netanyahu as Israel’s prime minister.",
-      "paragraphs": [
-        "The former military chief takes over from Israel’s longest-serving prime minister. He told ministers his government would work for people who did not vote for it as well as those who did.",
-        "US President Donald Trump congratulated Eisenkot after the change of government."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o"
-    },
     {
       "title": "Corridor care concentrated at 26 NHS trusts in England",
       "brief": "Half of the reported cases last month were at 26 of England’s 120 hospital trusts.",
@@ -29,22 +11,38 @@
       "url": "https://www.bbc.co.uk/news/articles/c8dx1ppy9e0zo"
     },
     {
-      "title": "UK economy flat in October",
-      "brief": "The UK economy recorded no month-on-month growth in October 2026.",
+      "title": "Netanyahu looks for a comeback from opposition",
+      "brief": "BBC analysis looks at Benjamin Netanyahu’s next move after Gadi Eisenkot replaced him as Israel’s prime minister.",
       "paragraphs": [
-        "Output rose in production and construction, but a fall in services offset the gains. Services make up the largest part of the UK economy.",
-        "October followed growth of 0.2% in September, according to the monthly figures."
+        "Netanyahu has signalled he intends to stay in politics and challenge the new government from opposition.",
+        "The BBC’s Lyse Doucet looks at how his long career has shaped his response to losing power."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c34gnyrvexzpo"
+      "url": "https://www.bbc.co.uk/news/articles/cxr5gjy349nmo"
     },
     {
-      "title": "Study finds higher motor neurone disease risk in professional footballers",
-      "brief": "Researchers estimated that professional footballers faced roughly twice the lifetime risk of motor neurone disease as the general population.",
+      "title": "Scot given suspended sentence in Thailand phone case",
+      "brief": "Rory McColl hopes to return home for Christmas after receiving a suspended sentence in Thailand.",
       "paragraphs": [
-        "The study looked at players whose careers fell between 1946 and 2015. Most professional footballers do not develop the condition.",
-        "The research found an association, not proof that playing football causes the disease."
+        "McColl was convicted over taking a German tourist’s phone. He says he picked it up by mistake."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c6782k9gx8e5o"
+      "url": "https://www.bbc.co.uk/news/articles/cx30gy550r0eo"
+    },
+    {
+      "title": "Preston school spent £10,000 on outside mentors",
+      "brief": "BBC News reports that Longridge High School paid mentors linked to the Belief Coding wellness brand.",
+      "paragraphs": [
+        "The mentors were trained in an unproven technique; the BBC report examines the school’s decision to pay for their services."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cmdx1qyk6073o"
+    },
+    {
+      "title": "Fans arrive in Cardiff for Fury–Joshua fight",
+      "brief": "Cardiff is preparing for the heavyweight fight between Tyson Fury and Anthony Joshua at the Principality Stadium.",
+      "paragraphs": [
+        "The city is putting road closures in place around the stadium. Transport for Wales has added overnight trains to help fans get home.",
+        "The BBC guide covers how to watch the fight and what to expect if you’re heading into Cardiff."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cv5y1xy407x5o"
     }
   ]
 }
