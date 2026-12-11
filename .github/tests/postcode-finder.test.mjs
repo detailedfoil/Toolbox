@@ -32,6 +32,7 @@ test('every area names known branches and real-looking districts, and every map 
   for (const [n, b] of Object.entries(cov.branches)) {
     assert.ok(b.lat > 49.8 && b.lat < 55 && b.lng > -3 && b.lng < 2, n + ' should be in England');
     assert.match(b.colour, /^#[0-9a-f]{6}$/i, n);
+    if (b.code != null) assert.match(String(b.code), /^[0-9]{4}$/, n + ': a site number is 4 digits');
   }
 });
 
