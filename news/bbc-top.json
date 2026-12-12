@@ -1,49 +1,48 @@
 {
-  "updated_at": "2026-12-12T07:17:57Z",
+  "updated_at": "2026-12-12T15:30:25Z",
   "stories": [
     {
-      "title": "Burnham publishes list of Manchester City engagements",
-      "brief": "The prime minister has released a list of 54 events documenting his dealings with the football club.",
+      "title": "Why Burnham’s Manchester City meetings matter",
+      "brief": "BBC political editor Chris Mason examines the questions raised by the prime minister’s dealings with the club.",
       "paragraphs": [
-        "Burnham says the list backs up his account of how he handled his dealings with Manchester City."
+        "Andy Burnham published a list on Friday covering 54 events and meetings involving Manchester City figures. Mason’s analysis looks at the political significance of that disclosure."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/ckreglqz01e2o"
+      "url": "https://www.bbc.co.uk/news/articles/c60rkd0dej45o"
     },
     {
-      "title": "Burnham to set out a 10-year plan for Britain",
-      "brief": "The prime minister says his plan, due next week, will show he is willing to make difficult decisions.",
+      "title": "Doctors in Gaza save baby after mother killed in strike",
+      "brief": "Doctors say they delivered the baby in an emergency operation after an Israeli air strike killed his mother.",
       "paragraphs": [
-        "In a BBC interview, Burnham said the plan needed to be both ambitious and affordable.",
-        "The plan is expected to cover housing, social care and shifting more power away from Westminster. It could also set out options for the UK’s long-term relationship with the EU."
+        "A doctor at Nasser Hospital in Khan Younis said staff found signs of life and delivered the baby. The infant remains under observation.",
+        "The BBC reports that the latest violence has shaken hopes for a change under Israel’s new prime minister, Gadi Eisenkot."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cm5y1zypdy9no"
+      "url": "https://www.bbc.co.uk/news/articles/c6y4jkvm2lkvo"
     },
     {
-      "title": "Ukraine and Russia signal support for holiday ceasefires",
-      "brief": "Both countries backed the idea after their leaders held separate calls with Donald Trump, but details still need to be worked out.",
+      "title": "Mike Bushell to leave the BBC after 37 years",
+      "brief": "The sports presenter is stepping down from BBC Breakfast and BBC Sport.",
       "paragraphs": [
-        "Ukraine’s president said he supported the proposals without confirming a deal. The Kremlin said Vladimir Putin had suggested a pause in fighting over the holidays.",
-        "Trump also discussed a prisoner exchange that he said would see 1,702 people returned to each country."
+        "Bushell has spent 25 years presenting sport on BBC Breakfast. He told viewers he felt it was the right time to move on.",
+        "Beyond the Breakfast sofa, he also competed on Strictly Come Dancing."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c6y80m73jd1go"
+      "url": "https://www.bbc.co.uk/news/articles/c6e9k73r9243o"
     },
     {
-      "title": "NHS England relaxes rules on drinking water before surgery",
-      "brief": "New guidance lets most patients take small sips of water closer to their operation.",
+      "title": "Belgian authorities search for escaped prisoner",
+      "brief": "Jessica Lancini, who was serving a 30-year sentence for murdering her husband, remains at large.",
       "paragraphs": [
-        "The approach replaces an automatic two-hour cut-off for most patients. Individual instructions still depend on the patient and procedure.",
-        "The guidance also encourages hospitals to help patients eat and get moving sooner after surgery when appropriate."
+        "Lancini escaped from prison on Sunday. The BBC reports that Belgian authorities are still trying to establish where she went."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c8zx9qzlpwk9o"
+      "url": "https://www.bbc.co.uk/news/articles/cwz0kj5xe02ro"
     },
     {
-      "title": "Ryanair says data breach affected about 500,000 passengers",
-      "brief": "The airline says passengers’ personal information was affected but payment information was not accessed.",
+      "title": "BBC reporter puts biological-age testing to the test",
+      "brief": "Chloe Hayward tried a 10-week experiment to see whether she could change her measured biological age.",
       "paragraphs": [
-        "Ryanair said the breach happened at an external payment provider, rather than reporting that its own payment systems had been breached.",
-        "The BBC also reported separate disclosures about customer data from Gumtree and Wizz Air."
+        "Her starting blood test put her biological age above her actual age, prompting a closer look at what such tests measure.",
+        "The feature follows her experience with the longevity industry. It describes one person’s experiment, not proof that the treatments slow ageing."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o"
+      "url": "https://www.bbc.co.uk/news/articles/cqly4dgdplg3o"
     }
   ]
 }
