@@ -56,3 +56,6 @@ h2 { font-size:1.25rem; margin:.15rem 0 .5rem } h3 { font-size:.98rem; margin:1r
 .chip.on { border-color:var(--blue); background:var(--blue-dark) }
 .foot { margin-top:1.4rem }
 .code { display:inline-block; margin-left:.35rem; padding:0 .4rem; border-radius:.4rem; background:var(--blue-dark); color:var(--blue); font-variant-numeric:tabular-nums; letter-spacing:.04em }
+.tag { display:inline-block; margin-left:.3rem; padding:.05rem .45rem; border-radius:2rem; font-size:.68rem; letter-spacing:.06em; vertical-align:1px }
+.tag.ok { background:var(--good); color:#06281a }
+.tag.no { background:#4a3a12; color:var(--warn) }

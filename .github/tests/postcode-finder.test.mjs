@@ -30,7 +30,7 @@ test('every area names known branches and real-looking districts, and every map 
     }
   }
   for (const [n, b] of Object.entries(cov.branches)) {
-    assert.ok(b.lat > 49.8 && b.lat < 55 && b.lng > -3 && b.lng < 2, n + ' should be in England');
+    assert.ok(b.lat > 49.8 && b.lat < 61 && b.lng > -8.7 && b.lng < 2, n + ' should be in the UK');
     assert.match(b.colour, /^#[0-9a-f]{6}$/i, n);
     if (b.code != null) assert.match(String(b.code), /^[0-9]{4}$/, n + ': a site number is 4 digits');
   }
@@ -64,8 +64,8 @@ test('a few districts from the photos come out as on the wall', () => {
   same(at('SO51'), ['Basingstoke', 'Ferndown']);
   same(at('N17'), ['Canning Town', 'Willesden']);
   assert.ok(!idx.EC1A && !idx.W1D, 'central London is not on the maps');
-  assert.equal(F.lookup(cov, idx, 'EC1A 1BB').kind, 'none');
-  assert.equal(F.lookup(cov, idx, 'W1D 3QF').kind, 'none');
+  assert.equal(F.lookup(cov, idx, 'EC1A 1BB').kind, 'guess');
+  assert.equal(F.lookup(cov, idx, 'W1D 3QF').kind, 'guess');
 });
 
 test('a cut-off name is a best guess only where no map names that branch for sure', () => {
@@ -104,8 +104,21 @@ test('a branch lists its own and shared districts, and an area lists its distric
   assert.ok(a.districts.findIndex((d) => d.district === 'NN9') < a.districts.findIndex((d) => d.district === 'NN10'));
 });
 
-test('a postcode on no map offers the nearest branches', () => {
+test('on the maps is Verified; anywhere else is the nearest branch, Unverified', () => {
+  const v = F.lookup(cov, idx, 'MK40 1AB');
+  assert.equal(v.kind, 'found');
+  assert.equal(v.verified, true);
+  // Bristol has no map of its own but has a site, so it's the nearest guess for BS1
   const r = F.lookup(cov, idx, 'BS1 4DJ', { lat: 51.452, lng: -2.597 });
-  assert.equal(r.kind, 'none');
-  assert.equal(r.nearest[0].name, 'Swindon');
+  assert.equal(r.kind, 'guess');
+  assert.equal(r.verified, false);
+  assert.equal(r.nearest[0].name, 'Bristol');
+  assert.equal(r.nearest.length, 3);
+  assert.ok(r.nearest[0].miles <= r.nearest[1].miles && r.nearest[1].miles <= r.nearest[2].miles);
+  // central London: not on the maps, so the closest site
+  const ec = F.lookup(cov, idx, 'EC1A 1BB', { lat: 51.5202, lng: -0.0977 });
+  assert.equal(ec.verified, false);
+  assert.equal(ec.nearest[0].name, 'Canning Town');
+  // without a place (no signal yet) there's no guess
+  assert.equal(F.lookup(cov, idx, 'BS1 4DJ').nearest, null);
 });
