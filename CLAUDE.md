@@ -544,7 +544,9 @@ explain changes in plain English and say what they'll see.
   `quiz` (4 options, `answer` = index; options are shuffled on the page). A `table` with `quiz` / `card` templates makes extra
   questions and Ref No. flashcards from its rows; rows marked `unsure` or `noQuiz` are left out. detailedfoil (10 Dec 2026): learning the Ref codes isn't important for now, so no category quizzes or flashcards Ref Nos (no `quiz` / `card` on the Ref No. table, which is a look-up only); practise shapes, ranges, uses, sizes and how to choose. Weights aren't relevant either (detailedfoil, same day): no weight cards or questions; the look-up table can still show them. Every flashcard front and quiz question is a full question that makes sense on its own ("What size are the angle kerbs?", never "Angle size"; a test checks they end in ?). Anything in the source that
   doesn't add up goes in the `flags` section ("Things to check"). `learn.js` is the logic (shared with
-  `.github/tests/learn.test.mjs`, which checks every category's shape), `app.js` the page. Progress (`learn-v1`) stays on the phone.
+  `.github/tests/learn.test.mjs`, which checks every category's shape), `app.js` the page. Second category (12 Dec 2026): `drainage-110.json`, 110mm underground drainage, from the Wavin OsmaDrain manual,
+  Wavin/Polypipe chamber guides, the Hepworth clay price list and Approved Document H; the codes table is look-up only (a test checks no
+  code or weight is in its cards or quiz). A table's `placeholder` sets its search box hint. Progress (`learn-v1`) stays on the phone.
 - `postcode-finder`: Postcode Finder (Keyline, linked from `keyline.html`). Built 11 Dec 2026 from detailedfoil's photos of the 2024
   branch coverage maps (13 maps, one per branch: Ashford, Basingstoke, Braintree, Canning Town, Hayes, Milton Keynes, Northampton,
   Northfleet, Norwich, Portsmouth, Reading, Swindon, Willesden). `data/coverage.json` keeps each map as it is on the wall: its

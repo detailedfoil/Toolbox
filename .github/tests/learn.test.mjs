@@ -124,3 +124,18 @@ test('every flashcard front and quiz question is a full question (detailedfoil, 
     for (const q of cat.quiz) assert.match(q.q, /\?$/, 'quiz: ' + q.q);
   }
 });
+
+test('110mm drainage: no product code memorising and no weights in the flashcards or quiz (detailedfoil, 12 Dec 2026)', () => {
+  const pipe = cats.find((c) => c.entry.id === 'drainage-110').cat;
+  const table = pipe.sections.find((s) => s.type === 'table');
+  const codes = table.rows.map((r) => r.ref);
+  assert.equal(new Set(codes).size, codes.length, 'a product code is listed twice');
+  assert.equal(L.tableQuestions(pipe).length, 0);
+  const cards = L.cards(pipe);
+  assert.equal(new Set(cards.map((c) => c.id)).size, cards.length, 'two flashcards have the same id');
+  const has = (text) => codes.some((c) => new RegExp('(^|[^\\w/])' + c.replace(/[/.]/g, '\\$&') + '($|[^\\w/])').test(text));
+  for (const c of cards) assert.ok(!has(c.front + ' ' + c.back), 'a product code in flashcard: ' + c.front);
+  for (const q of pipe.quiz) assert.ok(!has(q.q + ' ' + q.options.join(' ') + ' ' + (q.explain || '')), 'a product code in question: ' + q.q);
+  for (const c of cards) assert.doesNotMatch(c.front + ' ' + c.back, /\bkg\b|weigh|heavy/i, c.front);
+  for (const q of pipe.quiz) assert.doesNotMatch(q.q + ' ' + q.options[q.answer], /\bkg\b|weigh|heavy/i, q.q);
+});
