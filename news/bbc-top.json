@@ -1,48 +1,49 @@
 {
-  "updated_at": "2026-12-11T15:24:37.971Z",
+  "updated_at": "2026-12-12T07:17:57Z",
   "stories": [
     {
-      "title": "Corridor care concentrated at 26 NHS trusts in England",
-      "brief": "Half of the reported cases last month were at 26 of England’s 120 hospital trusts.",
+      "title": "Burnham publishes list of Manchester City engagements",
+      "brief": "The prime minister has released a list of 54 events documenting his dealings with the football club.",
       "paragraphs": [
-        "The figures show how unevenly the practice is spread across England. Corridor care means treating patients in places not designed for care, such as corridors or waiting areas.",
-        "The government has asked hospital leaders to draw up plans to end the practice, with a national ambition to eliminate it by December 2028."
+        "Burnham says the list backs up his account of how he handled his dealings with Manchester City."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c8dx1ppy9e0zo"
+      "url": "https://www.bbc.co.uk/news/articles/ckreglqz01e2o"
     },
     {
-      "title": "Netanyahu looks for a comeback from opposition",
-      "brief": "BBC analysis looks at Benjamin Netanyahu’s next move after Gadi Eisenkot replaced him as Israel’s prime minister.",
+      "title": "Burnham to set out a 10-year plan for Britain",
+      "brief": "The prime minister says his plan, due next week, will show he is willing to make difficult decisions.",
       "paragraphs": [
-        "Netanyahu has signalled he intends to stay in politics and challenge the new government from opposition.",
-        "The BBC’s Lyse Doucet looks at how his long career has shaped his response to losing power."
+        "In a BBC interview, Burnham said the plan needed to be both ambitious and affordable.",
+        "The plan is expected to cover housing, social care and shifting more power away from Westminster. It could also set out options for the UK’s long-term relationship with the EU."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cxr5gjy349nmo"
+      "url": "https://www.bbc.co.uk/news/articles/cm5y1zypdy9no"
     },
     {
-      "title": "Scot given suspended sentence in Thailand phone case",
-      "brief": "Rory McColl hopes to return home for Christmas after receiving a suspended sentence in Thailand.",
+      "title": "Ukraine and Russia signal support for holiday ceasefires",
+      "brief": "Both countries backed the idea after their leaders held separate calls with Donald Trump, but details still need to be worked out.",
       "paragraphs": [
-        "McColl was convicted over taking a German tourist’s phone. He says he picked it up by mistake."
+        "Ukraine’s president said he supported the proposals without confirming a deal. The Kremlin said Vladimir Putin had suggested a pause in fighting over the holidays.",
+        "Trump also discussed a prisoner exchange that he said would see 1,702 people returned to each country."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cx30gy550r0eo"
+      "url": "https://www.bbc.co.uk/news/articles/c6y80m73jd1go"
     },
     {
-      "title": "Preston school spent £10,000 on outside mentors",
-      "brief": "BBC News reports that Longridge High School paid mentors linked to the Belief Coding wellness brand.",
+      "title": "NHS England relaxes rules on drinking water before surgery",
+      "brief": "New guidance lets most patients take small sips of water closer to their operation.",
       "paragraphs": [
-        "The mentors were trained in an unproven technique; the BBC report examines the school’s decision to pay for their services."
+        "The approach replaces an automatic two-hour cut-off for most patients. Individual instructions still depend on the patient and procedure.",
+        "The guidance also encourages hospitals to help patients eat and get moving sooner after surgery when appropriate."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cmdx1qyk6073o"
+      "url": "https://www.bbc.co.uk/news/articles/c8zx9qzlpwk9o"
     },
     {
-      "title": "Fans arrive in Cardiff for Fury–Joshua fight",
-      "brief": "Cardiff is preparing for the heavyweight fight between Tyson Fury and Anthony Joshua at the Principality Stadium.",
+      "title": "Ryanair says data breach affected about 500,000 passengers",
+      "brief": "The airline says passengers’ personal information was affected but payment information was not accessed.",
       "paragraphs": [
-        "The city is putting road closures in place around the stadium. Transport for Wales has added overnight trains to help fans get home.",
-        "The BBC guide covers how to watch the fight and what to expect if you’re heading into Cardiff."
+        "Ryanair said the breach happened at an external payment provider, rather than reporting that its own payment systems had been breached.",
+        "The BBC also reported separate disclosures about customer data from Gumtree and Wizz Air."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cv5y1xy407x5o"
+      "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o"
     }
   ]
 }
