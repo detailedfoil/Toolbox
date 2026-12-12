@@ -27,7 +27,13 @@
           "notebook_url": "https://notebook.google.com/notebook/266fdd1a-872f-494b-9ccd-cd813092d46b/artifact/85dd6c49-dd0b-4fdf-af90-979a4a179722",
           "file": null
         },
-        "long": null
+        "long": {
+          "title": "BBC News morning briefing • 12 December 2026 • Long",
+          "edition": "2026-12-12T05:55:00Z",
+          "duration_seconds": 2562,
+          "notebook_url": "https://notebook.google.com/notebook/266fdd1a-872f-494b-9ccd-cd813092d46b/artifact/41b13591-b6a4-4732-9e93-d2919d725495",
+          "file": null
+        }
       }
     },
     "pm": {
@@ -88,6 +94,31 @@
         "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o",
         "topic": "Ryanair data breach",
         "covered": "Ryanair reported that a data breach affected around half a million passengers."
+      },
+      {
+        "url": "https://www.bbc.co.uk/weather/articles/c8g46w9rrr04o",
+        "topic": "Unusually mild UK weather",
+        "covered": "The forecast shows parts of the UK could reach 17°C."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/c6n4kn94j17wo",
+        "topic": "Sean Dilley’s surgery",
+        "covered": "BBC correspondent Sean Dilley reported on his surgery."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cq2e8l7mvkelo",
+        "topic": "Zarah Sultana leaves Your Party",
+        "covered": "The Coventry MP quit the party she founded with Jeremy Corbyn."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/ck0evj8pw5j7o",
+        "topic": "Eritrea responds to UK visa ban",
+        "covered": "Eritrea threatened reciprocal measures over the UK's visa restrictions."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/ckx28v2x3vzvo",
+        "topic": "Canada’s foreign intelligence service",
+        "covered": "Canada launched its own dedicated foreign human intelligence service."
       }
     ]
   }
