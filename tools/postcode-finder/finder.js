@@ -117,8 +117,10 @@
     var q = parse(text, cov);
     if (q.kind === 'postcode' || q.kind === 'district') {
       var e = entry(idx, q.district);
-      if (!e) return { kind: 'none', query: q, district: q.district, nearest: where ? nearest(cov, where) : null };
-      return { kind: 'found', query: q, district: e.district, branches: rank(cov, e, where), areas: e.areas, shared: e.branches.length > 1 };
+      // Not on any map: the nearest branch is a guess, "Unverified" (detailedfoil, 12 Dec 2026: the maps' districts
+      // say verified, "the ones you are guessing based on the most local branch say unverified").
+      if (!e) return { kind: 'guess', verified: false, query: q, district: q.district, nearest: where ? nearest(cov, where) : null };
+      return { kind: 'found', verified: true, query: q, district: e.district, branches: rank(cov, e, where), areas: e.areas, shared: e.branches.length > 1 };
     }
     if (q.kind === 'area') {
       var list = Object.keys(idx).filter(function (d) { return areaOf(d) === q.area; }).sort(byDistrict);
@@ -139,10 +141,12 @@
     return { only: only, shared: shared };
   }
 
-  // the branches with their own map, closest first (for a postcode on none of the maps)
+  // every branch with a place, closest first (for a postcode on none of the maps): the first is the guess,
+  // the next two are shown as other branches nearby
   function nearest(cov, where) {
-    return cov.maps.map(function (mp) { return { name: mp.map, miles: miles(where, cov.branches[mp.map]) }; })
-      .sort(function (a, b) { return a.miles - b.miles; }).slice(0, 3);
+    return Object.keys(cov.branches).filter(function (n) { return cov.branches[n].lat != null; })
+      .map(function (n) { return { name: n, miles: miles(where, cov.branches[n]) }; })
+      .sort(function (a, b) { return a.miles - b.miles || (a.name < b.name ? -1 : 1); }).slice(0, 3);
   }
 
   var api = { parse: parse, build: build, entry: entry, rank: rank, lookup: lookup, districtsFor: districtsFor, nearest: nearest, miles: miles, areaOf: areaOf, byDistrict: byDistrict };
