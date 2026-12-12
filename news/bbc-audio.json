@@ -13,7 +13,13 @@
       "notebook_url": "https://notebook.google.com/notebook/266fdd1a-872f-494b-9ccd-cd813092d46b/artifact/85dd6c49-dd0b-4fdf-af90-979a4a179722",
       "file": null,
       "versions": {
-        "short": null,
+        "short": {
+          "title": "BBC News morning briefing • 12 December 2026 • Short",
+          "edition": "2026-12-12T05:55:00Z",
+          "duration_seconds": 98,
+          "notebook_url": "https://notebook.google.com/notebook/266fdd1a-872f-494b-9ccd-cd813092d46b/artifact/8ef9474f-9073-48f9-af8d-03d488733870",
+          "file": null
+        },
         "medium": {
           "title": "BBC News morning briefing • 12 December 2026",
           "edition": "2026-12-12T05:55:00Z",
