@@ -1,0 +1,337 @@
+{
+  "id": "drainage-110",
+  "title": "110mm underground drainage",
+  "source": "Wavin OsmaDrain product and installation manual; Wavin Range 315 and Range 450 inspection chamber quick guides; Polypipe Ridgidrain inspection chambers data sheet (2017) and Polypipe product pages; Hepworth Clay price list CL103 (Jan 2025); Approved Document H, Drainage and waste disposal (2015 edition)",
+  "intro": "The everyday below ground drain for houses: 110mm plastic pipe (and its clay cousin, 100mm), with the couplers, bends, junctions, chambers, rodding eyes, gullies and adaptors that go with it. Start with The basics and Words, then How to choose and How to fit it. The product codes are there to look up, not to learn. Anything marked General knowledge is not from the makers' guides or the Building Regulations: check it before you quote it.",
+  "sections": [
+    {
+      "id": "basics",
+      "title": "The basics",
+      "type": "text",
+      "paras": [
+        "Underground (below ground) drainage carries foul water (toilets, sinks, baths) and surface water (rain from roofs and paving) away from a building to a sewer, septic tank or soakaway. For a house the usual size is 110mm plastic pipe.",
+        "110mm is the outside diameter of the plastic pipe: Wavin give the spigot's mean outside diameter as 110.0 to 110.4mm, with a wall at least 3.2mm thick. Clay pipe for the same job is sold by its bore as 100mm (Hepworth SuperSleve 100mm). The Building Regulations talk about 100mm drains.",
+        "Plastic (PVC-U) push-fit pipe is joined with sockets that hold a rubber ring seal. Clay SuperSleve pipe is plain ended and joined with separate polypropylene couplings that have sealing rings."
+      ],
+      "bullets": [
+        "Wavin OsmaDrain: golden brown pipes and fittings, black ring seals. Made to BS EN 13476-2 and BS 4660, stiffness class SN8, BBA certificate 87/1835. Kitemarked items are marked in the manual.",
+        "Polypipe underground drainage: traditional terracotta colour, PVC-U push-fit with a seal and snap-cap system. Made to BS EN 1401 and BS 4660:2000, BBA certificate 89-2206. The range runs from 82mm to 160mm.",
+        "Hepworth SuperSleve clay: 100mm to 300mm, made to BS EN 295-1:2013.",
+        "The Building Regulations (Approved Document H, para 2.33): a drain carrying toilet (WC) waste should be at least 100mm inside diameter."
+      ],
+      "gk": {
+        "title": "Why 110 and 100?",
+        "paras": [
+          "Plastic pipe is named by its outside, clay by its inside. A 110mm plastic pipe with a 3.2mm wall is about 103.6mm inside, so both do the same job, but the outsides are different sizes: that is why plastic to clay needs an adaptor, not a plain coupler. People in the trade still call both \"4 inch\" drain."
+        ]
+      }
+    },
+    {
+      "id": "words",
+      "title": "Words you'll hear",
+      "type": "terms",
+      "intro": "Letters in a fitting's name tell you what its ends are.",
+      "items": [
+        { "term": "Spigot", "text": "The plain end of a pipe or fitting, the bit that pushes into a socket." },
+        { "term": "Socket", "text": "The wider end with a ring seal inside that a spigot pushes into. On OsmaDrain 110mm the socket is 58mm deep and 132mm across the outside." },
+        { "term": "Plain ended", "abbr": "P/E", "text": "No socket at either end: both ends are spigots. Joined with a coupler or into another fitting's socket. OsmaDrain 110mm pipe is plain ended." },
+        { "term": "Single socket", "abbr": "S/S", "text": "A socket at one end, a spigot at the other." },
+        { "term": "Double socket", "abbr": "D/S", "text": "A socket at both ends. A double socket coupler joins two plain ended pipes." },
+        { "term": "Solvent socket", "abbr": "SW/S", "text": "A socket made to be glued (solvent welded) rather than push-fit, for example on some hoppers and gullies." },
+        { "term": "Coupler (coupling)", "text": "A short double socket piece that joins two pipe ends. OsmaDrain has a pipe coupler (118mm long) and a slip coupler (115mm long)." },
+        { "term": "Slip coupler", "text": "A coupler that can slide right along a pipe, so it can be put in after the pipes are laid. Wavin say it is for branch entries and repairs." },
+        { "term": "Bend", "text": "Changes the direction of the run. Named by its angle. 87.5 degrees is the near right angle in plastic; clay SuperSleve has a 90 degree bend." },
+        { "term": "Short radius and long radius bends", "text": "A short radius bend turns tightly. A long radius bend turns over a bigger curve (OsmaDrain's long radius bends have a 460mm centre line radius)." },
+        { "term": "Rest bend", "text": "A long radius 87.5 degree bend (OsmaDrain makes it double socket). The bend at the foot of a soil stack must have a large radius (see How to choose)." },
+        { "term": "Adjustable bend", "text": "A bend that can be set to any angle in a range: 0 to 30 degrees in OsmaDrain. Clay SuperSleve has a flexible bend, 0 to 25 degrees." },
+        { "term": "Junction (branch)", "text": "Joins a second run into the main one. Equal junctions in 110mm come at 45 degrees and 87.5 degrees. Clay SuperSleve calls them 45 degree oblique and 90 degree curved square." },
+        { "term": "Inspection chamber", "text": "A plastic (polypropylene) base with channels and inlets, a riser (shaft) up to ground level and a cover. You look and rod down it from the top: nobody climbs in." },
+        { "term": "Manhole", "text": "A bigger chamber that a person can get into. For houses, plastic inspection chambers are the usual choice." },
+        { "term": "Rodding eye", "text": "A capped pipe that comes up to ground level at an angle, so drain rods can be pushed into the run. Usually at the top (head) of a run. OsmaDrain's has a sealed square cover." },
+        { "term": "Access fitting", "text": "A bend, pipe or junction with a removable cover (OsmaDrain's access bends have an 80mm opening), for rodding a short way from a fitting." },
+        { "term": "Gully", "text": "A trap at ground level that takes rainwater or waste pipes into the drain. The trap holds water to keep drain smells out. Types include bottle gullies, the universal gully trap, paved area gullies and yard gullies." },
+        { "term": "Hopper", "text": "The top part that sits on a gully trap. OsmaDrain has a plain hopper, one with a vertical inlet and a sealed access hopper." },
+        { "term": "Adaptor", "text": "Joins 110mm plastic to something else: clay pipe, a soil pipe, a rainwater downpipe or a small waste pipe." },
+        { "term": "Rocker pipe", "text": "A short length of pipe each side of where a drain goes through a wall, with flexible joints, so the drain can move if the building settles." },
+        { "term": "Fall (gradient)", "text": "The slope of the drain so it runs downhill. Written as 1:40, meaning it drops 1 for every 40 along." },
+        { "term": "Invert", "text": "The inside bottom of the pipe or chamber channel. Depths of chambers are measured to the invert." },
+        { "term": "Blanking plug", "text": "A plug that seals any inlet of a chamber base you don't use." }
+      ]
+    },
+    {
+      "id": "ranges",
+      "title": "The ranges",
+      "type": "ranges",
+      "items": [
+        {
+          "name": "Wavin OsmaDrain",
+          "family": "Plastic (PVC-U)",
+          "tagline": "Golden brown push-fit drainage",
+          "sizes": "82, 110 and 160mm (110mm here). Pipe 3 m and 6 m plain ended; slotted pipe 6 m",
+          "colours": ["Golden brown", "Black seals"],
+          "points": [
+            "BS EN 13476-2 and BS 4660, SN8, BBA 87/1835",
+            "Short radius bends 11.25, 15, 30, 45, 67.5 and 87.5 degrees, single or double socket, plus an adjustable 0 to 30 degree bend",
+            "Long radius bends, rest bends, access bends, 45 and 87.5 degree equal junctions",
+            "Rodding eye rated 15 kN (1.5 tonnes), gullies, hoppers and adaptors to clay, soil pipe, rainwater and waste"
+          ]
+        },
+        {
+          "name": "Polypipe underground drainage",
+          "family": "Plastic (PVC-U)",
+          "tagline": "Terracotta push-fit drainage",
+          "sizes": "82 to 160mm. 110mm pipe 3 m and 6 m single socket, and plain ended",
+          "colours": ["Terracotta"],
+          "points": [
+            "BS EN 1401 and BS 4660:2000, BBA 89-2206",
+            "Seal and snap-cap push-fit joints",
+            "Bends from 11.25 to 87.5 degrees, long radius, rest and channel bends, channel junctions",
+            "Ridgidrain inspection chambers: 320mm (to 600mm deep) and 460mm (to 1.2 m deep)"
+          ]
+        },
+        {
+          "name": "Hepworth SuperSleve",
+          "family": "Clay",
+          "tagline": "Plain ended clay pipe with push-on couplings",
+          "sizes": "100mm (to 300mm). Pipe 1.6 m; rocker pipe 0.6 m",
+          "points": [
+            "BS EN 295-1:2013",
+            "Polypropylene couplings with EPDM or nitrile sealing rings",
+            "Bends 15, 30, 45 and 90 degrees, a flexible 0 to 25 degree bend and rest bends",
+            "45 degree oblique and 90 degree curved square junctions, saddles, gullies, rodding points and adaptors (to HepSleve, to 110mm soil pipe, to cast iron)",
+            "Mini access chamber up to 600mm deep, and polypropylene inspection chambers"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bends",
+      "title": "Bend angles in each range",
+      "type": "matrix",
+      "intro": "Fixed angle bends in the 110mm OsmaDrain manual and the 100mm SuperSleve price list.",
+      "cols": ["OsmaDrain (plastic)", "SuperSleve (clay)"],
+      "rows": [
+        { "group": "Fixed angle", "label": "11.25 degrees", "has": [1, 0] },
+        { "group": "Fixed angle", "label": "15 degrees", "has": [1, 1] },
+        { "group": "Fixed angle", "label": "30 degrees", "has": [1, 1] },
+        { "group": "Fixed angle", "label": "45 degrees", "has": [1, 1] },
+        { "group": "Fixed angle", "label": "67.5 degrees", "has": [1, 0] },
+        { "group": "Fixed angle", "label": "87.5 degrees", "has": [1, 0] },
+        { "group": "Fixed angle", "label": "90 degrees (OsmaDrain: long radius only)", "has": [1, 1] },
+        { "group": "Adjustable", "label": "0 to 30 degrees", "has": [1, 0] },
+        { "group": "Adjustable", "label": "0 to 25 degrees (flexible)", "has": [0, 1] },
+        { "group": "Long radius", "label": "Rest bend", "has": [1, 1] }
+      ]
+    },
+    {
+      "id": "chambers",
+      "title": "Chambers and covers",
+      "type": "qa",
+      "intro": "From the Wavin and Polypipe chamber guides and Approved Document H.",
+      "items": [
+        { "q": "Wavin Range 315 inspection chamber", "a": "315mm shaft (outside). Base invert 238mm deep for 110mm pipe. Wavin give a maximum installation depth of 2 m, but say that under Building Regulations Part H1 it is shallow only, to 0.6 m. Eight base types; plugs for unused inlets." },
+        { "q": "Wavin Range 450 inspection chamber", "a": "450mm chamber (515mm outside the shaft), shaft 3 m long, cut to depth. Up to 3 m deep, for adoptable and non-adoptable jobs (Sewers for Adoption type 3, non-entry). Base invert 440 to 462mm. Eight bases." },
+        { "q": "Polypipe Ridgidrain chambers", "a": "320mm chambers to 600mm deep (2 x 45 degree inlets, or 2 x 45 and 2 x 90 degree) and 460mm chambers to 1.2 m deep (2 x 45 and 2 x 90 degree inlets, with a 100 or 150mm main channel)." },
+        { "q": "Which cover?", "a": "A15 (1.5 tonnes): gardens, paths and domestic driveways with occasional cars (Wavin say on a concrete plinth). B125 (12.5 tonnes): car parks and service roads, ductile iron on a concrete plinth. D400 (40 tonnes): roads, to the highway specification." },
+        { "q": "Building Regs sizes (Approved Document H, Table 11)", "a": "Shallow inspection chamber (0.6 m or less to the invert): at least 225 x 100mm inside. Deep inspection chamber (up to 1.2 m): 450 x 450mm inside. Rodding eye: the same size as the drain, at least 100mm. Over 1.2 m deep, the opening is restricted to 300 x 300mm (restricted access)." },
+        { "q": "Fitting a chamber (Wavin)", "a": "100mm compacted granular bed. Set the base with the outlet the right way and the side inlets swept with the flow. Joint the pipes, plug unused inlets. Backfill round the base in 150mm layers of bedding material. Cut the shaft to depth (leave about 300mm spare if levels may change), fit the seal between the 2nd and 3rd ribs, lubricate, push in at 45 degrees then upright. Keep the top covered while backfilling." }
+      ]
+    },
+    {
+      "id": "codes",
+      "title": "Product codes (look up)",
+      "type": "table",
+      "placeholder": "Search, e.g. bend, 45, junction, 4D163",
+      "intro": "Makers' own codes for the 110mm (and 100mm clay) range, for looking up only: no need to learn them. Tap a row for more.",
+      "rows": [
+        { "group": "Pipe", "name": "OsmaDrain 3 m plain ended pipe", "ref": "4D073" },
+        { "group": "Pipe", "name": "OsmaDrain 6 m plain ended pipe", "ref": "4D076" },
+        { "group": "Pipe", "name": "OsmaDrain 6 m slotted pipe", "ref": "4D066", "note": "Slots 36 x 2.5mm, for land drains and soakaways." },
+        { "group": "Pipe", "name": "Polypipe 3 m single socket pipe", "ref": "UG432" },
+        { "group": "Pipe", "name": "Polypipe 6 m single socket pipe", "ref": "UG462" },
+        { "group": "Pipe", "name": "SuperSleve 100mm x 1.6 m clay pipe", "ref": "SP1" },
+        { "group": "Pipe", "name": "SuperSleve 100mm 0.6 m rocker pipe", "ref": "SP060/1" },
+        { "group": "Couplers", "name": "OsmaDrain double socket pipe coupler", "ref": "4D205" },
+        { "group": "Couplers", "name": "OsmaDrain double socket slip coupler", "ref": "4D105", "note": "For branch entries and repairs." },
+        { "group": "Couplers", "name": "OsmaDrain coupler for slotted pipe", "ref": "4D104" },
+        { "group": "Couplers", "name": "SuperSleve coupling, EPDM seals", "ref": "SC1/1" },
+        { "group": "Couplers", "name": "SuperSleve coupling, nitrile seals", "ref": "SC3/1" },
+        { "group": "Bends", "name": "OsmaDrain 87.5 degree short radius bend, single socket", "ref": "4D161" },
+        { "group": "Bends", "name": "OsmaDrain 67.5 degree short radius bend, single socket", "ref": "4D162" },
+        { "group": "Bends", "name": "OsmaDrain 45 degree short radius bend, single socket", "ref": "4D163" },
+        { "group": "Bends", "name": "OsmaDrain 30 degree short radius bend, single socket", "ref": "4D166" },
+        { "group": "Bends", "name": "OsmaDrain 15 degree short radius bend, single socket", "ref": "4D167" },
+        { "group": "Bends", "name": "OsmaDrain 11.25 degree short radius bend, single socket", "ref": "4D168" },
+        { "group": "Bends", "name": "OsmaDrain 87.5 degree short radius bend, double socket", "ref": "4D561" },
+        { "group": "Bends", "name": "OsmaDrain 67.5 degree short radius bend, double socket", "ref": "4D562" },
+        { "group": "Bends", "name": "OsmaDrain 45 degree short radius bend, double socket", "ref": "4D563" },
+        { "group": "Bends", "name": "OsmaDrain 30 degree short radius bend, double socket", "ref": "4D566" },
+        { "group": "Bends", "name": "OsmaDrain 15 degree short radius bend, double socket", "ref": "4D567" },
+        { "group": "Bends", "name": "OsmaDrain 11.25 degree short radius bend, double socket", "ref": "4D568" },
+        { "group": "Bends", "name": "OsmaDrain adjustable 0 to 30 degree bend, single socket", "ref": "4D173" },
+        { "group": "Bends", "name": "OsmaDrain adjustable 0 to 30 degree bend, double socket", "ref": "4D573" },
+        { "group": "Bends", "name": "OsmaDrain 90 degree long radius bend, plain ended", "ref": "4D281", "note": "460mm centre line radius." },
+        { "group": "Bends", "name": "OsmaDrain 45 degree long radius bend, plain ended", "ref": "4D283", "note": "460mm centre line radius." },
+        { "group": "Bends", "name": "OsmaDrain 87.5 degree long radius rest bend, double socket", "ref": "4D581" },
+        { "group": "Bends", "name": "Polypipe 87.5 degree long radius bend, double socket", "ref": "UG411" },
+        { "group": "Bends", "name": "Polypipe 87.5 degree bend, single socket", "ref": "UG489" },
+        { "group": "Bends", "name": "Polypipe 11.25 degree bend, single socket", "ref": "UG408" },
+        { "group": "Bends", "name": "Polypipe 87.5 degree rest bend, double socket", "ref": "UG483" },
+        { "group": "Bends", "name": "SuperSleve 90 degree bend", "ref": "SB1/1" },
+        { "group": "Bends", "name": "SuperSleve 45 degree bend", "ref": "SB2/1" },
+        { "group": "Bends", "name": "SuperSleve 30 degree bend", "ref": "SB3/1" },
+        { "group": "Bends", "name": "SuperSleve 15 degree bend", "ref": "SB4/1" },
+        { "group": "Bends", "name": "SuperSleve flexible bend 0 to 25 degrees", "ref": "SFB1/1" },
+        { "group": "Junctions", "name": "OsmaDrain 87.5 degree equal junction, single socket", "ref": "4D190" },
+        { "group": "Junctions", "name": "OsmaDrain 87.5 degree equal junction, double socket", "ref": "4D193" },
+        { "group": "Junctions", "name": "OsmaDrain 45 degree equal junction, single socket", "ref": "4D210" },
+        { "group": "Junctions", "name": "OsmaDrain 45 degree equal junction, double socket", "ref": "4D213" },
+        { "group": "Junctions", "name": "SuperSleve 45 degree oblique junction 100 x 100mm", "ref": "SJ1/1" },
+        { "group": "Junctions", "name": "SuperSleve 90 degree curved square junction 100 x 100mm", "ref": "SJ2/1" },
+        { "group": "Access", "name": "OsmaDrain rodding eye, plain ended", "ref": "4D360", "note": "Use with a double socket bend. Sealed square cover, 15 kN." },
+        { "group": "Access", "name": "OsmaDrain square top rodding point", "ref": "4D361" },
+        { "group": "Access", "name": "OsmaDrain sealed inspection pipe, single socket", "ref": "4D420" },
+        { "group": "Access", "name": "OsmaDrain 87.5 degree access bend, single socket", "ref": "4D169" },
+        { "group": "Access", "name": "OsmaDrain 87.5 degree access bend, double socket", "ref": "4D569" },
+        { "group": "Access", "name": "OsmaDrain access pipe", "ref": "4D274" },
+        { "group": "Access", "name": "OsmaDrain equal access junction", "ref": "4D593" },
+        { "group": "Access", "name": "SuperSleve rodding point, plain ended", "ref": "SRP1/1" },
+        { "group": "Chambers", "name": "Polypipe 320mm chamber base, 2 x 45 degree inlets", "ref": "UG437A" },
+        { "group": "Chambers", "name": "Polypipe 320mm chamber base, 2 x 45 and 2 x 90 degree inlets", "ref": "UG537A" },
+        { "group": "Chambers", "name": "Polypipe 460mm chamber base, 2 x 45 and 2 x 90 degree inlets", "ref": "UG440A" },
+        { "group": "Chambers", "name": "Polypipe 320mm square cover and frame", "ref": "UG502" },
+        { "group": "Chambers", "name": "Polypipe 460mm polypropylene cover", "ref": "UG510" },
+        { "group": "Chambers", "name": "Polypipe 460mm ductile iron cover (B125)", "ref": "UG513" },
+        { "group": "Chambers", "name": "Wavin Range 315 A15 cover and frame", "ref": "30NE015" },
+        { "group": "Chambers", "name": "SuperSleve mini access chamber (to 600mm deep)", "ref": "SDAC1/1" },
+        { "group": "Gullies", "name": "OsmaDrain universal gully trap", "ref": "4D500" },
+        { "group": "Gullies", "name": "OsmaDrain plain hopper", "ref": "4D507" },
+        { "group": "Gullies", "name": "OsmaDrain vertical inlet hopper", "ref": "4D508" },
+        { "group": "Gullies", "name": "OsmaDrain bottle gully 87.5 degree", "ref": "4D900" },
+        { "group": "Gullies", "name": "OsmaDrain paved area gully", "ref": "4D860" },
+        { "group": "Gullies", "name": "OsmaDrain trapped yard gully", "ref": "4D800", "note": "300mm across, 600mm deep." },
+        { "group": "Adaptors", "name": "OsmaDrain adaptor to thick-wall clay spigot", "ref": "4D127" },
+        { "group": "Adaptors", "name": "OsmaDrain adaptor to thin-wall clay (BS EN 295)", "ref": "4D129" },
+        { "group": "Adaptors", "name": "OsmaDrain connector for 110mm soil pipe", "ref": "4D464" },
+        { "group": "Adaptors", "name": "OsmaDrain 68mm rainwater adaptor", "ref": "4D149" },
+        { "group": "Adaptors", "name": "OsmaDrain universal adaptor", "ref": "4D159" },
+        { "group": "Adaptors", "name": "SuperSleve adaptor to 110mm soil pipe", "ref": "SA9" },
+        { "group": "Adaptors", "name": "SuperSleve adaptor coupling to HepSleve", "ref": "SA3/1" },
+        { "group": "Adaptors", "name": "SuperSleve adaptor to cast iron (BS 437)", "ref": "SA14/1" }
+      ]
+    },
+    {
+      "id": "fit",
+      "title": "How to fit it",
+      "type": "qa",
+      "intro": "From the Wavin OsmaDrain manual and Approved Document H.",
+      "items": [
+        { "q": "Making a push-fit joint", "a": "Cut the pipe square and chamfer and deburr the end. Clean and dry both parts. Put lubricant on the spigot, not the socket. Push it fully home, mark the spigot at the socket, then pull it back at least 12mm. About 100 joints per 500g of lubricant." },
+        { "q": "The trench", "a": "At least 300mm wider than the pipe (150mm each side). Support the sides if it is deeper than 1.2 m (Wavin). Don't dig a drain trench lower than the foundations of a building nearby unless it is concreted as Approved Document H 2.25 sets out." },
+        { "q": "Bedding", "a": "Under the pipe: 100mm of granular material (10mm single size pea gravel is the material Wavin name; 50mm is the minimum on a hand-trimmed as-dug bed). Side fill in 100mm layers. Keep stones over 40mm out of the first 300mm of backfill, or take the granular material 100mm over the top of the pipe." },
+        { "q": "Fall", "a": "Approved Document H Table 6: a 100mm drain at least 1:40 when the flow is under 1 litre a second, or 1:80 when it is over 1 litre a second and the drain takes at least one WC. 1:40 is 25mm drop per metre; 1:80 is 12.5mm per metre." },
+        { "q": "How deep (cover)", "a": "Wavin: under a garden, a pipe with less than 0.6 m of cover needs a slab over it with at least 75mm of fill between pipe and slab. Under a road, less than 0.9 m of cover (1.2 m on adoptable roads) needs a concrete slab or full concrete surround." },
+        { "q": "Under or through a building", "a": "Under a building: at least 100mm of granular fill round the pipe (Approved Document H 2.23), and concrete encasement if the top of the pipe is within 300mm of the slab (Wavin). Through a wall: rocker pipes of at most 600mm each side with flexible joints (Approved Document H 2.24); Wavin put the couplers within 150mm of the wall face." },
+        { "q": "Straight lines and bends", "a": "Approved Document H 2.20: lay pipes in straight lines where practicable, use bends with as large a radius as practicable, and keep bends in or close to inspection chambers." },
+        { "q": "Access points", "a": "Approved Document H 2.49: at the head (top) of each run, at bends and changes of gradient, at changes of pipe size, and at junctions unless each run can be cleared from an access point. Table 13: no more than 45 m between shallow inspection chambers, or from a rodding eye to an inspection chamber." }
+      ]
+    },
+    {
+      "id": "choose",
+      "title": "How to choose",
+      "type": "qa",
+      "items": [
+        { "q": "Joining two lengths of pipe", "a": "OsmaDrain pipe is plain ended: use a double socket pipe coupler. Polypipe also sells single socket pipe that pushes straight into the next length. Clay SuperSleve: a SuperSleve coupling." },
+        { "q": "Putting a junction into an existing run, or a repair", "a": "A double socket slip coupler (Wavin: for branch entries and repairs)." },
+        { "q": "Turning a corner", "a": "Pick the bend angle the job needs. 87.5 degrees for a near right angle, 45 degrees for half that, small angles (11.25, 15, 30) for gentle changes. If no fixed angle fits, an adjustable bend (0 to 30 degrees in OsmaDrain). Long radius bends where you can: Approved Document H wants bends as large a radius as practicable.", "gk": "Two 45 degree bends with a short pipe between turn a corner more gently than one 87.5 degree bend, and are easier to rod." },
+        { "q": "At the bottom of a soil stack", "a": "A long radius rest bend. Approved Document H 1.26: the bend at the foot of a stack should have as large a radius as possible and at least 200mm at the centre line." },
+        { "q": "Single or double socket?", "a": "Look at what it joins: a fitting that goes onto plain pipe at both ends needs double socket (D/S); one that pushes into a socket at one end and takes pipe at the other is single socket (S/S)." },
+        { "q": "Joining plastic to clay", "a": "An adaptor, not a coupler. Wavin make one for thick-wall clay spigots and one for thin-wall clay to BS EN 295. Hepworth make SuperSleve adaptors to 110mm soil pipe." },
+        { "q": "A soil pipe or downpipe into the drain", "a": "Soil pipe: a soil pipe connector (OsmaDrain has one for 110mm soil pipe). Rainwater downpipe: a rainwater adaptor (68mm) or a gully. Small waste pipes (32, 40, 50mm): waste adaptors, or into a gully or hopper." },
+        { "q": "Which chamber?", "a": "Shallow (to 0.6 m to the invert): a 315 or 320mm chamber. Deeper, to 1.2 m: a 450 or 460mm chamber. To 3 m and for adoptable jobs: Wavin Range 450. Count the inlets you need and their angles, and plug any spare ones." },
+        { "q": "The head (top end) of a run", "a": "A rodding eye or a chamber, so the run can be rodded (Approved Document H 2.49). OsmaDrain's rodding eye fits with a double socket bend." },
+        { "q": "Draining a soakaway or land drain", "a": "Slotted pipe (OsmaDrain 6 m slotted, with its own coupler)." }
+      ]
+    },
+    {
+      "id": "questions",
+      "title": "Customer questions",
+      "type": "qa",
+      "items": [
+        { "q": "Is 110mm the same as 4 inch drain?", "a": "Yes in the trade: 110mm is the outside of the plastic pipe; inside it's about 100mm.", "gk": "General knowledge: \"4 inch\" is what most people call 100mm clay or 110mm plastic drain." },
+        { "q": "Will Wavin fit Polypipe?", "a": "Both are 110mm outside and both are made to BS 4660.", "gk": "General knowledge: that usually means one maker's pipe goes into the other's sockets, but each maker only promises its own range. Check if it matters for the job." },
+        { "q": "Why is it 87.5 and not 90 degrees?", "a": "Plastic underground bends and junctions are made at 87.5 degrees.", "gk": "General knowledge: the missing 2.5 degrees keeps a slight fall through the fitting, so it still drains." },
+        { "q": "How much fall do I need?", "a": "1:40 (25mm a metre) for a small flow; 1:80 (12.5mm a metre) is allowed when the drain takes at least one toilet (Approved Document H)." },
+        { "q": "How far apart can chambers be?", "a": "Up to 45 m between shallow inspection chambers, and from a rodding eye to a chamber (Approved Document H Table 13)." },
+        { "q": "Do I glue the joints?", "a": "No, push-fit: lubricant on the spigot, push home, pull back 12mm. Only solvent socket (SW/S) fittings are glued." },
+        { "q": "Can I drive over the chamber?", "a": "Domestic driveway with occasional cars: A15 (1.5 tonne) cover on a concrete plinth. Car parks: B125. Roads: D400." }
+      ]
+    },
+    {
+      "id": "flags",
+      "title": "Things to check",
+      "type": "flags",
+      "intro": "Places where the sources don't agree or aren't clear. Worth asking a colleague or the maker before relying on them.",
+      "items": [
+        "Wavin Range 315 chamber: the guide gives a maximum installation depth of 2 m but also says that under Building Regulations Part H1 it is shallow only, to 0.6 m. Sell it for jobs up to 0.6 m deep unless the customer's inspector says otherwise.",
+        "The OsmaDrain manual gives three different codes for the jointing lubricant: 4D392 on the jointing page, and 4D391 and 4D395 elsewhere.",
+        "OsmaDrain's socket bends are 87.5 degrees, but its plain ended long radius bend is listed as 90 degrees (4D281). Check which one the customer wants.",
+        "Approved Document H Table 10 gives the minimum cover for plastic pipe as 0.6 m in fields and 0.9 m in roads, but a note under it says the minimum depth is 1.5 m whatever the pipe strength, to allow for loss of side support from digging alongside. Check which applies before quoting.",
+        "Wavin Range 450: the steps include a 450 to 350mm restrictor cap but don't say at what depth it is needed. Approved Document H restricts the opening over 1.2 m deep.",
+        "The Polypipe Ridgidrain chamber data sheet is from 2017 (issue 1): check the current Polypipe range and depths before quoting."
+      ]
+    }
+  ],
+  "cards": [
+    { "front": "What does the 110 in 110mm underground pipe measure?", "back": "The outside diameter of the plastic pipe (110.0 to 110.4mm on OsmaDrain). Clay pipe for the same job is sold by its bore as 100mm." },
+    { "front": "What colour is Wavin OsmaDrain?", "back": "Golden brown, with black ring seals." },
+    { "front": "What colour is Polypipe underground drainage?", "back": "Traditional terracotta." },
+    { "front": "What lengths does 110mm OsmaDrain pipe come in?", "back": "3 m and 6 m, plain ended. Slotted pipe comes in 6 m only." },
+    { "front": "How long is a Hepworth SuperSleve 100mm clay pipe?", "back": "1.6 m, plain ended. There is also a 0.6 m rocker pipe." },
+    { "front": "How are Hepworth SuperSleve clay pipes joined?", "back": "With separate polypropylene couplings that have EPDM or nitrile sealing rings." },
+    { "front": "What does D/S mean on a drainage fitting?", "back": "Double socket: a socket at both ends." },
+    { "front": "What does S/S mean on a drainage fitting?", "back": "Single socket: a socket at one end and a spigot at the other." },
+    { "front": "What does P/E mean on a drainage fitting?", "back": "Plain ended: no sockets, both ends are spigots." },
+    { "front": "What is a spigot?", "back": "The plain end of a pipe or fitting that pushes into a socket." },
+    { "front": "Which short radius bend angles does OsmaDrain make in 110mm?", "back": "11.25, 15, 30, 45, 67.5 and 87.5 degrees, each in single or double socket." },
+    { "front": "Which bend angles does Hepworth SuperSleve clay come in?", "back": "15, 30, 45 and 90 degrees, plus a flexible 0 to 25 degree bend and rest bends." },
+    { "front": "What do you use when no fixed bend angle fits?", "back": "An adjustable bend: 0 to 30 degrees in OsmaDrain (SuperSleve clay has a flexible 0 to 25 degree bend)." },
+    { "front": "What junction angles are there in 110mm plastic drainage?", "back": "45 degrees and 87.5 degrees equal junctions, single or double socket." },
+    { "front": "What is a slip coupler used for?", "back": "Putting a junction into an existing run and repairs: it slides along the pipe (Wavin)." },
+    { "front": "How big must the bend at the foot of a soil stack be?", "back": "As large a radius as possible and at least 200mm at the centre line (Approved Document H 1.26). A long radius rest bend." },
+    { "front": "Where does the lubricant go on a push-fit drain joint?", "back": "On the spigot, not the socket." },
+    { "front": "What do you do after pushing a spigot fully home?", "back": "Mark it at the socket and pull it back at least 12mm (OsmaDrain)." },
+    { "front": "What must you do to a cut pipe end before jointing it?", "back": "Cut it square, then chamfer and deburr it." },
+    { "front": "What is the minimum fall for a 100mm drain that takes a toilet?", "back": "1:80 (12.5mm a metre) when the flow is over 1 litre a second and there's at least one WC. Otherwise 1:40 (25mm a metre). Approved Document H Table 6." },
+    { "front": "How much wider than the pipe must the trench be?", "back": "At least 300mm wider: 150mm each side (Wavin)." },
+    { "front": "How much bedding goes under the pipe?", "back": "100mm of granular material, such as 10mm pea gravel (50mm on a hand-trimmed as-dug bed). Wavin." },
+    { "front": "When does a pipe under a garden need a protective slab?", "back": "When it has less than 0.6 m of cover. Leave at least 75mm of fill between the pipe and the slab (Wavin)." },
+    { "front": "When does a pipe under a road need concrete protection?", "back": "When it has less than 0.9 m of cover (1.2 m on adoptable roads): a concrete slab or full concrete surround (Wavin)." },
+    { "front": "How long can a rocker pipe be?", "back": "At most 600mm each side of the wall, with flexible joints (Approved Document H 2.24)." },
+    { "front": "How far apart can shallow inspection chambers be?", "back": "Up to 45 m. A rodding eye can also be up to 45 m from an inspection chamber (Approved Document H Table 13)." },
+    { "front": "Where does a drain need an access point?", "back": "At the head of each run, at bends and changes of gradient, at changes of pipe size, and at junctions unless each run can be cleared from an access point." },
+    { "front": "How deep can a Polypipe 320mm inspection chamber go?", "back": "600mm. The 460mm chamber goes to 1.2 m." },
+    { "front": "How deep can a Wavin Range 450 inspection chamber go?", "back": "Up to 3 m, for adoptable and non-adoptable jobs." },
+    { "front": "Which chamber cover suits a domestic driveway?", "back": "A15 (1.5 tonnes) for occasional cars, on a concrete plinth. B125 for car parks, D400 for roads." },
+    { "front": "How do you join 110mm plastic pipe to old clay pipe?", "back": "With an adaptor, not a coupler. Wavin have one for thick-wall clay and one for thin-wall clay to BS EN 295." },
+    { "front": "What does a gully do?", "back": "Takes rainwater or waste pipes into the drain at ground level, through a trap that holds water to keep smells out." }
+  ],
+  "quiz": [
+    { "q": "What does the 110 in 110mm underground drainage pipe measure?", "options": ["The outside diameter of the plastic pipe", "The inside diameter of the plastic pipe", "The socket depth", "The length of a coupler"], "answer": 0, "explain": "110mm is the outside. Clay for the same job is sold by its bore, 100mm." },
+    { "q": "On a plastic push-fit joint, where does the lubricant go?", "options": ["On the spigot", "Inside the socket", "On both, generously", "Nowhere: joints go together dry"], "answer": 0, "explain": "Wavin: lubricate the spigot, not the socket." },
+    { "q": "After pushing a spigot fully into a socket, what should you do?", "options": ["Mark it and pull it back at least 12mm", "Glue it", "Twist it a full turn", "Push it 12mm further"], "answer": 0, "explain": "Wavin: push fully home, mark the spigot, then withdraw at least 12mm." },
+    { "q": "What does D/S mean on a drainage fitting?", "options": ["Double socket", "Drain stack", "Deep section", "Downpipe socket"], "answer": 0 },
+    { "q": "Which of these is a standard OsmaDrain short radius bend angle?", "options": ["67.5 degrees", "60 degrees", "75 degrees", "20 degrees"], "answer": 0, "explain": "11.25, 15, 30, 45, 67.5 and 87.5 degrees." },
+    { "q": "What is the minimum fall for a 100mm drain with a flow under 1 litre a second?", "options": ["1:40", "1:80", "1:150", "1:200"], "answer": 0, "explain": "1:40 when the flow is under 1 litre a second; 1:80 is allowed over 1 litre a second with at least one WC." },
+    { "q": "What is the longest a shallow inspection chamber can be from the next one?", "options": ["45 m", "22 m", "90 m", "12 m"], "answer": 0, "explain": "Approved Document H Table 13. 90 m is manhole to manhole." },
+    { "q": "Which fitting do you use to put a junction into an existing run?", "options": ["A double socket slip coupler", "A rest bend", "A rodding eye", "A bottle gully"], "answer": 0, "explain": "Wavin: the slip coupler is for branch entries and repairs." },
+    { "q": "How much granular bedding goes under the pipe on a processed granular bed?", "options": ["100mm", "25mm", "300mm", "None"], "answer": 0, "explain": "Wavin: 100mm minimum (50mm on a hand-trimmed as-dug bed)." },
+    { "q": "Under a garden, below what cover does a pipe need a protective slab?", "options": ["0.6 m", "0.3 m", "1.2 m", "2 m"], "answer": 0, "explain": "Wavin: less than 0.6 m of cover in a garden needs a slab, with 75mm of fill between." },
+    { "q": "What must the bend at the foot of a soil stack have?", "options": ["At least 200mm radius at the centre line", "Exactly 90 degrees", "An access cover", "A double socket"], "answer": 0, "explain": "Approved Document H 1.26: as large a radius as possible and at least 200mm at the centre line." },
+    { "q": "How do you join 110mm plastic drain pipe to clay pipe?", "options": ["With a clay adaptor", "With a standard plastic coupler", "With solvent cement", "Push the plastic straight into the clay"], "answer": 0, "explain": "The outsides differ, so it needs an adaptor made for the clay pipe (thick-wall or thin-wall)." },
+    { "q": "How deep can a Polypipe 320mm inspection chamber go?", "options": ["600mm", "1.2 m", "3 m", "2 m"], "answer": 0, "explain": "The 460mm Ridgidrain chamber goes to 1.2 m." },
+    { "q": "Which cover class suits a domestic driveway with occasional cars?", "options": ["A15", "D400", "B125 only", "No cover is needed"], "answer": 0, "explain": "A15 (1.5 tonnes) on a concrete plinth. B125 for car parks, D400 for roads." },
+    { "q": "How long can a rocker pipe be either side of a wall?", "options": ["At most 600mm", "At least 1 m", "Exactly 300mm", "Any length"], "answer": 0, "explain": "Approved Document H 2.24." },
+    { "q": "What colour is Wavin OsmaDrain?", "options": ["Golden brown", "Terracotta", "Grey", "Black"], "answer": 0, "explain": "Polypipe's is terracotta." }
+  ]
+}

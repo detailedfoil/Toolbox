@@ -58,6 +58,7 @@
   }
   function icon(name) {
     if (name === 'kerb') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9h9l3 3h6v8z"/><path d="M3 14h18"/></svg>';
+    if (name === 'pipe') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h9a5 5 0 0 1 5 5v9"/><path d="M2 14h7a1 1 0 0 1 1 1v7"/></svg>';
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>';
   }
 
@@ -80,7 +81,7 @@
   }
 
   function gk(text, link) {
-    return '<p class="gk"><b>General knowledge</b> (not in the guide): ' + esc(text) + (link ? ' <a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Guidance</a>' : '') + '</p>';
+    return '<p class="gk"><b>General knowledge</b> (not from the source): ' + esc(text) + (link ? ' <a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Guidance</a>' : '') + '</p>';
   }
 
   function section(s) {
@@ -112,7 +113,7 @@
     }
     if (s.type === 'table') {
       var key = s.key || {};
-      var html = '<input class="filter" type="search" placeholder="Search, e.g. HB2, quadrant, RK04" aria-label="Search sizes and Ref Nos">' +
+      var html = '<input class="filter" type="search" placeholder="' + esc(s.placeholder || 'Search, e.g. HB2, quadrant, RK04') + '" aria-label="Search the table">' +
         '<p class="key small">' + Object.keys(key).map(function (k) { return '<span class="dot ' + k + '"></span>' + esc(key[k]); }).join(' &nbsp; ') + '</p><div class="rows">';
       s.rows.forEach(function (r, i) {
         if (i === 0 || s.rows[i - 1].group !== r.group) html += '<h3 class="rgrp">' + esc(r.group) + '</h3>';
