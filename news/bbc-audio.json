@@ -1,39 +1,27 @@
 {
-  "title": "BBC News evening briefing • 11 December 2026",
-  "edition": "2026-12-11T15:55:00Z",
-  "duration_seconds": 870,
-  "notebook_url": "https://notebook.google.com/notebook/e479e90b-b7d4-4d81-a9fa-94eabf6416b6/artifact/5697dab8-32e7-4bc7-ad66-73e675872c03",
+  "title": "BBC News morning briefing • 12 December 2026",
+  "edition": "2026-12-12T05:55:00Z",
+  "duration_seconds": 1243,
+  "notebook_url": "https://notebook.google.com/notebook/266fdd1a-872f-494b-9ccd-cd813092d46b/artifact/85dd6c49-dd0b-4fdf-af90-979a4a179722",
   "file": null,
-  "period": "pm",
+  "period": "am",
   "briefings": {
     "am": {
-      "title": "BBC News morning briefing • 11 December 2026",
-      "edition": "2026-12-11T05:55:00Z",
-      "duration_seconds": 1317,
-      "notebook_url": "https://notebook.google.com/notebook/466207b2-8eb9-4e38-a7a5-73289b6003be/artifact/b92c40ed-88cc-41da-945e-e566a267697d",
+      "title": "BBC News morning briefing • 12 December 2026",
+      "edition": "2026-12-12T05:55:00Z",
+      "duration_seconds": 1243,
+      "notebook_url": "https://notebook.google.com/notebook/266fdd1a-872f-494b-9ccd-cd813092d46b/artifact/85dd6c49-dd0b-4fdf-af90-979a4a179722",
       "file": null,
       "versions": {
-        "short": {
-          "title": "BBC News morning briefing • 11 December 2026 • Short",
-          "edition": "2026-12-11T05:55:00Z",
-          "duration_seconds": 173,
-          "notebook_url": "https://notebook.google.com/notebook/466207b2-8eb9-4e38-a7a5-73289b6003be/artifact/2fe7ce68-b3b3-4312-8e8d-d4adc5b8e31f",
-          "file": null
-        },
+        "short": null,
         "medium": {
-          "title": "BBC News morning briefing • 11 December 2026",
-          "edition": "2026-12-11T05:55:00Z",
-          "duration_seconds": 1317,
-          "notebook_url": "https://notebook.google.com/notebook/466207b2-8eb9-4e38-a7a5-73289b6003be/artifact/b92c40ed-88cc-41da-945e-e566a267697d",
+          "title": "BBC News morning briefing • 12 December 2026",
+          "edition": "2026-12-12T05:55:00Z",
+          "duration_seconds": 1243,
+          "notebook_url": "https://notebook.google.com/notebook/266fdd1a-872f-494b-9ccd-cd813092d46b/artifact/85dd6c49-dd0b-4fdf-af90-979a4a179722",
           "file": null
         },
-        "long": {
-          "title": "BBC News morning briefing • 11 December 2026 • Ten stories",
-          "edition": "2026-12-11T05:55:00Z",
-          "duration_seconds": 2342,
-          "notebook_url": "https://notebook.google.com/notebook/466207b2-8eb9-4e38-a7a5-73289b6003be/artifact/76411fe9-d9d2-436c-80a9-ad5165ba8517",
-          "file": null
-        }
+        "long": null
       }
     },
     "pm": {
@@ -68,57 +56,32 @@
     }
   },
   "morning_baseline": {
-    "uk_date": "2026-12-11",
+    "uk_date": "2026-12-12",
     "stories": [
       {
-        "url": "https://www.bbc.co.uk/news/articles/cvj6lg1nk2p2o",
-        "topic": "Eisenkot’s first cabinet meeting",
-        "covered": "Gadi Eisenkot chaired his first cabinet meeting after replacing Benjamin Netanyahu."
+        "url": "https://www.bbc.co.uk/news/articles/ckreglqz01e2o",
+        "topic": "Burnham and Manchester City",
+        "covered": "Andy Burnham released a list of 54 events documenting dealings with Manchester City."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/c3n0lvylpgevo",
-        "topic": "Passport data investigation",
-        "covered": "The UK government is investigating possible passport-data exposure; the extent is not verified."
+        "url": "https://www.bbc.co.uk/news/articles/c6y80m73jd1go",
+        "topic": "Proposed holiday ceasefires",
+        "covered": "Ukraine and Russia signalled support for US-backed holiday ceasefire proposals."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/c8dx1ppy9e0zo",
-        "topic": "English A&E corridor care",
-        "covered": "Half of reported corridor care cases last month were at 26 of 120 hospital trusts."
+        "url": "https://www.bbc.co.uk/news/articles/c8zx9qzlpwk9o",
+        "topic": "NHS pre-surgery drinking guidance",
+        "covered": "New guidance relaxes restrictions on water for most surgical patients."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/c6782k9gx8e5o",
-        "topic": "MND risk in professional football",
-        "covered": "A study reported higher motor neurone disease risk among professional footballers; absolute risk remained low."
+        "url": "https://www.bbc.co.uk/sport/boxing/articles/cry86e9jv18wo",
+        "topic": "Joshua defeats Fury",
+        "covered": "Anthony Joshua beat Tyson Fury on points in Cardiff."
       },
       {
-        "url": "https://www.bbc.co.uk/weather/articles/cv36gywrn4w8o",
-        "topic": "White Christmas forecast",
-        "covered": "Forecasters assessed the chances of a UK white Christmas and the uncertainty two weeks out."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cy74l0vgjz4o",
-        "topic": "Eamonn Holmes tributes",
-        "covered": "Tributes followed the death of Eamonn Holmes aged 67."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cky97rvwd9eyo",
-        "topic": "Petrol price blackspots",
-        "covered": "The CMA found petrol up to 12p a litre more expensive in less competitive local markets."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cw8dv2r19ev3o",
-        "topic": "Covid fraud recovery",
-        "covered": "MPs warned more than £9bn lost to Covid fraud remains unrecovered."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cvglr3gj8dlgo",
-        "topic": "Putin annual phone-in",
-        "covered": "Putin held his annual phone-in and gave little detail on peace talks."
-      },
-      {
-        "url": "https://www.bbc.co.uk/sport/boxing/articles/cw62p18q0mzjo",
-        "topic": "Fury–Joshua Cardiff bout",
-        "covered": "The Cardiff bout and what it means for British boxing."
+        "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o",
+        "topic": "Ryanair data breach",
+        "covered": "Ryanair reported that a data breach affected around half a million passengers."
       }
     ]
   }
