@@ -1,39 +1,27 @@
 {
-  "title": "BBC News evening briefing • 12 December 2026",
-  "edition": "2026-12-12T15:55:00Z",
-  "duration_seconds": 1214,
-  "notebook_url": "https://notebook.google.com/notebook/54400540-0252-4aa0-b502-6c78a209d59c/artifact/7d83a138-2cb2-449c-9b92-42460761a4e5",
+  "title": "BBC News morning briefing • 13 December 2026",
+  "edition": "2026-12-13T05:55:00Z",
+  "duration_seconds": 542,
+  "notebook_url": "https://notebook.google.com/notebook/73b9c7d0-3c88-46fe-b093-0ba1910aabf3/artifact/055a08a3-3a47-44ed-9f05-e42bf44a716a",
   "file": null,
-  "period": "pm",
+  "period": "am",
   "briefings": {
     "am": {
-      "title": "BBC News morning briefing • 12 December 2026",
-      "edition": "2026-12-12T05:55:00Z",
-      "duration_seconds": 1243,
-      "notebook_url": "https://notebook.google.com/notebook/266fdd1a-872f-494b-9ccd-cd813092d46b/artifact/85dd6c49-dd0b-4fdf-af90-979a4a179722",
+      "title": "BBC News morning briefing • 13 December 2026",
+      "edition": "2026-12-13T05:55:00Z",
+      "duration_seconds": 542,
+      "notebook_url": "https://notebook.google.com/notebook/73b9c7d0-3c88-46fe-b093-0ba1910aabf3/artifact/055a08a3-3a47-44ed-9f05-e42bf44a716a",
       "file": null,
       "versions": {
-        "short": {
-          "title": "BBC News morning briefing • 12 December 2026 • Short",
-          "edition": "2026-12-12T05:55:00Z",
-          "duration_seconds": 98,
-          "notebook_url": "https://notebook.google.com/notebook/266fdd1a-872f-494b-9ccd-cd813092d46b/artifact/8ef9474f-9073-48f9-af8d-03d488733870",
-          "file": null
-        },
+        "short": null,
         "medium": {
-          "title": "BBC News morning briefing • 12 December 2026",
-          "edition": "2026-12-12T05:55:00Z",
-          "duration_seconds": 1243,
-          "notebook_url": "https://notebook.google.com/notebook/266fdd1a-872f-494b-9ccd-cd813092d46b/artifact/85dd6c49-dd0b-4fdf-af90-979a4a179722",
+          "title": "BBC News morning briefing • 13 December 2026",
+          "edition": "2026-12-13T05:55:00Z",
+          "duration_seconds": 542,
+          "notebook_url": "https://notebook.google.com/notebook/73b9c7d0-3c88-46fe-b093-0ba1910aabf3/artifact/055a08a3-3a47-44ed-9f05-e42bf44a716a",
           "file": null
         },
-        "long": {
-          "title": "BBC News morning briefing • 12 December 2026 • Long",
-          "edition": "2026-12-12T05:55:00Z",
-          "duration_seconds": 2562,
-          "notebook_url": "https://notebook.google.com/notebook/266fdd1a-872f-494b-9ccd-cd813092d46b/artifact/41b13591-b6a4-4732-9e93-d2919d725495",
-          "file": null
-        }
+        "long": null
       }
     },
     "pm": {
@@ -68,57 +56,32 @@
     }
   },
   "morning_baseline": {
-    "uk_date": "2026-12-12",
+    "uk_date": "2026-12-13",
     "stories": [
       {
-        "url": "https://www.bbc.co.uk/news/articles/ckreglqz01e2o",
-        "topic": "Burnham and Manchester City",
-        "covered": "Andy Burnham released a list of 54 events documenting dealings with Manchester City."
+        "url": "https://www.bbc.co.uk/news/articles/cm5y14z7rdp5o",
+        "topic": "Burnham's ten-year plan",
+        "covered": "Burnham says the plan due Thursday will address harm he attributes to austerity."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/c6y80m73jd1go",
-        "topic": "Proposed holiday ceasefires",
-        "covered": "Ukraine and Russia signalled support for US-backed holiday ceasefire proposals."
+        "url": "https://www.bbc.co.uk/news/articles/cw80820g2ppko",
+        "topic": "British museums and retail",
+        "covered": "Museums are placing more emphasis on merchandise, events and visitor experiences."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/c8zx9qzlpwk9o",
-        "topic": "NHS pre-surgery drinking guidance",
-        "covered": "New guidance relaxes restrictions on water for most surgical patients."
+        "url": "https://www.bbc.co.uk/news/articles/cm62p9gw82kyo",
+        "topic": "Lacey Turner leaves Strictly",
+        "covered": "An injury forced the actor to withdraw before the semi-final."
       },
       {
-        "url": "https://www.bbc.co.uk/sport/boxing/articles/cry86e9jv18wo",
-        "topic": "Joshua defeats Fury",
-        "covered": "Anthony Joshua beat Tyson Fury on points in Cardiff."
+        "url": "https://www.bbc.co.uk/news/articles/c6n839e57d0no",
+        "topic": "Christmas travel and services",
+        "covered": "Festive guide to transport schedules, postal deadlines, shops and health-service availability."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cwgkl47djn35o",
-        "topic": "Ryanair data breach",
-        "covered": "Ryanair reported that a data breach affected around half a million passengers."
-      },
-      {
-        "url": "https://www.bbc.co.uk/weather/articles/c8g46w9rrr04o",
-        "topic": "Unusually mild UK weather",
-        "covered": "The forecast shows parts of the UK could reach 17°C."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/c6n4kn94j17wo",
-        "topic": "Sean Dilley’s surgery",
-        "covered": "BBC correspondent Sean Dilley reported on his surgery."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cq2e8l7mvkelo",
-        "topic": "Zarah Sultana leaves Your Party",
-        "covered": "The Coventry MP quit the party she founded with Jeremy Corbyn."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/ck0evj8pw5j7o",
-        "topic": "Eritrea responds to UK visa ban",
-        "covered": "Eritrea threatened reciprocal measures over the UK's visa restrictions."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/ckx28v2x3vzvo",
-        "topic": "Canada’s foreign intelligence service",
-        "covered": "Canada launched its own dedicated foreign human intelligence service."
+        "url": "https://www.bbc.co.uk/news/articles/cq23j55pjzryo",
+        "topic": "Reported break-in involving Dave Keuning's family",
+        "covered": "The family reported a break-in; Los Angeles police confirmed a Brentwood break-in without identifying those involved."
       }
     ]
   }
