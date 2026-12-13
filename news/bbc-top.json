@@ -1,23 +1,32 @@
 {
-  "updated_at": "2026-12-13T07:22:15Z",
+  "updated_at": "2026-12-13T15:18:45Z",
   "stories": [
     {
-      "title": "What a pigeon cap says about Britain’s museums",
-      "brief": "A £22 souvenir at the London Museum illustrates how museum shops are changing as funding tightens.",
+      "title": "Palace alerted a foreign leader over Andrew associates’ North Korea links",
+      "brief": "Emails seen by the BBC indicate Buckingham Palace privately passed on concerns about two of Andrew Mountbatten-Windsor’s business associates.",
       "paragraphs": [
-        "A cap with a cartoon pigeon is a long way from the pencils and badges once typical of museum shops. The BBC looks at how shops and experiences have become a bigger part of a visit.",
-        "Arts Council England found that English councils spent 23% less per person on museums in 2022–23 than in 2009–10."
+        "The BBC reports that the Palace was told David and Jonathan Rowland had discussed financial deals in North Korea while the country was under international sanctions. The Palace relayed the concerns to a European prime minister in 2019.",
+        "The BBC says there is no suggestion Andrew Mountbatten-Windsor did anything wrong. The Palace and the Rowlands did not comment on the claims."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cw80820g2ppko"
+      "url": "https://www.bbc.co.uk/news/articles/c64gnyz3ryepo"
     },
     {
-      "title": "Burnham outlines plans for libraries and youth clubs",
-      "brief": "The prime minister says his ten-year plan, due on Thursday, will address damage he attributes to austerity.",
+      "title": "BBC director general backs funding shared by everyone",
+      "brief": "Matt Brittin says there is a case for universal BBC funding but is unconvinced by a levy tied to council tax.",
       "paragraphs": [
-        "The government says it wants families in every postcode to have access to a library, youth club and good-quality green space by 2036. Funding for the most deprived communities is due to be set out in the 2027 Spending Review.",
-        "Conservative deputy leader Alex Burghart criticised the plan for setting out ambitions rather than taking difficult decisions now."
+        "Brittin told Sunday with Laura Kuenssberg that the funding decision rests with ministers. He said the broadcaster needs clarity because its current charter expires in about a year.",
+        "The government is due to publish a white paper setting out its preferred approach. No replacement for the current licence fee has been announced."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cm5y14z7rdp5o"
+      "url": "https://www.bbc.co.uk/news/articles/cw8r7n7xzx0go"
+    },
+    {
+      "title": "Christmas guide to trains, post and local services",
+      "brief": "The BBC has pulled together festive timetables, last posting dates and changes to everyday services.",
+      "paragraphs": [
+        "No National Rail trains are scheduled for Christmas Day, and very few will run on Boxing Day. Many services finish early on Christmas Eve.",
+        "Monday 28 December is a substitute bank holiday because Boxing Day falls on Saturday. The guide also covers shops, GPs and dentists."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/c6n839e57d0no"
     },
     {
       "title": "Michael Palin doubts a Monty Python truce is possible",
@@ -29,22 +38,13 @@
       "url": "https://www.bbc.co.uk/news/articles/cj752gxznryxo"
     },
     {
-      "title": "Cocaine overtakes heroin in England and Wales drug-death figures",
-      "brief": "The BBC examines the rise in deaths involving cocaine and why charities say people underestimate the risks.",
+      "title": "New Pride and Prejudice adaptation divides viewers",
+      "brief": "Netflix’s retelling has renewed debate over how far an adaptation should depart from Jane Austen’s novel.",
       "paragraphs": [
-        "Figures cited by the BBC show that 1,233 deaths involving cocaine were registered in England and Wales in 2025. Cocaine was named in more deaths than any other individual drug.",
-        "The report follows an Essex labourer who describes how routine cocaine use at work turned into addiction and debt."
+        "An added speech for Mrs Bennet is a particular point of debate. Some critics have welcomed the reinterpretation, while others object to changes in how the characters are written.",
+        "The BBC also looks at how earlier screen versions shape fans’ expectations, including what they want to see between Elizabeth and Mr Darcy."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cqde1jzkkw5wo"
-    },
-    {
-      "title": "A Chinese graduate’s job hunt passes 500 applications",
-      "brief": "A media graduate from a highly ranked university tells the BBC she went a year without landing a job.",
-      "paragraphs": [
-        "She began applying from her university dorm in Beijing and continued after returning to her childhood home in north-east China.",
-        "She decided to try her luck again in Beijing. The BBC uses her experience to examine why graduates are struggling to find work."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/crwy4kgk9q32o"
+      "url": "https://www.bbc.co.uk/news/articles/cmr4gpre6pxxo"
     }
   ]
 }
