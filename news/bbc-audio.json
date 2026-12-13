@@ -27,7 +27,13 @@
           "notebook_url": "https://notebook.google.com/notebook/73b9c7d0-3c88-46fe-b093-0ba1910aabf3/artifact/055a08a3-3a47-44ed-9f05-e42bf44a716a",
           "file": null
         },
-        "long": null
+        "long": {
+          "title": "BBC News morning briefing • 13 December 2026 • Long",
+          "edition": "2026-12-13T05:55:00Z",
+          "duration_seconds": 2242,
+          "notebook_url": "https://notebook.google.com/notebook/73b9c7d0-3c88-46fe-b093-0ba1910aabf3/artifact/67d165cb-2369-4f4c-8523-37f89c07f5c8",
+          "file": null
+        }
       }
     },
     "pm": {
@@ -88,6 +94,26 @@
         "url": "https://www.bbc.co.uk/news/articles/cq23j55pjzryo",
         "topic": "Reported break-in involving Dave Keuning's family",
         "covered": "The family reported a break-in; Los Angeles police confirmed a Brentwood break-in without identifying those involved."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cj752gxznryxo",
+        "topic": "Michael Palin and Monty Python",
+        "covered": "Palin discussed the reported rift between former co-stars John Cleese and Eric Idle."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cqde1jzkkw5wo",
+        "topic": "Cocaine and public health",
+        "covered": "The BBC examined cocaine-related deaths and public-health warnings."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/crwy4kgk9q32o",
+        "topic": "Chinese graduate job hunt",
+        "covered": "A graduate applied for more than 500 jobs without success, illustrating a tough job market."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cmr4gpre6pxxo",
+        "topic": "Pride and Prejudice adaptation",
+        "covered": "The BBC reported on debate over how freely the new television adaptation reinterprets Austen."
       }
     ]
   }
