@@ -16,17 +16,16 @@
 
   var css = document.createElement("style");
   css.textContent =
-    "#tb-auth{position:fixed;inset:0;display:grid;place-items:center;padding:24px 16px;background:var(--bg,#0f1115);color:var(--text,#f2f4f8);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;z-index:9999}" +
-    "#tb-auth form{width:min(360px,100%);background:var(--card,#181b22);border:1px solid var(--border,#2a2f3a);border-radius:20px;padding:22px 20px}" +
+    "#tb-auth{position:fixed;inset:0;display:grid;place-items:center;padding:24px 16px;background:var(--bg,#f4f6fa);color:var(--text,#14171f);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;z-index:9999}" +
+    "#tb-auth form{width:min(360px,100%);background:var(--card,#fff);border:1px solid var(--border,#dde2ec);border-radius:20px;padding:22px 20px}" +
     "#tb-auth h1{margin:0 0 4px;font-size:1.6rem;letter-spacing:-.02em}" +
-    "#tb-auth p{margin:0 0 18px;color:var(--muted,#9aa3b2);font-size:.92rem}" +
-    "#tb-auth label{display:block;color:var(--muted,#9aa3b2);font-size:.85rem;font-weight:600;margin:12px 0 6px}" +
-    "#tb-auth input{width:100%;box-sizing:border-box;min-height:50px;padding:0 14px;font-size:16px;font-family:inherit;border-radius:12px;border:1px solid var(--border,#2a2f3a);background:var(--bg,#0f1115);color:inherit;outline:none}" +
-    "#tb-auth input:focus{border-color:var(--accent,#4f8cff)}" +
+    "#tb-auth p{margin:0 0 18px;color:var(--muted,#5d6676);font-size:.92rem}" +
+    "#tb-auth label{display:block;color:var(--muted,#5d6676);font-size:.85rem;font-weight:600;margin:12px 0 6px}" +
+    "#tb-auth input{width:100%;box-sizing:border-box;min-height:50px;padding:0 14px;font-size:16px;font-family:inherit;border-radius:12px;border:1px solid var(--border,#dde2ec);background:var(--bg,#f4f6fa);color:inherit;outline:none}" +
+    "#tb-auth input:focus{border-color:var(--accent,#2d6df6)}" +
     "#tb-auth #tb-user{text-transform:uppercase;letter-spacing:.04em}#tb-auth #tb-user::placeholder{text-transform:none;letter-spacing:0}" +
-    "#tb-auth button{width:100%;min-height:50px;margin-top:18px;border:0;border-radius:14px;background:var(--accent,#4f8cff);color:#fff;font-size:1rem;font-weight:650;font-family:inherit;cursor:pointer}" +
-    "#tb-auth .err{min-height:1.2em;margin:12px 0 0;color:#ff8080;font-size:.88rem}" +
-    "@media (prefers-color-scheme:light){#tb-auth .err{color:#c62828}}";
+    "#tb-auth button{width:100%;min-height:50px;margin-top:18px;border:0;border-radius:14px;background:var(--accent,#2d6df6);color:#fff;font-size:1rem;font-weight:650;font-family:inherit;cursor:pointer}" +
+    "#tb-auth .err{min-height:1.2em;margin:12px 0 0;color:#c62828;font-size:.88rem}";
   document.head.appendChild(css);
 
   function sha256Hex(text) {

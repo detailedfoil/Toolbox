@@ -4,9 +4,7 @@
   --diesel:#e9ecf2;--diesel-ink:#0f1115;--diesel-soft:rgba(233,236,242,.1);
   --up:#ff7a6b;--down:#3ccf86;--old:#ffb020;
 }
-@media (prefers-color-scheme:light){
   .fu{--petrol:#13874f;--petrol-soft:rgba(19,135,79,.1);--diesel:#14171f;--diesel-ink:#fff;--diesel-soft:rgba(20,23,31,.07);--up:#c8372b;--down:#11804a;--old:#a86400}
-}
 .fu{--fuel:var(--petrol);--fuel-ink:var(--petrol-ink);--fuel-soft:var(--petrol-soft)}
 body[data-fuel="diesel"] .fu{--fuel:var(--diesel);--fuel-ink:var(--diesel-ink);--fuel-soft:var(--diesel-soft)}
 .fu{max-width:620px}

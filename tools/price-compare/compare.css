@@ -5,9 +5,7 @@
   --cu-card:linear-gradient(140deg,#f3b47f 0%,#e0975c 55%,#c97a40 100%);
   --up:#ff7a6b;--down:#3ccf86;--old:#ffb020;
 }
-@media (prefers-color-scheme:light){
   .pc{--cu:#b4612b;--cu-soft:rgba(180,97,43,.1);--up:#c8372b;--down:#11804a;--old:#a86400}
-}
 /* batteries: electric yellow */
 .pc[data-group="batteries"]{--cu:#f2c230;--cu-ink:#1d1700;--cu-ink-rgb:29,23,0;--cu-win:#fff1b8;--cu-soft:rgba(242,194,48,.16);
   --cu-card:linear-gradient(140deg,#ffe27a 0%,#f2c230 55%,#d9a514 100%)}
@@ -19,12 +17,10 @@
 /* twin and earth cable: violet */
 .pc[data-group="cable"]{--cu:#a58bfa;--cu-ink:#150c33;--cu-ink-rgb:21,12,51;--cu-win:#e9e1ff;--cu-soft:rgba(165,139,250,.16);
   --cu-card:linear-gradient(140deg,#c7b6ff 0%,#a58bfa 55%,#8566ea 100%)}
-@media (prefers-color-scheme:light){
   .pc[data-group="batteries"]{--cu:#a87800;--cu-on:#fff;--cu-soft:rgba(242,194,48,.22)}
   .pc[data-item="milwaukee5"]{--cu:#c9261f;--cu-on:#fff;--cu-soft:rgba(201,38,31,.1)}
   .pc[data-item="makita5"]{--cu:#007f8c;--cu-on:#fff;--cu-soft:rgba(0,127,140,.1)}
   .pc[data-group="cable"]{--cu:#6a45d6;--cu-on:#fff;--cu-soft:rgba(106,69,214,.1)}
-}
 .pc{max-width:640px}
 .pc [hidden]{display:none!important}
 .pc h1{margin-bottom:4px}

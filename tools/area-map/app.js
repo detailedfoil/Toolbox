@@ -559,8 +559,6 @@
     var resized = function () { if (!wide.matches) setSnap(snap); else $('panel').style.height = ''; map.invalidateSize(); requestAnimationFrame(placeLabels); };
     window.addEventListener('resize', resized);
     if (wide.addEventListener) wide.addEventListener('change', resized);
-    var light = window.matchMedia('(prefers-color-scheme: light)');
-    if (light.addEventListener) light.addEventListener('change', function () { readColours(); styleAll(); });
     // the sign-in screen hides the page, so the map may have started at no size
     window.addEventListener('toolbox:login', function () { setTimeout(function () { map.invalidateSize(); setSnap(snap); if (cur.view === 'home') fitHome(); else route(true); }, 50); });
   }

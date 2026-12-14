@@ -1,6 +1,6 @@
 /* Till Count page */
 .tc{max-width:620px;--ok:#22c55e;--check:#ffb020;--added:#4f8cff;--bad:#ff7a6b}
-@media (prefers-color-scheme:light){.tc{--check:#a86400;--bad:#c8372b;--added:#2d6df6;--ok:#13874f}}
+.tc{--check:#a86400;--bad:#c8372b;--added:#2d6df6;--ok:#13874f}
 .tc [hidden]{display:none!important}
 .tc h1{margin-bottom:4px}
 /* the two tabs: Till count and Z report */
@@ -18,7 +18,7 @@
 
 /* the total, always in view */
 .tc-total{position:sticky;top:max(8px,env(safe-area-inset-top));z-index:5;padding:12px 16px 12px;border-radius:20px;background:var(--card);border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.28)}
-@media (prefers-color-scheme:light){.tc-total{box-shadow:0 8px 24px rgba(20,23,31,.1)}}
+.tc-total{box-shadow:0 8px 24px rgba(20,23,31,.1)}
 .tc-total-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .tc-total-k{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .tc-float{display:flex;align-items:center;gap:4px;padding:3px;border-radius:999px;background:var(--bg);border:1px solid var(--border)}
@@ -108,13 +108,13 @@
 
 /* Z report tab */
 .zr{max-width:620px;--ok:#22c55e;--check:#ffb020;--bad:#ff7a6b}
-@media (prefers-color-scheme:light){.zr{--ok:#13874f;--check:#a86400;--bad:#c8372b}}
+.zr{--ok:#13874f;--check:#a86400;--bad:#c8372b}
 .zr [hidden]{display:none!important}
 .zr-sub{margin:0 0 14px;color:var(--muted)}
 
 /* the answer */
 .zr-result{padding:14px 16px;border-radius:20px;background:var(--card);border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.28)}
-@media (prefers-color-scheme:light){.zr-result{box-shadow:0 8px 24px rgba(20,23,31,.1)}}
+.zr-result{box-shadow:0 8px 24px rgba(20,23,31,.1)}
 .zr-result-k{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .zr-net{display:block;margin-top:2px;font-size:2.6rem;font-weight:800;letter-spacing:-.025em;line-height:1.1;font-variant-numeric:tabular-nums}
 .zr-net.is-empty{color:var(--muted)}

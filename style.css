@@ -1,9 +1,8 @@
+/* Light mode everywhere, whatever the phone is set to (detailedfoil, 14 Dec 2026: "light mode for the whole toolbox"). */
 :root{
-  --bg:#0f1115;--card:#181b22;--card-hover:#1f232c;--border:#2a2f3a;
-  --text:#f2f4f8;--muted:#9aa3b2;--accent:#4f8cff;--accent-soft:rgba(79,140,255,.14);
-}
-@media (prefers-color-scheme:light){
-  :root{--bg:#f4f6fa;--card:#fff;--card-hover:#f0f3fa;--border:#dde2ec;--text:#14171f;--muted:#5d6676;--accent:#2d6df6;--accent-soft:rgba(45,109,246,.1)}
+  color-scheme:light;
+  --bg:#f4f6fa;--card:#fff;--card-hover:#f0f3fa;--border:#dde2ec;
+  --text:#14171f;--muted:#5d6676;--accent:#2d6df6;--accent-soft:rgba(45,109,246,.1);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
