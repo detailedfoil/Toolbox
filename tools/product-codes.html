@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f7fb"><meta name="robots" content="noindex">
+<title>Product Codes · Keyline</title>
+<link rel="stylesheet" href="learn/learn.css?v=0b3dc37d54">
+<link rel="stylesheet" href="product-codes/product-codes.css?v=24d42837c8">
+<script src="../auth-data.js?v=e5129f12b8"></script>
+<script src="../auth.js?v=859382bc53"></script>
+</head>
+<body>
+<main class="wrap">
+  <nav class="top"><a class="back" href="../keyline.html">&larr; Keyline</a></nav>
+  <header class="head">
+    <p class="eyebrow">Keyline</p>
+    <h1>Product Codes</h1>
+    <p class="muted">Look up a product's code, or what a code is. Type a code, a size or a few words. Tap a row for more.</p>
+  </header>
+  <div class="pc-bar">
+    <form id="form" class="pc-search" autocomplete="off" role="search">
+      <input id="q" class="filter" type="search" placeholder="e.g. 4D163, bend 45, HB2, rodding eye" aria-label="Search product codes" autocorrect="off" spellcheck="false" enterkeyhint="search">
+      <button id="clear" type="button" aria-label="Clear" hidden>&times;</button>
+    </form>
+    <nav id="chips" class="chips" aria-label="Ranges"></nav>
+  </div>
+  <p id="count" class="small muted" aria-live="polite"></p>
+  <div id="out"><p class="muted">Loading…</p></div>
+</main>
+<script src="learn/learn.js?v=9d3443a7e8"></script>
+<script src="product-codes/codes.js?v=0c25b2413e"></script>
+<script src="product-codes/app.js?v=f5049e8798"></script>
+</body>
+</html>

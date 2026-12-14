@@ -59,3 +59,5 @@ h2 { font-size:1.25rem; margin:.15rem 0 .5rem } h3 { font-size:.98rem; margin:1r
 .tag { display:inline-block; margin-left:.3rem; padding:.05rem .45rem; border-radius:2rem; font-size:.68rem; letter-spacing:.06em; vertical-align:1px }
 .tag.ok { background:var(--good); color:#06281a }
 .tag.no { background:#4a3a12; color:var(--warn) }
+.tag.inl { margin:0; vertical-align:1px }
+.chips-note { flex-basis:100%; margin:.8rem 0 .1rem }

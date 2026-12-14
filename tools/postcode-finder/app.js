@@ -125,8 +125,11 @@
   function branch(res) {
     var d = res.districts, b = cov.branches[res.branch];
     var h = '<div class="panel result"><p class="eyebrow">' + dot(b.colour) + 'Branch</p><h2>' + esc(res.branch) + code(res.branch) + '</h2>';
-    if (b.address) h += '<p class="small muted">' + esc(b.address) + '</p>';
-    if (b.noMap) h += '<p class="small muted">' + esc(res.branch) + ' has no map of its own here: these are the districts other branches’ maps share with it.</p>';
+    if (b.address || b.postcode) h += '<p class="small muted">' + esc(b.address || b.postcode) + '</p>';
+    var none = !d.only.length && !d.shared.length;
+    if (none) h += '<p>' + esc(res.branch) + ' has no coverage map here, so it has no ' + tag(true).replace('class="tag', 'class="tag inl') +
+      ' districts. Postcodes near it show it as their nearest branch, ' + tag(false).replace('class="tag', 'class="tag inl') + '.</p>';
+    else if (b.noMap) h += '<p class="small muted">' + esc(res.branch) + ' has no map of its own here: these are the districts other branches’ maps share with it.</p>';
     if (d.only.length) h += '<h3>Only ' + esc(res.branch) + ' (' + d.only.length + ')</h3>' + grid(d.only, false);
     if (d.shared.length) h += '<h3>Shared (' + d.shared.length + ')</h3><p class="small muted">The dots are the other branches.</p>' + grid(d.shared, true);
     out.innerHTML = h + '</div>';
@@ -134,9 +137,10 @@
 
   function chipsHtml() {
     var mine = cov.maps.map(function (m) { return m.map; }).sort();
-    chips.innerHTML = mine.map(function (n) {
-      return '<a class="chip" data-b="' + esc(n) + '" href="#q=' + encodeURIComponent(n) + '">' + dot(colourOf(n)) + esc(n) + '</a>';
-    }).join('');
+    var rest = Object.keys(cov.branches).filter(function (n) { return mine.indexOf(n) < 0; }).sort();
+    function chip(n) { return '<a class="chip" data-b="' + esc(n) + '" href="#q=' + encodeURIComponent(n) + '">' + dot(colourOf(n)) + esc(n) + code(n) + '</a>'; }
+    chips.innerHTML = mine.map(chip).join('') +
+      '<p class="small muted chips-note">Other branches (no coverage map, so nearby postcodes are Unverified)</p>' + rest.map(chip).join('');
   }
 
   function fromHash() {

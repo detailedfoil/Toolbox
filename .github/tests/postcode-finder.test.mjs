@@ -82,8 +82,8 @@ test('shared areas: closest branch first when the postcode is known, map order w
   assert.equal(r.kind, 'found');
   same(r.branches.map((b) => b.name), ['Northampton', 'Milton Keynes']);
   assert.ok(r.branches[0].miles < r.branches[1].miles);
-  // BN9 (Newhaven): Northfleet about 46 miles, Portsmouth about 50
-  const n = F.lookup(cov, idx, 'BN9', { lat: 50.795, lng: 0.055 });
+  // BN8 (Ringmer): Northfleet about 39 miles, Portsmouth (the Havant site) about 47
+  const n = F.lookup(cov, idx, 'BN8', { lat: 50.893, lng: 0.075 });
   assert.equal(n.branches[0].name, 'Northfleet');
   // with no place, a branch that has the district on its own colour comes first
   const s = F.lookup(cov, idx, 'SW19');
@@ -119,6 +119,12 @@ test('on the maps is Verified; anywhere else is the nearest branch, Unverified',
   const ec = F.lookup(cov, idx, 'EC1A 1BB', { lat: 51.5202, lng: -0.0977 });
   assert.equal(ec.verified, false);
   assert.equal(ec.nearest[0].name, 'Canning Town');
+  // the whole UK: every Keyline branch from the branch code finder is somewhere to be nearest to
+  same(F.lookup(cov, idx, 'G2 1AA', { lat: 55.861, lng: -4.257 }).nearest[0].name, 'Glasgow City');
+  same(F.lookup(cov, idx, 'CF10 1AA', { lat: 51.48, lng: -3.18 }).nearest[0].name, 'Cardiff');
+  same(F.lookup(cov, idx, 'LS1 1AA', { lat: 53.797, lng: -1.548 }).nearest[0].name, 'Leeds');
+  for (const [n, b] of Object.entries(cov.branches)) assert.ok(b.code, n + ' should have its site number');
+  assert.ok(Object.keys(cov.branches).length >= 42);
   // without a place (no signal yet) there's no guess
   assert.equal(F.lookup(cov, idx, 'BS1 4DJ').nearest, null);
 });

@@ -58,6 +58,7 @@
   }
   function icon(name) {
     if (name === 'kerb') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9h9l3 3h6v8z"/><path d="M3 14h18"/></svg>';
+    if (name === 'pipe') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h9a5 5 0 0 1 5 5v9"/><path d="M2 14h7a1 1 0 0 1 1 1v7"/></svg>';
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>';
   }
 
@@ -73,17 +74,17 @@
     var html = tabs(cat, 'learn') + '<p class="intro">' + esc(cat.intro) + '</p><p class="muted small">Source: ' + esc(cat.source) + '</p>';
     html += '<nav class="chips" aria-label="Sections">' + cat.sections.map(function (s) { return '<a class="chip" href="#' + encodeURIComponent(cat.id) + '/learn/' + s.id + '">' + esc(s.title) + '</a>'; }).join('') + '</nav>';
     cat.sections.forEach(function (s, i) {
-      html += '<details class="sec panel" id="s-' + s.id + '"' + (i === 0 ? ' open' : '') + '><summary><h2>' + esc(s.title) + '</h2></summary><div class="sec-body">' + (s.intro ? '<p class="muted">' + esc(s.intro) + '</p>' : '') + section(s) + '</div></details>';
+      html += '<details class="sec panel" id="s-' + s.id + '"' + (i === 0 ? ' open' : '') + '><summary><h2>' + esc(s.title) + '</h2></summary><div class="sec-body">' + (s.intro ? '<p class="muted">' + esc(s.intro) + '</p>' : '') + section(s, cat) + '</div></details>';
     });
     app.innerHTML = html;
     wireTable(); wireRadius(cat);
   }
 
   function gk(text, link) {
-    return '<p class="gk"><b>General knowledge</b> (not in the guide): ' + esc(text) + (link ? ' <a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Guidance</a>' : '') + '</p>';
+    return '<p class="gk"><b>General knowledge</b> (not from the source): ' + esc(text) + (link ? ' <a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">Guidance</a>' : '') + '</p>';
   }
 
-  function section(s) {
+  function section(s, cat) {
     if (s.type === 'text') {
       return (s.paras || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
         (s.bullets ? '<ul>' + s.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>' : '') +
@@ -112,7 +113,8 @@
     }
     if (s.type === 'table') {
       var key = s.key || {};
-      var html = '<input class="filter" type="search" placeholder="Search, e.g. HB2, quadrant, RK04" aria-label="Search sizes and Ref Nos">' +
+      var html = (cat ? '<p><a class="codes-link" href="product-codes.html#range=' + encodeURIComponent(cat.id) + '">Open in Product Codes, which searches every range</a></p>' : '') +
+        '<input class="filter" type="search" placeholder="' + esc(s.placeholder || 'Search, e.g. HB2, quadrant, RK04') + '" aria-label="Search the table">' +
         '<p class="key small">' + Object.keys(key).map(function (k) { return '<span class="dot ' + k + '"></span>' + esc(key[k]); }).join(' &nbsp; ') + '</p><div class="rows">';
       s.rows.forEach(function (r, i) {
         if (i === 0 || s.rows[i - 1].group !== r.group) html += '<h3 class="rgrp">' + esc(r.group) + '</h3>';

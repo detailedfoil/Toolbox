@@ -7,6 +7,13 @@
       "blurb": "Concrete kerbs, channels and edgings: profiles, sizes, Ref Nos and how to choose.",
       "file": "kerbs.json",
       "icon": "kerb"
+    },
+    {
+      "id": "drainage-110",
+      "title": "110mm underground drainage",
+      "blurb": "Plastic and clay drain pipe: couplers, bends, junctions, chambers, rodding eyes, gullies, adaptors, and how to choose and fit them.",
+      "file": "drainage-110.json",
+      "icon": "pipe"
     }
   ]
 }

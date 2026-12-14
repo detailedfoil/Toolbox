@@ -544,20 +544,33 @@ explain changes in plain English and say what they'll see.
   `quiz` (4 options, `answer` = index; options are shuffled on the page). A `table` with `quiz` / `card` templates makes extra
   questions and Ref No. flashcards from its rows; rows marked `unsure` or `noQuiz` are left out. detailedfoil (10 Dec 2026): learning the Ref codes isn't important for now, so no category quizzes or flashcards Ref Nos (no `quiz` / `card` on the Ref No. table, which is a look-up only); practise shapes, ranges, uses, sizes and how to choose. Weights aren't relevant either (detailedfoil, same day): no weight cards or questions; the look-up table can still show them. Every flashcard front and quiz question is a full question that makes sense on its own ("What size are the angle kerbs?", never "Angle size"; a test checks they end in ?). Anything in the source that
   doesn't add up goes in the `flags` section ("Things to check"). `learn.js` is the logic (shared with
-  `.github/tests/learn.test.mjs`, which checks every category's shape), `app.js` the page. Progress (`learn-v1`) stays on the phone.
+  `.github/tests/learn.test.mjs`, which checks every category's shape), `app.js` the page. Second category (12 Dec 2026): `drainage-110.json`, 110mm underground drainage, from the Wavin OsmaDrain manual,
+  Wavin/Polypipe chamber guides, the Hepworth clay price list and Approved Document H; the codes table is look-up only (a test checks no
+  code or weight is in its cards or quiz). A table's `placeholder` sets its search box hint. Progress (`learn-v1`) stays on the phone.
+- `product-codes`: Product Codes (Keyline, linked from `keyline.html`; built 14 Dec 2026, detailedfoil: the codes "need to be a tool in itself").
+  One search over every range's product codes (exact code first, then codes starting with what was typed, then word matches in
+  any order; `codes.js`, shared with `.github/tests/product-codes.test.mjs`), a chip per range, tap a row for its note, Copy
+  and a link to its learning notes; `#q=4D163&range=kerbs` opens a search. Ranges are listed in `product-codes/data/index.json`:
+  a range with Product Learning notes points at that category's file and its look-up table section (`"section": "codes"`), so
+  the codes live in one place (110mm drainage and kerbs do); a range with no notes gets its own file in `product-codes/data/`
+  (`{title, intro, rows: [{group, name, ref, note}]}`). detailedfoil will be adding more products. The learning page's look-up
+  tables link to it. Kerbs share a few Ref Nos between two uses (listed in their Things to check), so only the same code and
+  name counts as a repeat. Light colours (detailedfoil, 14 Dec 2026: "i dont like how dark it is"): product-codes.css overrides learn.css's navy on this page only.
 - `postcode-finder`: Postcode Finder (Keyline, linked from `keyline.html`). Built 11 Dec 2026 from detailedfoil's photos of the 2024
   branch coverage maps (13 maps, one per branch: Ashford, Basingstoke, Braintree, Canning Town, Hayes, Milton Keynes, Northampton,
   Northfleet, Norwich, Portsmouth, Reading, Swindon, Willesden). `data/coverage.json` keeps each map as it is on the wall: its
   colours (`areas`) with the legend's label, the branches it names and the postcode districts in that colour; a district on several
   maps is served by every branch any of them names (`build` in `finder.js`, shared with `.github/tests/postcode-finder.test.mjs`).
   A "/" in a legend = two branches (detailedfoil). Legend names cut off on the photos are best guesses, listed in an area's `guess`
-  and shown as "best guess": Northampton/B... and North/Worcs/B... = Birmingham, Northampton/N... = Nuneaton, Northampton/W... and
+  and shown as "best guess": Northampton/B... and North/Worcs/B... = Birmingham, Northampton/N... = Nottingham (was Nuneaton until 14 Dec 2026: Nuneaton isn't a Keyline branch), Northampton/W... and
   Swindon/Bristol/W... = Worcester (detailedfoil: "kinda work out" those). Shared areas show the closest branch first (detailedfoil:
   "the closest one is the one that should be prioritised, but show both"): the typed postcode (or its district) is looked up on
   postcodes.io and measured in a straight line to each branch's site (`lat`/`lng` in coverage.json: the 12 branches with an `address`
   from Keyline's ISO 9001 site list, placed by hand to about half a mile; Basingstoke, Willesden, Portsmouth and the guessed ones are
-  town centres). A branch's `code` (4-digit site number, from detailedfoil's branch code finder) shows after its name when present. Offline it still works, in map order. `window.BranchFinder` (`lookup`, `build`) is there for other tools; a link
-  `postcode-finder.html#q=SL6` opens a search. Central London (EC, WC, W1) and anything else no map colours says "isn't on the maps".
+  town centres). A branch's `code` (4-digit site number) shows after its name in results, the branch chips and the nearest list: filled in 14 Dec 2026 from the Keyline ("K") rows of detailedfoil's branch code finder (repo detailedfoil/detailedfoil.github.io, `branch-code-finder/index.html`); every branch has one. The other Keyline branches there (42 in all, 14 Dec 2026) are in coverage.json with `noMap`, placed from their postcode to a mile or two by hand (no postcode lookup reaches the sandbox). Offline it still works, in map order. `window.BranchFinder` (`lookup`, `build`) is there for other tools; a link
+  `postcode-finder.html#q=SL6` opens a search. WHOLE UK (detailedfoil, 12 Dec 2026): a district on the maps is "Verified"; any
+  other (central London included) shows its nearest branch of all 42, "Unverified", plus the next two, worked out on the page
+  from postcodes.io (needs signal; `kind: 'guess'` in `lookup`).
 - `desktop/clearterm/`: ClearTerm 2, a Windows desktop overlay (Python, built into ClearTerm.exe by
   `.github/workflows/clearterm.yml` on a Windows runner) that reads detailedfoil's green work terminal by
   screen OCR and redraws it light, lower case and tidy. Not part of the website. Its README explains it;
