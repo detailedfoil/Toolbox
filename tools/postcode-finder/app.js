@@ -14,6 +14,8 @@
   function colourOf(name) { return (cov.branches[name] || {}).colour || '#888'; }
   // "Milton Keynes 1234": the branch's site number when coverage.json has one (detailedfoil, 11 Dec 2026)
   function code(name) { var c = (cov.branches[name] || {}).code; return c ? ' <span class="code">' + esc(c) + '</span>' : ''; }
+  // Verified = on the 2024 coverage maps; Unverified = the nearest branch, a guess (detailedfoil, 12 Dec 2026)
+  function tag(ok) { return ok ? '<span class="tag ok">Verified</span>' : '<span class="tag no">Unverified</span>'; }
   function about(m) { return m < 1 ? 'under a mile' : 'about ' + Math.round(m) + (Math.round(m) === 1 ? ' mile' : ' miles'); }
 
   // Where a postcode or district is, from postcodes.io. Remembered for the visit.
@@ -35,7 +37,7 @@
     var res = F.lookup(cov, idx, text);
     draw(res, false);
     var q = res.query;
-    if ((res.kind === 'found' && res.shared) || res.kind === 'none') {
+    if ((res.kind === 'found' && res.shared) || res.kind === 'guess') {
       locate(q).then(function (where) {
         if (my !== seq) return;                       // they've typed something else since
         draw(F.lookup(cov, idx, text, where), true, !where);
@@ -47,7 +49,7 @@
     chips.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('on', res.kind === 'branch' && c.dataset.b === res.branch); });
     if (res.kind === 'empty') { out.innerHTML = ''; return; }
     if (res.kind === 'found') return found(res, located, failed);
-    if (res.kind === 'none') return none(res, located);
+    if (res.kind === 'guess') return guess(res, located, failed);
     if (res.kind === 'area') return area(res);
     if (res.kind === 'branch') return branch(res);
     out.innerHTML = '<div class="panel msg"><p>That doesn’t look like a postcode or a branch name. Try something like <b>SL6 1AB</b>, <b>SL6</b> or <b>Hayes</b>.</p></div>';
@@ -56,7 +58,7 @@
   function found(res, located, failed) {
     var bs = res.branches, shared = bs.length > 1, near = bs[0].miles != null;
     var h = '<div class="panel result">';
-    h += '<p class="eyebrow">' + esc(res.query.postcode || res.district) + (res.query.postcode ? ' · district ' + esc(res.district) : '') + '</p>';
+    h += '<p class="eyebrow">' + esc(res.query.postcode || res.district) + (res.query.postcode ? ' · district ' + esc(res.district) : '') + ' ' + tag(true) + '</p>';
     h += '<h2>' + (shared ? 'Shared by ' + bs.length + ' branches' : 'Served by ' + esc(bs[0].name) + code(bs[0].name)) + '</h2>';
     h += '<ol class="branches">';
     bs.forEach(function (b, i) {
@@ -78,19 +80,30 @@
     out.innerHTML = h;
   }
 
-  function none(res, located) {
-    var h = '<div class="panel msg"><h2>' + esc(res.district) + ' isn’t on the maps</h2>' +
-      '<p>None of the 2024 coverage maps colours this district.</p>';
-    if (res.nearest) h += '<p>Nearest branches as the crow flies: ' + res.nearest.map(function (n) {
-      return dot(colourOf(n.name)) + '<a href="#q=' + encodeURIComponent(n.name) + '">' + esc(n.name) + code(n.name) + '</a> (' + about(n.miles) + ')';
-    }).join(', ') + '.</p>';
-    else if (!located) h += '<p class="small muted">Looking for the nearest branch…</p>';
+  function guess(res, located, failed) {
+    var h = '<div class="panel result"><p class="eyebrow">' + esc(res.query.postcode || res.district) +
+      (res.query.postcode ? ' · district ' + esc(res.district) : '') + ' ' + tag(false) + '</p>';
+    if (res.nearest && res.nearest.length) {
+      var n = res.nearest[0];
+      h += '<h2>Nearest branch: ' + esc(n.name) + code(n.name) + '</h2>';
+      h += '<ol class="branches"><li class="br">' + dot(colourOf(n.name)) + '<span class="bn"><a href="#q=' + encodeURIComponent(n.name) + '">' +
+        esc(n.name) + code(n.name) + '</a><span class="sub"><span class="mi">' + about(n.miles) + '</span></span></span></li></ol>';
+      h += '<p class="small muted">' + esc(res.district) + ' isn’t on the 2024 coverage maps, so this is just the closest branch in a straight line. Check before you promise anything.</p>';
+      if (res.nearest.length > 1) h += '<p class="small muted">Also nearby: ' + res.nearest.slice(1).map(function (o) {
+        return dot(colourOf(o.name)) + '<a href="#q=' + encodeURIComponent(o.name) + '">' + esc(o.name) + '</a>' + code(o.name) + ' (' + about(o.miles) + ')';
+      }).join(', ') + '.</p>';
+    } else {
+      h += '<h2>' + esc(res.district) + ' isn’t on the maps</h2>';
+      if (!located) h += '<p class="small muted">Finding the nearest branch…</p>';
+      else h += '<p class="small muted">Couldn’t find where ' + esc(res.query.postcode || res.district) + ' is: check it’s a real postcode, or your signal.</p>';
+    }
     out.innerHTML = h + '</div>';
   }
 
   function area(res) {
-    if (!res.districts.length) { out.innerHTML = '<div class="panel msg"><h2>' + esc(res.area) + '</h2><p>No ' + esc(res.area) + ' districts are on the maps.</p></div>'; return; }
-    out.innerHTML = '<div class="panel result"><p class="eyebrow">Postcode area</p><h2>' + esc(res.area) + ' districts on the maps</h2>' +
+    if (!res.districts.length) { out.innerHTML = '<div class="panel msg"><h2>' + esc(res.area) + '</h2><p>No ' + esc(res.area) + ' districts are on the maps. Search a district or postcode to see its nearest branch (unverified).</p></div>'; return; }
+    out.innerHTML = '<div class="panel result"><p class="eyebrow">Postcode area ' + tag(true) + '</p><h2>' + esc(res.area) + ' districts on the maps</h2>' +
+      '<p class="small muted">Any other ' + esc(res.area) + ' district isn’t on the maps: search it to see its nearest branch (unverified).</p>' +
       '<ul class="dlist">' + res.districts.map(function (d) {
         return '<li><a href="#q=' + encodeURIComponent(d.district) + '">' + esc(d.district) + '</a> ' +
           d.branches.map(function (b) { return dot(colourOf(b)) + esc(b); }).join(' <span class="muted">/</span> ') + '</li>';
@@ -112,8 +125,11 @@
   function branch(res) {
     var d = res.districts, b = cov.branches[res.branch];
     var h = '<div class="panel result"><p class="eyebrow">' + dot(b.colour) + 'Branch</p><h2>' + esc(res.branch) + code(res.branch) + '</h2>';
-    if (b.address) h += '<p class="small muted">' + esc(b.address) + '</p>';
-    if (b.noMap) h += '<p class="small muted">' + esc(res.branch) + ' has no map of its own here: these are the districts other branches’ maps share with it.</p>';
+    if (b.address || b.postcode) h += '<p class="small muted">' + esc(b.address || b.postcode) + '</p>';
+    var none = !d.only.length && !d.shared.length;
+    if (none) h += '<p>' + esc(res.branch) + ' has no coverage map here, so it has no ' + tag(true).replace('class="tag', 'class="tag inl') +
+      ' districts. Postcodes near it show it as their nearest branch, ' + tag(false).replace('class="tag', 'class="tag inl') + '.</p>';
+    else if (b.noMap) h += '<p class="small muted">' + esc(res.branch) + ' has no map of its own here: these are the districts other branches’ maps share with it.</p>';
     if (d.only.length) h += '<h3>Only ' + esc(res.branch) + ' (' + d.only.length + ')</h3>' + grid(d.only, false);
     if (d.shared.length) h += '<h3>Shared (' + d.shared.length + ')</h3><p class="small muted">The dots are the other branches.</p>' + grid(d.shared, true);
     out.innerHTML = h + '</div>';
@@ -121,9 +137,10 @@
 
   function chipsHtml() {
     var mine = cov.maps.map(function (m) { return m.map; }).sort();
-    chips.innerHTML = mine.map(function (n) {
-      return '<a class="chip" data-b="' + esc(n) + '" href="#q=' + encodeURIComponent(n) + '">' + dot(colourOf(n)) + esc(n) + code(n) + '</a>';
-    }).join('');
+    var rest = Object.keys(cov.branches).filter(function (n) { return mine.indexOf(n) < 0; }).sort();
+    function chip(n) { return '<a class="chip" data-b="' + esc(n) + '" href="#q=' + encodeURIComponent(n) + '">' + dot(colourOf(n)) + esc(n) + code(n) + '</a>'; }
+    chips.innerHTML = mine.map(chip).join('') +
+      '<p class="small muted chips-note">Other branches (no coverage map, so nearby postcodes are Unverified)</p>' + rest.map(chip).join('');
   }
 
   function fromHash() {
