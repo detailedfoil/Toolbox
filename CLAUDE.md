@@ -547,6 +547,15 @@ explain changes in plain English and say what they'll see.
   `.github/tests/learn.test.mjs`, which checks every category's shape), `app.js` the page. Second category (12 Dec 2026): `drainage-110.json`, 110mm underground drainage, from the Wavin OsmaDrain manual,
   Wavin/Polypipe chamber guides, the Hepworth clay price list and Approved Document H; the codes table is look-up only (a test checks no
   code or weight is in its cards or quiz). A table's `placeholder` sets its search box hint. Progress (`learn-v1`) stays on the phone.
+- `product-codes`: Product Codes (Keyline, linked from `keyline.html`; built 14 Dec 2026, detailedfoil: the codes "need to be a tool in itself").
+  One search over every range's product codes (exact code first, then codes starting with what was typed, then word matches in
+  any order; `codes.js`, shared with `.github/tests/product-codes.test.mjs`), a chip per range, tap a row for its note, Copy
+  and a link to its learning notes; `#q=4D163&range=kerbs` opens a search. Ranges are listed in `product-codes/data/index.json`:
+  a range with Product Learning notes points at that category's file and its look-up table section (`"section": "codes"`), so
+  the codes live in one place (110mm drainage and kerbs do); a range with no notes gets its own file in `product-codes/data/`
+  (`{title, intro, rows: [{group, name, ref, note}]}`). detailedfoil will be adding more products. The learning page's look-up
+  tables link to it. Kerbs share a few Ref Nos between two uses (listed in their Things to check), so only the same code and
+  name counts as a repeat.
 - `postcode-finder`: Postcode Finder (Keyline, linked from `keyline.html`). Built 11 Dec 2026 from detailedfoil's photos of the 2024
   branch coverage maps (13 maps, one per branch: Ashford, Basingstoke, Braintree, Canning Town, Hayes, Milton Keynes, Northampton,
   Northfleet, Norwich, Portsmouth, Reading, Swindon, Willesden). `data/coverage.json` keeps each map as it is on the wall: its
