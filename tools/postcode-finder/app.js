@@ -82,7 +82,7 @@
     var h = '<div class="panel msg"><h2>' + esc(res.district) + ' isn’t on the maps</h2>' +
       '<p>None of the 2024 coverage maps colours this district.</p>';
     if (res.nearest) h += '<p>Nearest branches as the crow flies: ' + res.nearest.map(function (n) {
-      return dot(colourOf(n.name)) + '<a href="#q=' + encodeURIComponent(n.name) + '">' + esc(n.name) + '</a> (' + about(n.miles) + ')';
+      return dot(colourOf(n.name)) + '<a href="#q=' + encodeURIComponent(n.name) + '">' + esc(n.name) + code(n.name) + '</a> (' + about(n.miles) + ')';
     }).join(', ') + '.</p>';
     else if (!located) h += '<p class="small muted">Looking for the nearest branch…</p>';
     out.innerHTML = h + '</div>';
@@ -122,7 +122,7 @@
   function chipsHtml() {
     var mine = cov.maps.map(function (m) { return m.map; }).sort();
     chips.innerHTML = mine.map(function (n) {
-      return '<a class="chip" data-b="' + esc(n) + '" href="#q=' + encodeURIComponent(n) + '">' + dot(colourOf(n)) + esc(n) + '</a>';
+      return '<a class="chip" data-b="' + esc(n) + '" href="#q=' + encodeURIComponent(n) + '">' + dot(colourOf(n)) + esc(n) + code(n) + '</a>';
     }).join('');
   }
 
