@@ -1,6 +1,15 @@
 {
-  "updated_at": "2026-12-14T07:21:25Z",
+  "updated_at": "2026-12-14T15:19:45Z",
   "stories": [
+    {
+      "title": "UK military chief warns of rising Russian pressure on Europe",
+      "brief": "Sir Richard Knighton says UK intelligence expects Russia to intensify attacks on Ukraine and activities aimed at destabilising Europe in 2027.",
+      "paragraphs": [
+        "The head of the armed forces says Britain needs to be harder to target. He says defence investment is rising, but getting the armed forces ready will take time.",
+        "Knighton said Russia still wants to avoid a direct war with NATO, even though he sees a growing risk of conflict in the coming years."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo"
+    },
     {
       "title": "Joanne Young speaks out after husband’s convictions",
       "brief": "Young told BBC Newsnight she had no memory of the abuse and had believed her marriage was happy.",
@@ -11,40 +20,31 @@
       "url": "https://www.bbc.co.uk/news/articles/c3grek95n90xo"
     },
     {
-      "title": "Burnham to challenge Putin over Ukraine at G20",
-      "brief": "The prime minister says he will press for an immediate ceasefire if he gets the chance to speak to Russia’s president.",
+      "title": "Israel approves state inquiry into failures before Hamas-led attack",
+      "brief": "Israel’s cabinet voted unanimously for a state commission to examine political and security failures and decisions during the war that followed.",
       "paragraphs": [
-        "The Kremlin says Vladimir Putin will take part remotely. Foreign Minister Sergei Lavrov is due to represent Russia in person at the Miami summit.",
-        "Andy Burnham says he will stay in the room if Putin joins and use the opportunity to challenge Russia over its invasion of Ukraine."
+        "Prime Minister Gadi Eisenkot backed the inquiry. Its remit covers failures in the decade before the attack and what happened during the subsequent war.",
+        "Former prime minister Benjamin Netanyahu had resisted a state inquiry, arguing that the process for choosing its panel would be biased against him."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cmwy0zje01glo"
+      "url": "https://www.bbc.co.uk/news/articles/cm930evq1nv1o"
     },
     {
-      "title": "Survivors to testify as grooming gangs inquiry opens hearings",
-      "brief": "The inquiry for England and Wales will hear from survivors and examine how services failed to protect them.",
+      "title": "AJ Bell contacts customers after security incident",
+      "brief": "The investment platform says an unauthorised party could access information about a small number of customers.",
       "paragraphs": [
-        "The first round of public hearings starts this week, with more sessions planned early next year. Police, children’s services and government bodies are also expected to give evidence.",
-        "Some survivors have declined to take part, questioning whether the inquiry will lead to action after delays in implementing earlier recommendations."
+        "AJ Bell says customer assets and investments remain secure. The company is contacting affected customers to explain what happened.",
+        "Some online services were taken offline while the company responded. AJ Bell says those services are now back."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cqvg25yvrlyyo"
+      "url": "https://www.bbc.co.uk/news/articles/c63rgez27zp9o"
     },
     {
-      "title": "BP agrees North Sea sale worth up to $3.6bn",
-      "brief": "Serica Energy has agreed to buy BP’s North Sea business, with part of the price dependent on future conditions.",
+      "title": "Eamonn Holmes remembered at Belfast funeral",
+      "brief": "Family and friends gathered at St Patrick’s Catholic Church to remember the broadcaster, who died aged 67.",
       "paragraphs": [
-        "The agreement marks a planned exit after roughly six decades of BP operations in the North Sea.",
-        "The $3.6bn figure is the maximum transaction value, including conditional payments. The announcement is an agreement to sell, not confirmation the sale has completed."
+        "Holmes began his broadcasting career in Belfast and went on to present GMTV, Sky News Sunrise and This Morning.",
+        "His children and former co-presenter Ruth Langsford were among those at the service, held close to where he grew up."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c9zr5zyk16r5o"
-    },
-    {
-      "title": "MPs call for urgent review of Prince Harry’s security",
-      "brief": "The letter asks the home secretary to consider temporary police protection for the Duke of Sussex and his family.",
-      "paragraphs": [
-        "The signatories want Shabana Mahmood to revisit the family’s security arrangements. They are also asking her to consider interim protection while a review is under way.",
-        "The Home Office defended its process for assessing protection needs and said it does not discuss specific arrangements."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cm1j645ed4z0o"
+      "url": "https://www.bbc.co.uk/news/articles/c5zjrzgm3evgo"
     }
   ]
 }
