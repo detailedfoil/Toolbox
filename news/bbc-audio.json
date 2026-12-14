@@ -1,39 +1,27 @@
 {
-  "title": "BBC News evening briefing • 13 December 2026",
-  "edition": "2026-12-13T15:55:00Z",
-  "duration_seconds": 1191,
-  "notebook_url": "https://notebook.google.com/notebook/c46ea231-d798-40c1-bd3f-f2283db31cbd/artifact/bd02d474-b8b3-4d08-9d00-acfb79cb1972",
+  "title": "BBC News morning briefing • 14 December 2026",
+  "edition": "2026-12-14T05:55:00Z",
+  "duration_seconds": 626,
+  "notebook_url": "https://notebook.google.com/notebook/32179b0e-6abf-4fb6-9dc9-a08a818b7254/artifact/cb7c982b-9e77-4bd2-9404-8a57b8543ad8",
   "file": null,
-  "period": "pm",
+  "period": "am",
   "briefings": {
     "am": {
-      "title": "BBC News morning briefing • 13 December 2026",
-      "edition": "2026-12-13T05:55:00Z",
-      "duration_seconds": 542,
-      "notebook_url": "https://notebook.google.com/notebook/73b9c7d0-3c88-46fe-b093-0ba1910aabf3/artifact/055a08a3-3a47-44ed-9f05-e42bf44a716a",
+      "title": "BBC News morning briefing • 14 December 2026",
+      "edition": "2026-12-14T05:55:00Z",
+      "duration_seconds": 626,
+      "notebook_url": "https://notebook.google.com/notebook/32179b0e-6abf-4fb6-9dc9-a08a818b7254/artifact/cb7c982b-9e77-4bd2-9404-8a57b8543ad8",
       "file": null,
       "versions": {
-        "short": {
-          "title": "BBC News morning briefing • 13 December 2026 • Short",
-          "edition": "2026-12-13T05:55:00Z",
-          "duration_seconds": 102,
-          "notebook_url": "https://notebook.google.com/notebook/73b9c7d0-3c88-46fe-b093-0ba1910aabf3/artifact/341343a3-9449-4844-a104-d79419079b93",
-          "file": null
-        },
+        "short": null,
         "medium": {
-          "title": "BBC News morning briefing • 13 December 2026",
-          "edition": "2026-12-13T05:55:00Z",
-          "duration_seconds": 542,
-          "notebook_url": "https://notebook.google.com/notebook/73b9c7d0-3c88-46fe-b093-0ba1910aabf3/artifact/055a08a3-3a47-44ed-9f05-e42bf44a716a",
+          "title": "BBC News morning briefing • 14 December 2026",
+          "edition": "2026-12-14T05:55:00Z",
+          "duration_seconds": 626,
+          "notebook_url": "https://notebook.google.com/notebook/32179b0e-6abf-4fb6-9dc9-a08a818b7254/artifact/cb7c982b-9e77-4bd2-9404-8a57b8543ad8",
           "file": null
         },
-        "long": {
-          "title": "BBC News morning briefing • 13 December 2026 • Long",
-          "edition": "2026-12-13T05:55:00Z",
-          "duration_seconds": 2242,
-          "notebook_url": "https://notebook.google.com/notebook/73b9c7d0-3c88-46fe-b093-0ba1910aabf3/artifact/67d165cb-2369-4f4c-8523-37f89c07f5c8",
-          "file": null
-        }
+        "long": null
       }
     },
     "pm": {
@@ -68,52 +56,32 @@
     }
   },
   "morning_baseline": {
-    "uk_date": "2026-12-13",
+    "uk_date": "2026-12-14",
     "stories": [
       {
-        "url": "https://www.bbc.co.uk/news/articles/cm5y14z7rdp5o",
-        "topic": "Burnham's ten-year plan",
-        "covered": "Burnham says the plan due Thursday will address harm he attributes to austerity."
+        "url": "https://www.bbc.co.uk/news/articles/cmwy0zje01glo",
+        "topic": "G20 and Ukraine",
+        "covered": "Burnham says he will call out Putin if he joins the G20 by video and demand an immediate ceasefire in Ukraine."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cw80820g2ppko",
-        "topic": "British museums and retail",
-        "covered": "Museums are placing more emphasis on merchandise, events and visitor experiences."
+        "url": "https://www.bbc.co.uk/news/articles/cqvg25yvrlyyo",
+        "topic": "Grooming gangs inquiry",
+        "covered": "Survivors are due to speak as public hearings begin; some who are not taking part remain sceptical."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cm62p9gw82kyo",
-        "topic": "Lacey Turner leaves Strictly",
-        "covered": "An injury forced the actor to withdraw before the semi-final."
+        "url": "https://www.bbc.co.uk/news/articles/c9zr5zyk16r5o",
+        "topic": "BP North Sea exit",
+        "covered": "BP agreed a $3.6bn deal to exit the North Sea after 60 years."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/c6n839e57d0no",
-        "topic": "Christmas travel and services",
-        "covered": "Festive guide to transport schedules, postal deadlines, shops and health-service availability."
+        "url": "https://www.bbc.co.uk/news/articles/cm1j645ed4z0o",
+        "topic": "Prince Harry security",
+        "covered": "MPs called for an urgent review of security for Prince Harry and his family."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cq23j55pjzryo",
-        "topic": "Reported break-in involving Dave Keuning's family",
-        "covered": "The family reported a break-in; Los Angeles police confirmed a Brentwood break-in without identifying those involved."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cj752gxznryxo",
-        "topic": "Michael Palin and Monty Python",
-        "covered": "Palin discussed the reported rift between former co-stars John Cleese and Eric Idle."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cqde1jzkkw5wo",
-        "topic": "Cocaine and public health",
-        "covered": "The BBC examined cocaine-related deaths and public-health warnings."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/crwy4kgk9q32o",
-        "topic": "Chinese graduate job hunt",
-        "covered": "A graduate applied for more than 500 jobs without success, illustrating a tough job market."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cmr4gpre6pxxo",
-        "topic": "Pride and Prejudice adaptation",
-        "covered": "The BBC reported on debate over how freely the new television adaptation reinterprets Austen."
+        "url": "https://www.bbc.co.uk/news/articles/cwyvd0j1ml0lo",
+        "topic": "European space access",
+        "covered": "An unused £100m rocket part in Stevenage illustrates the cost and trade-offs of independent European space access."
       }
     ]
   }
