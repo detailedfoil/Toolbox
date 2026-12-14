@@ -1,0 +1,21 @@
+{
+  "note": "The ranges on the Product Codes page, in the order the page shows them. Each file is relative to tools/. A range kept with a Product Learning category points at that category's file and the id of its look-up table section (so the codes live in one place). A range with no learning notes gets its own file in this folder: {\"title\", \"intro\", \"placeholder\", \"key\" (optional), \"rows\": [{\"group\", \"name\", \"ref\", \"note\" (optional)}]}. Add the range here too.",
+  "ranges": [
+    {
+      "id": "drainage-110",
+      "title": "110mm underground drainage",
+      "blurb": "OsmaDrain, Polypipe and SuperSleve clay: pipe, couplers, bends, junctions, chambers, gullies and adaptors.",
+      "file": "learn/data/drainage-110.json",
+      "section": "codes",
+      "learn": "learn.html#drainage-110"
+    },
+    {
+      "id": "kerbs",
+      "title": "Kerbs",
+      "blurb": "Marshalls concrete kerbs, channels and edgings: Ref Nos, sizes and weights.",
+      "file": "learn/data/kerbs.json",
+      "section": "codes",
+      "learn": "learn.html#kerbs"
+    }
+  ]
+}

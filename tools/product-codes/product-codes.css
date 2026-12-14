@@ -1,0 +1,15 @@
+/* Product Codes: learn/learn.css (the same navy look and row style) plus these few bits. */
+.pc-bar { position:sticky; top:0; z-index:5; margin:0 -.9rem; padding:.5rem .9rem 0; background:var(--bg) }
+.pc-search { position:relative }
+.pc-search .filter { margin-top:0; padding-right:2.8rem }
+.pc-search input::-webkit-search-cancel-button { display:none }
+#clear { position:absolute; right:.3rem; top:50%; transform:translateY(-50%); width:2.3rem; height:2.3rem; border:0; border-radius:.5rem; background:transparent; color:var(--sub); font-size:1.5rem; cursor:pointer }
+.chip { cursor:pointer; font:inherit; font-size:.82rem }
+.chip.on { background:var(--blue); color:var(--blue-dark); border-color:var(--blue); font-weight:700 }
+.rhead { margin:1.4rem 0 .1rem; font-size:1.05rem }
+.rhead + .small { margin:0 0 .2rem }
+.rmore .acts { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.5rem }
+.mini { min-height:2.4rem; padding:.3rem .8rem; border:1px solid var(--border); border-radius:.6rem; background:var(--panel); color:var(--ink); font:inherit; font-size:.85rem; text-decoration:none; display:inline-flex; align-items:center; cursor:pointer }
+.mini.done { border-color:var(--good); color:var(--good) }
+.empty { padding:1rem; margin-top:.8rem }
+.row:not(:has(.shape)) .rmore { padding-left:0 }

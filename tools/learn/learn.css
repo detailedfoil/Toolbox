@@ -117,3 +117,4 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 @media (hover:hover) { .opt:not([disabled]):hover, .chip:hover, .cat:hover { border-color:var(--blue) } }
 .matrix tbody th, .matrix thead th:first-child { position:sticky; left:0; background:var(--panel); z-index:1 }
 .matrix .grp th { background:var(--panel) }
+.codes-link { display:inline-block; margin-top:.8rem; font-weight:700 }
