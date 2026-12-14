@@ -72,8 +72,7 @@
     function wake() { if (!scheduled) { scheduled = true; if (performance.now() - last > 100) last = performance.now(); requestAnimationFrame(frame); } }
     function redraw() { dirty = true; wake(); }
     const scene = new T.Scene();
-    const dark = !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-    scene.background = new T.Color(dark ? 0x1c2028 : 0xdde3ea);
+    scene.background = new T.Color(0xdde3ea); // light, like the rest of the Toolbox
 
     /* ---------- textures (drawn on canvases, so there are no image files) ---------- */
     let seed = 20261029;

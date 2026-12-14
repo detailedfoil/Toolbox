@@ -1,10 +1,7 @@
 /* Stock Swaps. Phone first (held upright); a map beside the list on wide screens.
-   Tier colours: dark first (the site's default), light under prefers-color-scheme. Checked with the dataviz palette
-   validator: dark #2e9e5e #4b8ad6 #b98a1e #d9536f on #181b22, light #1f8a4c #2a6fb0 #c98a00 #b5483f on white. */
-.ss-page{--t0:#2e9e5e;--t1:#4b8ad6;--t2:#b98a1e;--t3:#d9536f;--ink-on:#0f1115;--low:#ff7a8f;--bar-h:112px}
-@media (prefers-color-scheme:light){
-  .ss-page{--t0:#1f8a4c;--t1:#2a6fb0;--t2:#c98a00;--t3:#b5483f;--ink-on:#fff;--low:#c2283d}
-}
+   Tier colours (the whole Toolbox is light since 14 Dec 2026). Checked with the dataviz palette
+   validator: #1f8a4c #2a6fb0 #c98a00 #b5483f on white. */
+.ss-page{--t0:#1f8a4c;--t1:#2a6fb0;--t2:#c98a00;--t3:#b5483f;--ink-on:#fff;--low:#c2283d;--bar-h:112px}
 .ss-page .wrap{max-width:1200px}
 .ss .back{margin-bottom:10px}
 .ss h1{font-size:1.75rem}
@@ -61,7 +58,7 @@
 
 .ss-page .leaflet-container{font:inherit;background:var(--card)}
 .ss-page .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.72) contrast(.86) saturate(.2)}
-@media (prefers-color-scheme:light){.ss-page .leaflet-tile-pane{filter:saturate(.2) brightness(1.04) contrast(.92)}}
+.ss-page .leaflet-tile-pane{filter:saturate(.2) brightness(1.04) contrast(.92)}
 .ss-page .leaflet-control-attribution{background:var(--card) !important;color:var(--muted);font-size:10px;border-radius:0 0 0 6px}
 .ss-page .leaflet-control-attribution a{color:var(--muted)}
 .ss-page .leaflet-popup-content-wrapper,.ss-page .leaflet-popup-tip{background:var(--card);color:var(--text);box-shadow:0 4px 18px rgba(0,0,0,.35)}
@@ -168,8 +165,8 @@
 .ss-stamp.fresh{color:#2e9e5e;border-color:#2e9e5e;background:rgba(46,158,94,.12)}
 .ss-stamp.old1{color:#e0a82e;border-color:#e0a82e;background:rgba(224,168,46,.12)}
 .ss-stamp.old2{color:#e8707f;border-color:#d9536f;background:rgba(217,83,111,.12)}
-@media (prefers-color-scheme:light){.ss-stamp.fresh{color:#1f8a4c;border-color:#1f8a4c;background:rgba(31,138,76,.1)}.ss-stamp.old1{color:#8a5a00;border-color:#c98a00;background:rgba(201,138,0,.14)}.ss-stamp.old2{color:#b5483f;border-color:#b5483f;background:rgba(181,72,63,.12)}}
+.ss-stamp.fresh{color:#1f8a4c;border-color:#1f8a4c;background:rgba(31,138,76,.1)}.ss-stamp.old1{color:#8a5a00;border-color:#c98a00;background:rgba(201,138,0,.14)}.ss-stamp.old2{color:#b5483f;border-color:#b5483f;background:rgba(181,72,63,.12)}
 
 .ss-rough{margin:2px 0 6px;padding:7px 10px;border-radius:10px;border:1.5px dashed #e0a82e;color:#e0a82e;font-size:.8rem;line-height:1.3}
 .ss-rough b{letter-spacing:.04em}
-@media (prefers-color-scheme:light){.ss-rough{border-color:#c98a00;color:#8a5a00}}
+.ss-rough{border-color:#c98a00;color:#8a5a00}

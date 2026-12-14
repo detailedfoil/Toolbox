@@ -12,7 +12,6 @@
   --panel: color-mix(in srgb, var(--accent) 10%, var(--card));
   --panel-line: color-mix(in srgb, var(--accent) 38%, var(--border));
 }
-@media (prefers-color-scheme: light) {
   .nps, .admin {
     --good: #11804a; --bad: #c62828;
     --m-p: #11804a; --m-pa: #8a93a3; --m-d: #d03b3b;
@@ -20,7 +19,6 @@
     --field: #f7f9fc; --line: #e8ecf3;
     --panel: color-mix(in srgb, var(--accent) 7%, var(--card));
   }
-}
 
 .nps [hidden] { display: none !important; }
 .nps h1 { font-size: 1.9rem; margin: 0; letter-spacing: -.02em; }

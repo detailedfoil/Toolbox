@@ -15,9 +15,7 @@
   --bad: #ff8080;
   --good: #3ccf82;
 }
-@media (prefers-color-scheme: light) {
   .sg, .key, .toast { --bad: #c62828; --good: #11804a; }
-}
 
 .sg [hidden], .key [hidden], .toast[hidden] { display: none !important; }
 .sg h1 { font-size: 1.9rem; margin: 0; letter-spacing: -.02em; }

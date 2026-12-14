@@ -40,7 +40,7 @@ function showWho() {
   el.append("Signed in as " + who + " · ");
   const b = document.createElement("button");
   b.type = "button"; b.textContent = "Sign out";
-  b.style.cssText = "background:none;border:0;padding:6px;color:var(--accent,#4f8cff);font:inherit;text-decoration:underline;cursor:pointer";
+  b.style.cssText = "background:none;border:0;padding:6px;color:var(--accent,#2d6df6);font:inherit;text-decoration:underline;cursor:pointer";
   b.addEventListener("click", () => { try { localStorage.removeItem("toolbox.signedIn.area20"); } catch (e) {} location.reload(); });
   el.append(b);
 }
@@ -75,14 +75,14 @@ grid.addEventListener("click", e => {
     el.id = "tb-stats";
     el.style.cssText = "position:fixed;inset:0;z-index:9998;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.6)";
     const box = document.createElement("div");
-    box.style.cssText = "width:min(380px,100%);background:var(--card,#181b22);color:var(--text,#f2f4f8);border:1px solid var(--border,#2a2f3a);border-radius:20px;padding:22px 20px;font-family:inherit";
+    box.style.cssText = "width:min(380px,100%);background:var(--card,#fff);color:var(--text,#14171f);border:1px solid var(--border,#dde2ec);border-radius:20px;padding:22px 20px;font-family:inherit";
     const body = stats.url
-      ? '<p style="margin:0 0 6px;color:var(--muted,#9aa3b2);font-size:.92rem">Unique visitors and page views are on the dashboard. Stores that have signed in appear under Pages as <b>login/STORECODE</b>, and tool opens show as their own pages.</p>' +
-        '<a href="' + stats.url + '" target="_blank" rel="noopener" style="display:block;margin-top:16px;text-align:center;padding:14px;border-radius:14px;background:var(--accent,#4f8cff);color:#fff;font-weight:650;text-decoration:none">Open visitor stats</a>'
-      : '<p style="margin:0;color:var(--muted,#9aa3b2);font-size:.92rem">Stats are not switched on yet. Set the GoatCounter site code at the top of analytics.js and this will link straight to your dashboard.</p>';
+      ? '<p style="margin:0 0 6px;color:var(--muted,#5d6676);font-size:.92rem">Unique visitors and page views are on the dashboard. Stores that have signed in appear under Pages as <b>login/STORECODE</b>, and tool opens show as their own pages.</p>' +
+        '<a href="' + stats.url + '" target="_blank" rel="noopener" style="display:block;margin-top:16px;text-align:center;padding:14px;border-radius:14px;background:var(--accent,#2d6df6);color:#fff;font-weight:650;text-decoration:none">Open visitor stats</a>'
+      : '<p style="margin:0;color:var(--muted,#5d6676);font-size:.92rem">Stats are not switched on yet. Set the GoatCounter site code at the top of analytics.js and this will link straight to your dashboard.</p>';
     box.innerHTML = '<h2 style="margin:0 0 10px;font-size:1.3rem">Stats</h2>' + body +
-      (me ? '<p style="margin:14px 0 0;color:var(--muted,#9aa3b2);font-size:.8rem">Signed in here as ' + me + '</p>' : "") +
-      '<button type="button" style="width:100%;margin-top:12px;min-height:44px;border:1px solid var(--border,#2a2f3a);border-radius:14px;background:transparent;color:inherit;font:inherit;cursor:pointer">Close</button>';
+      (me ? '<p style="margin:14px 0 0;color:var(--muted,#5d6676);font-size:.8rem">Signed in here as ' + me + '</p>' : "") +
+      '<button type="button" style="width:100%;margin-top:12px;min-height:44px;border:1px solid var(--border,#dde2ec);border-radius:14px;background:transparent;color:inherit;font:inherit;cursor:pointer">Close</button>';
     el.appendChild(box);
     document.body.appendChild(el);
     const close = () => el.remove();

@@ -5,43 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Screwfix Mileage Calculator | Toolbox</title>
 <script src="../auth-data.js?v=e5129f12b8"></script>
-<script src="../auth.js?v=859382bc53"></script>
+<script src="../auth.js?v=9aae72aa4e"></script>
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-:root{color-scheme:dark;font:16px/1.45 system-ui,sans-serif;background:#111827;color:#f9fafb}
+:root{color-scheme:light;font:16px/1.45 system-ui,sans-serif;background:#f4f6fa;color:#14171f}
 body{margin:0;padding:16px}
 main{max-width:460px;margin:auto}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
-a{color:#bfdbfe}
+a{color:#1d5fb8}
 nav a,#directions{font-weight:650;text-decoration:none}
-nav a{background:#bfdbfe;color:#10223d;border-radius:10px;padding:7px 10px}
-:focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
-.card{padding:clamp(16px,5vw,24px);background:#1f2937;border:1px solid #374151;border-radius:18px}
+nav a{background:#e3edf9;color:#1d5fb8;border:1px solid #c4d6ee;border-radius:10px;padding:7px 10px}
+:focus-visible{outline:2px solid #1d5fb8;outline-offset:3px}
+.card{padding:clamp(16px,5vw,24px);background:#fff;border:1px solid #dde2ec;border-radius:18px}
 h1{font-size:1.45rem;margin:0}
 p{margin:0}
-.muted,small{color:#c1c9d6;font-size:.84rem}
+.muted,small{color:#5d6676;font-size:.84rem}
 .field{margin-top:18px}
 strong, output{font-variant-numeric:tabular-nums}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 select,input[type=number],input[type=range]{width:100%;margin:6px 0 0;font:inherit}
-select,input[type=number]{background:#111827;color:#fff;border:1px solid #64748b;border-radius:9px;padding:10px;min-height:44px}
-input[type=range]{accent-color:#60a5fa;min-height:32px}
-dl{border-top:1px solid #4b5563;border-bottom:1px solid #4b5563;padding:12px 0;margin:16px 0}
+select,input[type=number]{background:#fff;color:#14171f;border:1px solid #b9c8da;border-radius:9px;padding:10px;min-height:44px}
+input[type=range]{accent-color:#2d6df6;min-height:32px}
+dl{border-top:1px solid #dde2ec;border-bottom:1px solid #dde2ec;padding:12px 0;margin:16px 0}
 dl .row + .row{margin-top:6px}
 dd{margin:0;font-weight:700;white-space:nowrap}
-#profit{display:block;font-size:clamp(2rem,10vw,2.65rem);font-weight:750;margin:0;color:#dbeafe}
-#profit[data-tone=positive]{color:#86efac}#profit[data-tone=negative]{color:#fca5a5}
+#profit{display:block;font-size:clamp(2rem,10vw,2.65rem);font-weight:750;margin:0;color:#1d3f73}
+#profit[data-tone=positive]{color:#13874f}#profit[data-tone=negative]{color:#c8372b}
 #route{flex-wrap:wrap;margin-top:8px}
-.hourly{margin:14px 0 0;padding:13px 0 0;border-top:1px solid #4b5563}
+.hourly{margin:14px 0 0;padding:13px 0 0;border-top:1px solid #dde2ec}
 .hourly .row{flex-wrap:wrap;gap:4px 12px}
-#hourly-pay{font-size:1.18rem;font-weight:750;color:#dbeafe;white-space:nowrap}
-#hourly-pay[data-tone=negative]{color:#fca5a5}
+#hourly-pay{font-size:1.18rem;font-weight:750;color:#1d3f73;white-space:nowrap}
+#hourly-pay[data-tone=negative]{color:#c8372b}
 #drive-time{margin-top:4px}
 .source{margin-top:12px}
 #fuelStatus{margin-top:6px}
 .price-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
-.price-actions button{font:inherit;color:#10223d;background:#bfdbfe;padding:7px 10px;border:0;border-radius:8px;cursor:pointer}
+.price-actions button{font:inherit;color:#fff;background:#2d6df6;padding:7px 10px;border:0;border-radius:8px;cursor:pointer}
 #price-frame{display:none}
 </style>
 </head>

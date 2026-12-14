@@ -13,19 +13,19 @@
     const yRain=p=>axis+56*Math.max(0,Math.min(100,p))/100;
     const points=val=>pts.map(([hr,t,p])=>x(hr)+','+val(t,p)).join(' ');
     const stroke=(x1,y1,x2,y2,color,more={})=>node('line',{x1,y1,x2,y2,stroke:color,...more});
-    const font=(left,top,label)=>node('text',{x:left,y:top,fill:'#c1d4ed','text-anchor':'middle','font-size':9,'font-family':'system-ui'},label);
-    svg.replaceChildren(stroke(15,axis,318,axis,'#7292b8',{'stroke-width':1}),stroke(15,yRain(50),318,yRain(50),'#2d4a6f',{'stroke-dasharray':'3 4'}),stroke(15,yRain(100),318,yRain(100),'#2d4a6f'));
+    const font=(left,top,label)=>node('text',{x:left,y:top,fill:'#56677f','text-anchor':'middle','font-size':9,'font-family':'system-ui'},label);
+    svg.replaceChildren(stroke(15,axis,318,axis,'#8a9bb2',{'stroke-width':1}),stroke(15,yRain(50),318,yRain(50),'#d5dfeb',{'stroke-dasharray':'3 4'}),stroke(15,yRain(100),318,yRain(100),'#d5dfeb'));
     svg.append(node('polygon',{points:'15,'+axis+' '+points((t,p)=>yRain(p))+' 318,'+axis,fill:'#3e97e5',opacity:.24}));
     svg.append(node('polygon',{points:'15,'+axis+' '+points(t=>yTemp(t))+' 318,'+axis,fill:'#ff9138',opacity:.35}));
-    svg.append(stroke(15,axis,318,axis,'#b6cce8',{'stroke-width':1.5,'vector-effect':'non-scaling-stroke'}));
+    svg.append(stroke(15,axis,318,axis,'#8a9bb2',{'stroke-width':1.5,'vector-effect':'non-scaling-stroke'}));
     for(let hr=start;hr<=end;hr+=2){
-      svg.append(stroke(x(hr),axis-4,x(hr),axis+3,'#93abc8'),font(x(hr),axis+12,String(hr).padStart(2,'0')));
+      svg.append(stroke(x(hr),axis-4,x(hr),axis+3,'#8a9bb2'),font(x(hr),axis+12,String(hr).padStart(2,'0')));
     }
-    svg.append(node('polyline',{points:points(t=>yTemp(t)),fill:'none',stroke:'#ffac62','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round','vector-effect':'non-scaling-stroke'}),
-      node('polyline',{points:points((t,p)=>yRain(p)),fill:'none',stroke:'#8ccbff','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round','vector-effect':'non-scaling-stroke'}),
+    svg.append(node('polyline',{points:points(t=>yTemp(t)),fill:'none',stroke:'#d96a00','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round','vector-effect':'non-scaling-stroke'}),
+      node('polyline',{points:points((t,p)=>yRain(p)),fill:'none',stroke:'#1d5fb8','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round','vector-effect':'non-scaling-stroke'}),
       font(329,yRain(100)+3,'100%'));
-    const selection=stroke(0,10,0,119,'#e6f0ff',{'stroke-dasharray':'3 3',opacity:.55});
-    const tempDot=node('circle',{r:3,fill:'#ffac62'}),rainDot=node('circle',{r:3,fill:'#8ccbff'});
+    const selection=stroke(0,10,0,119,'#14233a',{'stroke-dasharray':'3 3',opacity:.55});
+    const tempDot=node('circle',{r:3,fill:'#d96a00'}),rainDot=node('circle',{r:3,fill:'#1d5fb8'});
     svg.append(selection,tempDot,rainDot);
     function select(){
       const index=Number(picker.value)-start,[hour,temp,rain]=pts[index],pos=x(hour);
