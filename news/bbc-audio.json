@@ -27,7 +27,13 @@
           "notebook_url": "https://notebook.google.com/notebook/32179b0e-6abf-4fb6-9dc9-a08a818b7254/artifact/cb7c982b-9e77-4bd2-9404-8a57b8543ad8",
           "file": null
         },
-        "long": null
+        "long": {
+          "title": "BBC News morning briefing • 14 December 2026 • Long",
+          "edition": "2026-12-14T05:55:00Z",
+          "duration_seconds": 2434,
+          "notebook_url": "https://notebook.google.com/notebook/32179b0e-6abf-4fb6-9dc9-a08a818b7254/artifact/b9ab78fd-1661-4220-87ef-5e68e3b8ba8e",
+          "file": null
+        }
       }
     },
     "pm": {
@@ -88,6 +94,31 @@
         "url": "https://www.bbc.co.uk/news/articles/cwyvd0j1ml0lo",
         "topic": "European space access",
         "covered": "An unused £100m rocket part in Stevenage illustrates the cost and trade-offs of independent European space access."
+      },
+      {
+        "url": "https://www.bbc.co.uk/sport/football/articles/cwg7lm9924kyo",
+        "topic": "Harry Kane awards",
+        "covered": "Kane won Sports Personality of the Year and Men's Footballer of the Year."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo",
+        "topic": "AI interpretability",
+        "covered": "Anthropic's chief described limits on understanding how AI models work internally."
+      },
+      {
+        "url": "https://www.bbc.co.uk/weather/articles/c95y145ee7lvo",
+        "topic": "Mild UK weather",
+        "covered": "Temperatures may reach 17°C in an unusually mild spell."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/c6p9d3n7981ro",
+        "topic": "Israeli foreign minister on Gaza",
+        "covered": "Yair Lapid described Gaza's suffering as a human tragedy."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cwe85exggxx3o",
+        "topic": "Lacey Turner and Strictly",
+        "covered": "Turner withdrew from Strictly with a suspected broken rib."
       }
     ]
   }
