@@ -562,13 +562,15 @@ explain changes in plain English and say what they'll see.
   colours (`areas`) with the legend's label, the branches it names and the postcode districts in that colour; a district on several
   maps is served by every branch any of them names (`build` in `finder.js`, shared with `.github/tests/postcode-finder.test.mjs`).
   A "/" in a legend = two branches (detailedfoil). Legend names cut off on the photos are best guesses, listed in an area's `guess`
-  and shown as "best guess": Northampton/B... and North/Worcs/B... = Birmingham, Northampton/N... = Nuneaton, Northampton/W... and
+  and shown as "best guess": Northampton/B... and North/Worcs/B... = Birmingham, Northampton/N... = Nottingham (was Nuneaton until 14 Dec 2026: Nuneaton isn't a Keyline branch), Northampton/W... and
   Swindon/Bristol/W... = Worcester (detailedfoil: "kinda work out" those). Shared areas show the closest branch first (detailedfoil:
   "the closest one is the one that should be prioritised, but show both"): the typed postcode (or its district) is looked up on
   postcodes.io and measured in a straight line to each branch's site (`lat`/`lng` in coverage.json: the 12 branches with an `address`
   from Keyline's ISO 9001 site list, placed by hand to about half a mile; Basingstoke, Willesden, Portsmouth and the guessed ones are
-  town centres). A branch's `code` (4-digit site number) shows after its name in results, the branch chips and the nearest list: filled in 14 Dec 2026 from the Keyline ("K") rows of detailedfoil's branch code finder (repo detailedfoil/detailedfoil.github.io, `branch-code-finder/index.html`); Nuneaton (a guess) has no Keyline branch there, so no code. Offline it still works, in map order. `window.BranchFinder` (`lookup`, `build`) is there for other tools; a link
-  `postcode-finder.html#q=SL6` opens a search. Central London (EC, WC, W1) and anything else no map colours says "isn't on the maps".
+  town centres). A branch's `code` (4-digit site number) shows after its name in results, the branch chips and the nearest list: filled in 14 Dec 2026 from the Keyline ("K") rows of detailedfoil's branch code finder (repo detailedfoil/detailedfoil.github.io, `branch-code-finder/index.html`); every branch has one. The other Keyline branches there (42 in all, 14 Dec 2026) are in coverage.json with `noMap`, placed from their postcode to a mile or two by hand (no postcode lookup reaches the sandbox). Offline it still works, in map order. `window.BranchFinder` (`lookup`, `build`) is there for other tools; a link
+  `postcode-finder.html#q=SL6` opens a search. WHOLE UK (detailedfoil, 12 Dec 2026): a district on the maps is "Verified"; any
+  other (central London included) shows its nearest branch of all 42, "Unverified", plus the next two, worked out on the page
+  from postcodes.io (needs signal; `kind: 'guess'` in `lookup`).
 - `desktop/clearterm/`: ClearTerm 2, a Windows desktop overlay (Python, built into ClearTerm.exe by
   `.github/workflows/clearterm.yml` on a Windows runner) that reads detailedfoil's green work terminal by
   screen OCR and redraws it light, lower case and tidy. Not part of the website. Its README explains it;
