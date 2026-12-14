@@ -555,7 +555,7 @@ explain changes in plain English and say what they'll see.
   the codes live in one place (110mm drainage and kerbs do); a range with no notes gets its own file in `product-codes/data/`
   (`{title, intro, rows: [{group, name, ref, note}]}`). detailedfoil will be adding more products. The learning page's look-up
   tables link to it. Kerbs share a few Ref Nos between two uses (listed in their Things to check), so only the same code and
-  name counts as a repeat.
+  name counts as a repeat. Light colours (detailedfoil, 14 Dec 2026: "i dont like how dark it is"): product-codes.css overrides learn.css's navy on this page only.
 - `postcode-finder`: Postcode Finder (Keyline, linked from `keyline.html`). Built 11 Dec 2026 from detailedfoil's photos of the 2024
   branch coverage maps (13 maps, one per branch: Ashford, Basingstoke, Braintree, Canning Town, Hayes, Milton Keynes, Northampton,
   Northfleet, Norwich, Portsmouth, Reading, Swindon, Willesden). `data/coverage.json` keeps each map as it is on the wall: its
