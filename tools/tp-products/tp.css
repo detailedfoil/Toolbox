@@ -83,7 +83,7 @@ h2 { font-size: 19px; margin: 0 0 4px; font-weight: 800; }
   background: var(--a); color: var(--ink); font-weight: 800; padding: 11px 18px; min-height: 44px; text-decoration: none;
   box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .12);
 }
-.tp-btn:hover { background: var(--a2); }
+@media (hover: hover) { .tp-btn:hover { background: var(--a2); } }
 .tp-btn:active { transform: translateY(1px); }
 .tp-btn.green { background: var(--g); color: #fff; }
 .tp-btn.ghost { background: #fff; color: var(--g); box-shadow: inset 0 0 0 2px var(--g); }
@@ -156,7 +156,7 @@ h2 { font-size: 19px; margin: 0 0 4px; font-weight: 800; }
 .tp-photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .tp-photo.zoom img { will-change: transform; }
 .tp-photo .tp-spin, .tp-tile .tp-spin { position: absolute; inset: 0; display: grid; place-items: center; color: var(--mut); font-size: 14px; }
-.tp-type .tp-photo { width: min(100%, 34vh); }
+.tp-k-type .tp-photo { width: min(100%, 34vh); }
 .tp-opts { display: grid; gap: 8px; }
 .tp-opt {
   width: 100%; text-align: left; border: 2px solid var(--line); background: #fff; border-radius: 8px; padding: 11px 12px;
@@ -166,7 +166,8 @@ h2 { font-size: 19px; margin: 0 0 4px; font-weight: 800; }
   flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--g3); color: var(--g); display: grid;
   place-items: center; font: 800 12px/1 Lato, Arial, sans-serif;
 }
-.tp-opt:hover:not(:disabled) { border-color: var(--g); }
+/* hover only where there's a mouse: on a phone a tapped button would stay outlined into the next question */
+@media (hover: hover) { .tp-opt:hover:not(:disabled) { border-color: var(--g); } }
 .tp-opt:disabled { cursor: default; }
 .tp-opt.right { border-color: var(--ok); background: var(--ok2); }
 .tp-opt.right kbd { background: var(--ok); color: #fff; }
@@ -267,7 +268,7 @@ h2 { font-size: 19px; margin: 0 0 4px; font-weight: 800; }
 .tp-table tr.me td { background: #fff3d1; }
 .tp-table .who small { display: block; color: var(--mut); font-size: 12px; }
 .tp-tablewrap { padding: 4px 10px 8px; }
-.tp-tabs { display: flex; gap: 6px; overflow-x: auto; margin: 0 -12px 10px; padding: 0 12px 4px; }
+.tp-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
 .tp-missed { display: grid; gap: 8px; }
 .tp-missed .tp-prod { padding: 8px; margin: 0; }
 .tp-end-btns { display: flex; gap: 10px; margin: 16px 0 4px; }

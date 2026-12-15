@@ -128,7 +128,7 @@
     if (deck.length < 8) { home(); return; }
     game = {
       mode: modeId, dept: dept, deck: deck, pool: deck.slice(), i: 0, score: 0, lives: G.LIVES, correct: 0, streak: 0,
-      bestStreak: 0, rounds: 0, missed: [], progress: progress, raf: 0, q: null, broken: 0
+      bestStreak: 0, rounds: 0, missed: [], progress: progress, raf: 0, q: null, broken: 0, skipped: 0
     };
     document.body.classList.add('tp-playing');
     window.scrollTo(0, 0);
@@ -198,7 +198,7 @@
           return '<button type="button" class="tp-opt" data-i="' + i + '"><kbd>' + (i + 1) + '</kbd><span>' + esc(o.text) + '</span></button>';
         }).join('') + '</div>';
     }
-    app.innerHTML = bar() + '<div class="tp-timer" id="timer"><i></i></div><div class="tp-q tp-' + q.kind + '">' + body + '</div>';
+    app.innerHTML = bar() + '<div class="tp-timer" id="timer"><i></i></div><div class="tp-q tp-k-' + q.kind + '">' + body + '</div>';
     document.getElementById('quit').addEventListener('click', over);
     app.querySelectorAll('[data-i]').forEach(function (b) {
       b.addEventListener('click', function () { choose(Number(b.getAttribute('data-i'))); });
@@ -212,21 +212,24 @@
     var imgs = [].slice.call(app.querySelectorAll('.tp-q img')), waiting = imgs.length, started = false;
     var go = function () {
       if (started || !game || game.q !== q) return;
-      started = true;
+      started = true; game.skipped = 0;
       if (q.kind === 'zoom') q.focus = focusOf(imgs[0]);
       startClock(q);
       if (q.kind === 'type' && window.matchMedia('(pointer: fine)').matches) document.getElementById('word').focus();
     };
+    // a missing photo: skip this question without counting it (a run of them means no signal)
+    var bad = function () {
+      if (!game || game.q !== q || started) return;
+      started = true; game.rounds--;
+      if (++game.skipped >= 8) { stopGame(); fail(new Error('The photos didn’t load.')); return; }
+      setTimeout(next, 0);
+    };
     imgs.forEach(function (img) {
       var done = function () { if (--waiting <= 0) go(); };
-      if (img.complete && img.naturalWidth) done();
+      if (img.complete) { if (img.naturalWidth) done(); else bad(); }
       else {
         img.addEventListener('load', done);
-        img.addEventListener('error', function () {
-          // a missing photo: skip this one without counting it
-          if (!game || game.q !== q || started) return;
-          started = true; game.rounds--; next();
-        });
+        img.addEventListener('error', bad);
       }
     });
     setTimeout(go, 6000);
@@ -301,6 +304,7 @@
     var r = G.judgeTyped(world, game.q.item, text);
     if (r.ok) {
       game.answered = true; stopClock();
+      tryEl.textContent = '';
       return finish(true, { typed: text, judged: r });
     }
     game.tries++;

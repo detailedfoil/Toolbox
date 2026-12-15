@@ -177,7 +177,7 @@ const DROP = new Set(('mm cm m km kg g ml l ltr ltrs litre litres liter in inch 
   'white black grey gray anthracite charcoal brown red blue green yellow orange purple pink cream ivory magnolia beige buff sand ' +
   'stone natural clear translucent silver gold chrome nickel bronze satin matt matte gloss polished brushed graphite slate ' +
   'light dark mid small medium large xl xxl xxxl size sizes length lengths wide long short deep high tall left right hand lh rh ' +
-  'new improved pro trade value only body single double twin duty heavy mini micro midi compact slim').split(' '));
+  'new improved pro trade value only body single double twin duty heavy mini micro midi compact slim antique aged').split(' '));
 const words = (name) => String(name).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').split(' ').filter(Boolean);
 export function stem(w) {
   if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + 'y';
