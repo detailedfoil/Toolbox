@@ -1,5 +1,5 @@
 {
-  "note": "The list of categories on the Product Learning page. To add one: put its file in this folder and add an entry here (newest at the bottom).",
+  "note": "The list of categories on the Product Learning page. To add one: put its file in this folder and add an entry here (newest at the bottom). An entry with a link instead of a file is a page of its own (the Travis Perkins Products game).",
   "categories": [
     {
       "id": "kerbs",
@@ -21,6 +21,13 @@
       "blurb": "Everyday branch products with photos: what each is, what it's for, the names customers use and how to find it on POS.",
       "file": "keyline-products.json",
       "icon": "box"
+    },
+    {
+      "id": "tp-products",
+      "title": "Travis Perkins Products",
+      "blurb": "A game: name the product from its photo, spot it from what a customer says, and learn what the trade call things. Products from travisperkins.co.uk, more added every day.",
+      "link": "tp-products.html",
+      "icon": "game"
     }
   ]
 }

@@ -1,5 +1,6 @@
 # Temporary (removed before merging): the first batch of Travis Perkins products, collected on the work branch so the
-# game has products from the start. Same robot as tp-products.yml.
+# game has products from the start. Same robot as tp-products.yml. Second go: the rules for one of each kind were
+# tightened after the first go, so it starts by tidying what the first go kept.
 name: Travis Perkins products (first batch)
 on:
   push:
@@ -24,7 +25,7 @@ jobs:
       - name: Read category pages and photos on travisperkins.co.uk
         timeout-minutes: 285
         env:
-          LIMIT: '220'
+          LIMIT: ''
           RUN_MINUTES: '270'
           JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
         run: |

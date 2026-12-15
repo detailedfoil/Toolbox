@@ -4,13 +4,44 @@
 //  - the site maps (sitemap-categories.xml, sitemap-products-1.xml) are the list of every category and product
 //  - a category page, as jina reads it, gives its name, where it sits, a short guide and its first 30 products
 //    (name, code, photo); see parseCategory
-//  - pickKinds keeps a few DIFFERENT products from a category: other sizes and colours of the same thing are left
-//    out (detailedfoil, 15 Dec 2026: "I don't need every single size of each product and colour")
+//  - choose keeps a few DIFFERENT products from a category: other sizes and colours of the same thing are left
+//    out (detailedfoil, 15 Dec 2026: "I don't need every single size of each product and colour"; "different things
+//    like tongue and groove, and then another one which is like a wooden door")
 
 export const SITE = 'https://www.travisperkins.co.uk';
+export const DAM = 'https://dam-assets.apps.travisperkins.group';
+// Bump this when SKIP_CATEGORIES or the brand rules change: the robot then reads the site maps again on its next run
+// (it otherwise reads them once a week) and takes off the products of any category it no longer reads.
+export const RULES = 2;
 
-// collections of offers rather than kinds of product
-export const SKIP_CATEGORIES = new Set(['clearance', 'big-trade-deals', 'online-only', 'benchmarx-deals', 'trade-offers', 'discontinued-lines']);
+// collections of offers rather than kinds of product, and paint colours (every product the same tin, its photo a
+// plain square of the colour)
+export const SKIP_CATEGORIES = new Set(['clearance', 'big-trade-deals', 'online-only', 'benchmarx-deals', 'trade-offers', 'discontinued-lines',
+  'mixed-coloured-paint']);
+
+/* How many different products to keep from a category. Most categories hold different kinds of thing (a hammer
+   category has claw, club and sledge hammers), so 3. Some are one thing in many styles, colours and finishes (oak
+   doors called Brixton, Amalfi and Cambridge; facing bricks; worktops): there one or two is plenty. */
+export const PER_CATEGORY = 3;
+const FEWER = [
+  [/doors$|^garage-doors$|^wardrobe-doors/, 1],
+  [/windows$|^velux-top-hung$|^roof-lanterns|flashings$|^velux-blinds$|^velux-sun-tunnels$/, 1],
+  [/worktops$|^zenith$|^splashbacks$/, 1],
+  [/flooring$|^spc-stone-polymer-composite$|^artificial-grass$|^wall-panelling$/, 1],
+  [/radiators$|boilers$|^water-heaters$|^fires$/, 1],
+  [/baths$|^bath-panels$|^shower-trays$|^bathroom-vanity-units$|^bathroom-mirrors$|^digital-showers$|enclosures$|^bath-screens$/, 1],
+  [/block-paving$|^driveway-project-packs$|brick-slips|brick-slip-systems|^trellis-panels-and-screens$|^pendant-lighting$/, 1],
+  [/^ceramic-tiles$|^porcelain-tiles$/, 1],
+  [/^facing-bricks$|^engineering-bricks$|paving-slabs$|^walling$|^decorative-stones-and-gravel$|^garden-gates$|^driveway-gates$/, 2],
+  [/^sheds$|^potting-sheds-and-greenhouses$|^log-cabins-and-summerhouses$|^garden-storage$|^garden-bars$|^fence-panels$/, 2],
+  [/taps$|showers$|^toilets$|^basin-and-pedestals$|^bathroom-wall-panels$|^heated-towel-rails|^kitchen-sinks$/, 2],
+  [/^emulsion-paints$|^ovens$|^hobs$|^refrigeration$|^dishwashers$|^laundry$|^range-cookers$|^wine-coolers$|^compact-and-warming-drawers$/, 2],
+  [/^cooker-hoods-filters-and-vents$|^outdoor-lighting$|^cabinet-lighting$|^garden-furniture$|^planters-and-raised-beds$|cladding$|^arches-and-pergolas$/, 2]
+];
+export function capFor(slug, fallback = PER_CATEGORY) {
+  for (const [re, n] of FEWER) if (re.test(slug)) return Math.min(n, fallback);
+  return fallback;
+}
 
 // the order the departments are read in, one category from each in turn, so every department has products early on
 export const DEPARTMENTS = ['building-materials', 'timber-and-sheet-materials', 'fixings-and-adhesives', 'tools-and-workwear', 'plumbing',
@@ -63,24 +94,34 @@ export function leafCategories(cats, products) {
   return out;
 }
 
-/* Words that start a lot of product names and hardly appear anywhere else are brands (Marshalls, Velux, 4TRADE...).
-   They're left out when deciding whether two products are the same kind of thing. */
-export function brandsFrom(products) {
-  const first = new Map(), any = new Map();
+/* Words that start a lot of product names and hardly appear anywhere else are brands (Marshalls, Velux, 4TRADE...),
+   and so is a word that nearly always comes straight after one (Richard BURBIDGE, JG SPEEDFIT, Heatrae SADIA, Wavin
+   OSMAWELD: the second half of a brand, or its range). They're left out when deciding whether two products are the
+   same kind of thing. { second: false } gives the first kind only: the makes, for the game. */
+export function brandsFrom(products, { second = true } = {}) {
+  const first = new Map(), any = new Map(), pairsAt = new Map();
   for (const p of products) {
     const toks = p.slug.split('-').filter(Boolean);
     if (!toks.length) continue;
     first.set(toks[0], (first.get(toks[0]) || 0) + 1);
+    if (toks[1]) pairsAt.set(toks[0] + ' ' + toks[1], (pairsAt.get(toks[0] + ' ' + toks[1]) || 0) + 1);
     for (const t of new Set(toks)) any.set(t, (any.get(t) || 0) + 1);
   }
-  const out = [];
-  for (const [t, n] of first) if (n >= 4 && n / any.get(t) >= 0.8 && !/\d/.test(t) && !NOT_BRANDS.has(t)) out.push(t);
-  return out.sort();
+  const ok = (t) => !/\d/.test(t) && !NOT_BRANDS.has(t) && !DROP.has(t) && t.length > 1;
+  const out = new Set();
+  for (const [t, n] of first) if (n >= 4 && n / any.get(t) >= 0.8 && ok(t)) out.add(t);
+  const firsts = new Set(out);
+  if (second) for (const [pair, n] of pairsAt) {
+    const [a, b] = pair.split(' ');
+    if (firsts.has(a) && n >= 4 && n / any.get(b) >= 0.8 && ok(b)) out.add(b);
+  }
+  return [...out].sort();
 }
 const NOT_BRANDS = new Set(('flush internal external white black grey oak pine sawn treated double single large small heavy light standard ' +
   'premium trade pack set kit box bag round square flat half full mini multi universal pvc upvc galvanised stainless steel copper brass ' +
   'chrome plastic concrete clay natural rustic green brown red blue yellow orange silver gold solid wall base end colour cill filler ' +
-  'larder breakfast modern slimline continuous appliance knurled pressure quick head rock alloy the classic glow').split(' '));
+  'larder breakfast modern slimline continuous appliance knurled pressure quick head rock alloy the classic glow ashlar customer dip ' +
+  'extenal inclined underground vibrating flatpack').split(' '));
 
 /* One category page as jina reads it -> {name, path: [names of the categories above it], total, blurb, tiles: [{code, name, img}]}
    or {error}. The tiles are the products in the listing (the first 30), in the site's own order. */
@@ -128,19 +169,25 @@ export function trimTo(s, max) {
   return stop > max * 0.4 ? cut.slice(0, stop + 1) : cut.replace(/\s+\S*$/, '') + '…';
 }
 
-/* What a product is: its name's words without sizes, amounts, codes, colours, brands and little words, so
-   "47mm x 100mm x 4.8m Regularised Treated Sawn Timber C24" and "47mm x 50mm x 4.8m Sawn Treated Timber Regularised"
-   come out the same. */
+/* What a product is: its name's words without sizes, amounts, codes, colours, brands and little words, plurals made
+   singular, so "47mm x 100mm x 4.8m Regularised Treated Sawn Timber C24" and "47mm x 50mm x 4.8m Sawn Treated Timber
+   Regularised" come out the same. Single letters stay ("D Handle", "T Hinge", "P Trap"). */
 const DROP = new Set(('mm cm m km kg g ml l ltr ltrs litre litres liter in inch inches ft x by pack packs pk pcs pc piece pieces qty ' +
   'box boxes bag bags carton pallet tonne each set of and with for the a an to in on inc incl including plus or per approx ' +
   'white black grey gray anthracite charcoal brown red blue green yellow orange purple pink cream ivory magnolia beige buff sand ' +
   'stone natural clear translucent silver gold chrome nickel bronze satin matt matte gloss polished brushed graphite slate ' +
   'light dark mid small medium large xl xxl xxxl size sizes length lengths wide long short deep high tall left right hand lh rh ' +
-  'new improved pro trade value only body single double twin duty heavy').split(' '));
+  'new improved pro trade value only body single double twin duty heavy mini micro midi compact slim').split(' '));
+const words = (name) => String(name).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').split(' ').filter(Boolean);
+export function stem(w) {
+  if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + 'y';
+  if (w.length > 4 && /(ss|x|z|ch|sh)es$/.test(w)) return w.slice(0, -2);
+  if (w.length > 3 && /s$/.test(w) && !/(ss|us|is)$/.test(w)) return w.slice(0, -1);
+  return w;
+}
 export function kindList(name, brands) {
   const b = brands instanceof Set ? brands : new Set(brands || []);
-  return String(name).toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').split(' ')
-    .filter((w) => w && !/\d/.test(w) && w.length > 1 && !DROP.has(w) && !b.has(w));
+  return words(name).filter((w) => !/\d/.test(w) && !DROP.has(w) && !b.has(w)).map(stem);
 }
 export const kindWords = (name, brands) => new Set(kindList(name, brands));
 const pairs = (list) => new Set(list.slice(1).map((w, i) => list[i] + ' ' + w));
@@ -151,12 +198,23 @@ const jaccard = (a, b) => {
   const all = a.size + b.size - both;
   return all ? both / all : 1;
 };
+// two names that start with the same three words or more (brands, numbers and sizes left out), at least half of the
+// shorter name: the same range in another colour ("Dulux Trade Vinyl Matt 5L Egyptian Cotton" / "... Polished Pebble")
+function samePrefix(a, b, brands) {
+  const keep = (w) => !/\d/.test(w) && w !== 'x' && !brands.has(w);
+  const wa = words(a).filter(keep), wb = words(b).filter(keep);
+  let n = 0;
+  while (n < wa.length && n < wb.length && stem(wa[n]) === stem(wb[n])) n++;
+  return n >= 3 && n >= 0.5 * Math.min(wa.length, wb.length);
+}
 /* Two products are the same kind of thing when 2 in 5 of their words are shared, or two words side by side are
-   ("Cement Mixer Tip Up 110v" and "Cement Mixer Site 110V"; "Claw Hammer" in two hammers' names). */
+   ("Cement Mixer Tip Up 110v" and "Cement Mixer Site 110V"; "Claw Hammer" in two hammers' names; "D Handle"), or
+   their names start the same for at least half their words (the same range in another colour or finish). */
 export function sameKind(a, b, brands) {
-  const la = kindList(a, brands), lb = kindList(b, brands);
+  const bs = brands instanceof Set ? brands : new Set(brands || []);
+  const la = kindList(a, bs), lb = kindList(b, bs);
   if (!la.length || !lb.length) return false;
-  return jaccard(new Set(la), new Set(lb)) >= 0.4 || share(pairs(la), pairs(lb));
+  return jaccard(new Set(la), new Set(lb)) >= 0.4 || share(pairs(la), pairs(lb)) || samePrefix(a, b, bs);
 }
 
 /* Up to `cap` products from a category's listing that are different kinds of thing, in the listing's order (the
@@ -175,4 +233,18 @@ export function pickKinds(tiles, have, cap, brands) {
     out.push(t);
   }
   return out;
+}
+
+/* Which products a category should have, from its listing (`tiles`, the site's order) and what's kept already
+   (`kept`: [{code, name}]): products already kept come first, so nothing is swapped for no reason, but a kept product
+   that's now the same kind as an earlier one, or over the cap, goes. `bad` = codes with no usable photo, left out.
+   -> [{code, name, img?}] in the order chosen */
+export function choose(tiles, kept, cap, brands, bad) {
+  const no = bad || {};
+  const keptCodes = new Set(kept.map((k) => k.code));
+  const order = [];
+  for (const t of tiles) if (keptCodes.has(t.code)) order.push(t);
+  for (const k of kept) if (!tiles.some((t) => t.code === k.code)) order.push(k);
+  for (const t of tiles) if (!keptCodes.has(t.code)) order.push(t);
+  return pickKinds(order.filter((t) => !no[t.code]), [], cap, brands);
 }
