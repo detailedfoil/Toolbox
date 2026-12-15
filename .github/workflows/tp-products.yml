@@ -1,0 +1,67 @@
+# Travis Perkins Products (the learning game in Product Learning): collects products from travisperkins.co.uk, a few of
+# each kind (no repeat sizes or colours), with their photos, into tools/tp-products/. Details at the top of
+# .github/tp-products/check.mjs.
+#
+# Once a day it reads the next category pages through jina (about one every 25 s, with breaks), so the whole site takes a
+# few days the first time; after that each category is read again every 45 days and anything new is added.
+# A push that changes the robot reads 5 category pages, so a mistake shows up straight away.
+# To run it by hand: Actions tab > Travis Perkins products > Run workflow (choose how many category pages).
+name: Travis Perkins products
+
+on:
+  schedule:
+    - cron: '17 3 * * *'      # 03:17 UTC every day
+  push:
+    branches: [main]
+    paths:
+      - '.github/tp-products/check.mjs'
+      - '.github/tp-products/read.mjs'
+      - '.github/workflows/tp-products.yml'
+  workflow_dispatch:
+    inputs:
+      count:
+        description: 'How many category pages to read (0 = as many as fit in the run, like the daily run)'
+        type: number
+        default: 20
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tp-products
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      # the latest main, not the commit the run was queued from, so it never starts from an old copy of the lists
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Read category pages and photos on travisperkins.co.uk
+        timeout-minutes: 225
+        env:
+          LIMIT: ${{ github.event_name == 'push' && '5' || inputs.count || '' }}
+          RUN_MINUTES: '200'
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}     # optional; jina sometimes turns GitHub's servers away without one
+        run: |
+          node .github/tp-products/check.mjs &
+          CHECK=$!
+          # save what's found every 20 minutes while it works, so nothing is lost if the run is cut off
+          while kill -0 $CHECK 2>/dev/null; do
+            for i in $(seq 1 120); do kill -0 $CHECK 2>/dev/null || break; sleep 10; done
+            kill -0 $CHECK 2>/dev/null || break
+            bash .github/tp-products/save.sh "Travis Perkins products (progress) [skip ci]" || true
+          done
+          wait $CHECK
+
+      - name: Save the products and photos
+        if: always()
+        run: bash .github/tp-products/save.sh
