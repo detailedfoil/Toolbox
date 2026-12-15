@@ -1,5 +1,5 @@
-// Temporary: reads a few Travis Perkins product pages through jina (the page reader the Screwfix robot uses), to see
-// what comes back for their pages. Pages are a few seconds apart.
+// Temporary: reads a few Travis Perkins category pages through jina and tries their product photos at a small size,
+// to work out the robot. Pages are several seconds apart.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -13,10 +13,10 @@ async function grab(name, url, headers = {}) {
   const t0 = Date.now();
   let line;
   try {
-    const res = await fetch('https://r.jina.ai/' + url, { headers, signal: AbortSignal.timeout(120000) });
-    const body = await res.text();
+    const res = await fetch(url, { headers, signal: AbortSignal.timeout(120000) });
+    const body = Buffer.from(await res.arrayBuffer());
     fs.writeFileSync(path.join(OUT, name), body);
-    line = `| ${name} | HTTP ${res.status} | ${body.length} | ${Date.now() - t0} |`;
+    line = `| ${name} | HTTP ${res.status} ${res.headers.get('content-type') || ''} | ${body.length} | ${Date.now() - t0} |`;
   } catch (e) {
     fs.writeFileSync(path.join(OUT, name), 'ERROR ' + String((e.cause && e.cause.code) || e.message));
     line = `| ${name} | error ${String((e.cause && e.cause.code) || e.message).slice(0, 80)} | 0 | ${Date.now() - t0} |`;
@@ -26,14 +26,17 @@ async function grab(name, url, headers = {}) {
   await sleep(6000);
 }
 
-const pages = {
-  timber: '/treated-timber/47mm-x-100mm-x-4-8m-regularised-treated-sawn-timber-c24/p/206910',
-  sealant: '/general-purpose-sealants/evo-stik-trade-multi-purpose-silicone-sealant-clear-483422/p/431268',
-  flooring: '/flooring-grade-chipboard/22mm-x-2400mm-x-600mm-egger-protect-tongue-and-groove-chipboard-flooring/p/165344',
-  door: '/oak-internal-doors/travis-perkins-ash-veneer-hollow-core-door-1981-x-838-x-35mm/p/800114'
+const IMG = 'https://dam-assets.apps.travisperkins.group/Nm92O/GPID_1000190436_IMG_00.jpg';
+await grab('photo-400.jpg', IMG + '?width=400&height=400');
+await grab('photo-wsrv.webp', 'https://wsrv.nl/?url=' + encodeURIComponent(IMG + '?width=800&height=800') + '&w=400&h=400&fit=inside&output=webp&q=70');
+await grab('photo-wsrv.jpg', 'https://wsrv.nl/?url=' + encodeURIComponent(IMG + '?width=800&height=800') + '&w=400&h=400&fit=inside&output=jpg&q=72');
+const cats = {
+  sealants: '/product/fixings-and-adhesives/sealants/general-purpose-sealants/c/1500266/',
+  sheds: '/product/gardens-and-landscaping/garden-buildings/sheds/c/1500134/',
+  hire: '/product/tool-hire/concreting-and-compaction-hire/c/1514015/',
+  hammers: '/product/tools-and-workwear/hand-tools/hammers-and-mallets/c/1500504/',
+  foam: '/product/fixings-and-adhesives/chemical-fixings-and-expanding-foam/c/1500264/'
 };
-for (const [name, p] of Object.entries(pages)) await grab(name + '.txt', TP + p, { 'X-With-Images-Summary': 'true' });
-await grab('timber-wait.txt', TP + pages.timber, { 'X-Timeout': '30' });
-await grab('category.txt', TP + '/product/timber-and-sheet-materials/sawn-timber/treated-timber/c/1500002/', { 'X-With-Images-Summary': 'true' });
+for (const [name, p] of Object.entries(cats)) await grab('cat-' + name + '.txt', 'https://r.jina.ai/' + TP + p);
 fs.writeFileSync(path.join(OUT, 'index.md'), index.join('\n') + '\n');
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, index.join('\n') + '\n');
