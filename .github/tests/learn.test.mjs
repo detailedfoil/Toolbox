@@ -11,7 +11,7 @@ const DATA = path.join(REPO, 'tools/learn/data');
 const read = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
 const index = read('index.json');
 const cats = index.categories.map((c) => ({ entry: c, cat: read(c.file) }));
-const TYPES = ['text', 'terms', 'ranges', 'matrix', 'table', 'qa', 'radius', 'flags'];
+const TYPES = ['text', 'terms', 'ranges', 'matrix', 'table', 'qa', 'radius', 'flags', 'products'];
 
 test('every category in the index has its file, a matching id and the parts the page needs', () => {
   assert.ok(index.categories.length > 0);
@@ -48,7 +48,8 @@ test('a quiz is 10 questions, none repeated, each with one right answer among fo
   for (const { cat } of cats) for (const seed of [1, 2, 3, 99]) {
     const qs = L.quiz(cat, 10, seed);
     assert.equal(qs.length, 10);
-    assert.equal(new Set(qs.map((q) => q.q)).size, 10);
+    assert.equal(new Set(qs.map((q) => q.id)).size, 10);   // photo questions share their wording, so go by id
+    assert.equal(new Set(qs.map((q) => q.q + (q.img || ''))).size, 10);
     for (const q of qs) {
       assert.equal(q.options.length, 4, q.q);
       assert.equal(new Set(q.options).size, 4, q.q);
@@ -138,4 +139,27 @@ test('110mm drainage: no product code memorising and no weights in the flashcard
   for (const q of pipe.quiz) assert.ok(!has(q.q + ' ' + q.options.join(' ') + ' ' + (q.explain || '')), 'a product code in question: ' + q.q);
   for (const c of cards) assert.doesNotMatch(c.front + ' ' + c.back, /\bkg\b|weigh|heavy/i, c.front);
   for (const q of pipe.quiz) assert.doesNotMatch(q.q + ' ' + q.options[q.answer], /\bkg\b|weigh|heavy/i, q.q);
+});
+
+test('Keyline products (15 Dec 2026, from the Products tab of detailedfoil\'s database): photos, POS lines, no prices, no code learning', () => {
+  const cat = cats.find((c) => c.entry.id === 'keyline-products').cat;
+  const prods = cat.sections.find((s) => s.type === 'products').items;
+  const ids = new Set();
+  for (const p of prods) {
+    assert.ok(p.id && p.name && p.group && p.what && !ids.has(p.id), 'product needs an id, name, group and what: ' + p.id); ids.add(p.id);
+    assert.ok(fs.existsSync(path.join(REPO, 'tools/learn', p.img)), 'missing photo for ' + p.name);
+  }
+  const table = cat.sections.find((s) => s.type === 'table');
+  for (const r of table.rows) assert.ok(ids.has(r.product), r.ref + ' points at a product that isn\'t listed: ' + r.product);
+  // the repo is public: no costs or prices from the sheet
+  assert.doesNotMatch(JSON.stringify(cat), /£|cost/i);
+  // codes are for looking up only
+  const codes = table.rows.map((r) => r.ref);
+  const cards = L.cards(cat);
+  assert.equal(new Set(cards.map((c) => c.id)).size, cards.length, 'two flashcards have the same id');
+  for (const c of cards) for (const k of codes) assert.ok(!(c.front + ' ' + c.back).includes(k), 'a code in flashcard: ' + c.front);
+  for (const q of cat.quiz) for (const k of codes) assert.ok(!(q.q + ' ' + q.options.join(' ') + ' ' + (q.explain || '')).includes(k), 'a code in question: ' + q.q);
+  // every photo is a picture card and a picture question; a quiz has at most 4 photo questions when there are enough others
+  assert.equal(cards.filter((c) => c.img).length, prods.length);
+  for (const seed of [1, 2, 3]) assert.ok(L.quiz(cat, 10, seed).filter((q) => q.img).length <= 4);
 });

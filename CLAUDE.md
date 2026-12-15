@@ -550,7 +550,12 @@ explain changes in plain English and say what they'll see.
   doesn't add up goes in the `flags` section ("Things to check"). `learn.js` is the logic (shared with
   `.github/tests/learn.test.mjs`, which checks every category's shape), `app.js` the page. Second category (12 Dec 2026): `drainage-110.json`, 110mm underground drainage, from the Wavin OsmaDrain manual,
   Wavin/Polypipe chamber guides, the Hepworth clay price list and Approved Document H; the codes table is look-up only (a test checks no
-  code or weight is in its cards or quiz). A table's `placeholder` sets its search box hint. Progress (`learn-v1`) stays on the phone.
+  code or weight is in its cards or quiz). A table's `placeholder` sets its search box hint. Third category (15 Dec 2026): `keyline-products.json`, from the Products tab of detailedfoil's Supplier / Customer Database
+  workbook (55 products; EPS skipped, no description): a `products` section (one entry each: photo in `learn/img/products/<id>.jpg`, cut from
+  the workbook's own pictures at 480 px, name, `aka`, `what`, `points`, `source`, `tips`, `gk`), and a `codes` look-up table whose rows
+  point at a product (`product`), which the product entry lists as "On POS" and Product Codes searches. Costs on the sheet are left out
+  (public repo; a test checks for £). Cards and quiz questions can carry an `img`: picture cards are their own deck ("Name the photo"),
+  and a quiz has at most 4 photo questions in 10; ids include the photo, as they share their wording. Progress (`learn-v1`) stays on the phone.
 - `product-codes`: Product Codes (Keyline, linked from `keyline.html`; built 14 Dec 2026, detailedfoil: the codes "need to be a tool in itself").
   One search over every range's product codes (exact code first, then codes starting with what was typed, then word matches in
   any order; `codes.js`, shared with `.github/tests/product-codes.test.mjs`), a chip per range, tap a row for its note, Copy

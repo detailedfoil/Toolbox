@@ -119,3 +119,20 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .matrix tbody th, .matrix thead th:first-child { position:sticky; left:0; background:var(--panel); z-index:1 }
 .matrix .grp th { background:var(--panel) }
 .codes-link { display:inline-block; margin-top:.8rem; font-weight:700 }
+
+/* Keyline products: a photo per product (learn/img/products/) */
+.prods { margin-top:.4rem }
+.prod { border-bottom:1px solid var(--border); scroll-margin-top:4.5rem }
+.prod summary { list-style:none; display:flex; align-items:center; gap:.7rem; padding:.5rem 0; cursor:pointer }
+.prod summary::-webkit-details-marker { display:none }
+.pimg { flex:none; width:64px; height:64px; object-fit:contain; background:#fff; border:1px solid var(--border); border-radius:.55rem }
+.pname { flex:1; min-width:0; display:grid; gap:.1rem; font-size:.95rem }
+.pmore { padding:0 0 .8rem }
+.pmore p { margin:.45rem 0 } .pmore ul { margin:.3rem 0; font-size:.92rem }
+.pbig { display:block; max-width:100%; max-height:15rem; margin:.2rem auto .5rem; object-fit:contain; border-radius:.6rem; background:#fff }
+.tip { padding:.45rem .6rem; border-radius:.55rem; background:#e3edf9; font-size:.9rem }
+.plines { list-style:none; padding:0 } .plines .ref { margin-right:.3rem }
+.cimg { display:block; width:min(15rem,70%); height:11rem; object-fit:contain; margin:.4rem auto; background:#fff; border-radius:.6rem }
+.cimg.sm { width:6rem; height:5rem }
+.qimg { display:block; max-width:100%; height:13rem; object-fit:contain; margin:.2rem auto .8rem; background:#fff; border-radius:.6rem }
+.mimg { width:2.6rem; height:2.6rem; object-fit:contain; vertical-align:middle; background:#fff; border-radius:.3rem; margin-right:.3rem }
