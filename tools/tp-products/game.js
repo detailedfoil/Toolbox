@@ -414,13 +414,26 @@
     return progress;
   }
 
+  /* the product's own page on travisperkins.co.uk, written the way the site writes it (category / name / p / code).
+     The site finds the page by its code alone (its product route is /:category?/:product?/p/:code), so a name or
+     category that has changed since doesn't matter. */
+  function slug(s) {
+    return String(s || '').toLowerCase().replace(/&/g, ' and ').replace(/\+/g, ' plus ').normalize('NFKD')
+      .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+  function siteUrl(item) {
+    var name = slug(item.name), cat = slug(item.cat);
+    return 'https://www.travisperkins.co.uk/' + (cat ? cat + '/' : '') + (name ? name + '/' : '') + 'p/' + encodeURIComponent(item.code);
+  }
+
   var api = {
     tokens: tokens, stem: stem, flat: flat, slips: slips, sameWord: sameWord, dims: dims, sizeOf: sizeOf,
     compile: compile, termsFor: termsFor, build: build, rng: rng, shuffle: shuffle,
     SPEED: SPEED, RANKS: RANKS, PER_RANK: PER_RANK, LIVES: LIVES, TABLE: TABLE,
     level: level, rank: rank, timeLimit: timeLimit, multiplier: multiplier, points: points,
     makeDeck: makeDeck, others: others, question: question, mixedKind: mixedKind,
-    judgeTyped: judgeTyped, masked: masked, madeTable: madeTable, addScore: addScore, record: record
+    judgeTyped: judgeTyped, masked: masked, madeTable: madeTable, addScore: addScore, record: record,
+    slug: slug, siteUrl: siteUrl
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.TPGame = api;
