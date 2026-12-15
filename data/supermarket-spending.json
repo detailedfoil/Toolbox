@@ -4,11 +4,11 @@
     {
       "month": "2026-12",
       "categories": {
-        "Dairy & chilled": 3445,
-        "Snacks & sweets": 2825,
-        "Meat & fish": 836,
-        "Prepared meals & frozen": 7287,
-        "Drinks": 4031,
+        "Dairy & chilled": 3767,
+        "Snacks & sweets": 3725,
+        "Meat & fish": 891,
+        "Prepared meals & frozen": 8541,
+        "Drinks": 4315,
         "Other & adjustments": 2310,
         "Fruit & veg": 1866,
         "Food cupboard": 918,
@@ -22,7 +22,8 @@
         "2026-12-06": 3149,
         "2026-12-09": 3575,
         "2026-12-10": 1900,
-        "2026-12-12": 5992
+        "2026-12-12": 5992,
+        "2026-12-14": 2815
       }
     },
     {
