@@ -1,39 +1,27 @@
 {
-  "title": "BBC News evening briefing • 14 December 2026",
-  "edition": "2026-12-14T15:55:00Z",
-  "duration_seconds": 542,
-  "notebook_url": "https://notebook.google.com/notebook/3d8bddf3-3331-4505-b3f6-c22741dcf1bb/artifact/7f482f4b-d953-4233-84ad-af18b8139478",
+  "title": "BBC News morning briefing • 15 December 2026",
+  "edition": "2026-12-15T05:55:00Z",
+  "duration_seconds": 1155,
+  "notebook_url": "https://notebook.google.com/notebook/f25985ae-2726-4d13-8f34-e9dfa7000930/artifact/b877f444-f2a0-43df-ac9f-1f908fc34714",
   "file": null,
-  "period": "pm",
+  "period": "am",
   "briefings": {
     "am": {
-      "title": "BBC News morning briefing • 14 December 2026",
-      "edition": "2026-12-14T05:55:00Z",
-      "duration_seconds": 626,
-      "notebook_url": "https://notebook.google.com/notebook/32179b0e-6abf-4fb6-9dc9-a08a818b7254/artifact/cb7c982b-9e77-4bd2-9404-8a57b8543ad8",
+      "title": "BBC News morning briefing • 15 December 2026",
+      "edition": "2026-12-15T05:55:00Z",
+      "duration_seconds": 1155,
+      "notebook_url": "https://notebook.google.com/notebook/f25985ae-2726-4d13-8f34-e9dfa7000930/artifact/b877f444-f2a0-43df-ac9f-1f908fc34714",
       "file": null,
       "versions": {
-        "short": {
-          "title": "BBC News morning briefing • 14 December 2026 • Short",
-          "edition": "2026-12-14T05:55:00Z",
-          "duration_seconds": 106,
-          "notebook_url": "https://notebook.google.com/notebook/32179b0e-6abf-4fb6-9dc9-a08a818b7254/artifact/858843e0-0350-4e3b-bdff-f043e4f443fb",
-          "file": null
-        },
+        "short": null,
         "medium": {
-          "title": "BBC News morning briefing • 14 December 2026",
-          "edition": "2026-12-14T05:55:00Z",
-          "duration_seconds": 626,
-          "notebook_url": "https://notebook.google.com/notebook/32179b0e-6abf-4fb6-9dc9-a08a818b7254/artifact/cb7c982b-9e77-4bd2-9404-8a57b8543ad8",
+          "title": "BBC News morning briefing • 15 December 2026",
+          "edition": "2026-12-15T05:55:00Z",
+          "duration_seconds": 1155,
+          "notebook_url": "https://notebook.google.com/notebook/f25985ae-2726-4d13-8f34-e9dfa7000930/artifact/b877f444-f2a0-43df-ac9f-1f908fc34714",
           "file": null
         },
-        "long": {
-          "title": "BBC News morning briefing • 14 December 2026 • Long",
-          "edition": "2026-12-14T05:55:00Z",
-          "duration_seconds": 2434,
-          "notebook_url": "https://notebook.google.com/notebook/32179b0e-6abf-4fb6-9dc9-a08a818b7254/artifact/b9ab78fd-1661-4220-87ef-5e68e3b8ba8e",
-          "file": null
-        }
+        "long": null
       }
     },
     "pm": {
@@ -68,57 +56,32 @@
     }
   },
   "morning_baseline": {
-    "uk_date": "2026-12-14",
+    "uk_date": "2026-12-15",
     "stories": [
       {
-        "url": "https://www.bbc.co.uk/news/articles/cmwy0zje01glo",
-        "topic": "G20 and Ukraine",
-        "covered": "Burnham says he will call out Putin if he joins the G20 by video and demand an immediate ceasefire in Ukraine."
+        "url": "https://www.bbc.co.uk/news/articles/c5y4jzjxy7wko",
+        "topic": "Ukraine diplomacy at G20",
+        "covered": "Trump said ending the war requires both sides after Putin addressed the G20."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cqvg25yvrlyyo",
-        "topic": "Grooming gangs inquiry",
-        "covered": "Survivors are due to speak as public hearings begin; some who are not taking part remain sceptical."
+        "url": "https://www.bbc.co.uk/news/articles/cky86z8jyp3zo",
+        "topic": "UK position on Ukraine",
+        "covered": "Burnham and Johnson clashed over the UK's position."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/c9zr5zyk16r5o",
-        "topic": "BP North Sea exit",
-        "covered": "BP agreed a $3.6bn deal to exit the North Sea after 60 years."
+        "url": "https://www.bbc.co.uk/news/articles/cqe87xknz10wo",
+        "topic": "Social care in England",
+        "covered": "A government review flagged failings in social care."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cm1j645ed4z0o",
-        "topic": "Prince Harry security",
-        "covered": "MPs called for an urgent review of security for Prince Harry and his family."
+        "url": "https://www.bbc.co.uk/news/articles/ckn90ww23xg9o",
+        "topic": "UK electric vehicle target",
+        "covered": "The government is to cut the UK electric vehicle sales target."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cwyvd0j1ml0lo",
-        "topic": "European space access",
-        "covered": "An unused £100m rocket part in Stevenage illustrates the cost and trade-offs of independent European space access."
-      },
-      {
-        "url": "https://www.bbc.co.uk/sport/football/articles/cwg7lm9924kyo",
-        "topic": "Harry Kane awards",
-        "covered": "Kane won Sports Personality of the Year and Men's Footballer of the Year."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cr0qjxl5dkwdo",
-        "topic": "AI interpretability",
-        "covered": "Anthropic's chief described limits on understanding how AI models work internally."
-      },
-      {
-        "url": "https://www.bbc.co.uk/weather/articles/c95y145ee7lvo",
-        "topic": "Mild UK weather",
-        "covered": "Temperatures may reach 17°C in an unusually mild spell."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/c6p9d3n7981ro",
-        "topic": "Israeli foreign minister on Gaza",
-        "covered": "Yair Lapid described Gaza's suffering as a human tragedy."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cwe85exggxx3o",
-        "topic": "Lacey Turner and Strictly",
-        "covered": "Turner withdrew from Strictly with a suspected broken rib."
+        "url": "https://www.bbc.co.uk/news/articles/cqrkgv6787k1o",
+        "topic": "Joanne Young and Gisèle Pelicot",
+        "covered": "Young and Pelicot met for the first time and spoke about their shared experiences."
       }
     ]
   }
