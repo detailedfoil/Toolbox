@@ -1,50 +1,50 @@
 {
-  "updated_at": "2026-12-15T07:24:19Z",
+  "updated_at": "2026-12-15T15:21:02Z",
   "stories": [
     {
-      "title": "Review finds major failings in England’s adult social care",
-      "brief": "Baroness Louise Casey’s interim report says people who rely on care face a fragmented system that needs substantial reform.",
+      "title": "Burnham says UK support for Ukraine has not changed",
+      "brief": "The prime minister defended his G20 remarks after Boris Johnson said they signalled a shift in Britain’s approach to Russia.",
       "paragraphs": [
-        "The review heard from people with lifelong disabilities who repeatedly had to prove they still needed support. It also heard from families left to manage after a dementia diagnosis.",
-        "The independent commission is due to deliver its full report by summer 2027."
+        "Andy Burnham told world leaders in Florida that Britain did not seek a strategic defeat for Russia. Johnson argued that the wording broke with the UK’s previous position.",
+        "Burnham said Britain was still firmly opposed to Russia’s invasion and would continue to support Ukraine."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/c6wy4rxn0141o"
+    },
+    {
+      "title": "Car finance compensation could take longer as FCA drops defence of scheme",
+      "brief": "The financial regulator will no longer defend its proposed compensation scheme in court, leaving millions of complaints without a common timetable.",
+      "paragraphs": [
+        "The FCA uncovered another inconsistency in how it grouped the data used to calculate payouts. It says it does not expect the errors to change the average payout significantly.",
+        "The regulator is planning for lenders to handle complaints without the scheme. It says people who have already complained do not need to submit another complaint."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/crq5vn2nw4jyo"
+    },
+    {
+      "title": "Casey calls for overhaul of adult social care in England",
+      "brief": "An independent review says the system puts too much of the burden on people who need care and the families helping them.",
+      "paragraphs": [
+        "The commission heard from people with lifelong disabilities who had to go through repeated assessments to keep getting support.",
+        "Its interim report recommends changes to adult safeguarding and care for people with dementia or motor neurone disease. The full report is due by summer 2027."
       ],
       "url": "https://www.bbc.co.uk/news/articles/cqe87xknz10wo"
     },
     {
-      "title": "Trump puts responsibility for ending the Ukraine war on both sides",
-      "brief": "The US president pushed back after other G20 leaders urged Vladimir Putin to end Russia’s invasion.",
+      "title": "Russia and Ukraine plan biggest prisoner exchange of the war",
+      "brief": "More than 3,000 people are expected to be exchanged in Belarus over Tuesday and Wednesday.",
       "paragraphs": [
-        "At the summit in Florida, Andy Burnham called on Putin to agree to a lasting ceasefire. Trump said bringing the war to an end would take cooperation from both sides.",
-        "The summit wraps up on Tuesday, with the UK taking over the G20 presidency for 2027."
+        "The two sides agreed the exchange during talks in Abu Dhabi in November, with the United States acting as mediator.",
+        "Russia’s defence ministry said the first part of the swap took place on Tuesday. Kyiv had not confirmed that account when it was reported."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c5y4jzjxy7wko"
+      "url": "https://www.bbc.co.uk/news/articles/cm4gn138dl9wo"
     },
     {
-      "title": "Burnham and Johnson clash over UK policy on Russia",
-      "brief": "Boris Johnson accused the prime minister of changing course on Ukraine after his G20 speech. Downing Street denied any policy change.",
+      "title": "Three injured after two planes collide on the ground at JFK",
+      "brief": "Officials reported minor injuries after two aircraft touched tails at New York’s JFK airport. Airport operations continued as normal.",
       "paragraphs": [
-        "Andy Burnham told leaders that Britain did not seek to escalate the conflict or defeat Russia strategically. Johnson said that language marked a departure from the UK’s previous position.",
-        "Burnham defended the remarks, saying he had taken a firm line against Russia’s invasion and that Britain’s position had not changed."
+        "The US aviation regulator said an El Al aircraft hit the tail of an Endeavor Air plane while being pushed back from its gate.",
+        "The New York fire department said the three injured people declined medical attention."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cky86z8jyp3zo"
-    },
-    {
-      "title": "Government expected to ease electric car sales targets",
-      "brief": "The BBC reports ministers are expected to lower targets for manufacturers. The government says it has not made a decision.",
-      "paragraphs": [
-        "Some carmakers have argued that demand for electric vehicles is too weak to meet the existing targets. The Welsh government says it does not currently support lowering them.",
-        "Ministers say they still intend to phase out new cars powered solely by petrol or diesel in 2030 and require all new cars and vans to be zero-emission by 2035."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/ckn90ww23xg9o"
-    },
-    {
-      "title": "Gisèle Pelicot and Joanne Young meet in Paris",
-      "brief": "The two survivors discussed why they chose to speak publicly about the abuse they suffered.",
-      "paragraphs": [
-        "BBC Newsnight brought them together for their first meeting. Both women had been drugged and abused by their husbands without their knowledge.",
-        "Young said Pelicot’s decision to give up her anonymity helped her find the confidence to do the same."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cqrkgv6787k1o"
+      "url": "https://www.bbc.co.uk/news/articles/cqvg20m52zm1o"
     }
   ]
 }
