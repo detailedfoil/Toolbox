@@ -58,6 +58,7 @@
   }
   function icon(name) {
     if (name === 'kerb') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9h9l3 3h6v8z"/><path d="M3 14h18"/></svg>';
+    if (name === 'box') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>';
     if (name === 'pipe') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h9a5 5 0 0 1 5 5v9"/><path d="M2 14h7a1 1 0 0 1 1 1v7"/></svg>';
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>';
   }
@@ -77,7 +78,7 @@
       html += '<details class="sec panel" id="s-' + s.id + '"' + (i === 0 ? ' open' : '') + '><summary><h2>' + esc(s.title) + '</h2></summary><div class="sec-body">' + (s.intro ? '<p class="muted">' + esc(s.intro) + '</p>' : '') + section(s, cat) + '</div></details>';
     });
     app.innerHTML = html;
-    wireTable(); wireRadius(cat);
+    wireTable(); wireRadius(cat); wireProducts();
   }
 
   function gk(text, link) {
@@ -145,14 +146,55 @@
         '<label>Or type the radius (m)<input id="rc-r" type="number" inputmode="decimal" min="0" step="0.1"></label>' +
         '<label>Kerb<select id="rc-k">' + opts + '</select></label><div id="rc-out" class="out" aria-live="polite"></div></div>';
     }
+    if (s.type === 'products') {
+      // one entry per product: photo, name, other names, what it is, then the rest on a tap; its stock lines come from the codes table
+      var codes = {};
+      cat.sections.forEach(function (t) { if (t.type === 'table') t.rows.forEach(function (r) { if (r.product) (codes[r.product] = codes[r.product] || []).push(r); }); });
+      var ph = '<input class="pfilter filter" type="search" placeholder="' + esc(s.placeholder || 'Search the products') + '" aria-label="Search the products"><div class="prods">';
+      s.items.forEach(function (it, i) {
+        if (i === 0 || s.items[i - 1].group !== it.group) ph += '<h3 class="rgrp pgrp">' + esc(it.group) + '</h3>';
+        var lines = codes[it.id] || [];
+        var hay = [it.group, it.name, it.aka, it.what, (it.points || []).join(' '), it.source, (it.tips || []).join(' '), lines.map(function (r) { return r.name + ' ' + r.ref; }).join(' ')].join(' ').toLowerCase();
+        ph += '<details class="prod" id="p-' + esc(it.id) + '" data-q="' + esc(hay) + '"><summary>' +
+          (it.img ? '<img class="pimg" src="learn/' + esc(it.img) + '" alt="" loading="lazy" width="64" height="64">' : '<span class="pimg"></span>') +
+          '<span class="pname"><b>' + esc(it.name) + '</b>' + (it.aka ? '<span class="small muted">Also: ' + esc(it.aka) + '</span>' : '') + '</span></summary><div class="pmore">' +
+          (it.img ? '<img class="pbig" src="learn/' + esc(it.img) + '" alt="' + esc(it.name) + '" loading="lazy">' : '') +
+          '<p>' + esc(it.what) + '</p>' + (it.points && it.points.length ? '<ul>' + it.points.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
+          (it.gk ? gk(it.gk) : '') +
+          (it.tips ? it.tips.map(function (x) { return '<p class="tip"><b>Tip:</b> ' + esc(x) + '</p>'; }).join('') : '') +
+          (it.source ? '<p class="small"><b>Where from:</b> ' + esc(it.source) + '</p>' : '') +
+          (lines.length ? '<p class="small"><b>On POS:</b></p><ul class="plines small">' + lines.map(function (r) { return '<li><span class="ref">' + esc(r.ref) + (r.unsure ? ' ?' : '') + '</span> ' + esc(r.name) + '</li>'; }).join('') + '</ul>' : '') +
+          '</div></details>';
+      });
+      return ph + '</div><p class="pnone muted" hidden>Nothing matches.</p>';
+    }
     if (s.type === 'flags') {
       return '<ul class="flags">' + s.items.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>';
     }
     return '';
   }
 
+  function wireProducts() {
+    Array.prototype.forEach.call(app.querySelectorAll('.pfilter'), function (input) {
+      var body = input.parentNode;
+      input.addEventListener('input', function () {
+        var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+        Array.prototype.forEach.call(body.querySelectorAll('.prod'), function (row) {
+          var q = row.getAttribute('data-q'), ok = words.every(function (w) { return q.indexOf(w) >= 0; });
+          row.hidden = !ok; if (ok) shown++;
+        });
+        Array.prototype.forEach.call(body.querySelectorAll('.pgrp'), function (h) {
+          var n = h.nextElementSibling, any = false;
+          while (n && !n.classList.contains('pgrp')) { if (!n.hidden) any = true; n = n.nextElementSibling; }
+          h.hidden = !any;
+        });
+        body.querySelector('.pnone').hidden = shown > 0;
+      });
+    });
+  }
+
   function wireTable() {
-    Array.prototype.forEach.call(app.querySelectorAll('.filter'), function (input) {
+    Array.prototype.forEach.call(app.querySelectorAll('.filter:not(.pfilter)'), function (input) {
       var body = input.parentNode;
       input.addEventListener('input', function () {
         var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
@@ -201,7 +243,7 @@
 
   /* ---------- Flashcards ---------- */
   function cardsView(cat) {
-    var all = L.cards(cat), p = prog(cat.id), hasCodes = all.some(function (c) { return c.deck === 'codes'; }), deck = hasCodes ? (p.deck || 'all') : 'all', onlyNew = p.onlyNew !== false;
+    var all = L.cards(cat), p = prog(cat.id), hasCodes = all.some(function (c) { return c.deck === 'codes'; }), hasPics = all.some(function (c) { return c.deck === 'pics'; }), deck = hasCodes || hasPics ? (p.deck || 'all') : 'all', onlyNew = p.onlyNew !== false;
     var queue = [], cur = null, flipped = false;
     function inDeck(c) { return deck === 'all' || c.deck === deck; }
     function counts() { var d = all.filter(inDeck); return { total: d.length, known: d.filter(function (c) { return p.known[c.id]; }).length }; }
@@ -213,12 +255,12 @@
     function draw() {
       var n = counts();
       var html = tabs(cat, 'cards') +
-        '<div class="deckbar">' + (hasCodes ? '<select id="fc-deck" aria-label="Which cards"><option value="all">All cards</option><option value="words">Words and ranges</option><option value="codes">Ref Nos</option></select>' : '') +
+        '<div class="deckbar">' + (hasCodes || hasPics ? '<select id="fc-deck" aria-label="Which cards"><option value="all">All cards</option><option value="words">' + (hasPics ? 'Questions' : 'Words and ranges') + '</option>' + (hasCodes ? '<option value="codes">Ref Nos</option>' : '') + (hasPics ? '<option value="pics">Name the photo</option>' : '') + '</select>' : '') +
         '<label class="check"><input type="checkbox" id="fc-new"' + (onlyNew ? ' checked' : '') + '> Skip ones I know</label></div>' +
         '<div class="meter"><span style="width:' + (n.total ? Math.round(n.known / n.total * 100) : 0) + '%"></span></div><p class="small muted">' + n.known + ' of ' + n.total + ' known</p>';
       if (cur) {
         html += '<button class="card' + (flipped ? ' flipped' : '') + '" id="fc-card" aria-label="Flashcard, tap to turn over"><span class="side">' + (flipped ? 'Answer' : 'Question') + '</span>' +
-          (cur.shape && flipped ? L.shape(cur.shape, 70) : '') + '<span class="face">' + esc(flipped ? cur.back : cur.front) + '</span>' + (flipped ? '' : '<span class="hint">Tap to turn over</span>') + '</button>';
+          (cur.shape && flipped ? L.shape(cur.shape, 70) : '') + (cur.img ? '<img class="cimg' + (flipped ? ' sm' : '') + '" src="learn/' + esc(cur.img) + '" alt="">' : '') + '<span class="face">' + esc(flipped ? cur.back : cur.front) + '</span>' + (flipped ? '' : '<span class="hint">Tap to turn over</span>') + '</button>';
         html += flipped ? '<div class="btns"><button class="btn again" id="fc-again">Again</button><button class="btn good" id="fc-good">Got it</button></div>' : '<div class="btns"><button class="btn" id="fc-flip">Show answer</button></div>';
         html += '<p class="small muted center">' + (queue.length + 1) + ' left in this go</p>';
       } else {
@@ -249,13 +291,13 @@
         var p = prog(cat.id);
         if (p.best == null || score / qs.length > p.best / p.bestOf) { p.best = score; p.bestOf = qs.length; setProg(cat.id, p); }
         html += '<div class="panel done"><p class="big">' + score + ' out of ' + qs.length + '</p><p class="muted">' + (score === qs.length ? 'Perfect!' : score >= qs.length * 0.7 ? 'Good going.' : 'Have another look at the notes and try again.') + ' Best: ' + p.best + '/' + p.bestOf + '</p>' +
-          (missed.length ? '<h3>To go over</h3><ul class="missed">' + missed.map(function (m) { return '<li>' + esc(m.q) + ' <b>' + esc(m.options[m.answer]) + '</b></li>'; }).join('') + '</ul>' : '') +
+          (missed.length ? '<h3>To go over</h3><ul class="missed">' + missed.map(function (m) { return '<li>' + (m.img ? '<img class="mimg" src="learn/' + esc(m.img) + '" alt="">' : esc(m.q)) + ' <b>' + esc(m.options[m.answer]) + '</b></li>'; }).join('') + '</ul>' : '') +
           '<div class="btns"><button class="btn" id="qz-again">New quiz</button></div></div>';
         app.innerHTML = html; on('qz-again', begin); return;
       }
       var q = qs[i];
       html += '<div class="meter"><span style="width:' + Math.round(i / qs.length * 100) + '%"></span></div><p class="small muted">Question ' + (i + 1) + ' of ' + qs.length + ' · ' + score + ' right</p>' +
-        '<div class="panel q"><p class="qtext">' + esc(q.q) + '</p><div class="opts">' + q.options.map(function (o, j) {
+        '<div class="panel q"><p class="qtext">' + esc(q.q) + '</p>' + (q.img ? '<img class="qimg" src="learn/' + esc(q.img) + '" alt="A product photo">' : '') + '<div class="opts">' + q.options.map(function (o, j) {
           var cls = picked == null ? '' : j === q.answer ? ' right' : j === picked ? ' wrong' : ' dim';
           return '<button class="opt' + cls + '" data-j="' + j + '"' + (picked != null ? ' disabled' : '') + '>' + esc(o) + '</button>';
         }).join('') + '</div>' +

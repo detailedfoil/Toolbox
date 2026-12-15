@@ -16,6 +16,14 @@
       "file": "learn/data/kerbs.json",
       "section": "codes",
       "learn": "learn.html#kerbs"
+    },
+    {
+      "id": "keyline-products",
+      "title": "Keyline products",
+      "blurb": "Stock lines for everyday branch products: sands, mortars, ACO channels, gullies, MDPE, geotextiles and more.",
+      "file": "learn/data/keyline-products.json",
+      "section": "codes",
+      "learn": "learn.html#keyline-products"
     }
   ]
 }

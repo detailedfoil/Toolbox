@@ -1,0 +1,2652 @@
+{
+  "id": "keyline-products",
+  "title": "Keyline products",
+  "source": "Keyline Supplier / Customer Database, Products tab (descriptions, photos, stock lines and notes). Explanations marked General knowledge are not from the sheet.",
+  "intro": "Everyday products from the branch product sheet: what each one is, what it’s for, other names customers use, and how to find it on POS. Start with How to choose, then look products up in The products. Flashcards and the quiz include photos.",
+  "sections": [
+    {
+      "id": "words",
+      "title": "Words on the sheet",
+      "type": "terms",
+      "items": [
+        {
+          "term": "Keyline product",
+          "text": "A product Keyline stocks under its own range or in the branch."
+        },
+        {
+          "term": "Ex yard",
+          "text": "Sold from stock in the branch yard."
+        },
+        {
+          "term": "DTS",
+          "abbr": "Direct to site",
+          "text": "Delivered by the supplier straight to the customer's site, not through the branch."
+        },
+        {
+          "term": "Travis Perkins product",
+          "abbr": "TP",
+          "text": "Stocked by Travis Perkins branches. Some TP branches stock a different brand of the same thing (e.g. Floplast MDPE)."
+        },
+        {
+          "term": "POS",
+          "text": "The system you search for products and put orders on. Some products are easiest found by a short word, e.g. R-COIL, SEAT RING, KEYBLOK."
+        },
+        {
+          "term": "AKA",
+          "abbr": "Also known as",
+          "text": "Many products have trade names: a biscuit is a manhole cover slab, a horseshoe is a U-shape gully cover slab, a bung is a test plug."
+        }
+      ]
+    },
+    {
+      "id": "choose",
+      "title": "How to choose",
+      "type": "qa",
+      "items": [
+        {
+          "q": "Building a manhole, from the bottom up",
+          "a": "Chamber rings stacked to the depth needed, a manhole cover slab (biscuit) on top, a seating ring (rising piece) on that, then the manhole cover and frame. M60 mortar beds the frame.",
+          "gk": "General knowledge: this order is pieced together from the sheet’s descriptions of each part. Some jobs use brick courses instead of a seating ring."
+        },
+        {
+          "q": "Square or U-shape gully cover slab?",
+          "a": "Square for a gully out in the open; U-shape (horseshoe) when the gully is against a kerb."
+        },
+        {
+          "q": "Which drainage channel?",
+          "a": "ACO HexDrain: domestic, clip together, pedestrian and light vehicles. ACO RainDrain: B125 (black cast iron) for drives and car parks, A15 (galvanised) lower strength. ACO Brickslot: only a slot shows, for looks. ACO 23000 D400: heavy duty, grate sold separately (Heelguard D400)."
+        },
+        {
+          "q": "Which sand or fine aggregate?",
+          "a": "Kiln dried sand: brushing into block paving joints. Brushing in grit: 3mm grit for paving joints. Sharp sand: concrete, screeds, laying paving. Grano dust: a compacted levelling layer under paving (messy for jointing)."
+        },
+        {
+          "q": "Which geotextile?",
+          "a": "Terram (or the cheaper US1000): a fabric that separates soil from stone and lets water through. Tensar geogrid: a plastic mesh that locks the stone together to make it stronger (SS30 square, HX165 hexagonal). M380: a waterproof membrane that holds water in permeable paving."
+        },
+        {
+          "q": "Half battered or bullnosed kerb?",
+          "a": "Half battered next to a road where you want to keep vehicles off the footpath. Bullnosed where looks matter more: pedestrian areas, landscaping, drive entrances."
+        },
+        {
+          "q": "Clay or plastic airbrick?",
+          "a": "Both ventilate walls and under suspended floors. Plastic gives more airflow, is lighter and doesn't break as easily; clay is the traditional look."
+        },
+        {
+          "q": "Which additive for concrete or mortar?",
+          "a": "Antisol: sprayed on fresh concrete so it cures properly. Sika Mix: makes mortar workable. Sika 4a: stops a running leak. M60: rapid-strength bedding mortar."
+        }
+      ]
+    },
+    {
+      "id": "products",
+      "title": "The products",
+      "type": "products",
+      "placeholder": "Search, e.g. gully, biscuit, sand, ACO",
+      "items": [
+        {
+          "id": "antisol",
+          "group": "Concrete, mortar and repairs",
+          "name": "Antisol",
+          "aka": "Sika Antisol MP10",
+          "img": "img/products/antisol.jpg",
+          "what": "A curing compound sprayed onto freshly placed concrete. It forms a thin film that slows water evaporating, so the concrete cures properly instead of drying out too fast.",
+          "points": [
+            "Stops premature water loss from fresh concrete",
+            "Cuts the risk of shrinkage cracking and gives stronger, more even curing",
+            "Most useful in hot or windy weather",
+            "Applied as a liquid spray onto the surface"
+          ],
+          "source": "Only stocked at certain Keyline branches: Northampton, Milton Keynes, Peterborough, Nottingham, Swindon and Braintree."
+        },
+        {
+          "id": "barrier-pipe",
+          "group": "Pipes, ducting and drain fittings",
+          "name": "Barrier pipe",
+          "aka": "Wavin: Protecta Line",
+          "img": "img/products/barrier-pipe.jpg",
+          "what": "Pipe with an impermeable barrier layer in its wall, so contaminants in the ground can’t get through into the water (or out into the soil).",
+          "points": [
+            "Used on contaminated land and brownfield sites",
+            "Carries contaminated water, fuel or chemical waste, and landfill leachate",
+            "Also used in gas protection systems"
+          ],
+          "source": "Direct to site from Egeplast."
+        },
+        {
+          "id": "borderguard",
+          "group": "Kerbs, paving and edging",
+          "name": "ACO BorderGuard",
+          "img": "img/products/borderguard.jpg",
+          "what": "A flexible recycled polypropylene edge restraint for block paving and ground reinforcement (grass or gravel) grids. It stops them spreading sideways under load.",
+          "points": [
+            "Bends for straight runs, curves and right-angle corners",
+            "Open grid, so it’s nearly invisible once covered with soil or lawn",
+            "Driveways, patios and garden paths",
+            "Needs GroundGuard 180mm steel nails to fix it (sold in bags of 50)"
+          ],
+          "source": "Direct to site (DTS).",
+          "tips": [
+            "GroundGuard 180mm steel nails are required for this product: remind the customer."
+          ]
+        },
+        {
+          "id": "brushing-grit",
+          "group": "Sands and aggregates",
+          "name": "Brushing in grit",
+          "img": "img/products/brushing-grit.jpg",
+          "what": "A fine granular material brushed into the joints between paving slabs or blocks.",
+          "points": [
+            "Stabilises the paving and stops it moving",
+            "Fills the gaps and helps keep weeds out",
+            "Spread over the paving, brushed into the joints with a stiff brush, then the excess swept off",
+            "3mm grit, 25kg trade pack"
+          ],
+          "source": "Keyline product. Bulk bags not stocked."
+        },
+        {
+          "id": "chamber-ring",
+          "group": "Chambers, gullies and covers",
+          "name": "Chamber ring",
+          "aka": "Riser ring",
+          "img": "img/products/chamber-ring.jpg",
+          "what": "A precast concrete ring that stacks up to build the shaft of a manhole or inspection chamber.",
+          "points": [
+            "Stack rings to reach the depth you need",
+            "Gives a strong, durable chamber wall",
+            "Order of build: chamber rings, then a cover slab, then a seating ring, then the cover and frame"
+          ],
+          "source": "Supplier: McCann."
+        },
+        {
+          "id": "engineering-brick",
+          "group": "Bricks, walls and building",
+          "name": "Class A solid red engineering brick",
+          "img": "img/products/engineering-brick.jpg",
+          "what": "A dense, hard-fired solid brick with very low water absorption and high strength, for structural work.",
+          "points": [
+            "Solid: few or no holes",
+            "Retaining walls, foundations, manholes, sewers and drainage, bridges",
+            "Class A is stronger and more water resistant than Class B or perforated bricks"
+          ]
+        },
+        {
+          "id": "road-gully",
+          "group": "Chambers, gullies and covers",
+          "name": "Concrete road gully",
+          "aka": "Gully pot",
+          "img": "img/products/road-gully.jpg",
+          "what": "A precast concrete gully pot at the roadside that collects surface water through a grate, lets silt and debris settle, and passes the water into the drain.",
+          "points": [
+            "Gully pot: collects water and traps sediment",
+            "Gully grate and frame on top lets water in and keeps big debris out",
+            "Roadsides, car parks and paved areas"
+          ],
+          "source": "Suppliers: McCann, Marshalls, Stanton."
+        },
+        {
+          "id": "gully-slab-square",
+          "group": "Chambers, gullies and covers",
+          "name": "Square gully cover slab",
+          "img": "img/products/gully-slab-square.jpg",
+          "what": "A precast slab that sits over a gully pot to carry the gully grate and frame and spread the load.",
+          "points": [
+            "Gives a level, safe surface over the gully",
+            "Lets you get in to clean the gully pot",
+            "Use the U-shape (horseshoe) version when the gully is against a kerb"
+          ],
+          "source": "Suppliers: Elite, McCann, Marshalls."
+        },
+        {
+          "id": "gully-slab-u",
+          "group": "Chambers, gullies and covers",
+          "name": "U-shape gully cover slab",
+          "aka": "Horseshoe",
+          "img": "img/products/gully-slab-u.jpg",
+          "what": "Does the same job as the square gully cover slab, but its U shape lets it sit tight up against a kerb.",
+          "points": [
+            "Used for gullies at the kerb line"
+          ],
+          "source": "Suppliers: Elite, McCann, Marshalls."
+        },
+        {
+          "id": "gully-grate",
+          "group": "Chambers, gullies and covers",
+          "name": "Gully grate and frame",
+          "img": "img/products/gully-grate.jpg",
+          "what": "The slotted grate on top of a gully, and the frame bedded into the surface that holds it.",
+          "points": [
+            "Grate: lets surface water in, keeps leaves and litter out, and is safe to walk and drive on",
+            "Frame: gives the grate a level, strong seat and connects to the gully pot"
+          ],
+          "source": "Suppliers: Thomas Dudley, Wrekin, R&B."
+        },
+        {
+          "id": "gully-guard",
+          "group": "Chambers, gullies and covers",
+          "name": "Gully guard bags",
+          "img": "img/products/gully-guard.jpg",
+          "what": "A temporary filter bag that sits in or over a gully to catch silt, debris and pollutants before they get into the drain.",
+          "points": [
+            "Stops drains blocking with site silt",
+            "Reduces pollution of watercourses",
+            "Temporary: used while work is going on"
+          ],
+          "source": "Suppliers: R&B and Forest Group."
+        },
+        {
+          "id": "hydro-brake",
+          "group": "Pipes, ducting and drain fittings",
+          "name": "Hydro-Brake",
+          "aka": "Flow control",
+          "img": "img/products/hydro-brake.jpg",
+          "what": "A flow control fitted in a drainage system to limit how fast stormwater can leave. It makes a vortex that holds the flow back, so water is stored upstream in heavy rain.",
+          "points": [
+            "Prevents flooding downstream by limiting peak flow",
+            "Used with attenuation tanks, ponds and SuDS (sustainable drainage)",
+            "Controls the discharge rate whatever the depth of water behind it"
+          ],
+          "source": "Supplier: Hydro International. Crown Water and ACO can supply cheaper alternatives."
+        },
+        {
+          "id": "kiln-dried-sand",
+          "group": "Sands and aggregates",
+          "name": "Kiln dried sand",
+          "aka": "Kiln dry sand",
+          "img": "img/products/kiln-dried-sand.jpg",
+          "what": "Fine sand heated in a kiln until it’s almost completely dry, so it flows freely.",
+          "points": [
+            "Mainly for brushing into the joints of block paving",
+            "Being bone dry, it runs right down into narrow joints and locks the blocks",
+            "Bags of 20kg and 25kg"
+          ],
+          "tips": [
+            "Some branches describe it as “Kiln Dry Sand” rather than “Kiln Dried Sand”: search both."
+          ]
+        },
+        {
+          "id": "greenguard",
+          "group": "Insulation",
+          "name": "Kingspan GreenGuard",
+          "aka": "XPS insulation",
+          "img": "img/products/greenguard.jpg",
+          "what": "Rigid extruded polystyrene (XPS) insulation board, strong under load and resistant to water.",
+          "points": [
+            "Inverted roofs, basements, car park decks and heavy duty floors",
+            "High compressive strength, low water absorption",
+            "Boards 1250 x 600mm",
+            "Per pack: 150mm 1.5m², 120mm 2.25m², 100mm 3m², 50mm 6m²",
+            "12 packs a pallet, 6 pallets on a rigid lorry (72 packs)"
+          ],
+          "source": "Direct to site (DTS). Supplier: Kingspan."
+        },
+        {
+          "id": "m60",
+          "group": "Concrete, mortar and repairs",
+          "name": "M60 mortar",
+          "aka": "UltraCrete M60",
+          "img": "img/products/m60.jpg",
+          "what": "A rapid-strength bedding mortar for bedding manhole covers, kerbs, setts and flags where the road or path has to reopen quickly.",
+          "points": [
+            "Sets and gains strength fast",
+            "High strength, shrinkage compensated (less cracking)",
+            "Often HAPAS approved for highway use",
+            "Mortar in general: a cement, sand and water mix that glues blocks together"
+          ],
+          "source": "Keyline ex yard product. Comes in tubs or bags (25kg).",
+          "tips": [
+            "POS may only bring up the bags unless you type “tub”."
+          ]
+        },
+        {
+          "id": "manhole-cover",
+          "group": "Chambers, gullies and covers",
+          "name": "Manhole cover and frame",
+          "img": "img/products/manhole-cover.jpg",
+          "what": "The lid and its frame over a manhole or inspection chamber: access to drains and services below, and safe to walk or drive over.",
+          "points": [
+            "Gives access for maintenance and inspection",
+            "Stops people, vehicles and debris falling in",
+            "The frame carries the cover and takes the traffic load"
+          ],
+          "source": "Suppliers: Thomas Dudley, Wrekin, R&B, Elite Precast. Also ex yard."
+        },
+        {
+          "id": "manhole-cover-recessed",
+          "group": "Chambers, gullies and covers",
+          "name": "Recessed manhole cover and frame",
+          "aka": "Recessed tray",
+          "img": "img/products/manhole-cover-recessed.jpg",
+          "what": "A manhole cover made as a tray that is filled with the surrounding surface (block paving, concrete or tiles) so it blends in.",
+          "points": [
+            "Used where the cover shouldn’t stand out, such as block paved drives and patios"
+          ],
+          "source": "Suppliers: Thomas Dudley, Wrekin, R&B."
+        },
+        {
+          "id": "cover-slab",
+          "group": "Chambers, gullies and covers",
+          "name": "Manhole cover slab",
+          "aka": "Biscuit",
+          "img": "img/products/cover-slab.jpg",
+          "what": "The precast concrete slab that caps a manhole shaft. It sits on the chamber rings, has an opening for the cover frame, and spreads the traffic load.",
+          "points": [
+            "The structural “ceiling” of the manhole",
+            "Sits on top of the chamber rings"
+          ],
+          "source": "Suppliers: McCann, Marshalls, Stanton."
+        },
+        {
+          "id": "mdpe-end-cap",
+          "group": "Pipes, ducting and drain fittings",
+          "name": "MDPE end cap",
+          "aka": "Plasson end cap, end plug",
+          "img": "img/products/mdpe-end-cap.jpg",
+          "what": "A fitting that seals off the end of an MDPE water pipe.",
+          "points": [
+            "Watertight seal at the end of a pipe run",
+            "Water supply, gas and irrigation pipes",
+            "Stocked in 25mm and 32mm"
+          ]
+        },
+        {
+          "id": "midi-gully",
+          "group": "Chambers, gullies and covers",
+          "name": "MIDI gully",
+          "img": "img/products/midi-gully.jpg",
+          "what": "A plastic gully for driveways, patios and other paved areas. It collects surface water and takes it into the underground drain.",
+          "points": [
+            "Usually with a silt bucket inside to catch leaves and grit",
+            "Domestic and small commercial jobs",
+            "300 x 600mm with a 110mm outlet"
+          ],
+          "source": "Brands: Naylor and Polypipe."
+        },
+        {
+          "id": "edge-strips",
+          "group": "Insulation",
+          "name": "Platinum ground floor edge strips",
+          "img": "img/products/edge-strips.jpg",
+          "what": "Insulation strips that go round the edge of a ground floor, between the screed and the walls.",
+          "points": [
+            "Stops heat escaping at the floor edge (thermal bridging)",
+            "Cuts sound passing through (acoustic isolation)",
+            "Leaves room for the screed to expand",
+            "Used with under-screed insulation boards"
+          ],
+          "source": "Thermal Economics. Direct to site (DTS)."
+        },
+        {
+          "id": "ridgicoil",
+          "group": "Pipes, ducting and drain fittings",
+          "name": "RidgiCoil",
+          "aka": "Cable duct",
+          "img": "img/products/ridgicoil.jpg",
+          "what": "Twinwall polyethylene duct on a coil, buried to protect underground cables.",
+          "points": [
+            "Electricity, telecoms and broadband cables",
+            "Coiled and flexible, so long runs need no bends",
+            "Smooth inside so cables pull through easily"
+          ],
+          "source": "Supplier: Polypipe.",
+          "tips": [
+            "Search “R-COIL” in POS."
+          ]
+        },
+        {
+          "id": "seating-ring",
+          "group": "Chambers, gullies and covers",
+          "name": "Seating ring",
+          "aka": "Rising piece",
+          "img": "img/products/seating-ring.jpg",
+          "what": "A precast concrete ring that sits on top of the manhole chamber and gives the cover frame a level, solid seat.",
+          "points": [
+            "Sets the cover at the right height",
+            "Less mortar bedding, quicker to fit",
+            "Stops the cover rocking"
+          ],
+          "source": "Keyline product.",
+          "tips": [
+            "Search “SEAT RING” in POS."
+          ]
+        },
+        {
+          "id": "shimpac",
+          "group": "Bricks, walls and building",
+          "name": "Shimpac",
+          "aka": "Packers, shims",
+          "img": "img/products/shimpac.jpg",
+          "what": "Thin packers used to level and pack out gaps.",
+          "points": [
+            "Levelling window and door frames, kitchen units and decking",
+            "Packing gaps between building parts",
+            "Sizes stocked: 610 x 100mm in 12, 24 and 36mm; 810 x 100mm in 12 and 24mm"
+          ],
+          "source": "Keyline product."
+        },
+        {
+          "id": "sika-4a",
+          "group": "Concrete, mortar and repairs",
+          "name": "Sika 4a Waterstop",
+          "img": "img/products/sika-4a.jpg",
+          "what": "A very fast setting admixture for stopping running water leaks. Mixed with cement and water into a paste and pressed into the leak.",
+          "points": [
+            "Leaks in concrete, masonry and rock: manholes, concrete pipes, basements, tunnels, culverts, pools",
+            "Also for quick setting mortar, such as fixing anchors",
+            "Chloride free and solvent free",
+            "5 litre"
+          ]
+        },
+        {
+          "id": "sika-mix",
+          "group": "Concrete, mortar and repairs",
+          "name": "Sika Mix plasticiser",
+          "aka": "Feb Mix",
+          "img": "img/products/sika-mix.jpg",
+          "what": "A mortar plasticiser that makes mortar smoother and easier to work.",
+          "points": [
+            "Less water needed for a workable mix",
+            "Better frost resistance",
+            "Less cracking",
+            "Comes in sachets or a tub"
+          ]
+        },
+        {
+          "id": "speedcheck",
+          "group": "Kerbs, paving and edging",
+          "name": "Marshalls Speedcheck",
+          "img": "img/products/speedcheck.jpg",
+          "what": "Concrete blocks for building block paved speed ramps (traffic calming).",
+          "points": [
+            "Acts as the restraint and starter block for a block paved ramp",
+            "Ramps at 1:10 or 1:15",
+            "A V edge to start and end the ramp, a domed side for the top",
+            "200 x 200 x 200mm"
+          ],
+          "source": "Keyline product."
+        },
+        {
+          "id": "timber-stakes",
+          "group": "Geotextiles and site sundries",
+          "name": "Timber stakes",
+          "aka": "Pegs",
+          "img": "img/products/timber-stakes.jpg",
+          "what": "Pointed, treated timber pegs.",
+          "points": [
+            "Setting out: marking lines, levels and positions",
+            "Holding formwork, shuttering or temporary fencing",
+            "Pinning down membranes and fabrics",
+            "47 x 50mm x 0.6m"
+          ],
+          "source": "Travis Perkins product.",
+          "tips": [
+            "POS description: PEGS POINTED SAWN TREATED."
+          ]
+        },
+        {
+          "id": "visqueen-tape",
+          "group": "Bricks, walls and building",
+          "name": "Visqueen double sided jointing tape",
+          "img": "img/products/visqueen-tape.jpg",
+          "what": "Double sided butyl tape for joining damp-proof and gas membranes with a waterproof, gas resistant seal.",
+          "points": [
+            "Laps, repairs and pipe penetrations",
+            "Surfaces must be clean and dry",
+            "10m x 50mm"
+          ]
+        },
+        {
+          "id": "tying-wire",
+          "group": "Geotextiles and site sundries",
+          "name": "Black annealed tying wire",
+          "img": "img/products/tying-wire.jpg",
+          "what": "Soft, flexible steel wire for tying things together, above all rebar.",
+          "points": [
+            "Annealed = heated and cooled to make it soft and easy to twist",
+            "Black from the oxide made in annealing",
+            "Tying reinforcing bar cages, formwork, mesh and fencing",
+            "17 gauge"
+          ],
+          "source": "Travis Perkins product."
+        },
+        {
+          "id": "raindrain-b125",
+          "group": "Channels and grates",
+          "name": "ACO RainDrain B125 (black grate)",
+          "aka": "47001",
+          "img": "img/products/raindrain-b125.jpg",
+          "what": "A linear drainage channel with a black cast iron grate, rated B125. It drains surface water along a line instead of at one gully.",
+          "points": [
+            "Driveways, patios, pedestrian areas and car parks",
+            "1 metre lengths",
+            "Stronger than the A15 galvanised version"
+          ],
+          "source": "Supplier: ACO."
+        },
+        {
+          "id": "raindrain-a15",
+          "group": "Channels and grates",
+          "name": "ACO RainDrain A15 (galvanised grate)",
+          "aka": "Galvanised top; “channel drain metal grate 1m”",
+          "img": "img/products/raindrain-a15.jpg",
+          "what": "The same RainDrain channel with a silver galvanised steel grate, rated A15: lower strength than the B125, same uses.",
+          "points": [
+            "1 metre lengths",
+            "A15 is pedestrian loading; for cars use B125"
+          ],
+          "source": "Supplier: ACO.",
+          "tips": [
+            "Some customers ask for a “channel drain metal grate 1m”."
+          ],
+          "gk": "A15 is the load class for areas only people and cycles use; B125 suits cars on drives and car parks."
+        },
+        {
+          "id": "grano-dust",
+          "group": "Sands and aggregates",
+          "name": "Grano dust",
+          "aka": "Granite dust, granite screenings",
+          "img": "img/products/grano-dust.jpg",
+          "what": "Crushed granite down to fine dust. It compacts very hard and level.",
+          "points": [
+            "A levelling layer or sub-base under paving",
+            "Compacts into a dense, stable layer",
+            "Can be used for jointing, but it’s messy",
+            "Sometimes used instead of hardcore",
+            "Trade pack, or 6mm-to-dust bulk bag"
+          ]
+        },
+        {
+          "id": "airbrick-clay",
+          "group": "Bricks, walls and building",
+          "name": "Clay airbrick",
+          "img": "img/products/airbrick-clay.jpg",
+          "what": "A brick-sized fired clay block full of holes, built into a wall to let air through.",
+          "points": [
+            "Ventilates under suspended timber floors to keep them dry",
+            "Also near gas appliances",
+            "Hepworth square hole airbricks in buff and red"
+          ]
+        },
+        {
+          "id": "airbrick-plastic",
+          "group": "Bricks, walls and building",
+          "name": "Plastic airbrick",
+          "img": "img/products/airbrick-plastic.jpg",
+          "what": "A modern plastic alternative to the clay airbrick, for the same jobs.",
+          "points": [
+            "Usually more airflow than clay",
+            "Doesn’t break as easily, lighter, won’t rot",
+            "Some clip together for a bigger vent",
+            "Terracotta 9 x 3 inch (Manthorpe)"
+          ]
+        },
+        {
+          "id": "aco-23000",
+          "group": "Channels and grates",
+          "name": "ACO 23000 D400 channel",
+          "aka": "ACO MultiDrain M100D",
+          "img": "img/products/aco-23000.jpg",
+          "what": "A heavy duty polymer concrete drainage channel with galvanised steel edge rails, rated D400.",
+          "points": [
+            "For areas with vehicle traffic",
+            "The grating is NOT included: sell it separately",
+            "Pair it with the Heelguard grate D400"
+          ],
+          "source": "Keyline product."
+        },
+        {
+          "id": "heelguard",
+          "group": "Channels and grates",
+          "name": "Heelguard grate D400",
+          "img": "img/products/heelguard.jpg",
+          "what": "A slotted grating for the ACO 23000 D400 channel, with slots narrow enough that a shoe heel won’t catch.",
+          "points": [
+            "The usual grate to sell with the ACO 23000",
+            "Good where people walk as well as vehicles",
+            "Up to load class D400"
+          ],
+          "source": "Keyline product."
+        },
+        {
+          "id": "mdpe",
+          "group": "Pipes, ducting and drain fittings",
+          "name": "MDPE pipe",
+          "aka": "Blue water pipe",
+          "img": "img/products/mdpe.jpg",
+          "what": "Medium Density Polyethylene pipe, mainly for water supply (and gas).",
+          "points": [
+            "Blue MDPE: for below ground",
+            "Black MDPE has carbon black against sunlight, so it can go above ground",
+            "Stocked as Polypipe blue coils: 25mm x 50m, 32mm x 50m and 32mm x 100m"
+          ],
+          "source": "Keyline product (some Travis Perkins branches stock a different brand: Floplast)."
+        },
+        {
+          "id": "keyblok",
+          "group": "Kerbs, paving and edging",
+          "name": "Keyblok",
+          "aka": "Block paving",
+          "img": "img/products/keyblok.jpg",
+          "what": "Keyline’s interlocking concrete block paving, typically 200 x 100mm.",
+          "points": [
+            "Driveways, patios and paths",
+            "60mm or 80mm thick, in various colours",
+            "Takes heavy loads",
+            "Needs a sub-base and a laying course"
+          ],
+          "source": "Keyline product.",
+          "tips": [
+            "Search “KEYBLOK” in POS for the range."
+          ]
+        },
+        {
+          "id": "setcrete",
+          "group": "Concrete, mortar and repairs",
+          "name": "Setcrete self levelling compound",
+          "img": "img/products/setcrete.jpg",
+          "what": "A floor levelling compound poured to smooth an uneven floor before tiles, vinyl or carpet go down.",
+          "points": [
+            "On concrete, screed, wood and more",
+            "Rapid set and deep fill types",
+            "Walk on from 30 minutes to 3 hours; lay flooring after 2 to 24 hours, depending on type and depth",
+            "Usually needs a primer first"
+          ],
+          "source": "Travis Perkins product."
+        },
+        {
+          "id": "tokstrip",
+          "group": "Bricks, walls and building",
+          "name": "Tokstrip",
+          "aka": "Bitumen sealing strip",
+          "img": "img/products/tokstrip.jpg",
+          "what": "Self-adhesive bitumen strip that seals joints against water, dust and air.",
+          "points": [
+            "Joints in concrete, asphalt, metal and more: roofing, paving and general building",
+            "80mm x 12mm x 6m"
+          ],
+          "source": "Keyline product."
+        },
+        {
+          "id": "peep-weep",
+          "group": "Bricks, walls and building",
+          "name": "Peep weep vent",
+          "aka": "Weep vent",
+          "img": "img/products/peep-weep.jpg",
+          "what": "A small vent pushed into the mortar joints of an external cavity wall.",
+          "points": [
+            "Lets moisture trapped in the cavity drain out",
+            "Prevents damp, condensation and frost damage",
+            "Typically every 450 to 600mm along the wall"
+          ],
+          "source": "Manthorpe direct product (some depots may stock them)."
+        },
+        {
+          "id": "test-plug",
+          "group": "Pipes, ducting and drain fittings",
+          "name": "Test plug",
+          "aka": "Bung",
+          "img": "img/products/test-plug.jpg",
+          "what": "A temporary plug that seals an open pipe end so the run can be air tested for leaks.",
+          "points": [
+            "Mechanical expanding (rubber and metal) or inflatable types",
+            "Testing drains and pipework before they go into use",
+            "Aluminium plugs stocked in 4, 6, 9 and 12 inch"
+          ]
+        },
+        {
+          "id": "macadam",
+          "group": "Concrete, mortar and repairs",
+          "name": "Cold lay macadam",
+          "aka": "Cold lay tarmac",
+          "img": "img/products/macadam.jpg",
+          "what": "Ready to use bagged asphalt that is laid cold and hardens as it’s compacted.",
+          "points": [
+            "Patching potholes and small repairs where hot tarmac isn’t practical",
+            "Not as hard wearing as hot asphalt on busy roads",
+            "25kg bags"
+          ],
+          "source": "Keyline and Travis Perkins both stock bags."
+        },
+        {
+          "id": "hexdrain",
+          "group": "Channels and grates",
+          "name": "ACO HexDrain",
+          "img": "img/products/hexdrain.jpg",
+          "what": "A domestic drainage channel made from recycled polypropylene that clips together.",
+          "points": [
+            "Driveways, patios, paths and garage thresholds",
+            "Pedestrian and light vehicle loading",
+            "Can be cut to length; end caps and corners available",
+            "1 metre black"
+          ]
+        },
+        {
+          "id": "brickslot",
+          "group": "Channels and grates",
+          "name": "ACO Brickslot",
+          "img": "img/products/brickslot.jpg",
+          "what": "A slot drain: a channel with only a narrow slot showing, so it blends into block or slab paving.",
+          "points": [
+            "Chosen for looks, where a visible grate (like HexDrain) isn’t wanted",
+            "B125, 1 metre"
+          ]
+        },
+        {
+          "id": "climaflex",
+          "group": "Insulation",
+          "name": "Climaflex pipe insulation",
+          "aka": "Pipe lagging",
+          "img": "img/products/climaflex.jpg",
+          "what": "Grey flexible foam tube that slips over heating and plumbing pipes.",
+          "points": [
+            "Stops heat loss and pipes freezing, often in lofts",
+            "Some noise reduction",
+            "2m lengths; the size reads pipe/wall thickness, e.g. 15/13mm = fits 15mm pipe, 13mm thick"
+          ],
+          "source": "Travis Perkins product.",
+          "gk": "The size reads pipe size / wall thickness: 15/13mm fits a 15mm pipe and is 13mm thick."
+        },
+        {
+          "id": "geogrid",
+          "group": "Geotextiles and site sundries",
+          "name": "Tensar geogrid",
+          "img": "img/products/geogrid.jpg",
+          "what": "A plastic mesh laid in the ground that interlocks with stone to make the layer stronger.",
+          "points": [
+            "Roads, foundations, retaining walls and earthworks",
+            "Less stone needed and a longer life",
+            "SS30 = square mesh; HX165 = hexagonal",
+            "3.8m x 50m rolls"
+          ],
+          "source": "Ex yard, and direct from Geosynthetics. An alternative to Tensar is Geolock.",
+          "tips": [
+            "There are many different geogrids: check exactly which one when ordering or answering a query."
+          ]
+        },
+        {
+          "id": "terram",
+          "group": "Geotextiles and site sundries",
+          "name": "Terram",
+          "aka": "Geotextile membrane",
+          "img": "img/products/terram.jpg",
+          "what": "A permeable, non-woven geotextile that keeps layers apart (such as soil and stone) while letting water through.",
+          "points": [
+            "Under roads, paths, drives and foundations",
+            "Stops the stone sinking into the soil",
+            "A cheaper alternative is US1000",
+            "4.5m x 100m rolls"
+          ]
+        },
+        {
+          "id": "sharp-sand",
+          "group": "Sands and aggregates",
+          "name": "Sharp sand",
+          "aka": "Grit sand",
+          "img": "img/products/sharp-sand.jpg",
+          "what": "Coarse, gritty sand with angular grains.",
+          "points": [
+            "Concrete mixes, screeds and laying paving",
+            "Drains well; also used to open up heavy clay soil",
+            "Trade pack or bulk bag"
+          ]
+        },
+        {
+          "id": "half-battered",
+          "group": "Kerbs, paving and edging",
+          "name": "Half battered kerb",
+          "aka": "HB kerb",
+          "img": "img/products/half-battered.jpg",
+          "what": "A concrete kerb with a flat top and a sloping face.",
+          "points": [
+            "Where a footpath runs beside the road",
+            "The slope warns drivers who drift too close, so they’re less likely to mount the path",
+            "Better at keeping vehicles off the footpath than bullnosed"
+          ]
+        },
+        {
+          "id": "bullnosed",
+          "group": "Kerbs, paving and edging",
+          "name": "Bullnosed kerb",
+          "aka": "BN kerb",
+          "img": "img/products/bullnosed.jpg",
+          "what": "A concrete kerb with a rounded top edge.",
+          "points": [
+            "Pedestrian areas, landscaping, driveway entrances and inside developments",
+            "Softer, neater look; less likely to damage a tyre at low speed",
+            "Chosen for looks rather than stopping vehicles"
+          ]
+        },
+        {
+          "id": "m380",
+          "group": "Kerbs, paving and edging",
+          "name": "Marshalls M380 membrane",
+          "aka": "MM380 tanking membrane",
+          "img": "img/products/m380.jpg",
+          "what": "An impermeable membrane that lines the sub-base of a “Type C” permeable paving system so the water is held in the paving, not let into the ground.",
+          "points": [
+            "Type C = no infiltration: water is stored and let out under control",
+            "Used with Marshalls permeable block paving such as Priora",
+            "Part of SuDS (sustainable drainage)",
+            "Tough against tears and punctures, but thin and easy to lay"
+          ],
+          "source": "Supplier: Marshalls."
+        },
+        {
+          "id": "brickfill",
+          "group": "Bricks, walls and building",
+          "name": "Brickfill",
+          "aka": "Fillcrete expansion joint",
+          "img": "img/products/brickfill.jpg",
+          "what": "Closed-cell polyethylene foam strip for movement joints in brickwork and blockwork.",
+          "points": [
+            "Squashes to about half its thickness as the bricks expand",
+            "Stops walls cracking as they move with heat and damp",
+            "Not the same as spray expanding foam",
+            "10 metre rolls"
+          ]
+        },
+        {
+          "id": "box-culvert",
+          "group": "Pipes, ducting and drain fittings",
+          "name": "Box culvert",
+          "img": "img/products/box-culvert.jpg",
+          "what": "A four-sided reinforced concrete box section laid under a road, railway or embankment.",
+          "points": [
+            "Carries a watercourse under the road",
+            "Or makes an underpass for people, vehicles or wildlife"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codes",
+      "title": "Product codes (look up)",
+      "type": "table",
+      "placeholder": "Search, e.g. M60, tub, 870221",
+      "intro": "Stock lines from the sheet, for looking up only: no need to learn them. Tap a row to see which product it is.",
+      "rows": [
+        {
+          "group": "Antisol",
+          "name": "Sika Antisol MP10 10kg",
+          "ref": "170203",
+          "product": "antisol",
+          "note": "Product: Antisol."
+        },
+        {
+          "group": "ACO BorderGuard",
+          "name": "ACO BorderGuard",
+          "ref": "758560",
+          "product": "borderguard",
+          "note": "Product: ACO BorderGuard."
+        },
+        {
+          "group": "Brushing in grit",
+          "name": "Brushing in grit 3mm trade pack 25kg",
+          "ref": "487879",
+          "product": "brushing-grit",
+          "note": "Product: Brushing in grit."
+        },
+        {
+          "group": "Kiln dried sand",
+          "name": "Pavior sand, kiln dry sand 20kg",
+          "ref": "669339",
+          "product": "kiln-dried-sand",
+          "note": "Product: Kiln dried sand."
+        },
+        {
+          "group": "Kiln dried sand",
+          "name": "Kiln dried sand bagged 25kg",
+          "ref": "870221",
+          "product": "kiln-dried-sand",
+          "note": "Product: Kiln dried sand."
+        },
+        {
+          "group": "M60 mortar",
+          "name": "UltraCrete M60 tub, fast set bedding mortar 25kg",
+          "ref": "621792",
+          "product": "m60",
+          "note": "Product: M60 mortar."
+        },
+        {
+          "group": "M60 mortar",
+          "name": "UltraCrete M60 bag, fast set bedding mortar 25kg",
+          "ref": "968799",
+          "product": "m60",
+          "note": "Product: M60 mortar."
+        },
+        {
+          "group": "MDPE end cap",
+          "name": "Plasson end plug 25mm",
+          "ref": "844648",
+          "product": "mdpe-end-cap",
+          "note": "Product: MDPE end cap."
+        },
+        {
+          "group": "MDPE end cap",
+          "name": "Plasson end plug 32mm",
+          "ref": "844649",
+          "product": "mdpe-end-cap",
+          "note": "Product: MDPE end cap."
+        },
+        {
+          "group": "MIDI gully",
+          "name": "Naylor 300 x 600 x 110mm plastic mini gully",
+          "ref": "208705",
+          "product": "midi-gully",
+          "note": "Product: MIDI gully."
+        },
+        {
+          "group": "MIDI gully",
+          "name": "Polypipe 300 x 600mm MIDI gully",
+          "ref": "877589",
+          "product": "midi-gully",
+          "note": "Product: MIDI gully."
+        },
+        {
+          "group": "Sika 4a Waterstop",
+          "name": "Sika 4A Waterstop leak sealing admixture 5L",
+          "ref": "808457",
+          "product": "sika-4a",
+          "note": "Product: Sika 4a Waterstop."
+        },
+        {
+          "group": "Sika Mix plasticiser",
+          "name": "Sika Mix plasticiser, sachets",
+          "ref": "408418",
+          "product": "sika-mix",
+          "note": "Product: Sika Mix plasticiser."
+        },
+        {
+          "group": "Sika Mix plasticiser",
+          "name": "Sika Mix plasticiser, tub",
+          "ref": "408417",
+          "product": "sika-mix",
+          "note": "Product: Sika Mix plasticiser."
+        },
+        {
+          "group": "Marshalls Speedcheck",
+          "name": "Marshalls Speedcheck 200 x 200 x 200mm natural",
+          "ref": "846846",
+          "product": "speedcheck",
+          "note": "Product: Marshalls Speedcheck."
+        },
+        {
+          "group": "Timber stakes",
+          "name": "Pegs pointed sawn treated 47 x 50mm x 0.6m",
+          "ref": "104015",
+          "product": "timber-stakes",
+          "note": "Product: Timber stakes."
+        },
+        {
+          "group": "Timber stakes",
+          "name": "Pegs pointed sawn treated 47 x 50mm x 0.6m (second code)",
+          "ref": "944170",
+          "product": "timber-stakes",
+          "note": "Product: Timber stakes."
+        },
+        {
+          "group": "Visqueen double sided jointing tape",
+          "name": "Visqueen double sided jointing tape 10m x 50mm",
+          "ref": "504010",
+          "product": "visqueen-tape",
+          "note": "Product: Visqueen double sided jointing tape."
+        },
+        {
+          "group": "Black annealed tying wire",
+          "name": "Black annealed tying wire 17G",
+          "ref": "153519",
+          "product": "tying-wire",
+          "note": "Product: Black annealed tying wire."
+        },
+        {
+          "group": "ACO RainDrain B125 (black grate)",
+          "name": "ACO RainDrain channel + cast iron grate 1000mm B125",
+          "ref": "322413",
+          "product": "raindrain-b125",
+          "note": "Product: ACO RainDrain B125 (black grate)."
+        },
+        {
+          "group": "ACO RainDrain A15 (galvanised grate)",
+          "name": "ACO RainDrain channel + galvanised grating 1000mm A15",
+          "ref": "758600",
+          "product": "raindrain-a15",
+          "note": "Product: ACO RainDrain A15 (galvanised grate)."
+        },
+        {
+          "group": "Grano dust",
+          "name": "Grano dust trade pack",
+          "ref": "996250",
+          "product": "grano-dust",
+          "note": "Product: Grano dust."
+        },
+        {
+          "group": "Grano dust",
+          "name": "Granite 6mm to dust bulk bag",
+          "ref": "938266",
+          "product": "grano-dust",
+          "note": "Product: Grano dust."
+        },
+        {
+          "group": "Clay airbrick",
+          "name": "Hepworth square hole airbrick buff (YA14B)",
+          "ref": "867146",
+          "product": "airbrick-clay",
+          "unsure": true,
+          "note": "The sheet says these are dead stock at Northampton, so it isn’t 100% sure of the code. Product: Clay airbrick."
+        },
+        {
+          "group": "Clay airbrick",
+          "name": "Hepworth square hole airbrick red 215 x 215 (YA15R)",
+          "ref": "867147",
+          "product": "airbrick-clay",
+          "unsure": true,
+          "note": "The sheet says these are dead stock at Northampton, so it isn’t 100% sure of the code. Product: Clay airbrick."
+        },
+        {
+          "group": "Clay airbrick",
+          "name": "Hepworth square hole airbrick red 65 (YA13R)",
+          "ref": "867143",
+          "product": "airbrick-clay",
+          "unsure": true,
+          "note": "The sheet says these are dead stock at Northampton, so it isn’t 100% sure of the code. Product: Clay airbrick."
+        },
+        {
+          "group": "Plastic airbrick",
+          "name": "Manthorpe airbrick terracotta 9 x 3 inch (G930TR)",
+          "ref": "916425",
+          "product": "airbrick-plastic",
+          "note": "Product: Plastic airbrick."
+        },
+        {
+          "group": "ACO 23000 D400 channel",
+          "name": "ACO MultiDrain M100D 23000 channel, galvanised",
+          "ref": "402340",
+          "product": "aco-23000",
+          "note": "Product: ACO 23000 D400 channel."
+        },
+        {
+          "group": "Heelguard grate D400",
+          "name": "ACO S100 heelguard grating + bolts 500 (774)",
+          "ref": "759183",
+          "product": "heelguard",
+          "note": "Product: Heelguard grate D400."
+        },
+        {
+          "group": "MDPE pipe",
+          "name": "Polypipe 25mm x 50m blue MDPE coil",
+          "ref": "127910",
+          "product": "mdpe",
+          "note": "Product: MDPE pipe."
+        },
+        {
+          "group": "MDPE pipe",
+          "name": "Polypipe 32mm x 100m blue MDPE coil",
+          "ref": "321995",
+          "product": "mdpe",
+          "note": "Product: MDPE pipe."
+        },
+        {
+          "group": "MDPE pipe",
+          "name": "Polypipe 32mm x 50m blue MDPE coil",
+          "ref": "904235",
+          "product": "mdpe",
+          "note": "Product: MDPE pipe."
+        },
+        {
+          "group": "Setcrete self levelling compound",
+          "name": "Setcrete deep base 20kg",
+          "ref": "346361",
+          "product": "setcrete",
+          "note": "Product: Setcrete self levelling compound."
+        },
+        {
+          "group": "Setcrete self levelling compound",
+          "name": "Setcrete universal floor levelling compound 20kg",
+          "ref": "991930",
+          "product": "setcrete",
+          "note": "Product: Setcrete self levelling compound."
+        },
+        {
+          "group": "Tokstrip",
+          "name": "Bitumen sealing strip 80mm x 12mm x 6m",
+          "ref": "400433",
+          "product": "tokstrip",
+          "note": "Product: Tokstrip."
+        },
+        {
+          "group": "Test plug",
+          "name": "Test plug aluminium 4 x 1/2 inch (BBDRADP100)",
+          "ref": "711985",
+          "product": "test-plug",
+          "note": "Product: Test plug."
+        },
+        {
+          "group": "Test plug",
+          "name": "Test plug aluminium 6 x 1/2 inch (BBDRADP150)",
+          "ref": "711987",
+          "product": "test-plug",
+          "note": "Product: Test plug."
+        },
+        {
+          "group": "Test plug",
+          "name": "Test plug aluminium 9 x 1 inch (BBDRADP225)",
+          "ref": "711988",
+          "product": "test-plug",
+          "note": "Product: Test plug."
+        },
+        {
+          "group": "Test plug",
+          "name": "Test plug aluminium 12 x 1 inch (BBDRADP300)",
+          "ref": "754166",
+          "product": "test-plug",
+          "note": "Product: Test plug."
+        },
+        {
+          "group": "Cold lay macadam",
+          "name": "Heidelberg Maxipack repair macadam (Keyline)",
+          "ref": "533881",
+          "product": "macadam",
+          "note": "Product: Cold lay macadam."
+        },
+        {
+          "group": "Cold lay macadam",
+          "name": "Drive Patch cold lay macadam 25kg (Travis Perkins)",
+          "ref": "226957",
+          "product": "macadam",
+          "note": "Product: Cold lay macadam."
+        },
+        {
+          "group": "Cold lay macadam",
+          "name": "Trupack black bitumen macadam 25kg (Travis Perkins)",
+          "ref": "682652",
+          "product": "macadam",
+          "note": "Product: Cold lay macadam."
+        },
+        {
+          "group": "ACO HexDrain",
+          "name": "ACO HexDrain 19310 channel 1000 black",
+          "ref": "995256",
+          "product": "hexdrain",
+          "note": "Product: ACO HexDrain."
+        },
+        {
+          "group": "ACO Brickslot",
+          "name": "ACO RainDrain Brickslot B125 1000mm channel",
+          "ref": "100898",
+          "product": "brickslot",
+          "note": "Product: ACO Brickslot."
+        },
+        {
+          "group": "Climaflex pipe insulation",
+          "name": "Climaflex pipe insulation 15/13mm 2m",
+          "ref": "870855",
+          "product": "climaflex",
+          "note": "Product: Climaflex pipe insulation."
+        },
+        {
+          "group": "Climaflex pipe insulation",
+          "name": "Climaflex pipe insulation 22/13mm 2m",
+          "ref": "870857",
+          "product": "climaflex",
+          "note": "Product: Climaflex pipe insulation."
+        },
+        {
+          "group": "Climaflex pipe insulation",
+          "name": "Climaflex pipe insulation 15/25mm 2m",
+          "ref": "794856",
+          "product": "climaflex",
+          "note": "Product: Climaflex pipe insulation."
+        },
+        {
+          "group": "Climaflex pipe insulation",
+          "name": "Climaflex pipe insulation 28/13mm 2m",
+          "ref": "870859",
+          "product": "climaflex",
+          "note": "Product: Climaflex pipe insulation."
+        },
+        {
+          "group": "Tensar geogrid",
+          "name": "Tensar geogrid HX165 3.8 x 50m",
+          "ref": "163922",
+          "product": "geogrid",
+          "note": "Product: Tensar geogrid."
+        },
+        {
+          "group": "Tensar geogrid",
+          "name": "Tensar SS30 biaxial geogrid 3.8 x 50m",
+          "ref": "146951",
+          "product": "geogrid",
+          "note": "Product: Tensar geogrid."
+        },
+        {
+          "group": "Terram",
+          "name": "Terram 1000 geotextile 4.5 x 100m",
+          "ref": "820795",
+          "product": "terram",
+          "note": "Product: Terram."
+        },
+        {
+          "group": "Terram",
+          "name": "US1000 geotextile 4.5 x 100m white",
+          "ref": "176983",
+          "product": "terram",
+          "note": "Product: Terram."
+        },
+        {
+          "group": "Sharp sand",
+          "name": "Sharp / grit sand trade pack",
+          "ref": "996242",
+          "product": "sharp-sand",
+          "note": "Product: Sharp sand."
+        },
+        {
+          "group": "Sharp sand",
+          "name": "Sharp / grit sand bulk bag",
+          "ref": "938208",
+          "product": "sharp-sand",
+          "note": "Product: Sharp sand."
+        },
+        {
+          "group": "Brickfill",
+          "name": "Brickfill (Fillcrete) expansion joint",
+          "ref": "837981",
+          "product": "brickfill",
+          "note": "Product: Brickfill."
+        },
+        {
+          "group": "Brickfill",
+          "name": "Brickfill (Fillcrete) expansion joint (second code)",
+          "ref": "837983",
+          "product": "brickfill",
+          "note": "Product: Brickfill."
+        }
+      ]
+    },
+    {
+      "id": "flags",
+      "title": "Things to check",
+      "type": "flags",
+      "intro": "Places where the sheet isn’t clear or doesn’t agree with itself.",
+      "items": [
+        "Terram: the product name says the cheaper Terram is \"US100\", but the stock line is \"US1000 GEOTEXTILE\". US1000 is used here.",
+        "Heelguard grate D400: the stock line reads \"ACO S100 774 H/GD GRATING+BOLTS 500 F900\", which mentions F900, not D400. Worth checking it's the right grate for the ACO 23000 channel.",
+        "Clay airbricks: the sheet says the three codes are dead stock at Northampton, so it isn't 100% sure of them (marked with ? in the look-up).",
+        "MIDI gully: the Naylor stock line calls it a \"plastic MINI gully\", the Polypipe one a \"MIDIGULLY\".",
+        "Marshalls M380: the name says M380, the description says MM380.",
+        "EPS is on the sheet but has no description or photo yet, so it's left out for now."
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "front": "What is this product?",
+      "img": "img/products/antisol.jpg",
+      "back": "Antisol (Sika Antisol MP10). A curing compound sprayed onto freshly placed concrete. It forms a thin film that slows water evaporating, so the concrete cures properly instead of drying out too fast."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/barrier-pipe.jpg",
+      "back": "Barrier pipe (Wavin: Protecta Line). Pipe with an impermeable barrier layer in its wall, so contaminants in the ground can’t get through into the water (or out into the soil)."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/borderguard.jpg",
+      "back": "ACO BorderGuard. A flexible recycled polypropylene edge restraint for block paving and ground reinforcement (grass or gravel) grids. It stops them spreading sideways under load."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/brushing-grit.jpg",
+      "back": "Brushing in grit. A fine granular material brushed into the joints between paving slabs or blocks."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/chamber-ring.jpg",
+      "back": "Chamber ring (Riser ring). A precast concrete ring that stacks up to build the shaft of a manhole or inspection chamber."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/engineering-brick.jpg",
+      "back": "Class A solid red engineering brick. A dense, hard-fired solid brick with very low water absorption and high strength, for structural work."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/road-gully.jpg",
+      "back": "Concrete road gully (Gully pot). A precast concrete gully pot at the roadside that collects surface water through a grate, lets silt and debris settle, and passes the water into the drain."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/gully-slab-square.jpg",
+      "back": "Square gully cover slab. A precast slab that sits over a gully pot to carry the gully grate and frame and spread the load."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/gully-slab-u.jpg",
+      "back": "U-shape gully cover slab (Horseshoe). Does the same job as the square gully cover slab, but its U shape lets it sit tight up against a kerb."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/gully-grate.jpg",
+      "back": "Gully grate and frame. The slotted grate on top of a gully, and the frame bedded into the surface that holds it."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/gully-guard.jpg",
+      "back": "Gully guard bags. A temporary filter bag that sits in or over a gully to catch silt, debris and pollutants before they get into the drain."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/hydro-brake.jpg",
+      "back": "Hydro-Brake (Flow control). A flow control fitted in a drainage system to limit how fast stormwater can leave. It makes a vortex that holds the flow back, so water is stored upstream in heavy rain."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/kiln-dried-sand.jpg",
+      "back": "Kiln dried sand (Kiln dry sand). Fine sand heated in a kiln until it’s almost completely dry, so it flows freely."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/greenguard.jpg",
+      "back": "Kingspan GreenGuard (XPS insulation). Rigid extruded polystyrene (XPS) insulation board, strong under load and resistant to water."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/m60.jpg",
+      "back": "M60 mortar (UltraCrete M60). A rapid-strength bedding mortar for bedding manhole covers, kerbs, setts and flags where the road or path has to reopen quickly."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/manhole-cover.jpg",
+      "back": "Manhole cover and frame. The lid and its frame over a manhole or inspection chamber: access to drains and services below, and safe to walk or drive over."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/manhole-cover-recessed.jpg",
+      "back": "Recessed manhole cover and frame (Recessed tray). A manhole cover made as a tray that is filled with the surrounding surface (block paving, concrete or tiles) so it blends in."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/cover-slab.jpg",
+      "back": "Manhole cover slab (Biscuit). The precast concrete slab that caps a manhole shaft. It sits on the chamber rings, has an opening for the cover frame, and spreads the traffic load."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/mdpe-end-cap.jpg",
+      "back": "MDPE end cap (Plasson end cap, end plug). A fitting that seals off the end of an MDPE water pipe."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/midi-gully.jpg",
+      "back": "MIDI gully. A plastic gully for driveways, patios and other paved areas. It collects surface water and takes it into the underground drain."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/edge-strips.jpg",
+      "back": "Platinum ground floor edge strips. Insulation strips that go round the edge of a ground floor, between the screed and the walls."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/ridgicoil.jpg",
+      "back": "RidgiCoil (Cable duct). Twinwall polyethylene duct on a coil, buried to protect underground cables."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/seating-ring.jpg",
+      "back": "Seating ring (Rising piece). A precast concrete ring that sits on top of the manhole chamber and gives the cover frame a level, solid seat."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/shimpac.jpg",
+      "back": "Shimpac (Packers, shims). Thin packers used to level and pack out gaps."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/sika-4a.jpg",
+      "back": "Sika 4a Waterstop. A very fast setting admixture for stopping running water leaks. Mixed with cement and water into a paste and pressed into the leak."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/sika-mix.jpg",
+      "back": "Sika Mix plasticiser (Feb Mix). A mortar plasticiser that makes mortar smoother and easier to work."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/speedcheck.jpg",
+      "back": "Marshalls Speedcheck. Concrete blocks for building block paved speed ramps (traffic calming)."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/timber-stakes.jpg",
+      "back": "Timber stakes (Pegs). Pointed, treated timber pegs."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/visqueen-tape.jpg",
+      "back": "Visqueen double sided jointing tape. Double sided butyl tape for joining damp-proof and gas membranes with a waterproof, gas resistant seal."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/tying-wire.jpg",
+      "back": "Black annealed tying wire. Soft, flexible steel wire for tying things together, above all rebar."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/raindrain-b125.jpg",
+      "back": "ACO RainDrain B125 (black grate) (47001). A linear drainage channel with a black cast iron grate, rated B125. It drains surface water along a line instead of at one gully."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/raindrain-a15.jpg",
+      "back": "ACO RainDrain A15 (galvanised grate) (Galvanised top; “channel drain metal grate 1m”). The same RainDrain channel with a silver galvanised steel grate, rated A15: lower strength than the B125, same uses."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/grano-dust.jpg",
+      "back": "Grano dust (Granite dust, granite screenings). Crushed granite down to fine dust. It compacts very hard and level."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/airbrick-clay.jpg",
+      "back": "Clay airbrick. A brick-sized fired clay block full of holes, built into a wall to let air through."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/airbrick-plastic.jpg",
+      "back": "Plastic airbrick. A modern plastic alternative to the clay airbrick, for the same jobs."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/aco-23000.jpg",
+      "back": "ACO 23000 D400 channel (ACO MultiDrain M100D). A heavy duty polymer concrete drainage channel with galvanised steel edge rails, rated D400."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/heelguard.jpg",
+      "back": "Heelguard grate D400. A slotted grating for the ACO 23000 D400 channel, with slots narrow enough that a shoe heel won’t catch."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/mdpe.jpg",
+      "back": "MDPE pipe (Blue water pipe). Medium Density Polyethylene pipe, mainly for water supply (and gas)."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/keyblok.jpg",
+      "back": "Keyblok (Block paving). Keyline’s interlocking concrete block paving, typically 200 x 100mm."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/setcrete.jpg",
+      "back": "Setcrete self levelling compound. A floor levelling compound poured to smooth an uneven floor before tiles, vinyl or carpet go down."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/tokstrip.jpg",
+      "back": "Tokstrip (Bitumen sealing strip). Self-adhesive bitumen strip that seals joints against water, dust and air."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/peep-weep.jpg",
+      "back": "Peep weep vent (Weep vent). A small vent pushed into the mortar joints of an external cavity wall."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/test-plug.jpg",
+      "back": "Test plug (Bung). A temporary plug that seals an open pipe end so the run can be air tested for leaks."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/macadam.jpg",
+      "back": "Cold lay macadam (Cold lay tarmac). Ready to use bagged asphalt that is laid cold and hardens as it’s compacted."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/hexdrain.jpg",
+      "back": "ACO HexDrain. A domestic drainage channel made from recycled polypropylene that clips together."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/brickslot.jpg",
+      "back": "ACO Brickslot. A slot drain: a channel with only a narrow slot showing, so it blends into block or slab paving."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/climaflex.jpg",
+      "back": "Climaflex pipe insulation (Pipe lagging). Grey flexible foam tube that slips over heating and plumbing pipes."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/geogrid.jpg",
+      "back": "Tensar geogrid. A plastic mesh laid in the ground that interlocks with stone to make the layer stronger."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/terram.jpg",
+      "back": "Terram (Geotextile membrane). A permeable, non-woven geotextile that keeps layers apart (such as soil and stone) while letting water through."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/sharp-sand.jpg",
+      "back": "Sharp sand (Grit sand). Coarse, gritty sand with angular grains."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/half-battered.jpg",
+      "back": "Half battered kerb (HB kerb). A concrete kerb with a flat top and a sloping face."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/bullnosed.jpg",
+      "back": "Bullnosed kerb (BN kerb). A concrete kerb with a rounded top edge."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/m380.jpg",
+      "back": "Marshalls M380 membrane (MM380 tanking membrane). An impermeable membrane that lines the sub-base of a “Type C” permeable paving system so the water is held in the paving, not let into the ground."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/brickfill.jpg",
+      "back": "Brickfill (Fillcrete expansion joint). Closed-cell polyethylene foam strip for movement joints in brickwork and blockwork."
+    },
+    {
+      "front": "What is this product?",
+      "img": "img/products/box-culvert.jpg",
+      "back": "Box culvert. A four-sided reinforced concrete box section laid under a road, railway or embankment."
+    },
+    {
+      "front": "What does Antisol do to fresh concrete?",
+      "back": "It forms a film on the surface that slows water evaporating, so the concrete cures properly and is less likely to crack."
+    },
+    {
+      "front": "What is barrier pipe for?",
+      "back": "Carrying water through contaminated ground: a barrier layer in the wall stops contaminants getting through. Brownfield sites, landfill, gas protection."
+    },
+    {
+      "front": "What must you sell with ACO BorderGuard?",
+      "back": "GroundGuard 180mm steel nails, to fix it down."
+    },
+    {
+      "front": "What is a chamber ring?",
+      "back": "A precast concrete ring that stacks up to build a manhole or inspection chamber shaft to the depth needed."
+    },
+    {
+      "front": "Why is a Class A engineering brick used below ground?",
+      "back": "It's dense, very strong and barely absorbs water: stronger and more water resistant than Class B or perforated bricks."
+    },
+    {
+      "front": "What is a horseshoe gully cover slab?",
+      "back": "The U-shape gully cover slab, for a gully that sits against a kerb."
+    },
+    {
+      "front": "What does a gully guard bag do?",
+      "back": "It sits in or over a gully and filters out silt and debris so the drain doesn't block or pollute."
+    },
+    {
+      "front": "What does a Hydro-Brake do?",
+      "back": "Limits how fast stormwater leaves a drainage system (a vortex flow control), so water is held back upstream and flooding downstream is prevented."
+    },
+    {
+      "front": "Who can supply a cheaper alternative to a Hydro-Brake?",
+      "back": "Crown Water and ACO."
+    },
+    {
+      "front": "Why is kiln dried sand used for block paving joints?",
+      "back": "It's bone dry and free flowing, so it runs right down into the narrow joints and locks the blocks."
+    },
+    {
+      "front": "What is Kingspan GreenGuard?",
+      "back": "Rigid XPS (extruded polystyrene) insulation that is strong under load and resists water: basements, inverted roofs, car park decks."
+    },
+    {
+      "front": "How many packs of GreenGuard go on a pallet, and on a rigid lorry?",
+      "back": "12 packs a pallet, 6 pallets on a rigid lorry: 72 packs."
+    },
+    {
+      "front": "What is M60 mortar used for?",
+      "back": "Rapid-strength bedding of manhole covers, kerbs, setts and flags, where the area must reopen quickly."
+    },
+    {
+      "front": "How do you find M60 in a tub on POS?",
+      "back": "Type \"tub\" in the search: otherwise POS may only show the bags."
+    },
+    {
+      "front": "What is a manhole cover slab also called?",
+      "back": "A biscuit."
+    },
+    {
+      "front": "What is a seating ring also called?",
+      "back": "A rising piece."
+    },
+    {
+      "front": "What is a recessed manhole cover?",
+      "back": "A cover made as a tray that is filled with the surrounding paving or concrete, so it blends in."
+    },
+    {
+      "front": "What goes inside a MIDI gully to catch debris?",
+      "back": "A silt bucket."
+    },
+    {
+      "front": "What are ground floor edge strips for?",
+      "back": "They go round the edge of the floor between screed and wall: stop heat loss at the edge, cut sound transfer and let the screed expand."
+    },
+    {
+      "front": "What is RidgiCoil?",
+      "back": "Polypipe's twinwall coiled duct for protecting underground cables. Search \"R-COIL\" on POS."
+    },
+    {
+      "front": "What is Sika Mix (Feb Mix)?",
+      "back": "A mortar plasticiser: makes mortar smoother and easier to work, needs less water, resists frost and cracks less."
+    },
+    {
+      "front": "What is Sika 4a Waterstop for?",
+      "back": "Stopping running water leaks fast: mixed with cement and water into a paste and pushed into the leak."
+    },
+    {
+      "front": "What is Marshalls Speedcheck used for?",
+      "back": "Building block paved speed ramps (traffic calming), at 1:10 or 1:15."
+    },
+    {
+      "front": "Which is stronger, ACO RainDrain B125 or A15?",
+      "back": "B125 (black cast iron grate). A15 (silver galvanised) is a lower strength with the same uses."
+    },
+    {
+      "front": "Does the ACO 23000 D400 channel come with a grate?",
+      "back": "No: sell the grating separately, usually the Heelguard grate D400."
+    },
+    {
+      "front": "Which MDPE pipe colour is for below ground?",
+      "back": "Blue. Black MDPE has carbon black against sunlight, so it can be used above ground."
+    },
+    {
+      "front": "What does a peep weep vent do?",
+      "back": "Lets moisture trapped in a cavity wall drain out. Pushed into mortar joints, typically every 450 to 600mm."
+    },
+    {
+      "front": "What is a test plug (bung) for?",
+      "back": "Sealing an open pipe end so the run can be air tested for leaks."
+    },
+    {
+      "front": "What is cold lay macadam used for?",
+      "back": "Patching potholes and small repairs, laid cold from the bag and compacted."
+    },
+    {
+      "front": "When would you choose ACO Brickslot over HexDrain?",
+      "back": "When the customer doesn't want a visible grate: Brickslot shows only a narrow slot and blends into the paving."
+    },
+    {
+      "front": "What are the two Tensar geogrids on the sheet?",
+      "back": "SS30, a square mesh, and HX165, a hexagonal mesh."
+    },
+    {
+      "front": "What does Terram do?",
+      "back": "It's a non-woven geotextile that keeps layers apart (like soil and stone) while letting water through."
+    },
+    {
+      "front": "What is a cheaper alternative to Terram?",
+      "back": "US1000."
+    },
+    {
+      "front": "What is sharp sand used for?",
+      "back": "Concrete mixes, screeds and laying paving; also to open up heavy clay soil."
+    },
+    {
+      "front": "Why choose a half battered kerb over a bullnosed one?",
+      "back": "Its sloping face warns drivers and discourages them from mounting the footpath. Bullnosed is softer, chosen more for looks."
+    },
+    {
+      "front": "What is the Marshalls M380 membrane for?",
+      "back": "Lining the sub-base of a Type C (no infiltration) permeable paving system so water is held in the paving."
+    },
+    {
+      "front": "What is Brickfill?",
+      "back": "Closed-cell foam strip for movement joints in brickwork: it squashes to about half its thickness as the bricks expand."
+    },
+    {
+      "front": "What is a box culvert?",
+      "back": "A four-sided reinforced concrete box that carries water, or makes an underpass, under a road, railway or embankment."
+    },
+    {
+      "front": "What does \"annealed\" mean in black annealed tying wire?",
+      "back": "Heated and cooled to make it soft, so it's easy to twist round rebar."
+    },
+    {
+      "front": "What is Tokstrip?",
+      "back": "Self-adhesive bitumen sealing strip for sealing joints against water, dust and air."
+    },
+    {
+      "front": "What is grano dust?",
+      "back": "Crushed granite down to fine dust: compacts very hard, used as a levelling layer under paving."
+    },
+    {
+      "front": "What is Setcrete?",
+      "back": "A self levelling compound that smooths an uneven floor before tiles, vinyl or carpet. Usually needs a primer."
+    },
+    {
+      "front": "What are shimpacs used for?",
+      "back": "Packing and levelling: window and door frames, kitchen units, decking."
+    },
+    {
+      "front": "What is Visqueen double sided jointing tape for?",
+      "back": "Joining damp-proof and gas membranes at laps, repairs and pipe penetrations. Surfaces must be clean and dry."
+    },
+    {
+      "front": "Where is Antisol stocked?",
+      "back": "Only certain Keyline branches: Northampton, Milton Keynes, Peterborough, Nottingham, Swindon and Braintree."
+    },
+    {
+      "front": "What does DTS mean on a product?",
+      "back": "Direct to site: it's delivered from the supplier straight to the customer's site."
+    }
+  ],
+  "quiz": [
+    {
+      "q": "What does Antisol stop happening to fresh concrete?",
+      "options": [
+        "Drying out too fast",
+        "Freezing overnight",
+        "Setting too slowly",
+        "Staining from rust"
+      ],
+      "answer": 0,
+      "explain": "It's a curing compound: a film that slows evaporation."
+    },
+    {
+      "q": "Which fixing do you need with ACO BorderGuard?",
+      "options": [
+        "GroundGuard 180mm steel nails",
+        "Timber pegs",
+        "Tying wire",
+        "M60 mortar"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "A gully sits right against a kerb. Which cover slab suits it?",
+      "options": [
+        "U-shape (horseshoe) gully cover slab",
+        "Square gully cover slab",
+        "Manhole cover slab (biscuit)",
+        "Seating ring"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What is a manhole cover slab often called?",
+      "options": [
+        "A biscuit",
+        "A horseshoe",
+        "A rising piece",
+        "A bung"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What is a seating ring also known as?",
+      "options": [
+        "A rising piece",
+        "A biscuit",
+        "A riser bung",
+        "A horseshoe"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What does a Hydro-Brake control?",
+      "options": [
+        "How fast stormwater leaves the system",
+        "The water pressure in a house",
+        "Smells coming up from the sewer",
+        "Silt in a gully pot"
+      ],
+      "answer": 0,
+      "explain": "It's a vortex flow control that holds water back upstream."
+    },
+    {
+      "q": "Which sand is best brushed into block paving joints?",
+      "options": [
+        "Kiln dried sand",
+        "Sharp sand",
+        "Building sand straight from the bulk bag",
+        "Grano dust"
+      ],
+      "answer": 0,
+      "explain": "Grano dust can be used, but the sheet says it's very messy."
+    },
+    {
+      "q": "How many GreenGuard packs fit on a rigid lorry?",
+      "options": [
+        "72",
+        "12",
+        "48",
+        "96"
+      ],
+      "answer": 0,
+      "explain": "12 a pallet, 6 pallets."
+    },
+    {
+      "q": "A customer wants M60 in a tub but POS only shows bags. What should you do?",
+      "options": [
+        "Type \"tub\" in the search",
+        "Order bags and decant them",
+        "Tell them it only comes in bags",
+        "Search UltraCrete M40"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which product protects underground cables?",
+      "options": [
+        "RidgiCoil",
+        "MDPE pipe",
+        "Barrier pipe",
+        "Box culvert"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which is the higher strength ACO RainDrain?",
+      "options": [
+        "B125 with the black grate",
+        "A15 with the galvanised grate",
+        "They're the same strength",
+        "Neither is load rated"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What extra must you sell with the ACO 23000 D400 channel?",
+      "options": [
+        "A grating, such as the Heelguard grate D400",
+        "End caps only",
+        "Nothing: the grate is included",
+        "A Hydro-Brake"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which colour MDPE is meant for below ground?",
+      "options": [
+        "Blue",
+        "Black",
+        "Yellow",
+        "Green"
+      ],
+      "answer": 0,
+      "explain": "Black has carbon black for sunlight, so it can go above ground."
+    },
+    {
+      "q": "What is a peep weep vent for?",
+      "options": [
+        "Letting moisture out of a cavity wall",
+        "Venting a soil pipe",
+        "Air testing a drain",
+        "Ventilating under a timber floor"
+      ],
+      "answer": 0,
+      "explain": "Under-floor ventilation is the airbrick's job."
+    },
+    {
+      "q": "What is cold lay macadam mainly used for?",
+      "options": [
+        "Patching potholes and small repairs",
+        "Bedding manhole covers",
+        "Levelling floors inside",
+        "Jointing block paving"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Why might a customer choose ACO Brickslot instead of HexDrain?",
+      "options": [
+        "Only a narrow slot shows, so it blends into the paving",
+        "It's the cheapest channel ACO make",
+        "It's rated for heavy lorries",
+        "It needs no outlet"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What does Terram do in a sub-base?",
+      "options": [
+        "Keeps soil and stone apart while letting water through",
+        "Stops all water passing",
+        "Insulates the ground",
+        "Holds the stone together like a mesh"
+      ],
+      "answer": 0,
+      "explain": "Holding stone together is what geogrid does."
+    },
+    {
+      "q": "Which kerb's sloping face best discourages drivers from mounting the footpath?",
+      "options": [
+        "Half battered",
+        "Bullnosed",
+        "Dropper",
+        "Edging"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What is the Marshalls M380 membrane used for?",
+      "options": [
+        "Holding water in a Type C permeable paving system",
+        "Damp proofing a cavity wall",
+        "Under concrete floors as a gas barrier",
+        "Separating soil from stone on a path"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What does a test plug (bung) let you do?",
+      "options": [
+        "Air test a pipe run for leaks",
+        "Join two pipes",
+        "Stop roots getting in",
+        "Fix a pipe to a wall"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Brickfill is used for what?",
+      "options": [
+        "Movement joints in brickwork",
+        "Filling holes in bricks",
+        "Pointing mortar",
+        "Sealing round windows like expanding foam"
+      ],
+      "answer": 0,
+      "explain": "It's foam strip, not spray foam."
+    },
+    {
+      "q": "Which product stops a running water leak fast?",
+      "options": [
+        "Sika 4a Waterstop",
+        "Sika Mix plasticiser",
+        "Antisol",
+        "Setcrete"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "What is the cheaper alternative to Terram on the sheet?",
+      "options": [
+        "US1000",
+        "HX165",
+        "SS30",
+        "Geolock"
+      ],
+      "answer": 0,
+      "explain": "Geolock is the alternative to Tensar geogrid."
+    },
+    {
+      "q": "What does DTS mean?",
+      "options": [
+        "Direct to site",
+        "Delivered to store",
+        "Dispatch the same day",
+        "Depot transfer stock"
+      ],
+      "answer": 0
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/antisol.jpg",
+      "options": [
+        "Antisol",
+        "Cold lay macadam",
+        "M60 mortar",
+        "Setcrete self levelling compound"
+      ],
+      "answer": 0,
+      "explain": "A curing compound sprayed onto freshly placed concrete. It forms a thin film that slows water evaporating, so the concrete cures properly instead of drying out too fast."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/barrier-pipe.jpg",
+      "options": [
+        "Barrier pipe",
+        "Box culvert",
+        "RidgiCoil",
+        "MDPE pipe"
+      ],
+      "answer": 0,
+      "explain": "Pipe with an impermeable barrier layer in its wall, so contaminants in the ground can’t get through into the water (or out into the soil)."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/borderguard.jpg",
+      "options": [
+        "ACO BorderGuard",
+        "Marshalls Speedcheck",
+        "Half battered kerb",
+        "Keyblok"
+      ],
+      "answer": 0,
+      "explain": "A flexible recycled polypropylene edge restraint for block paving and ground reinforcement (grass or gravel) grids. It stops them spreading sideways under load."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/brushing-grit.jpg",
+      "options": [
+        "Brushing in grit",
+        "Kiln dried sand",
+        "Grano dust",
+        "Sharp sand"
+      ],
+      "answer": 0,
+      "explain": "A fine granular material brushed into the joints between paving slabs or blocks."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/chamber-ring.jpg",
+      "options": [
+        "Chamber ring",
+        "Gully grate and frame",
+        "Recessed manhole cover and frame",
+        "MIDI gully"
+      ],
+      "answer": 0,
+      "explain": "A precast concrete ring that stacks up to build the shaft of a manhole or inspection chamber."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/engineering-brick.jpg",
+      "options": [
+        "Class A solid red engineering brick",
+        "Brickfill",
+        "Tokstrip",
+        "Plastic airbrick"
+      ],
+      "answer": 0,
+      "explain": "A dense, hard-fired solid brick with very low water absorption and high strength, for structural work."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/road-gully.jpg",
+      "options": [
+        "Concrete road gully",
+        "Seating ring",
+        "Gully grate and frame",
+        "Gully guard bags"
+      ],
+      "answer": 0,
+      "explain": "A precast concrete gully pot at the roadside that collects surface water through a grate, lets silt and debris settle, and passes the water into the drain."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/gully-slab-square.jpg",
+      "options": [
+        "Square gully cover slab",
+        "U-shape gully cover slab",
+        "Manhole cover slab",
+        "Manhole cover and frame"
+      ],
+      "answer": 0,
+      "explain": "A precast slab that sits over a gully pot to carry the gully grate and frame and spread the load."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/gully-slab-u.jpg",
+      "options": [
+        "U-shape gully cover slab",
+        "Chamber ring",
+        "Gully guard bags",
+        "MIDI gully"
+      ],
+      "answer": 0,
+      "explain": "Does the same job as the square gully cover slab, but its U shape lets it sit tight up against a kerb."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/gully-grate.jpg",
+      "options": [
+        "Gully grate and frame",
+        "MIDI gully",
+        "U-shape gully cover slab",
+        "Manhole cover slab"
+      ],
+      "answer": 0,
+      "explain": "The slotted grate on top of a gully, and the frame bedded into the surface that holds it."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/gully-guard.jpg",
+      "options": [
+        "Gully guard bags",
+        "Manhole cover and frame",
+        "Chamber ring",
+        "U-shape gully cover slab"
+      ],
+      "answer": 0,
+      "explain": "A temporary filter bag that sits in or over a gully to catch silt, debris and pollutants before they get into the drain."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/hydro-brake.jpg",
+      "options": [
+        "Hydro-Brake",
+        "RidgiCoil",
+        "Test plug",
+        "MDPE end cap"
+      ],
+      "answer": 0,
+      "explain": "A flow control fitted in a drainage system to limit how fast stormwater can leave. It makes a vortex that holds the flow back, so water is stored upstream in heavy rain."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/kiln-dried-sand.jpg",
+      "options": [
+        "Kiln dried sand",
+        "Grano dust",
+        "Sharp sand",
+        "Brushing in grit"
+      ],
+      "answer": 0,
+      "explain": "Fine sand heated in a kiln until it’s almost completely dry, so it flows freely."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/greenguard.jpg",
+      "options": [
+        "Kingspan GreenGuard",
+        "Climaflex pipe insulation",
+        "Platinum ground floor edge strips",
+        "Shimpac"
+      ],
+      "answer": 0,
+      "explain": "Rigid extruded polystyrene (XPS) insulation board, strong under load and resistant to water."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/m60.jpg",
+      "options": [
+        "M60 mortar",
+        "Cold lay macadam",
+        "Sika 4a Waterstop",
+        "Sika Mix plasticiser"
+      ],
+      "answer": 0,
+      "explain": "A rapid-strength bedding mortar for bedding manhole covers, kerbs, setts and flags where the road or path has to reopen quickly."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/manhole-cover.jpg",
+      "options": [
+        "Manhole cover and frame",
+        "Gully guard bags",
+        "MIDI gully",
+        "Seating ring"
+      ],
+      "answer": 0,
+      "explain": "The lid and its frame over a manhole or inspection chamber: access to drains and services below, and safe to walk or drive over."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/manhole-cover-recessed.jpg",
+      "options": [
+        "Recessed manhole cover and frame",
+        "MIDI gully",
+        "Gully grate and frame",
+        "Concrete road gully"
+      ],
+      "answer": 0,
+      "explain": "A manhole cover made as a tray that is filled with the surrounding surface (block paving, concrete or tiles) so it blends in."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/cover-slab.jpg",
+      "options": [
+        "Manhole cover slab",
+        "Gully guard bags",
+        "Recessed manhole cover and frame",
+        "Manhole cover and frame"
+      ],
+      "answer": 0,
+      "explain": "The precast concrete slab that caps a manhole shaft. It sits on the chamber rings, has an opening for the cover frame, and spreads the traffic load."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/mdpe-end-cap.jpg",
+      "options": [
+        "MDPE end cap",
+        "Box culvert",
+        "Test plug",
+        "Hydro-Brake"
+      ],
+      "answer": 0,
+      "explain": "A fitting that seals off the end of an MDPE water pipe."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/midi-gully.jpg",
+      "options": [
+        "MIDI gully",
+        "Concrete road gully",
+        "Manhole cover slab",
+        "Seating ring"
+      ],
+      "answer": 0,
+      "explain": "A plastic gully for driveways, patios and other paved areas. It collects surface water and takes it into the underground drain."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/edge-strips.jpg",
+      "options": [
+        "Platinum ground floor edge strips",
+        "Kingspan GreenGuard",
+        "Climaflex pipe insulation",
+        "MDPE pipe"
+      ],
+      "answer": 0,
+      "explain": "Insulation strips that go round the edge of a ground floor, between the screed and the walls."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/ridgicoil.jpg",
+      "options": [
+        "RidgiCoil",
+        "MDPE end cap",
+        "Box culvert",
+        "Test plug"
+      ],
+      "answer": 0,
+      "explain": "Twinwall polyethylene duct on a coil, buried to protect underground cables."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/seating-ring.jpg",
+      "options": [
+        "Seating ring",
+        "Manhole cover slab",
+        "Gully grate and frame",
+        "Gully guard bags"
+      ],
+      "answer": 0,
+      "explain": "A precast concrete ring that sits on top of the manhole chamber and gives the cover frame a level, solid seat."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/shimpac.jpg",
+      "options": [
+        "Shimpac",
+        "Brickfill",
+        "Clay airbrick",
+        "Plastic airbrick"
+      ],
+      "answer": 0,
+      "explain": "Thin packers used to level and pack out gaps."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/sika-4a.jpg",
+      "options": [
+        "Sika 4a Waterstop",
+        "Setcrete self levelling compound",
+        "Sika Mix plasticiser",
+        "M60 mortar"
+      ],
+      "answer": 0,
+      "explain": "A very fast setting admixture for stopping running water leaks. Mixed with cement and water into a paste and pressed into the leak."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/sika-mix.jpg",
+      "options": [
+        "Sika Mix plasticiser",
+        "Sika 4a Waterstop",
+        "Cold lay macadam",
+        "Setcrete self levelling compound"
+      ],
+      "answer": 0,
+      "explain": "A mortar plasticiser that makes mortar smoother and easier to work."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/speedcheck.jpg",
+      "options": [
+        "Marshalls Speedcheck",
+        "ACO BorderGuard",
+        "Marshalls M380 membrane",
+        "Bullnosed kerb"
+      ],
+      "answer": 0,
+      "explain": "Concrete blocks for building block paved speed ramps (traffic calming)."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/timber-stakes.jpg",
+      "options": [
+        "Timber stakes",
+        "Tensar geogrid",
+        "Terram",
+        "Black annealed tying wire"
+      ],
+      "answer": 0,
+      "explain": "Pointed, treated timber pegs."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/visqueen-tape.jpg",
+      "options": [
+        "Visqueen double sided jointing tape",
+        "Tokstrip",
+        "Brickfill",
+        "Clay airbrick"
+      ],
+      "answer": 0,
+      "explain": "Double sided butyl tape for joining damp-proof and gas membranes with a waterproof, gas resistant seal."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/tying-wire.jpg",
+      "options": [
+        "Black annealed tying wire",
+        "Timber stakes",
+        "Terram",
+        "Tensar geogrid"
+      ],
+      "answer": 0,
+      "explain": "Soft, flexible steel wire for tying things together, above all rebar."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/raindrain-b125.jpg",
+      "options": [
+        "ACO RainDrain B125 (black grate)",
+        "ACO HexDrain",
+        "ACO 23000 D400 channel",
+        "ACO RainDrain A15 (galvanised grate)"
+      ],
+      "answer": 0,
+      "explain": "A linear drainage channel with a black cast iron grate, rated B125. It drains surface water along a line instead of at one gully."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/raindrain-a15.jpg",
+      "options": [
+        "ACO RainDrain A15 (galvanised grate)",
+        "ACO Brickslot",
+        "ACO 23000 D400 channel",
+        "ACO RainDrain B125 (black grate)"
+      ],
+      "answer": 0,
+      "explain": "The same RainDrain channel with a silver galvanised steel grate, rated A15: lower strength than the B125, same uses."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/grano-dust.jpg",
+      "options": [
+        "Grano dust",
+        "Kiln dried sand",
+        "Brushing in grit",
+        "Sharp sand"
+      ],
+      "answer": 0,
+      "explain": "Crushed granite down to fine dust. It compacts very hard and level."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/airbrick-clay.jpg",
+      "options": [
+        "Clay airbrick",
+        "Class A solid red engineering brick",
+        "Visqueen double sided jointing tape",
+        "Brickfill"
+      ],
+      "answer": 0,
+      "explain": "A brick-sized fired clay block full of holes, built into a wall to let air through."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/airbrick-plastic.jpg",
+      "options": [
+        "Plastic airbrick",
+        "Shimpac",
+        "Peep weep vent",
+        "Brickfill"
+      ],
+      "answer": 0,
+      "explain": "A modern plastic alternative to the clay airbrick, for the same jobs."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/aco-23000.jpg",
+      "options": [
+        "ACO 23000 D400 channel",
+        "ACO HexDrain",
+        "ACO RainDrain A15 (galvanised grate)",
+        "ACO RainDrain B125 (black grate)"
+      ],
+      "answer": 0,
+      "explain": "A heavy duty polymer concrete drainage channel with galvanised steel edge rails, rated D400."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/heelguard.jpg",
+      "options": [
+        "Heelguard grate D400",
+        "ACO RainDrain B125 (black grate)",
+        "ACO Brickslot",
+        "ACO HexDrain"
+      ],
+      "answer": 0,
+      "explain": "A slotted grating for the ACO 23000 D400 channel, with slots narrow enough that a shoe heel won’t catch."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/mdpe.jpg",
+      "options": [
+        "MDPE pipe",
+        "MDPE end cap",
+        "RidgiCoil",
+        "Barrier pipe"
+      ],
+      "answer": 0,
+      "explain": "Medium Density Polyethylene pipe, mainly for water supply (and gas)."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/keyblok.jpg",
+      "options": [
+        "Keyblok",
+        "ACO BorderGuard",
+        "Marshalls M380 membrane",
+        "Marshalls Speedcheck"
+      ],
+      "answer": 0,
+      "explain": "Keyline’s interlocking concrete block paving, typically 200 x 100mm."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/setcrete.jpg",
+      "options": [
+        "Setcrete self levelling compound",
+        "Sika Mix plasticiser",
+        "M60 mortar",
+        "Antisol"
+      ],
+      "answer": 0,
+      "explain": "A floor levelling compound poured to smooth an uneven floor before tiles, vinyl or carpet go down."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/tokstrip.jpg",
+      "options": [
+        "Tokstrip",
+        "Clay airbrick",
+        "Class A solid red engineering brick",
+        "Peep weep vent"
+      ],
+      "answer": 0,
+      "explain": "Self-adhesive bitumen strip that seals joints against water, dust and air."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/peep-weep.jpg",
+      "options": [
+        "Peep weep vent",
+        "Brickfill",
+        "Class A solid red engineering brick",
+        "Visqueen double sided jointing tape"
+      ],
+      "answer": 0,
+      "explain": "A small vent pushed into the mortar joints of an external cavity wall."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/test-plug.jpg",
+      "options": [
+        "Test plug",
+        "RidgiCoil",
+        "Hydro-Brake",
+        "MDPE pipe"
+      ],
+      "answer": 0,
+      "explain": "A temporary plug that seals an open pipe end so the run can be air tested for leaks."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/macadam.jpg",
+      "options": [
+        "Cold lay macadam",
+        "M60 mortar",
+        "Antisol",
+        "Sika 4a Waterstop"
+      ],
+      "answer": 0,
+      "explain": "Ready to use bagged asphalt that is laid cold and hardens as it’s compacted."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/hexdrain.jpg",
+      "options": [
+        "ACO HexDrain",
+        "ACO Brickslot",
+        "ACO RainDrain B125 (black grate)",
+        "ACO 23000 D400 channel"
+      ],
+      "answer": 0,
+      "explain": "A domestic drainage channel made from recycled polypropylene that clips together."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/brickslot.jpg",
+      "options": [
+        "ACO Brickslot",
+        "ACO RainDrain A15 (galvanised grate)",
+        "Heelguard grate D400",
+        "ACO HexDrain"
+      ],
+      "answer": 0,
+      "explain": "A slot drain: a channel with only a narrow slot showing, so it blends into block or slab paving."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/climaflex.jpg",
+      "options": [
+        "Climaflex pipe insulation",
+        "Platinum ground floor edge strips",
+        "Kingspan GreenGuard",
+        "M60 mortar"
+      ],
+      "answer": 0,
+      "explain": "Grey flexible foam tube that slips over heating and plumbing pipes."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/geogrid.jpg",
+      "options": [
+        "Tensar geogrid",
+        "Black annealed tying wire",
+        "Terram",
+        "Timber stakes"
+      ],
+      "answer": 0,
+      "explain": "A plastic mesh laid in the ground that interlocks with stone to make the layer stronger."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/terram.jpg",
+      "options": [
+        "Terram",
+        "Timber stakes",
+        "Black annealed tying wire",
+        "Tensar geogrid"
+      ],
+      "answer": 0,
+      "explain": "A permeable, non-woven geotextile that keeps layers apart (such as soil and stone) while letting water through."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/sharp-sand.jpg",
+      "options": [
+        "Sharp sand",
+        "Grano dust",
+        "Brushing in grit",
+        "Kiln dried sand"
+      ],
+      "answer": 0,
+      "explain": "Coarse, gritty sand with angular grains."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/half-battered.jpg",
+      "options": [
+        "Half battered kerb",
+        "Bullnosed kerb",
+        "ACO BorderGuard",
+        "Marshalls Speedcheck"
+      ],
+      "answer": 0,
+      "explain": "A concrete kerb with a flat top and a sloping face."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/bullnosed.jpg",
+      "options": [
+        "Bullnosed kerb",
+        "Half battered kerb",
+        "Marshalls Speedcheck",
+        "Marshalls M380 membrane"
+      ],
+      "answer": 0,
+      "explain": "A concrete kerb with a rounded top edge."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/m380.jpg",
+      "options": [
+        "Marshalls M380 membrane",
+        "ACO BorderGuard",
+        "Bullnosed kerb",
+        "Keyblok"
+      ],
+      "answer": 0,
+      "explain": "An impermeable membrane that lines the sub-base of a “Type C” permeable paving system so the water is held in the paving, not let into the ground."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/brickfill.jpg",
+      "options": [
+        "Brickfill",
+        "Peep weep vent",
+        "Visqueen double sided jointing tape",
+        "Shimpac"
+      ],
+      "answer": 0,
+      "explain": "Closed-cell polyethylene foam strip for movement joints in brickwork and blockwork."
+    },
+    {
+      "q": "Which product is in the photo?",
+      "img": "img/products/box-culvert.jpg",
+      "options": [
+        "Box culvert",
+        "Barrier pipe",
+        "Hydro-Brake",
+        "RidgiCoil"
+      ],
+      "answer": 0,
+      "explain": "A four-sided reinforced concrete box section laid under a road, railway or embankment."
+    }
+  ]
+}

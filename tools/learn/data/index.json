@@ -14,6 +14,13 @@
       "blurb": "Plastic and clay drain pipe: couplers, bends, junctions, chambers, rodding eyes, gullies, adaptors, and how to choose and fit them.",
       "file": "drainage-110.json",
       "icon": "pipe"
+    },
+    {
+      "id": "keyline-products",
+      "title": "Keyline products",
+      "blurb": "Everyday branch products with photos: what each is, what it's for, the names customers use and how to find it on POS.",
+      "file": "keyline-products.json",
+      "icon": "box"
     }
   ]
 }

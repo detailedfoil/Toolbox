@@ -31,7 +31,8 @@
 
   /* Every flashcard for a category: the written ones (deck "words") and one per table row (deck "codes"). */
   function cards(cat) {
-    var out = (cat.cards || []).map(function (c) { return { id: key(c.front), front: c.front, back: c.back, deck: 'words' }; });
+    // a picture card's id includes its photo, as every picture card asks the same question
+    var out = (cat.cards || []).map(function (c) { return { id: key(c.front + (c.img || '')), front: c.front, back: c.back, deck: c.img ? 'pics' : 'words', img: c.img }; });
     tables(cat).forEach(function (t) {
       if (!t.card) return;
       t.rows.filter(usable).forEach(function (r) {
@@ -63,12 +64,16 @@
     return out;
   }
 
-  /* A quiz of n questions: about two thirds written questions, the rest made from the tables. Options shuffled. */
+  /* A quiz of n questions: about two thirds written questions, the rest made from the tables. Options shuffled.
+     Photo questions ({img}, "Which product is in the photo?") are at most 4 in 10, so the rest of the quiz isn't crowded out. */
   function quiz(cat, n, seed) {
     var rand = rng(seed);
-    var written = shuffle(cat.quiz || [], rand).map(function (q) {
-      return { id: key(q.q), q: q.q, right: q.options[q.answer], wrong: q.options.filter(function (o, i) { return i !== q.answer; }), explain: q.explain };
+    var all = shuffle(cat.quiz || [], rand).map(function (q) {
+      return { id: key(q.q + (q.img || '')), q: q.q, img: q.img, right: q.options[q.answer], wrong: q.options.filter(function (o, i) { return i !== q.answer; }), explain: q.explain };
     });
+    var pics = all.filter(function (q) { return q.img; }), plain = all.filter(function (q) { return !q.img; });
+    var wantPics = Math.min(pics.length, Math.max(Math.round(n * 0.4), n - plain.length));
+    var written = plain.slice(0, n - wantPics).concat(pics.slice(0, wantPics));
     var made = shuffle(tableQuestions(cat), rand);
     var wantMade = Math.min(made.length, Math.round(n / 3)), wantWritten = Math.min(written.length, n - wantMade);
     wantMade = Math.min(made.length, n - wantWritten);
@@ -77,7 +82,7 @@
     })), rand);
     return picked.map(function (q) {
       var options = shuffle([q.right].concat(q.wrong), rand);
-      return { id: q.id, q: q.q, options: options, answer: options.indexOf(q.right), explain: q.explain };
+      return { id: q.id, q: q.q, img: q.img, options: options, answer: options.indexOf(q.right), explain: q.explain };
     });
   }
 
