@@ -10,7 +10,7 @@ const L = loadModule('tools/learn/learn.js');
 const DATA = path.join(REPO, 'tools/learn/data');
 const read = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
 const index = read('index.json');
-const cats = index.categories.map((c) => ({ entry: c, cat: read(c.file) }));
+const cats = index.categories.filter((c) => c.file).map((c) => ({ entry: c, cat: read(c.file) }));     // a link is a page of its own
 const TYPES = ['text', 'terms', 'ranges', 'matrix', 'table', 'qa', 'radius', 'flags', 'products'];
 
 test('every category in the index has its file, a matching id and the parts the page needs', () => {
@@ -33,6 +33,16 @@ test('every category in the index has its file, a matching id and the parts the 
       if (s.type === 'table') s.rows.forEach((r) => assert.ok(r.name && r.ref && r.group, s.id + ': every row needs a name, ref and group'));
     }
     assert.ok(cat.cards.length >= 10 && cat.quiz.length >= 10, entry.id + ' needs at least 10 flashcards and 10 quiz questions');
+  }
+});
+
+test('every entry in the index has a file or links to a page of its own (the Travis Perkins Products game)', () => {
+  const ids = index.categories.map((c) => c.id);
+  assert.equal(new Set(ids).size, ids.length, 'every entry needs its own id');
+  for (const c of index.categories) {
+    assert.ok(!c.file !== !c.link, c.id + ': needs a file or a link, not both');
+    assert.ok(c.id && c.title && c.blurb, c.id + ' needs an id, title and blurb');
+    if (c.link) assert.ok(fs.existsSync(path.join(REPO, 'tools', c.link)), c.link + ' should be a page in tools/');
   }
 });
 

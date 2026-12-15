@@ -565,6 +565,24 @@ explain changes in plain English and say what they'll see.
   (`{title, intro, rows: [{group, name, ref, note}]}`). detailedfoil will be adding more products. The learning page's look-up
   tables link to it. Kerbs share a few Ref Nos between two uses (listed in their Things to check), so only the same code and
   name counts as a repeat. Light colours (detailedfoil, 14 Dec 2026: "i dont like how dark it is"): product-codes.css overrides learn.css's navy on this page only.
+- `tp-products`: Travis Perkins Products, a game for learning the products on travisperkins.co.uk (built 15 Dec 2026 for detailedfoil).
+  It sits inside Product Learning: its entry in `learn/data/index.json` has `link` (a page of its own) instead of `file`, and
+  the tile shows the best score (`tpp-best`). TP website products only (not the Keyline set), no prices (detailedfoil). A
+  parody look, "Trivia Perkins", in TP-like colours (dark green header, amber badge and buttons, white rounded cards on light
+  grey), like CrashFix on Product Search: an idea of their site, not a copy. Five games: Name it (photo, pick its name; now and
+  then "what would the trade call this?"), Spot it (a customer asks, by name or in the trade's words; tap the photo out of 4),
+  Type it (type any word of its name or trade word; a slip is allowed in words of 5+ letters, two in 8+; the make alone is half
+  points; hints halve the points), Close up (the photo starts zoomed in on the product and zooms out: answer early for more) and
+  Mixed bag. Three hard hats (lives), promoted every 3 right with a quicker clock (`SPEED` in game.js), 3 in a row doubles the
+  points; a high score table (best 10 a game) and what you've got right stay on the phone (`tpp-*` in localStorage). Department
+  chips pick what to play (8 products at least). `game.js` (window.TPGame / module.exports, shared with the tests) is the rules:
+  the world from the three files, questions, judging typed words, points, decks that bring back what you got wrong; `app.js` the
+  screens; `tp.css`. **Trade words** (`data/terms.json`, written by hand, one rule per line; detailedfoil doesn't know the trade
+  words, so they were looked up for him; leave out mastic, which he knows): `t` the trade word, `say` what a customer says, `why`,
+  `name` / `not` regexes on the product name, `cats` (the product's category slug, any category above it (`up` in
+  categories.json) or its department), `keep` (a word in TP's own name that the trade use too), `also`, `sizes` (timber and
+  sheet sizes to inches and feet). Every rule was run over all of the site map's product names (about 22,000; 6,700 get a
+  word) to catch false hits: do the same for a new rule. The products come from the robot below.
 - `postcode-finder`: Postcode Finder (Keyline, linked from `keyline.html`). Built 11 Dec 2026 from detailedfoil's photos of the 2024
   branch coverage maps (13 maps, one per branch: Ashford, Basingstoke, Braintree, Canning Town, Hayes, Milton Keynes, Northampton,
   Northfleet, Norwich, Portsmouth, Reading, Swindon, Willesden). `data/coverage.json` keeps each map as it is on the wall: its
@@ -616,13 +634,27 @@ explain changes in plain English and say what they'll see.
   smoke test; a row that has only ever failed counts as new only when its address changes, `fail.url`). Run it by hand in
   `raw` mode to save every store page as it came back to the `diag-compare` branch, for working out a new store's layout
   (`extra` adds more addresses, `textonly` reads just the text: quick, for looking through stores' search pages).
+- `.github/workflows/tp-products.yml` runs `.github/tp-products/check.mjs` (with `read.mjs`, the page readers and the "one of
+  each kind" rules) at 03:17 UTC every day for up to 200 minutes, by hand (`count`, 0 = no limit), and for 5 pages on a push to
+  `main` that changes the robot. It reads TP's site maps (at most weekly), then category pages through jina, about one every
+  25 s, uneven, with longer breaks. From each category it keeps up to 3 different KINDS (`PER_CATEGORY`; 1 or 2 where it's one
+  thing in many styles, `FEWER`: doors, worktops, tiles...; `SKIP_CATEGORIES`: offers, paint colours): other sizes and colours of
+  the same thing are left out (`sameKind`; detailedfoil, 15 Dec 2026: one tongue and groove, one door, not every size). Photos at
+  400 px from TP's own image server (non-JPEGs through wsrv.nl); one under 2,000 bytes is a plain colour square and doesn't
+  count. Each run re-checks every category's saved listing against the rules, so a rule change tidies what's there (bump
+  `RULES` in read.mjs to also re-read the site maps). It saves after every page. 4 failures in a row = an hour's pause, 3
+  pauses = it stops (the run fails and GitHub emails); a failed category is tried again after 2 days, every category is read
+  again after 45 days (`REREAD_DAYS`). The sandbox can't reach travisperkins.co.uk (it's refused), so all reading happens on
+  GitHub. NEVER use TP's internal GraphQL API (`/graphql`, `/federation-graphql`): it isn't public. Site maps, pages and jina
+  only. Tests: `.github/tests/tp-products.test.mjs` (the readers on saved pages, `fixtures/tp-*.txt`; the kind rules; a whole
+  run against a pretend site; terms.json; the game rules).
 - `.github/tests/`: the tests. The checks are run against a pretend jina and Screwfix
   (`mock-screwfix.mjs`, with the made-up products in `scenarios.mjs`), so the tests never touch the real sites.
 
 ## Things that are easy to break
 
 - **Files written by robots.** `tools/shelf-check/data/prices.json`, `phone.json` and
-  `tools/counter-trial/data/prices.json`, `ticks.json`, `tools/fuel/data/prices.json`, `tools/price-compare/data/prices.json`, `tools/product-search/data/web-names.json` and `desc-words.json` are written by the GitHub checks, or by the pages
+  `tools/counter-trial/data/prices.json`, `ticks.json`, `tools/fuel/data/prices.json`, `tools/price-compare/data/prices.json`, `tools/product-search/data/web-names.json` and `desc-words.json`, and `tools/tp-products/data/products.json`, `categories.json`, `tiles.json` and `photos/` are written by the GitHub checks, or by the pages
   through the GitHub API with a token saved on a phone. Don't edit them by hand, and pull before you push:
   the checks commit to `main` most nights.
 - **The page reader** (`tools/price-tickets/lookup.js`) is behind every price on the site. Bump `VERSION`
