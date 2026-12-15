@@ -25,6 +25,7 @@
   ];
   var HAT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17h18v2.2H3z" fill="#f8ac00"/><path d="M4.5 17c0-4.6 3.1-8.4 7.5-8.4s7.5 3.8 7.5 8.4z" fill="#f8ac00"/><path d="M10.2 8.8 11 5.6h2l.8 3.2" fill="#ffd15c"/></svg>';
   var PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>';
+  var OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
   var RIGHT = ['Right!', 'Spot on!', 'Nailed it!', 'Sorted!', 'Bang on!', 'Correct!'];
 
   var world = null, game = null;
@@ -38,6 +39,18 @@
   function modeOf(id) { return MODES.filter(function (m) { return m.id === id; })[0] || MODES[0]; }
   function icon(m) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + m.icon + '</svg>'; }
   function where(it) { return esc(it.deptName) + ' &rsaquo; ' + esc(it.catName); }
+  // its page on travisperkins.co.uk, in a new tab, so the game stays where it was (detailedfoil, 15 Dec 2026)
+  function siteLink(it, cls) {
+    return '<a class="' + (cls || 'tp-site') + '" href="' + esc(G.siteUrl(it)) + '" target="_blank" rel="noopener">See it on TP' + OUT + '</a>';
+  }
+  // the part of the screen a phone's keyboard leaves free, for Type it (the keyboard stays up there)
+  function fit() {
+    var vv = window.visualViewport, s = document.documentElement.style;
+    s.setProperty('--vvh', Math.round(vv ? vv.height : window.innerHeight) + 'px');
+    s.setProperty('--vvt', Math.round(vv ? vv.offsetTop : 0) + 'px');
+  }
+  if (window.visualViewport) { window.visualViewport.addEventListener('resize', fit); window.visualViewport.addEventListener('scroll', fit); }
+  window.addEventListener('resize', fit);
   function learned() { var p = load(KEY.progress, {}), n = 0; for (var k in p) if (p[k][0] > 0) n++; return n; }
   function setBasket() { document.getElementById('basketN').textContent = fmt(learned()); }
   function deptOf(slug) { return world.depts.filter(function (d) { return d.slug === slug; })[0]; }
@@ -138,11 +151,12 @@
   function stopGame() {
     if (!game) return;
     stopClock();
-    clearTimeout(game.auto);
     game = null;
     document.body.classList.remove('tp-playing');
+    document.documentElement.classList.remove('tp-typing');
     var r = document.querySelector('.tp-reveal');
     if (r) r.remove();
+    document.querySelectorAll('.tp-pop').forEach(function (p) { p.remove(); });
   }
 
   function next() {
@@ -155,7 +169,7 @@
     var kind = game.mode === 'mix' ? G.mixedKind(Math.random) : game.mode;
     var q = G.question(world, item, kind, G.level(game.correct), null, game.pool);
     if (q.options && q.options.length < 4) { if (++game.broken < 5) return next(); }
-    game.q = q; game.answered = false; game.hints = 0; game.tries = 0;
+    game.q = q; game.answered = false; game.hints = 0; game.tries = 0; game.t0 = 0; game.gone = 0;
     game.rounds++;
     draw(q);
   }
@@ -176,46 +190,39 @@
   }
 
   function draw(q) {
-    var it = q.item, body = '', kinds = { name: 'Name it', photo: 'Spot it', type: 'Type it', zoom: 'Close up' };
+    var it = q.item, body = '', imgs, kinds = { name: 'Name it', photo: 'Spot it', type: 'Type it', zoom: 'Close up' };
     var tag = game.mode === 'mix' ? '<span class="tp-kindtag">' + kinds[q.kind] + '</span>' : '';
     var streak = game.streak >= 3 ? '<span class="tp-streak">' + game.streak + ' in a row</span>' : '';
-    if (q.kind === 'photo') {
-      body = '<p class="tp-prompt">' + tag + esc(q.prompt) + streak + '</p>' +
-        '<div class="tp-say"><span class="tp-say-who">' + PERSON + '</span>' + (q.ask === 'trade' ? '“' + esc(q.say) + '”' : esc(q.say)) + '</div>' +
-        '<div class="tp-grid">' + q.options.map(function (o, i) {
-          return '<button type="button" class="tp-tile" data-i="' + i + '" aria-label="Photo ' + (i + 1) + '"><kbd>' + (i + 1) + '</kbd><img alt="" src="' + photo(o.code) + '"></button>';
-        }).join('') + '</div>';
-    } else if (q.kind === 'type') {
-      body = '<p class="tp-prompt">' + tag + esc(q.prompt) + streak + '</p>' +
-        '<div class="tp-photo"><img alt="A product photo" src="' + photo(it.code) + '"></div>' +
-        '<form class="tp-typeform" id="typed" autocomplete="off"><input id="word" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="One word is enough" aria-label="A word from its name">' +
-        '<button class="tp-btn" type="submit">Go</button></form><p class="tp-try" id="try" role="status"></p>' +
-        '<div class="tp-hintrow"><button type="button" class="tp-hint" id="hint">Hint (half points)</button><button type="button" class="tp-hint" id="pass">Pass</button></div><p class="tp-hinttext" id="hinttext"></p>';
-    } else {
-      body = '<p class="tp-prompt">' + tag + esc(q.prompt) + streak + '</p>' +
-        '<div class="tp-photo' + (q.kind === 'zoom' ? ' zoom' : '') + '"><img alt="A product photo" src="' + photo(it.code) + '"></div>' +
-        '<div class="tp-opts' + (q.ask === 'trade' ? ' two' : '') + '">' + q.options.map(function (o, i) {
-          return '<button type="button" class="tp-opt" data-i="' + i + '"><kbd>' + (i + 1) + '</kbd><span>' + esc(o.text) + '</span></button>';
-        }).join('') + '</div>';
-    }
-    app.innerHTML = bar() + '<div class="tp-timer" id="timer"><i></i></div><div class="tp-q tp-k-' + q.kind + '">' + body + '</div>';
-    document.getElementById('quit').addEventListener('click', over);
-    app.querySelectorAll('[data-i]').forEach(function (b) {
-      b.addEventListener('click', function () { choose(Number(b.getAttribute('data-i'))); });
-    });
-    if (q.kind === 'type') {
-      document.getElementById('typed').addEventListener('submit', function (e) { e.preventDefault(); typed(); });
-      document.getElementById('hint').addEventListener('click', hint);
-      document.getElementById('pass').addEventListener('click', function () { if (!game.answered) { game.answered = true; stopClock(); finish(false, { passed: true }); } });
+    if (q.kind === 'type') imgs = drawType(q, tag, streak);
+    else {
+      document.documentElement.classList.remove('tp-typing');
+      if (q.kind === 'photo') {
+        body = '<p class="tp-prompt">' + tag + esc(q.prompt) + streak + '</p>' +
+          '<div class="tp-say"><span class="tp-say-who">' + PERSON + '</span>' + (q.ask === 'trade' ? '“' + esc(q.say) + '”' : esc(q.say)) + '</div>' +
+          '<div class="tp-grid">' + q.options.map(function (o, i) {
+            return '<button type="button" class="tp-tile" data-i="' + i + '" aria-label="Photo ' + (i + 1) + '"><kbd>' + (i + 1) + '</kbd><img alt="" src="' + photo(o.code) + '"></button>';
+          }).join('') + '</div>';
+      } else {
+        body = '<p class="tp-prompt">' + tag + esc(q.prompt) + streak + '</p>' +
+          '<div class="tp-photo' + (q.kind === 'zoom' ? ' zoom' : '') + '"><img alt="A product photo" src="' + photo(it.code) + '"></div>' +
+          '<div class="tp-opts' + (q.ask === 'trade' ? ' two' : '') + '">' + q.options.map(function (o, i) {
+            return '<button type="button" class="tp-opt" data-i="' + i + '"><kbd>' + (i + 1) + '</kbd><span>' + esc(o.text) + '</span></button>';
+          }).join('') + '</div>';
+      }
+      app.innerHTML = bar() + '<div class="tp-timer" id="timer"><i></i></div><div class="tp-q tp-k-' + q.kind + '">' + body + '</div>';
+      document.getElementById('quit').addEventListener('click', over);
+      app.querySelectorAll('[data-i]').forEach(function (b) {
+        b.addEventListener('click', function () { choose(Number(b.getAttribute('data-i'))); });
+      });
+      imgs = [].slice.call(app.querySelectorAll('.tp-q img'));
     }
     // the clock starts once the photos are in (a slow connection shouldn't cost time)
-    var imgs = [].slice.call(app.querySelectorAll('.tp-q img')), waiting = imgs.length, started = false;
+    var waiting = imgs.length, started = false;
     var go = function () {
       if (started || !game || game.q !== q) return;
       started = true; game.skipped = 0;
       if (q.kind === 'zoom') q.focus = focusOf(imgs[0]);
       startClock(q);
-      if (q.kind === 'type' && window.matchMedia('(pointer: fine)').matches) document.getElementById('word').focus();
     };
     // a missing photo: skip this question without counting it (a run of them means no signal)
     var bad = function () {
@@ -234,6 +241,50 @@
     });
     setTimeout(go, 6000);
     preload();
+  }
+  /* Type it: the screen is made once and its answer box kept from one question to the next, so a phone's keyboard stays
+     up the whole game; the screen shrinks to the space above the keyboard (fit, tp.css .tp-typing) and the answer
+     shows under the box, not in a card from the bottom that the keyboard would hide (detailedfoil, 15 Dec 2026).
+     The box's Go (or Enter) answers, then moves on. -> the photos to wait for */
+  function drawType(q, tag, streak) {
+    var view = app.querySelector('.tp-k-type');
+    if (!view) {
+      app.innerHTML = bar() + '<div class="tp-timer" id="timer"><i></i></div><div class="tp-q tp-k-type">' +
+        '<p class="tp-prompt" id="tprompt"></p><div class="tp-photobox"><div class="tp-photo" id="tphoto"></div></div>' +
+        '<form class="tp-typeform" id="typed" autocomplete="off"><input id="word" type="text" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="One word is enough" aria-label="A word from its name">' +
+        '<button class="tp-btn" type="submit" id="goBtn">Go</button></form><div class="tp-under" id="under"></div></div>';
+      document.getElementById('quit').addEventListener('click', over);
+      view = app.querySelector('.tp-k-type');
+      document.getElementById('typed').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!game) return;
+        if (!game.answered) typed();
+        else if (document.querySelector('.tp-res')) next();
+      });
+      // a tap on this screen (a button, the photo) leaves the answer box focused, so the keyboard stays up
+      view.addEventListener('mousedown', function (e) { if (!e.target.closest('input, a')) e.preventDefault(); });
+    } else {
+      refreshBar();
+      document.querySelector('#timer i').style.transform = '';
+      document.getElementById('timer').classList.remove('low');
+    }
+    document.documentElement.classList.add('tp-typing');
+    fit();
+    document.getElementById('tprompt').innerHTML = tag + esc(q.prompt) + streak;
+    document.getElementById('tphoto').innerHTML = '<img alt="A product photo" src="' + photo(q.item.code) + '">';
+    document.getElementById('goBtn').textContent = 'Go';
+    document.getElementById('under').innerHTML = '<p class="tp-try" id="try" role="status"></p>' +
+      '<div class="tp-hintrow"><button type="button" class="tp-hint" id="hint">Hint (half points)</button><button type="button" class="tp-hint" id="pass">Pass</button></div>' +
+      '<p class="tp-hinttext" id="hinttext"></p>';
+    document.getElementById('hint').addEventListener('click', hint);
+    document.getElementById('pass').addEventListener('click', function () {
+      if (game && !game.answered) { game.answered = true; stopClock(); finish(false, { passed: true }); }
+    });
+    var input = document.getElementById('word');
+    input.value = '';
+    // focused straight away, in the tap or key press that brought the question up, so a phone opens its keyboard
+    try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+    return [document.querySelector('#tphoto img')];
   }
   function preload() {
     var up = game.deck[game.i];
@@ -352,8 +403,7 @@
         }
       });
     }
-    var input = document.getElementById('word');
-    if (input) { input.disabled = true; input.blur(); }
+    // Type it: the answer box stays as it is (focused, so the keyboard stays up); its Go now moves on
     refreshBar();
     if (ok && G.level(game.correct) > before) pop('Promoted!', G.rank(game.correct) + ' · faster now');
     reveal(ok, pts, info);
@@ -367,18 +417,22 @@
     setTimeout(function () { p.remove(); }, 1900);
   }
 
-  function tradeBox(it, q) {
+  function tradeBox(it, q, most) {
     if (!it.terms.length) return '';
-    var shown = it.terms.slice(0, 2);
-    if (q && q.term && shown.indexOf(q.term) < 0) shown = [q.term].concat(shown).slice(0, 2);
+    most = most || 2;
+    var shown = it.terms.slice(0, most);
+    if (q && q.term && shown.indexOf(q.term) < 0) shown = [q.term].concat(shown).slice(0, most);
     return '<div class="tp-trade">' + shown.map(function (t) {
       return '<p>' + (t.keep ? '<b>' + esc(t.t) + ':</b> ' : 'The trade say <b>' + esc(t.t) + '</b>. ') + esc(t.why) + '</p>';
     }).join('') + '</div>';
   }
 
+  /* the answer. The game waits here until Next (nothing moves on by itself: the clock has stopped), so there's time to
+     read it or look the product up on the TP site (detailedfoil, 15 Dec 2026) */
   function reveal(ok, pts, info) {
     var q = game.q, it = q.item, over = game.lives <= 0;
     var verdict = ok ? RIGHT[Math.floor(Math.random() * RIGHT.length)] : info.timeout ? 'Out of time!' : info.passed ? 'Passed.' : 'Not quite.';
+    var score = ok ? '+' + fmt(pts) : (game.lives > 0 ? game.lives + ' hard hat' + (game.lives === 1 ? '' : 's') + ' left' : 'No hard hats left');
     var note = '';
     if (ok && info.judged) {
       var j = info.judged;
@@ -392,44 +446,38 @@
     } else if (!ok && info.picked && info.picked.item) {
       note = 'You picked: ' + esc(info.picked.item.name);
     }
+    if (q.kind === 'type') {
+      // under the answer box, above the keyboard; the box's Go button (and the keyboard's) moves on
+      document.getElementById('under').innerHTML = '<div class="tp-res' + (ok ? '' : ' bad') + '" role="status">' +
+        '<p class="tp-verdict"><b>' + verdict + '</b><span>' + score + '</span></p>' +
+        '<p class="tp-res-name"><b>' + esc(it.name) + '</b>' + siteLink(it) + '</p>' +
+        (note ? '<p class="tp-picked">' + note + '</p>' : '') + tradeBox(it, null, 1) + '</div>';
+      document.getElementById('goBtn').innerHTML = over ? 'Score' : 'Next &rsaquo;';
+      return;
+    }
     var blurb = !ok && it.blurb ? '<p class="tp-more">' + esc(it.blurb.length > 220 ? it.blurb.slice(0, 217).replace(/\s+\S*$/, '') + '…' : it.blurb) + '</p>' : '';
     var r = document.createElement('div');
     r.className = 'tp-reveal' + (ok ? '' : ' bad');
     r.setAttribute('role', 'dialog');
     r.setAttribute('aria-label', verdict);
-    r.innerHTML = '<div class="tp-reveal-in"><p class="tp-verdict"><b>' + verdict + '</b><span>' + (ok ? '+' + fmt(pts) : (game.lives > 0 ? game.lives + ' hard hat' + (game.lives === 1 ? '' : 's') + ' left' : 'No hard hats left')) + '</span></p>' +
+    r.innerHTML = '<div class="tp-reveal-in"><p class="tp-verdict"><b>' + verdict + '</b><span>' + score + '</span></p>' +
       '<div class="tp-prod"><img alt="" src="' + photo(it.code) + '"><div><b>' + esc(it.name) + '</b><span>' + where(it) + ' &middot; Product Code ' + esc(it.code) + '</span></div></div>' +
       (note ? '<p class="tp-picked">' + note + '</p>' : '') + tradeBox(it, q) + blurb +
-      '<div class="tp-next-wrap"><button type="button" class="tp-btn wide" id="next">' + (over ? 'See your score' : 'Next &rsaquo;') + '</button><i class="tp-auto" id="auto"></i></div></div>';
+      '<div class="tp-next-row">' + siteLink(it, 'tp-btn ghost tp-site') + '<button type="button" class="tp-btn" id="next">' + (over ? 'See your score' : 'Next &rsaquo;') + '</button></div></div>';
     document.body.appendChild(r);
     var nextBtn = document.getElementById('next');
-    nextBtn.addEventListener('click', function () { clearTimeout(game && game.auto); next(); });
+    nextBtn.addEventListener('click', function () { next(); });
     if (window.matchMedia('(pointer: fine)').matches) nextBtn.focus({ preventScroll: true });
-    // a right answer moves on by itself after a moment (a tap on the card stops that, to read it)
-    if (ok && !over) {
-      var wait = 2200 + (it.terms.length ? 1800 : 0), bar = document.getElementById('auto'), t0 = performance.now();
-      var grow = function (now) {
-        if (!game || !bar.isConnected || game.held) return;
-        bar.style.width = Math.min(100, (now - t0) / wait * 100) + '%';
-        if (now - t0 < wait) requestAnimationFrame(grow);
-      };
-      game.held = false;
-      requestAnimationFrame(grow);
-      game.auto = setTimeout(function () { if (game && !game.held && r.isConnected) next(); }, wait);
-      r.addEventListener('pointerdown', function (e) {
-        if (e.target === nextBtn || !game) return;
-        game.held = true; clearTimeout(game.auto); bar.style.width = '0';
-      });
-    }
   }
 
   document.addEventListener('keydown', function (e) {
     if (!game || e.altKey || e.ctrlKey || e.metaKey) return;
     var typing = document.activeElement && document.activeElement.id === 'word';
     if (!game.answered && !typing && /^[1-4]$/.test(e.key) && game.q && game.q.options) { e.preventDefault(); choose(Number(e.key) - 1); }
-    else if (game.answered && (e.key === 'Enter' || e.key === ' ') && document.getElementById('next')) {
-      if (document.activeElement && document.activeElement.id === 'next') return;  // the button does it
-      e.preventDefault(); clearTimeout(game.auto); next();
+    else if (game.answered && !typing && (e.key === 'Enter' || e.key === ' ') && (document.getElementById('next') || document.querySelector('.tp-res'))) {
+      // (in the answer box, its own Go does it)
+      if (document.activeElement && (document.activeElement.id === 'next' || document.activeElement.tagName === 'A')) return;  // the button or link does it
+      e.preventDefault(); next();
     } else if (e.key === 'Escape') over();
   });
 
@@ -463,7 +511,7 @@
     html += '<p class="tp-section-h">' + esc(m.title) + ' high scores</p><div class="card tp-tablewrap" id="table">' + table(scores[g.mode] || [], entry) + '</div>';
     if (g.missed.length) {
       html += '<p class="tp-section-h">Products to learn</p><div class="tp-missed">' + g.missed.map(function (it) {
-        return '<div class="card"><div class="tp-prod" style="padding:8px"><img alt="" loading="lazy" src="' + photo(it.code) + '"><div><b>' + esc(it.name) + '</b><span>' + where(it) + '</span></div></div>' +
+        return '<div class="card"><div class="tp-prod" style="padding:8px"><img alt="" loading="lazy" src="' + photo(it.code) + '"><div><b>' + esc(it.name) + '</b><span>' + where(it) + '</span>' + siteLink(it) + '</div></div>' +
           (it.terms.length ? '<div style="padding:0 8px 8px">' + tradeBox(it) + '</div>' : '') + '</div>';
       }).join('') + '</div>';
     }
@@ -513,7 +561,8 @@
   /* ---------- looking through the products ---------- */
   function itemCard(it) {
     return '<div class="tp-item"><img alt="" loading="lazy" src="' + photo(it.code) + '"><b>' + esc(it.name) + '</b><div class="code">Product Code: ' + esc(it.code) + '</div>' +
-      (it.terms.length ? '<div class="tp-tags">' + it.terms.map(function (t) { return '<span class="tp-tag' + (t.keep ? ' keep' : '') + '" title="' + esc(t.why) + '">' + esc(t.t) + '</span>'; }).join('') + '</div>' : '') + '</div>';
+      (it.terms.length ? '<div class="tp-tags">' + it.terms.map(function (t) { return '<span class="tp-tag' + (t.keep ? ' keep' : '') + '" title="' + esc(t.why) + '">' + esc(t.t) + '</span>'; }).join('') + '</div>' : '') +
+      siteLink(it) + '</div>';
   }
   function browseView(q) {
     document.title = 'All the products · Travis Perkins Products';

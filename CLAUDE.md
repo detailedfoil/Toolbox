@@ -575,7 +575,14 @@ explain changes in plain English and say what they'll see.
   points; hints halve the points), Close up (the photo starts zoomed in on the product and zooms out: answer early for more) and
   Mixed bag. Three hard hats (lives), promoted every 3 right with a quicker clock (`SPEED` in game.js), 3 in a row doubles the
   points; a high score table (best 10 a game) and what you've got right stay on the phone (`tpp-*` in localStorage). Department
-  chips pick what to play (8 products at least). `game.js` (window.TPGame / module.exports, shared with the tests) is the rules:
+  chips pick what to play (8 products at least). After an answer the clock stops and the game waits for Next (Enter / space on a
+  computer): nothing moves on by itself (detailedfoil, 15 Dec 2026, so there's time to read it and look at the site). Every answer,
+  the end screen's "Products to learn" and the product list have "See it on TP" (a new tab; `siteUrl` in game.js makes
+  `/<category>/<name>/p/<code>` the way the site maps write it, and the site finds a product by the code alone). Type it builds its
+  screen once and keeps the same answer box, focused, all game, so a phone's keyboard stays up (taps elsewhere on it can't take
+  the focus; the answer shows under the box, whose Go becomes Next, so the keyboard's own Go moves on). It fits the space above
+  the keyboard (`fit()` in app.js sets `--vvh` / `--vvt` from visualViewport; the page asks for `interactive-widget=resizes-content`;
+  the photo shrinks to fit) and, on a phone on its side, puts the photo beside the box. `game.js` (window.TPGame / module.exports, shared with the tests) is the rules:
   the world from the three files, questions, judging typed words, points, decks that bring back what you got wrong; `app.js` the
   screens; `tp.css`. **Trade words** (`data/terms.json`, written by hand, one rule per line; detailedfoil doesn't know the trade
   words, so they were looked up for him; leave out mastic, which he knows): `t` the trade word, `say` what a customer says, `why`,

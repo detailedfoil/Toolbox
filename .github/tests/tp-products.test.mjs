@@ -573,3 +573,14 @@ test('the high score table keeps the best ten', () => {
   const p = G.record(G.record({}, 'A', true), 'A', false);
   assert.deepEqual(plain(p.A), [1, 1]);
 });
+
+test('"See it on TP" goes to the product\'s own page on travisperkins.co.uk, the way its site maps write it', () => {
+  assert.equal(G.siteUrl({ code: '758775', name: 'Wavin OsmaWeld double socket 50mm white', cat: 'solvent-weld-waste-pipe' }),
+    'https://www.travisperkins.co.uk/solvent-weld-waste-pipe/wavin-osmaweld-double-socket-50mm-white/p/758775');
+  // & and + are spelt out, accents and other marks dropped, runs of anything else become one dash
+  assert.equal(G.siteUrl({ code: '1', name: 'Nuts & Bolts + Washers (Pack of 10) – Café', cat: 'fixings' }),
+    'https://www.travisperkins.co.uk/fixings/nuts-and-bolts-plus-washers-pack-of-10-cafe/p/1');
+  assert.equal(G.siteUrl({ code: '2', name: '18 × 1.5m', cat: '' }), 'https://www.travisperkins.co.uk/18-1-5m/p/2');
+  // the site finds a product by its code alone, so the address always ends with it
+  assert.match(G.siteUrl({ code: '3' }), /\/p\/3$/);
+});

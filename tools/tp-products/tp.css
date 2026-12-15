@@ -156,7 +156,6 @@ h2 { font-size: 19px; margin: 0 0 4px; font-weight: 800; }
 .tp-photo img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .tp-photo.zoom img { will-change: transform; }
 .tp-photo .tp-spin, .tp-tile .tp-spin { position: absolute; inset: 0; display: grid; place-items: center; color: var(--mut); font-size: 14px; }
-.tp-k-type .tp-photo { width: min(100%, 34vh); }
 .tp-opts { display: grid; gap: 8px; }
 .tp-opt {
   width: 100%; text-align: left; border: 2px solid var(--line); background: #fff; border-radius: 8px; padding: 11px 12px;
@@ -214,6 +213,43 @@ h2 { font-size: 19px; margin: 0 0 4px; font-weight: 800; }
 .tp-hinttext { margin: 0; font-size: 15px; }
 .tp-try { color: var(--bad); font-weight: 700; font-size: 14px; margin: 6px 0 0; min-height: 1.2em; }
 
+/* Type it: the screen fits the part a phone's keyboard leaves free (--vvh / --vvt from visualViewport, app.js fit()),
+   so the keyboard stays up all game without covering the photo, the answer box or the answer */
+html.tp-typing, html.tp-typing body { overflow: hidden; height: 100%; }
+.tp-typing .tp-main {
+  position: fixed; left: 0; right: 0; top: var(--vvt, 0px); height: var(--vvh, 100%); margin: 0 auto; padding: 0;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.tp-typing .tp-bar, .tp-typing .tp-timer { position: relative; top: 0; flex: none; }
+.tp-k-type { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 10px 12px 8px; }
+.tp-k-type .tp-prompt { flex: none; margin: 0 0 8px; }
+.tp-photobox { flex: 1 1 0; min-height: 64px; margin: 0 0 10px; container-type: size; display: grid; place-items: center; }
+.tp-photobox .tp-photo {
+  margin: 0; aspect-ratio: auto; width: 100%; height: 100%;
+  width: min(100cqw, 100cqh, 420px); height: min(100cqw, 100cqh, 420px);
+}
+.tp-k-type .tp-typeform { flex: none; }
+.tp-under { flex: 0 1 auto; min-height: 0; overflow-y: auto; }
+.tp-res { padding: 8px 0 2px; }
+.tp-res .tp-verdict { margin: 0 0 4px; }
+.tp-res .tp-verdict b { font-size: 18px; }
+.tp-res.bad .tp-verdict b { color: var(--bad); }
+.tp-res .tp-verdict span { font-size: 16px; }
+.tp-res-name { margin: 0 0 6px; line-height: 1.3; }
+.tp-res-name b { margin-right: 8px; }
+.tp-res .tp-picked { margin: 0 0 6px; }
+.tp-res .tp-trade { margin: 0; padding: 6px 8px; }
+/* a phone on its side (the keyboard leaves a strip): the photo beside the question, the answer box and the answer */
+@media (orientation: landscape) and (max-height: 500px) {
+  .tp-k-type {
+    display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); grid-template-rows: auto auto minmax(0, 1fr);
+    column-gap: 14px; padding: 8px 12px 6px;
+  }
+  .tp-k-type .tp-photobox { grid-column: 1; grid-row: 1 / 4; margin: 0; min-height: 0; }
+  .tp-k-type .tp-prompt, .tp-k-type .tp-typeform, .tp-k-type .tp-under { grid-column: 2; }
+  .tp-k-type .tp-under { grid-row: 3; }
+}
+
 /* the answer card */
 .tp-reveal {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: #fff; border-top: 6px solid var(--ok);
@@ -237,8 +273,18 @@ h2 { font-size: 19px; margin: 0 0 4px; font-weight: 800; }
 .tp-trade p + p { margin-top: 6px; }
 .tp-trade b { font-size: 15px; }
 .tp-more { font-size: 14px; color: var(--mut); margin: 0 0 8px; }
-.tp-next-wrap { position: relative; }
-.tp-auto { position: absolute; left: 0; bottom: 0; height: 3px; background: rgba(0, 0, 0, .25); border-radius: 0 0 6px 6px; }
+.tp-next-row { display: flex; gap: 8px; }
+.tp-next-row .tp-btn { flex: 1; }
+.tp-next-row #next { flex: 1.5; }
+/* a link to the product's own page on travisperkins.co.uk (a new tab) */
+.tp-site {
+  display: inline-flex; align-items: center; gap: 4px; font-weight: 800; font-size: 14px; color: var(--g);
+  text-decoration: underline; text-underline-offset: 2px; white-space: nowrap;
+}
+.tp-site svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.tp-btn.tp-site { font-size: 16px; text-decoration: none; gap: 6px; }
+.tp-btn.tp-site svg { width: 16px; height: 16px; }
+.tp-prod .tp-site, .tp-item .tp-site { display: flex; width: fit-content; margin-top: 5px; font-size: 13px; }
 .tp-pop {
   position: fixed; left: 50%; top: 22%; transform: translateX(-50%); z-index: 30; background: var(--ink); color: #fff;
   border-radius: 10px; padding: 10px 16px; font-weight: 900; font-size: 18px; text-align: center; pointer-events: none;
