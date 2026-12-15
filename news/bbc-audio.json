@@ -1,10 +1,10 @@
 {
-  "title": "BBC News morning briefing • 15 December 2026",
-  "edition": "2026-12-15T05:55:00Z",
-  "duration_seconds": 1155,
-  "notebook_url": "https://notebook.google.com/notebook/f25985ae-2726-4d13-8f34-e9dfa7000930/artifact/b877f444-f2a0-43df-ac9f-1f908fc34714",
+  "title": "BBC News evening briefing • 15 December 2026",
+  "edition": "2026-12-15T15:55:00Z",
+  "duration_seconds": 693,
+  "notebook_url": "https://notebook.google.com/notebook/cabffc33-0849-4613-9c51-ace366734f8d/artifact/1ca84d08-1b40-4a45-815b-bc3885004903",
   "file": null,
-  "period": "am",
+  "period": "pm",
   "briefings": {
     "am": {
       "title": "BBC News morning briefing • 15 December 2026",
@@ -37,33 +37,21 @@
       }
     },
     "pm": {
-      "title": "BBC News evening briefing • 14 December 2026",
-      "edition": "2026-12-14T15:55:00Z",
-      "duration_seconds": 542,
-      "notebook_url": "https://notebook.google.com/notebook/3d8bddf3-3331-4505-b3f6-c22741dcf1bb/artifact/7f482f4b-d953-4233-84ad-af18b8139478",
+      "title": "BBC News evening briefing • 15 December 2026",
+      "edition": "2026-12-15T15:55:00Z",
+      "duration_seconds": 693,
+      "notebook_url": "https://notebook.google.com/notebook/cabffc33-0849-4613-9c51-ace366734f8d/artifact/1ca84d08-1b40-4a45-815b-bc3885004903",
       "file": null,
       "versions": {
-        "short": {
-          "title": "BBC News evening briefing • 14 December 2026 • Short",
-          "edition": "2026-12-14T15:55:00Z",
-          "duration_seconds": 123,
-          "notebook_url": "https://notebook.google.com/notebook/3d8bddf3-3331-4505-b3f6-c22741dcf1bb/artifact/2488dce8-400d-45ef-b112-f21de2cbd4a3",
-          "file": null
-        },
+        "short": null,
         "medium": {
-          "title": "BBC News evening briefing • 14 December 2026",
-          "edition": "2026-12-14T15:55:00Z",
-          "duration_seconds": 542,
-          "notebook_url": "https://notebook.google.com/notebook/3d8bddf3-3331-4505-b3f6-c22741dcf1bb/artifact/7f482f4b-d953-4233-84ad-af18b8139478",
+          "title": "BBC News evening briefing • 15 December 2026",
+          "edition": "2026-12-15T15:55:00Z",
+          "duration_seconds": 693,
+          "notebook_url": "https://notebook.google.com/notebook/cabffc33-0849-4613-9c51-ace366734f8d/artifact/1ca84d08-1b40-4a45-815b-bc3885004903",
           "file": null
         },
-        "long": {
-          "title": "BBC News evening briefing • 14 December 2026 • Long",
-          "edition": "2026-12-14T15:55:00Z",
-          "duration_seconds": 2166,
-          "notebook_url": "https://notebook.google.com/notebook/3d8bddf3-3331-4505-b3f6-c22741dcf1bb/artifact/fc80577c-9b4e-48bf-b773-354717ff4b4f",
-          "file": null
-        }
+        "long": null
       }
     }
   },
