@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T07:53:29.546Z",
+  "updated": "2026-12-16T14:18:37.715Z",
   "departments": {"building-materials":"Building Materials","timber-and-sheet-materials":"Timber & Sheet Materials","fixings-and-adhesives":"Fixings & Adhesives","tools-and-workwear":"Tools & Workwear","plumbing":"Plumbing","heating":"Heating","gardens-and-landscaping":"Gardens & Landscaping","doors-windows-and-joinery":"Doors, Windows & Joinery","decorating-and-interiors":"Decorating & Interiors","electrical-and-lighting":"Electrical & Lighting","bathrooms":"Bathrooms","tool-hire":"Tool Hire","benchmarx-kitchens":"Benchmarx Kitchens"},
   "categories": {
     "facing-bricks": {"name":"Facing Bricks","dept":"building-materials","path":["Building Materials","Bricks & Blocks"],"total":298,"blurb":"Facing bricks are selected for visible brickwork where appearance matters alongside durability. They are commonly used on external walls, extensions and boundary features, and can be paired with other brick types depending on structural needs.","at":"2026-12-15","up":["building-materials","bricks-and-blocks"]},
