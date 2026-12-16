@@ -1,39 +1,27 @@
 {
-  "title": "BBC News evening briefing • 15 December 2026",
-  "edition": "2026-12-15T15:55:00Z",
-  "duration_seconds": 693,
-  "notebook_url": "https://notebook.google.com/notebook/cabffc33-0849-4613-9c51-ace366734f8d/artifact/1ca84d08-1b40-4a45-815b-bc3885004903",
+  "title": "BBC News morning briefing • 16 December 2026",
+  "edition": "2026-12-16T05:55:00Z",
+  "duration_seconds": 1060,
+  "notebook_url": "https://notebook.google.com/notebook/45deeb13-db7c-4635-b3cc-81999e1529af/artifact/132ea7b7-c891-4756-a9db-822a00dda519",
   "file": null,
-  "period": "pm",
+  "period": "am",
   "briefings": {
     "am": {
-      "title": "BBC News morning briefing • 15 December 2026",
-      "edition": "2026-12-15T05:55:00Z",
-      "duration_seconds": 1155,
-      "notebook_url": "https://notebook.google.com/notebook/f25985ae-2726-4d13-8f34-e9dfa7000930/artifact/b877f444-f2a0-43df-ac9f-1f908fc34714",
+      "title": "BBC News morning briefing • 16 December 2026",
+      "edition": "2026-12-16T05:55:00Z",
+      "duration_seconds": 1060,
+      "notebook_url": "https://notebook.google.com/notebook/45deeb13-db7c-4635-b3cc-81999e1529af/artifact/132ea7b7-c891-4756-a9db-822a00dda519",
       "file": null,
       "versions": {
-        "short": {
-          "title": "BBC News morning briefing • 15 December 2026 • Short",
-          "edition": "2026-12-15T05:55:00Z",
-          "duration_seconds": 99,
-          "notebook_url": "https://notebook.google.com/notebook/f25985ae-2726-4d13-8f34-e9dfa7000930/artifact/9f733969-da42-427c-93c6-cccfb3624e7b",
-          "file": null
-        },
+        "short": null,
         "medium": {
-          "title": "BBC News morning briefing • 15 December 2026",
-          "edition": "2026-12-15T05:55:00Z",
-          "duration_seconds": 1155,
-          "notebook_url": "https://notebook.google.com/notebook/f25985ae-2726-4d13-8f34-e9dfa7000930/artifact/b877f444-f2a0-43df-ac9f-1f908fc34714",
+          "title": "BBC News morning briefing • 16 December 2026",
+          "edition": "2026-12-16T05:55:00Z",
+          "duration_seconds": 1060,
+          "notebook_url": "https://notebook.google.com/notebook/45deeb13-db7c-4635-b3cc-81999e1529af/artifact/132ea7b7-c891-4756-a9db-822a00dda519",
           "file": null
         },
-        "long": {
-          "title": "BBC News morning briefing • 15 December 2026 • Long",
-          "edition": "2026-12-15T05:55:00Z",
-          "duration_seconds": 1058,
-          "notebook_url": "https://notebook.google.com/notebook/f25985ae-2726-4d13-8f34-e9dfa7000930/artifact/55159c73-379c-4d91-82ef-23a75714b98e",
-          "file": null
-        }
+        "long": null
       }
     },
     "pm": {
@@ -68,57 +56,32 @@
     }
   },
   "morning_baseline": {
-    "uk_date": "2026-12-15",
+    "uk_date": "2026-12-16",
     "stories": [
       {
-        "url": "https://www.bbc.co.uk/news/articles/c5y4jzjxy7wko",
-        "topic": "Ukraine diplomacy at G20",
-        "covered": "Trump said ending the war requires both sides after Putin addressed the G20."
+        "url": "https://www.bbc.co.uk/news/articles/cqdjvv8zgrzdo",
+        "topic": "David Sullivan allegations",
+        "covered": "Twelve women made misconduct allegations against the West Ham co-owner; he denies them."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cky86z8jyp3zo",
-        "topic": "UK position on Ukraine",
-        "covered": "Burnham and Johnson clashed over the UK's position."
+        "url": "https://www.bbc.co.uk/news/articles/cmwy943w1dryo",
+        "topic": "UK ambassador memo leak",
+        "covered": "No 10 launched an inquiry after details of a memo to the prime minister were reported."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cqe87xknz10wo",
-        "topic": "Social care in England",
-        "covered": "A government review flagged failings in social care."
+        "url": "https://www.bbc.co.uk/news/articles/cqkgr5yeze9po",
+        "topic": "G20 closes",
+        "covered": "Trump closed the summit and made claims about Putin and Zelensky’s willingness to reach a deal."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/ckn90ww23xg9o",
-        "topic": "UK electric vehicle target",
-        "covered": "The government is to cut the UK electric vehicle sales target."
+        "url": "https://www.bbc.co.uk/news/articles/cqze74l94p3ko",
+        "topic": "BBC defamation lawsuit",
+        "covered": "Trump agreed to give evidence under oath, with the deposition expected to begin on 19 January."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cqrkgv6787k1o",
-        "topic": "Joanne Young and Gisèle Pelicot",
-        "covered": "Young and Pelicot met for the first time and spoke about their shared experiences."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cmz9dzz9jzzyo",
-        "topic": "Warren Buffett’s bequests",
-        "covered": "Buffett left millions to longtime employees."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/c6zxvz1k5rneo",
-        "topic": "UK defence capabilities",
-        "covered": "The military chief warned that some UK defence capabilities would soon reach a low point."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cmy0xz1w4reqo",
-        "topic": "Greens motion and equality watchdog",
-        "covered": "The equality body said it would take no action over the Greens motion."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cm5y15nqgyx4o",
-        "topic": "Police resignations after traffic stop",
-        "covered": "A town’s police force resigned after an officer used a Taser on a 70-year-old woman."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cmkgd8pn7wq7o",
-        "topic": "Chloe Watson Dransfield verdict",
-        "covered": "Two men were found guilty over the killing of the teenager."
+        "url": "https://www.bbc.co.uk/news/articles/cjx2r3pppwgwo",
+        "topic": "Alex Pretti case",
+        "covered": "A US immigration agent was charged with murder over the killing."
       }
     ]
   }
