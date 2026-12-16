@@ -27,7 +27,13 @@
           "notebook_url": "https://notebook.google.com/notebook/45deeb13-db7c-4635-b3cc-81999e1529af/artifact/132ea7b7-c891-4756-a9db-822a00dda519",
           "file": null
         },
-        "long": null
+        "long": {
+          "title": "BBC News morning briefing • 16 December 2026 • Long",
+          "edition": "2026-12-16T05:55:00Z",
+          "duration_seconds": 2973,
+          "notebook_url": "https://notebook.google.com/notebook/45deeb13-db7c-4635-b3cc-81999e1529af/artifact/46f785d6-9292-4fae-846d-c9dc01615a2d",
+          "file": null
+        }
       }
     },
     "pm": {
@@ -88,6 +94,31 @@
         "url": "https://www.bbc.co.uk/news/articles/cjx2r3pppwgwo",
         "topic": "Alex Pretti case",
         "covered": "A US immigration agent was charged with murder over the killing."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cw143dyg47m4o",
+        "topic": "Tesco drone-delivery trial",
+        "covered": "Tesco plans a grocery drone-delivery trial, subject to approval."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cmzx9l1l6191o",
+        "topic": "Harry and Meghan Christmas card",
+        "covered": "The couple shared a family Christmas card."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cq1436k00yvlo",
+        "topic": "Anthropic AI milestone claim",
+        "covered": "Anthropic co-founder Jack Clark said humans are starting to fall behind AI advances."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cm9w9zgzqlreo",
+        "topic": "Kiran Kaur deportation date",
+        "covered": "Kiran Kaur was told she will be deported on 9 January."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cm0rkl178540o",
+        "topic": "Grooming-gang inquiry testimony",
+        "covered": "A survivor told the inquiry she was prosecuted rather than protected."
       }
     ]
   }
