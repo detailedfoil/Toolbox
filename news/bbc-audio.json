@@ -27,7 +27,13 @@
           "notebook_url": "https://notebook.google.com/notebook/08bfd1fd-771b-4a11-bcc0-6ff45e7f62bc/artifact/a8e2d1eb-3c22-4d18-834c-1c0ac66fd01c",
           "file": null
         },
-        "long": null
+        "long": {
+          "title": "BBC News morning briefing • 17 December 2026 • Long",
+          "edition": "2026-12-17T05:55:00Z",
+          "duration_seconds": 3293,
+          "notebook_url": "https://notebook.google.com/notebook/08bfd1fd-771b-4a11-bcc0-6ff45e7f62bc/artifact/0b440142-b45c-4709-bf91-554c6807e78d",
+          "file": null
+        }
       }
     },
     "pm": {
@@ -88,6 +94,31 @@
         "url": "https://www.bbc.co.uk/news/articles/ck868z8017p6o",
         "topic": "Wrongful conviction compensation",
         "covered": "Law Commission calls for a fairer compensation test."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/c6x2wvzz2ez1o",
+        "topic": "Epstein files bill",
+        "covered": "Trump vetoed the bill that would have required release of additional records."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o",
+        "topic": "Bank of England rate decision",
+        "covered": "Analysts expected a possible increase ahead of an uncertain vote."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/crly5ke0gx7eo",
+        "topic": "Jensen Huang testimony",
+        "covered": "BBC reported on Huang’s disclosures in closed congressional testimony."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cq782p35yp4ko",
+        "topic": "BBC funding proposal",
+        "covered": "Culture secretary outlined a proposed universal household charge."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/ckj0552m0816o",
+        "topic": "Zelensky response on peace talks",
+        "covered": "Zelensky rejected Trump’s characterisation of Ukraine’s position on a peace deal."
       }
     ]
   }
