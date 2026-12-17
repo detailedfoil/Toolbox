@@ -1,7 +1,7 @@
 /* Postcode Map: the page. A postcode area (LU) or the place it's named after (Luton) comes up; tap the map where it is,
  * then Guess. The result says where you tapped (the nearest town and its postcode area), shows the right area in green
  * and how far out you were. 10 a game. Great Britain only (no BT, Northern Ireland).
- * game.js has the rules and sums. Kept on the phone: pcm-set (mode, outlines), pcm-stats (per area), pcm-best. */
+ * game.js has the rules and sums. Kept on the phone: pcm-set (mode), pcm-stats (per area), pcm-best. */
 (function () {
   'use strict';
   var G = window.PostcodeGame;
@@ -15,7 +15,7 @@
   var GB = [[49.85, -8.3], [60.9, 1.9]];
   var PIN = '<svg viewBox="0 0 24 24"><path d="M12 23s-8-7.2-8-13.5a8 8 0 0 1 16 0C20 15.8 12 23 12 23Z" fill="#e8590c" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="9.5" r="3" fill="#fff"/></svg>';
 
-  var set = load('pcm-set', { mode: 'code', outlines: false });
+  var set = load('pcm-set', { mode: 'code' });
   var world, map, renderer, land, marks = [], pin = null, tapped = null;
   var game = null;          // {list: [{c, kind}], i, total, results: [], answered}
 
@@ -43,9 +43,8 @@
     map.on('click', function (e) { place(e.latlng); });
   }
   function styleLand() {
-    land.forEach(function (p) {
-      p.setStyle(set.outlines ? { color: '#9fb0c4', weight: 1, opacity: 1 } : { color: '#f4efe2', weight: 1.2, opacity: 1 });
-    });
+    // the area borders always show, with no names on them (detailedfoil, 17 Dec 2026)
+    land.forEach(function (p) { p.setStyle({ color: '#9fb0c4', weight: 1, opacity: 1 }); });
   }
   function home(animate) { map.invalidateSize(false); map.fitBounds(GB, { padding: [6, 6], animate: !!animate }); }
   function clearMarks() { marks.forEach(function (m) { map.removeLayer(m); }); marks = []; }
@@ -75,7 +74,7 @@
     showAsk();
     $('round').textContent = 'Area ' + (game.i + 1) + ' of ' + game.list.length;
     score();
-    $('bar').innerHTML = '<div><p class="pm-tip">Tap the map where you think it is. Pinch or use + and − to zoom.</p>' +
+    $('bar').innerHTML = '<div><p class="pm-tip">Tap the area you think it is. Pinch or use + and − to zoom.</p>' +
       '<button type="button" class="pm-btn" id="go" disabled>Tap the map first</button></div>';
     $('go').onclick = guess;
     home(true);
@@ -144,12 +143,10 @@
       '<p>You get a postcode area, like <b>LU</b> (the letters at the start: LU7 is in LU), or the place it\u2019s named after, like <b>Luton</b>. ' +
       'Tap as close to it as you can on the map of Great Britain, then Guess.</p>' +
       '<p class="muted small">Inside the area scores 1,000. Outside, the further away the fewer points. ' + ROUNDS + ' areas a game. Pick Postcodes, Place names or Mixed at the top, any time.</p>' +
-      '<label class="pm-switch"><input type="checkbox" id="outl"' + (set.outlines ? ' checked' : '') + '> Show the area borders (easier)</label>' +
       (best ? '<p class="small">Your best: <b>' + fmt(best) + '</b> of ' + fmt(ROUNDS * 1000) + '</p>' : '') +
       '<button type="button" class="pm-btn" id="play">Start</button></div>';
     $('over').hidden = false;
     $('bar').innerHTML = '';
-    $('outl').onchange = function () { set.outlines = this.checked; save('pcm-set', set); styleLand(); };
     $('play').onclick = newGame;
   }
   function end() {
