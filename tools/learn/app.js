@@ -49,9 +49,9 @@
     getIndex().then(function (ix) {
       var html = '<header class="head"><p class="eyebrow">Keyline</p><h1>Product Learning</h1><p class="muted">Notes, flashcards and a quiz for each product category, and a game.</p></header><div class="cats">';
       ix.categories.forEach(function (c) {
-        if (c.link) {      // a page of its own: the Travis Perkins Products game keeps its best score in tpp-best
+        if (c.link) {      // a page of its own (a game) keeps its best score in localStorage under the entry's `best`
           var best = 0;
-          try { best = Number(JSON.parse(localStorage.getItem('tpp-best'))) || 0; } catch (e) {}
+          try { best = Number(JSON.parse(localStorage.getItem(c.best || 'tpp-best'))) || 0; } catch (e) {}
           html += '<a class="cat panel" href="' + esc(c.link) + '"><span class="cat-icon">' + icon(c.icon) + '</span><span class="cat-text"><strong>' + esc(c.title) + '</strong><span class="muted small">' + esc(c.blurb) + '</span>' +
             '<span class="small prog">' + (best ? 'Best score ' + best.toLocaleString('en-GB') : 'Not played yet') + '</span></span><span class="arrow" aria-hidden="true">›</span></a>';
           return;
@@ -68,6 +68,7 @@
     if (name === 'kerb') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9h9l3 3h6v8z"/><path d="M3 14h18"/></svg>';
     if (name === 'box') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></svg>';
     if (name === 'game') return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="17.5" cy="13.8" r=".6"/></svg>';
+    if (name === 'map') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg>';
     if (name === 'pipe') return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h9a5 5 0 0 1 5 5v9"/><path d="M2 14h7a1 1 0 0 1 1 1v7"/></svg>';
     return '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>';
   }
