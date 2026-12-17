@@ -1,50 +1,49 @@
 {
-  "updated_at": "2026-12-16T15:15:58Z",
+  "updated_at": "2026-12-17T07:16:43Z",
   "stories": [
     {
-      "title": "Burnham proposes £150 BBC charge for every household",
-      "brief": "The proposed charge would replace the TV licence and apply even to households that don’t use the BBC.",
+      "title": "Met Office expects 2026 to be the UK’s hottest year on record",
+      "brief": "Provisional figures point to a second consecutive annual temperature record, with the UK average expected to reach 10.24°C.",
       "paragraphs": [
-        "The annual cost would fall from £180 to £150 for households that already pay. The government says the change could begin in 2028 if Parliament approves it.",
-        "It is not yet clear how the charge would be enforced. Conservative leader Kemi Badenoch criticised the plan."
+        "The Met Office says the forecast for the rest of December makes it very unlikely that 2026 will finish below the record set in 2025.",
+        "The UK also recorded its warmest June, and England and Wales had their driest July on record."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cqgklvze1lp2o"
+      "url": "https://www.bbc.co.uk/news/articles/cmvg269xzpppo"
     },
     {
-      "title": "Twelve more women make misconduct allegations against David Sullivan",
-      "brief": "The West Ham co-owner denies the new allegations, which were reported by the BBC and The Times.",
+      "title": "Trump blocks bill seeking further Epstein records",
+      "brief": "The US president vetoed legislation intended to give victims and officials a way to challenge withheld records.",
       "paragraphs": [
-        "The women came forward after a June investigation reported allegations from seven others. The accounts concern Sullivan’s conduct in the 1980s and 1990s.",
-        "Sullivan initially sought a court order to stop publication of the latest claims but withdrew the application before a hearing date was set."
+        "The bill would have let victims, members of Congress and state prosecutors take the Justice Department to court over documents they believed had been improperly withheld or redacted.",
+        "Trump said the bill did not adequately protect witnesses’ personal information. Congress can override the veto with a two-thirds vote in each chamber."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cqdjvv8zgrzdo"
+      "url": "https://www.bbc.co.uk/news/articles/c6x2wvzz2ez1o"
     },
     {
-      "title": "UK inflation holds steady as fuel gets cheaper",
-      "brief": "Lower petrol and diesel prices helped offset faster rises in food and clothing prices in November.",
+      "title": "Why some people worry about Britain’s tap water",
+      "brief": "BBC News looks at whether concerns about tap water explain why people turn to bottled water.",
       "paragraphs": [
-        "The Office for National Statistics said food price inflation picked up for the first time since March, reaching 1.5% from 0.9% the previous month.",
-        "The figures come ahead of the Bank of England’s interest-rate decision on Thursday."
+        "For context, the Drinking Water Inspectorate says England’s public supplies met regulatory standards in 99.97% of tests in 2025."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/ck1ewx698w3qo"
+      "url": "https://www.bbc.co.uk/news/articles/cke89rm31487o"
     },
     {
-      "title": "Tommy Robinson given suspended sentence for harassing reporters",
-      "brief": "Southwark Crown Court handed Robinson a 12-month suspended jail sentence after he was convicted of harassing two Daily Mail journalists.",
+      "title": "Bank of England rate decision due at midday",
+      "brief": "Analysts mostly expect a rise from 4% to 4.25%, but the Bank could still hold rates steady.",
       "paragraphs": [
-        "Robinson, whose real name is Stephen Yaxley-Lennon, was found guilty of two counts of harassment causing fear of violence.",
-        "The case followed an August 2024 article. Robinson argued that its coverage had put his family at risk; the judge said he had not acted reasonably to protect them."
+        "November inflation stayed at 3.6%. The Bank’s rate-setting committee is expected to be divided over whether to raise borrowing costs again.",
+        "The base rate influences mortgage and other borrowing costs, as well as the interest paid on savings."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cj62pyx5w6qgo"
+      "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o"
     },
     {
-      "title": "Burnham warns of AI-related cyber risks to banks",
-      "brief": "The prime minister says Britain will use its G20 presidency to push for an international agreement on AI safety.",
+      "title": "Law Commission calls for fairer payouts after wrongful convictions",
+      "brief": "The commission wants to remove a rule that makes people prove their innocence to qualify for compensation after their convictions are overturned.",
       "paragraphs": [
-        "Speaking after the G20 summit, Andy Burnham used disruption to banking services as an example of what a serious incident could mean for the public.",
-        "He said the government had no intelligence that such an incident was imminent and was not advising people to withdraw cash."
+        "Under the test introduced in 2014, having a conviction overturned is not enough: applicants must also show beyond reasonable doubt that they did not commit the crime.",
+        "The Ministry of Justice says it will consider the recommendations. The rules have not yet changed."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cwjd7mpxl0dvo"
+      "url": "https://www.bbc.co.uk/news/articles/ck868z8017p6o"
     }
   ]
 }
