@@ -50,7 +50,13 @@
           "notebook_url": "https://notebook.google.com/notebook/6cd3a949-7665-4cd9-b7c8-1211f14aa13e/artifact/b30a42bd-f4ac-4d93-a56f-01513b1bbe08",
           "file": null
         },
-        "long": null,
+        "long": {
+          "title": "BBC News PM Briefing",
+          "edition": "2026-12-17T15:55:00Z",
+          "duration_seconds": 903,
+          "notebook_url": "https://notebook.google.com/notebook/6cd3a949-7665-4cd9-b7c8-1211f14aa13e/artifact/4ac27d6e-3529-4e9e-aa6a-b8e7ef06c664",
+          "file": null
+        },
         "medium": {
           "title": "BBC News PM Briefing",
           "edition": "2026-12-17T15:55:00Z",
