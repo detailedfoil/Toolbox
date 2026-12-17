@@ -43,7 +43,13 @@
       "notebook_url": "https://notebook.google.com/notebook/6cd3a949-7665-4cd9-b7c8-1211f14aa13e/artifact/628d3f5d-ab76-4381-92bb-421bd2579015",
       "file": null,
       "versions": {
-        "short": null,
+        "short": {
+          "title": "BBC News PM Briefing",
+          "edition": "2026-12-17T15:55:00Z",
+          "duration_seconds": 97,
+          "notebook_url": "https://notebook.google.com/notebook/6cd3a949-7665-4cd9-b7c8-1211f14aa13e/artifact/b30a42bd-f4ac-4d93-a56f-01513b1bbe08",
+          "file": null
+        },
         "long": null,
         "medium": {
           "title": "BBC News PM Briefing",
