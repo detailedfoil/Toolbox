@@ -596,8 +596,8 @@ explain changes in plain English and say what they'll see.
   Ireland: BT, the Isle of Man and the Channel Islands are left out, his say), then Guess. Postcodes / Place names / Mixed at the
   top, switchable any time. The result says where you tapped (the nearest town and its area: "near Bedford, in MK (Milton
   Keynes)"), shows the right area in green, the one you tapped dashed orange, and a line to it with the miles. Inside = 1,000
-  points, outside 900 falling off with distance (`points` in game.js); 10 a game, missed areas come up more (`pcm-stats`), area
-  borders off unless "Show the area borders" is ticked. Leaflet (from `area-map/leaflet/`) with no tiles, the shapes on a canvas.
+  points, outside 900 falling off with distance (`points` in game.js); 10 a game, missed areas come up more (`pcm-stats`). The area
+  borders always show on the map, with no names (detailedfoil, 17 Dec 2026; a tick box to hide them was taken off). Leaflet (from `area-map/leaflet/`) with no tiles, the shapes on a canvas.
   `data/areas.json` is made by `.github/postcode-map/make-areas.mjs` from Wikipedia's postcode district maps (via
   github.com/missinglink/uk-postcode-polygons, OpenStreetMap data, ODbL: the page credits it) joined into areas and simplified;
   area names are in `.github/postcode-map/names.json`, towns from the Screwfix store list plus Natural Earth's cities
