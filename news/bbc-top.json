@@ -1,49 +1,50 @@
 {
-  "updated_at": "2026-12-17T07:16:43Z",
+  "updated_at": "2026-12-17T15:24:32Z",
   "stories": [
     {
-      "title": "Met Office expects 2026 to be the UK’s hottest year on record",
-      "brief": "Provisional figures point to a second consecutive annual temperature record, with the UK average expected to reach 10.24°C.",
+      "title": "Burnham launches a ten-year plan for Britain",
+      "brief": "The prime minister set out plans for more council housing, changes to public transport and a pledge to abolish the House of Lords.",
       "paragraphs": [
-        "The Met Office says the forecast for the rest of December makes it very unlikely that 2026 will finish below the record set in 2025.",
-        "The UK also recorded its warmest June, and England and Wales had their driest July on record."
+        "The government announced a £60bn council housing fund and proposed free bus travel for 16- and 17-year-olds.",
+        "BBC political editor Chris Mason noted that the launch had the feel of a personal manifesto, with less detail on how power would move out of Westminster."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cmvg269xzpppo"
+      "url": "https://www.bbc.co.uk/news/articles/cmx200le009lo"
     },
     {
-      "title": "Trump blocks bill seeking further Epstein records",
-      "brief": "The US president vetoed legislation intended to give victims and officials a way to challenge withheld records.",
+      "title": "Bank of England holds interest rates at 4%",
+      "brief": "The Bank’s committee voted 5–4 to keep rates unchanged, contrary to most analysts’ expectations of a rise.",
       "paragraphs": [
-        "The bill would have let victims, members of Congress and state prosecutors take the Justice Department to court over documents they believed had been improperly withheld or redacted.",
-        "Trump said the bill did not adequately protect witnesses’ personal information. Congress can override the veto with a two-thirds vote in each chamber."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/c6x2wvzz2ez1o"
-    },
-    {
-      "title": "Why some people worry about Britain’s tap water",
-      "brief": "BBC News looks at whether concerns about tap water explain why people turn to bottled water.",
-      "paragraphs": [
-        "For context, the Drinking Water Inspectorate says England’s public supplies met regulatory standards in 99.97% of tests in 2025."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cke89rm31487o"
-    },
-    {
-      "title": "Bank of England rate decision due at midday",
-      "brief": "Analysts mostly expect a rise from 4% to 4.25%, but the Bank could still hold rates steady.",
-      "paragraphs": [
-        "November inflation stayed at 3.6%. The Bank’s rate-setting committee is expected to be divided over whether to raise borrowing costs again.",
-        "The base rate influences mortgage and other borrowing costs, as well as the interest paid on savings."
+        "Four members favoured an increase to 4.25%. The decision keeps the base rate at the level set in November.",
+        "A rise remains possible at the next meeting in February, but the Bank has not committed to one."
       ],
       "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o"
     },
     {
-      "title": "Law Commission calls for fairer payouts after wrongful convictions",
-      "brief": "The commission wants to remove a rule that makes people prove their innocence to qualify for compensation after their convictions are overturned.",
+      "title": "Last-minute Poundland deal saves 10,500 jobs",
+      "brief": "Property investor Salim Patel has bought the discount chain out of administration.",
       "paragraphs": [
-        "Under the test introduced in 2014, having a conviction overturned is not enough: applicants must also show beyond reasonable doubt that they did not commit the crime.",
-        "The Ministry of Justice says it will consider the recommendations. The rules have not yet changed."
+        "Poundland entered administration at the end of November, putting thousands of jobs at risk. Patel submitted a bid in the final days of the sale process.",
+        "The chain has about 600 stores across the UK and Ireland. Patel set up a separate investment company to buy it."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/ck868z8017p6o"
+      "url": "https://www.bbc.co.uk/news/articles/cwkgrxjz08gmo"
+    },
+    {
+      "title": "NHS warns flu is still widespread ahead of Christmas",
+      "brief": "Hospital numbers dipped slightly in England, but the NHS says festive gatherings could lead to another rise in infections.",
+      "paragraphs": [
+        "An average of 5,699 patients were in hospital with flu last week, down from 5,793 the week before. Some hospitals had not yet sent a full week of figures.",
+        "The number of patients in intensive care with flu rose from an average of 212 to 238."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cjn500kqv4l5o"
+    },
+    {
+      "title": "EU fines TikTok €1.9bn over app design",
+      "brief": "The European Commission ordered TikTok to change features it says encourage compulsive use. TikTok disagrees and plans to appeal.",
+      "paragraphs": [
+        "Regulators singled out features such as autoplay and endless scrolling, citing risks to young users.",
+        "The Commission wants TikTok to introduce more effective screen-time breaks and change how minors can use the service at night."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cqe8770kw60go"
     }
   ]
 }
