@@ -1,0 +1,77 @@
+/* Postcode Map: the light Product Learning look (learn.css), with the map filling the screen. Phone first. */
+:root {
+  --bg:#f4f7fb; --panel:#fff; --border:#d5dfeb; --ink:#14233a; --sub:#56677f; --blue:#1d5fb8;
+  --good:#1b8a55; --bad:#c62828; --warn:#b86a00; --sea:#d6e6f4; --land:#f4efe2;
+  color-scheme: light;
+}
+* { box-sizing:border-box }
+html, body { height:100% }
+html { -webkit-text-size-adjust:100% }
+body.pm { margin:0; height:100dvh; display:flex; flex-direction:column; overflow:hidden; color:var(--ink); background:var(--bg);
+  font:16px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif }
+button { font:inherit; cursor:pointer }
+
+.pm-top { display:flex; align-items:center; gap:.6rem; padding:max(.5rem,env(safe-area-inset-top)) max(.7rem,env(safe-area-inset-right)) .4rem max(.7rem,env(safe-area-inset-left)) }
+.pm-back { display:grid; place-items:center; width:2.5rem; height:2.5rem; border-radius:.7rem; background:#e3edf9; border:1px solid #c4d6ee;
+  color:var(--blue); font-size:1.8rem; line-height:1; text-decoration:none; padding-bottom:.2rem }
+.pm-title { flex:1; min-width:0; display:grid; line-height:1.15 }
+.pm-title b { font-size:1.12rem; letter-spacing:-.01em } .pm-title small { color:var(--sub); font-size:.8rem }
+.pm-score { font-weight:800; font-size:1.05rem; color:var(--blue); text-align:right; font-variant-numeric:tabular-nums }
+.pm-score small { display:block; font-size:.68rem; font-weight:600; color:var(--sub) }
+
+.pm-modes { display:grid; grid-template-columns:repeat(3,1fr); gap:.25rem; margin:0 max(.7rem,env(safe-area-inset-right)) .4rem max(.7rem,env(safe-area-inset-left));
+  padding:.25rem; border:1px solid var(--border); border-radius:.8rem; background:var(--panel) }
+.pm-modes button { border:0; border-radius:.6rem; padding:.45rem .2rem; background:none; color:var(--sub); font-weight:700; font-size:.86rem }
+.pm-modes button[aria-checked="true"] { background:var(--blue); color:#fff }
+
+.pm-ask { margin:0 max(.7rem,env(safe-area-inset-right)) .45rem max(.7rem,env(safe-area-inset-left)); min-height:2.6rem; display:flex; align-items:center; gap:.6rem;
+  padding:.35rem .8rem; border-radius:.8rem; background:var(--ink); color:#fff }
+.pm-ask:empty { display:none }
+.pm-ask .q { font-size:1.55rem; font-weight:850; letter-spacing:.01em }
+.pm-ask .hint { color:#b9c6d8; font-size:.84rem; line-height:1.2 }
+
+.pm-stage { position:relative; flex:1; min-height:0 }
+#map { position:absolute; inset:0; background:var(--sea); cursor:crosshair }
+#map.leaflet-container { font:inherit }
+.leaflet-container .leaflet-control-attribution { font-size:.62rem; background:rgba(255,255,255,.75) }
+.pm-pin { width:26px; height:26px; margin:-26px 0 0 -13px }
+.pm-pin svg { width:26px; height:26px; display:block; filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.35)) }
+.pm-lbl { background:none; border:0; box-shadow:none; padding:0; font-weight:850; font-size:1rem; color:#0e5a35;
+  text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff }
+.pm-lbl.pm-lbl-you { color:#9a4a00; font-size:.85rem }
+.pm-lbl::before { display:none }
+
+.pm-over { position:absolute; inset:0; z-index:1000; overflow:auto; padding:1rem max(.8rem,env(safe-area-inset-right)) 1rem max(.8rem,env(safe-area-inset-left));
+  background:rgba(244,247,251,.88); backdrop-filter:blur(2px) }
+.pm-card { max-width:30rem; margin:0 auto; padding:1.1rem; border:1px solid var(--border); border-radius:1rem; background:var(--panel);
+  box-shadow:0 6px 24px rgba(20,35,58,.12) }
+.pm-card h2 { margin:0 0 .4rem; font-size:1.35rem }
+.pm-card p { margin:.45rem 0 }
+.pm-card .muted { color:var(--sub) } .pm-card .small { font-size:.84rem }
+.pm-switch { display:flex; align-items:center; gap:.6rem; margin:.8rem 0; font-size:.95rem }
+.pm-switch input { width:1.25rem; height:1.25rem; accent-color:var(--blue) }
+.pm-big { font-size:2.4rem; font-weight:850; color:var(--blue); margin:.2rem 0; font-variant-numeric:tabular-nums }
+.pm-list { list-style:none; margin:.6rem 0; padding:0; display:grid; gap:.35rem }
+.pm-list li { display:flex; justify-content:space-between; gap:.6rem; padding:.45rem .6rem; border-radius:.6rem; background:#f1f5fa; font-size:.9rem }
+.pm-list li b { white-space:nowrap } .pm-list .ok { color:var(--good) } .pm-list .no { color:var(--bad) }
+
+.pm-bar { padding:.55rem max(.7rem,env(safe-area-inset-right)) max(.6rem,env(safe-area-inset-bottom)) max(.7rem,env(safe-area-inset-left));
+  background:var(--panel); border-top:1px solid var(--border) }
+.pm-bar:empty { display:none }
+.pm-btn { display:block; width:100%; border:0; border-radius:.8rem; padding:.8rem 1rem; background:var(--blue); color:#fff; font-weight:800; font-size:1.05rem }
+.pm-btn:disabled { background:#b9c8dc; cursor:default }
+.pm-btn.pm-alt { background:#e3edf9; color:var(--blue); border:1px solid #c4d6ee; margin-top:.5rem }
+.pm-res { display:grid; gap:.15rem; margin-bottom:.55rem }
+.pm-res .top { display:flex; justify-content:space-between; align-items:baseline; gap:.6rem }
+.pm-res .verdict { font-weight:850; font-size:1.12rem }
+.pm-res .verdict.ok { color:var(--good) } .pm-res .verdict.close { color:var(--warn) } .pm-res .verdict.no { color:var(--bad) }
+.pm-res .pts { font-weight:850; color:var(--blue); font-variant-numeric:tabular-nums; white-space:nowrap }
+.pm-res p { margin:0; font-size:.92rem }
+.pm-res .key { display:flex; gap:.9rem; font-size:.76rem; color:var(--sub); margin-top:.15rem }
+.pm-res .key i { display:inline-block; width:.8rem; height:.8rem; border-radius:.2rem; vertical-align:-.1rem; margin-right:.25rem }
+.pm-tip { margin:0 0 .45rem; color:var(--sub); font-size:.84rem; text-align:center }
+
+@media (min-width:800px) {
+  .pm-bar { display:flex; justify-content:center }
+  .pm-bar > div { width:100%; max-width:34rem }
+}

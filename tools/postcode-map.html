@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f7fb"><meta name="robots" content="noindex">
+<title>Postcode Map · Product Learning</title>
+<link rel="stylesheet" href="area-map/leaflet/leaflet.css?v=a783710282">
+<link rel="stylesheet" href="postcode-map/pcm.css?v=4c14a855d3">
+<script src="../auth-data.js?v=e5129f12b8"></script>
+<script src="../auth.js?v=9aae72aa4e"></script>
+</head>
+<body class="pm">
+<header class="pm-top">
+  <a class="pm-back" href="learn.html" aria-label="Back to Product Learning">&lsaquo;</a>
+  <div class="pm-title"><b>Postcode Map</b><small id="round">Find the postcode area</small></div>
+  <div class="pm-score" id="score" aria-live="polite"></div>
+</header>
+<nav class="pm-modes" id="modes" role="radiogroup" aria-label="What to show">
+  <button type="button" role="radio" data-mode="code">Postcodes</button>
+  <button type="button" role="radio" data-mode="place">Place names</button>
+  <button type="button" role="radio" data-mode="mixed">Mixed</button>
+</nav>
+<div class="pm-ask" id="ask" aria-live="polite"></div>
+<div class="pm-stage">
+  <div id="map" aria-label="Map of Great Britain: tap where you think the area is"></div>
+  <div class="pm-over" id="over" hidden></div>
+</div>
+<div class="pm-bar" id="bar"></div>
+<script src="area-map/leaflet/leaflet.js?v=dc71f8a688"></script>
+<script src="postcode-map/game.js?v=f1cd18f43d"></script>
+<script src="postcode-map/app.js?v=080b06e5ff"></script>
+</body>
+</html>

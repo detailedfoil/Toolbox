@@ -1,5 +1,5 @@
 {
-  "note": "The list of categories on the Product Learning page. To add one: put its file in this folder and add an entry here (newest at the bottom). An entry with a link instead of a file is a page of its own (the Travis Perkins Products game).",
+  "note": "The list of categories on the Product Learning page. To add one: put its file in this folder and add an entry here (newest at the bottom). An entry with a link instead of a file is a page of its own (the Travis Perkins Products game, the Postcode Map game); `best` is the localStorage key its best score is kept in.",
   "categories": [
     {
       "id": "kerbs",
@@ -27,7 +27,16 @@
       "title": "Travis Perkins Products",
       "blurb": "A game: name the product from its photo, spot it from what a customer says, and learn what the trade call things. Products from travisperkins.co.uk, more added every day.",
       "link": "tp-products.html",
-      "icon": "game"
+      "icon": "game",
+      "best": "tpp-best"
+    },
+    {
+      "id": "postcode-map",
+      "title": "Postcode Map",
+      "blurb": "A game: a postcode area (LU) or the place it's named after (Luton) comes up, and you tap where it is on the map of Great Britain.",
+      "link": "postcode-map.html",
+      "best": "pcm-best",
+      "icon": "map"
     }
   ]
 }

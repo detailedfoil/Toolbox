@@ -590,6 +590,18 @@ explain changes in plain English and say what they'll see.
   categories.json) or its department), `keep` (a word in TP's own name that the trade use too), `also`, `sizes` (timber and
   sheet sizes to inches and feet). Every rule was run over all of the site map's product names (about 22,000; 6,700 get a
   word) to catch false hits: do the same for a new rule. The products come from the robot below.
+- `postcode-map`: Postcode Map, a game inside Product Learning (built 17 Dec 2026 for detailedfoil; its `learn/data/index.json`
+  entry has `link` and `best`, the localStorage key of its best score, `pcm-best`). A postcode area (LU: "if it's LU7 you would just
+  do LU") or the place it's named after (Luton) comes up; tap the map of Great Britain as close to it as you can (NOT Northern
+  Ireland: BT, the Isle of Man and the Channel Islands are left out, his say), then Guess. Postcodes / Place names / Mixed at the
+  top, switchable any time. The result says where you tapped (the nearest town and its area: "near Bedford, in MK (Milton
+  Keynes)"), shows the right area in green, the one you tapped dashed orange, and a line to it with the miles. Inside = 1,000
+  points, outside 900 falling off with distance (`points` in game.js); 10 a game, missed areas come up more (`pcm-stats`), area
+  borders off unless "Show the area borders" is ticked. Leaflet (from `area-map/leaflet/`) with no tiles, the shapes on a canvas.
+  `data/areas.json` is made by `.github/postcode-map/make-areas.mjs` from Wikipedia's postcode district maps (via
+  github.com/missinglink/uk-postcode-polygons, OpenStreetMap data, ODbL: the page credits it) joined into areas and simplified;
+  area names are in `.github/postcode-map/names.json`, towns from the Screwfix store list plus Natural Earth's cities
+  (`cities.json`). `game.js` is the rules (shared with `.github/tests/postcode-map.test.mjs`), `app.js` the page.
 - `postcode-finder`: Postcode Finder (Keyline, linked from `keyline.html`). Built 11 Dec 2026 from detailedfoil's photos of the 2024
   branch coverage maps (13 maps, one per branch: Ashford, Basingstoke, Braintree, Canning Town, Hayes, Milton Keynes, Northampton,
   Northfleet, Norwich, Portsmouth, Reading, Swindon, Willesden). `data/coverage.json` keeps each map as it is on the wall: its
