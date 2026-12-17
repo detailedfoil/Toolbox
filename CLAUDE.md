@@ -597,7 +597,7 @@ explain changes in plain English and say what they'll see.
   top, switchable any time. The result says where you tapped (the nearest town and its area: "near Bedford, in MK (Milton
   Keynes)"), shows the right area in green, the one you tapped dashed orange, and a line to it with the miles. Inside = 1,000
   points, outside 900 falling off with distance (`points` in game.js); 10 a game, missed areas come up more (`pcm-stats`). The area
-  borders always show on the map, with no names (detailedfoil, 17 Dec 2026; a tick box to hide them was taken off). Leaflet (from `area-map/leaflet/`) with no tiles, the shapes on a canvas.
+  borders always show on the map, with no names (detailedfoil, 17 Dec 2026; a tick box to hide them was taken off). With a mouse, the area under it lights up light blue; the area you tap or click turns darker blue (the pick, before Guess) (detailedfoil, 17 Dec 2026: lighter for hover, darker for selected). Leaflet (from `area-map/leaflet/`) with no tiles, the shapes on a canvas.
   `data/areas.json` is made by `.github/postcode-map/make-areas.mjs` from Wikipedia's postcode district maps (via
   github.com/missinglink/uk-postcode-polygons, OpenStreetMap data, ODbL: the page credits it) joined into areas and simplified;
   area names are in `.github/postcode-map/names.json`, towns from the Screwfix store list plus Natural Earth's cities

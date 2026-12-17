@@ -41,17 +41,50 @@
     // the map's box changes size as the bars above and below it change: keep Leaflet in step
     if (window.ResizeObserver) new ResizeObserver(function () { map.invalidateSize(false); }).observe($('map'));
     map.on('click', function (e) { place(e.latlng); });
+    // with a mouse, the area under it lights up (detailedfoil, 17 Dec 2026); the one you've picked stays lit, darker
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      var at = null, timer = 0;          // at most one look-up every 40 ms, always ending on where the mouse stopped
+      map.on('mousemove', function (e) {
+        at = e.latlng;
+        if (!timer) timer = setTimeout(function () { timer = 0; if (at) hover(playing() ? G.locate(world, at.lng, at.lat) : null); }, 40);
+      });
+      $('map').addEventListener('mouseleave', function () { at = null; hover(null); });   // not Leaflet's mouseout, which also fires leaving the pin
+    }
   }
   function styleLand() {
     // the area borders always show, with no names on them (detailedfoil, 17 Dec 2026)
     land.forEach(function (p) { p.setStyle({ color: '#9fb0c4', weight: 1, opacity: 1 }); });
   }
   function home(animate) { map.invalidateSize(false); map.fitBounds(GB, { padding: [6, 6], animate: !!animate }); }
+  // the area under the mouse (light blue) and the one you've tapped (darker blue; detailedfoil: lighter for hover, darker for selected), both cleared once you've guessed
+  var hovLayer = null, hovCode = null, selLayer = null, selCode = null;
+  function playing() { return !!(game && !game.answered && $('over').hidden); }
+  function hover(a) {
+    var c = a ? a.c : null;
+    if (c === hovCode) return;
+    if (hovLayer) { map.removeLayer(hovLayer); hovLayer = null; }
+    hovCode = c;
+    if (a && c !== selCode) hovLayer = L.polygon(shapeLL(a), { renderer: renderer, interactive: false, color: '#7fa6d6', weight: 1.2, fillColor: '#c9ddf6', fillOpacity: 0.85 }).addTo(map);
+    $('map').style.cursor = a ? 'pointer' : '';
+  }
+  function select(a) {
+    var c = a ? a.c : null;
+    if (c === selCode) return;
+    if (selLayer) { map.removeLayer(selLayer); selLayer = null; }
+    selCode = c;
+    if (a) {
+      if (hovLayer && hovCode === c) { map.removeLayer(hovLayer); hovLayer = null; hovCode = null; }
+      selLayer = L.polygon(shapeLL(a), { renderer: renderer, interactive: false, color: '#0f3f80', weight: 2, fillColor: '#2f6fc4', fillOpacity: 0.7 }).addTo(map);
+    }
+    if (pin) pin.setZIndexOffset(1000);
+  }
+  function clearPick() { hover(null); select(null); }
   function clearMarks() { marks.forEach(function (m) { map.removeLayer(m); }); marks = []; }
 
   function place(latlng) {
     if (!game || game.answered || !$('over').hidden) return;
     tapped = latlng;
+    select(G.locate(world, latlng.lng, latlng.lat));
     if (!pin) pin = L.marker(latlng, { icon: L.divIcon({ className: 'pm-pin', html: PIN, iconSize: null }), interactive: false, keyboard: false }).addTo(map);
     else pin.setLatLng(latlng);
     var b = $('go'); if (b) { b.disabled = false; b.textContent = 'Guess'; }
@@ -70,6 +103,7 @@
     var q = game.list[game.i], a = G.byCode(world, q.c);
     clearMarks();
     if (pin) { map.removeLayer(pin); pin = null; }
+    clearPick();
     tapped = null; game.answered = false;
     showAsk();
     $('round').textContent = 'Area ' + (game.i + 1) + ' of ' + game.list.length;
@@ -95,6 +129,7 @@
     var q = game.list[game.i], a = G.byCode(world, q.c);
     var r = G.judge(world, a, tapped.lng, tapped.lat);
     game.answered = true;
+    clearPick();
     game.total += r.points;
     game.results.push({ c: a.c, r: r });
     var stats = load('pcm-stats', {}), s = stats[a.c] || { seen: 0, right: 0 };
@@ -135,7 +170,7 @@
   /* ---------- start and end screens ---------- */
   function start() {
     game = null;
-    clearMarks(); if (pin) { map.removeLayer(pin); pin = null; }
+    clearMarks(); clearPick(); if (pin) { map.removeLayer(pin); pin = null; }
     showAsk(); score();
     $('round').textContent = 'Find the postcode area';
     var best = load('pcm-best', 0);
