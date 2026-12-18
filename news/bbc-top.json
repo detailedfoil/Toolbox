@@ -1,50 +1,49 @@
 {
-  "updated_at": "2026-12-18T07:21:20Z",
+  "updated_at": "2026-12-18T15:24:52Z",
   "stories": [
     {
-      "title": "Congress overturns Trump’s veto of Epstein files bill",
-      "brief": "US lawmakers voted overwhelmingly to require the release of more Epstein-related records. The bill is now law.",
+      "title": "Burnham defends plan to replace the House of Lords",
+      "brief": "The prime minister says a new upper chamber would better represent voters across the UK.",
       "paragraphs": [
-        "The House voted 415 to 5 to override the veto, and only one senator voted against the override. It was the first time Congress had overturned a veto in Trump’s second term.",
-        "Trump said his concerns included victims’ privacy. Attorney General Todd Blanche indicated that implementation could face legal challenges."
+        "Andy Burnham proposes a Senate of the Nations and Regions whose makeup would reflect voting at the next general election. It is part of his government’s ten-year plan.",
+        "Buckingham Palace says it has discussed how to preserve the current chamber’s strengths. The Conservatives say the proposal distracts from more pressing issues."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/c9rkggkp74lpo"
+    },
+    {
+      "title": "Epstein survivors seek release of records with privacy safeguards",
+      "brief": "The court filings came after Congress overrode Donald Trump’s veto and made the disclosure bill law.",
+      "paragraphs": [
+        "Survivors asked the US Justice Department to release more records while protecting victims’ identities. Trump had cited privacy concerns when he vetoed the measure.",
+        "Both chambers voted overwhelmingly to override him. Attorney General Todd Blanche indicated that the law could still face legal challenges."
       ],
       "url": "https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo"
     },
     {
-      "title": "Police warn of growing danger at illegal car meets",
-      "brief": "West Midlands Police say drivers are taking greater risks at unauthorised gatherings as they chase views on social media.",
+      "title": "Russia reports a strike on the bridge to occupied Crimea",
+      "brief": "Russia says rail services were interrupted. The extent of damage to the crossing remains unclear.",
       "paragraphs": [
-        "The force says it receives about 100 calls a month about car meets and street racing. The BBC spoke to people affected by crashes and injuries at these events.",
-        "Proposals due to be discussed in Parliament next month would make it easier to hold organisers and others involved to account."
+        "A Russian-installed official in Crimea attributed the strike to Ukraine. Russia’s transport ministry said train services were suspended temporarily."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cm8e08nerdz7o"
+      "url": "https://www.bbc.co.uk/news/articles/cvglrr7804rro"
     },
     {
-      "title": "BBC examines AI’s role in a surge in cyberattacks",
-      "brief": "Public services, retailers and other organisations have been hit. The BBC examines how AI may be contributing to the rise.",
+      "title": "Schoolgirl in resurfaced BBC interview became a senior lawyer",
+      "brief": "Polly Weitzman was one of two girls who challenged assumptions about what jobs women could do in the 1971 clip.",
       "paragraphs": [
-        "Recent incidents have affected organisations in government, transport, finance and healthcare. The impact varies, from interrupted services to stolen data.",
-        "The report looks at how automation may lower the barrier to carrying out attacks. That doesn’t establish that AI was behind every incident."
+        "The archive interview has found a new audience more than half a century later. The other girl in the footage has been identified as Vivienne Cole.",
+        "Weitzman went on to become a senior lawyer and received an OBE for work in public-sector and communications regulation."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cm879zv1v791o"
+      "url": "https://www.bbc.co.uk/news/articles/ck4gnn13rr6mo"
     },
     {
-      "title": "Two men jailed in UK case linked to Iran’s Revolutionary Guards",
-      "brief": "Both were convicted of assisting Iran’s Islamic Revolutionary Guard Corps in the UK.",
+      "title": "Game releases and Black Friday lift UK retail sales",
+      "brief": "Retail sales volumes rose 0.3% in November, with new games among the boosts reported by retailers.",
       "paragraphs": [
-        "Mostafa Sepahvand received a nine-year sentence and Farhad Javadi Manesh was sentenced to four years. Sepahvand was also convicted of a separate offence related to intended serious violence.",
-        "A journalist targeted in the case told the BBC that the continuing security risk had drastically restricted his daily life."
+        "Retailers told the Office for National Statistics that sales of games and consoles had benefited from recent releases, including Grand Theft Auto VI.",
+        "Black Friday discounts also supported demand. Fuel sales volumes increased slightly as petrol prices fell."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cqz0kvd457r4o"
-    },
-    {
-      "title": "Family plans legal action over content moderator’s death",
-      "brief": "The family of Inés Mendoza alleges that reviewing disturbing material for social media platforms harmed her mental health.",
-      "paragraphs": [
-        "Mendoza worked in Barcelona for Telus Digital, a contractor for Meta. Her family says it plans to take legal action against both companies.",
-        "Telus told the BBC that its Barcelona office provided round-the-clock support. Meta said it required contractors to provide meaningful support to people who review content."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cjdx13drg319o"
+      "url": "https://www.bbc.co.uk/news/articles/ckvg22dl1nq2o"
     }
   ]
 }
