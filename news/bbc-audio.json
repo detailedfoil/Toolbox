@@ -57,7 +57,13 @@
           "notebook_url": "https://notebook.google.com/notebook/2f4cfadb-4ddc-4c5f-85a9-0b71578d9ef1/artifact/d661e050-6bea-49ac-9d36-e07582e27186",
           "file": null
         },
-        "long": null
+        "long": {
+          "title": "BBC News PM Briefing (Long)",
+          "edition": "2026-12-18T15:55:00Z",
+          "duration_seconds": 2414,
+          "notebook_url": "https://notebook.google.com/notebook/2f4cfadb-4ddc-4c5f-85a9-0b71578d9ef1/artifact/740c265a-5678-4202-ae88-8d572027a0e4",
+          "file": null
+        }
       }
     }
   },
