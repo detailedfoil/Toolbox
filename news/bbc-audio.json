@@ -1,39 +1,27 @@
 {
-  "title": "BBC News PM Briefing",
-  "edition": "2026-12-17T15:55:00Z",
-  "duration_seconds": 1076,
-  "notebook_url": "https://notebook.google.com/notebook/6cd3a949-7665-4cd9-b7c8-1211f14aa13e/artifact/628d3f5d-ab76-4381-92bb-421bd2579015",
+  "title": "BBC News AM Briefing",
+  "edition": "2026-12-18T05:55:00Z",
+  "duration_seconds": 937,
+  "notebook_url": "https://notebook.google.com/notebook/83e68aad-c0ff-4342-94b1-1ae70b5cc4a6/artifact/f7b315a4-7907-46a5-8555-002af14485fe",
   "file": null,
-  "period": "pm",
+  "period": "am",
   "briefings": {
     "am": {
-      "title": "BBC News morning briefing • 17 December 2026",
-      "edition": "2026-12-17T05:55:00Z",
-      "duration_seconds": 1139,
-      "notebook_url": "https://notebook.google.com/notebook/08bfd1fd-771b-4a11-bcc0-6ff45e7f62bc/artifact/a8e2d1eb-3c22-4d18-834c-1c0ac66fd01c",
+      "title": "BBC News AM Briefing",
+      "edition": "2026-12-18T05:55:00Z",
+      "duration_seconds": 937,
+      "notebook_url": "https://notebook.google.com/notebook/83e68aad-c0ff-4342-94b1-1ae70b5cc4a6/artifact/f7b315a4-7907-46a5-8555-002af14485fe",
       "file": null,
       "versions": {
-        "short": {
-          "title": "BBC News morning briefing • 17 December 2026 • Short",
-          "edition": "2026-12-17T05:55:00Z",
-          "duration_seconds": 99,
-          "notebook_url": "https://notebook.google.com/notebook/08bfd1fd-771b-4a11-bcc0-6ff45e7f62bc/artifact/1325e3b4-6eb6-4aef-b8ea-8a9707c13b55",
-          "file": null
-        },
+        "short": null,
         "medium": {
-          "title": "BBC News morning briefing • 17 December 2026",
-          "edition": "2026-12-17T05:55:00Z",
-          "duration_seconds": 1139,
-          "notebook_url": "https://notebook.google.com/notebook/08bfd1fd-771b-4a11-bcc0-6ff45e7f62bc/artifact/a8e2d1eb-3c22-4d18-834c-1c0ac66fd01c",
+          "title": "BBC News AM Briefing",
+          "edition": "2026-12-18T05:55:00Z",
+          "duration_seconds": 937,
+          "notebook_url": "https://notebook.google.com/notebook/83e68aad-c0ff-4342-94b1-1ae70b5cc4a6/artifact/f7b315a4-7907-46a5-8555-002af14485fe",
           "file": null
         },
-        "long": {
-          "title": "BBC News morning briefing • 17 December 2026 • Long",
-          "edition": "2026-12-17T05:55:00Z",
-          "duration_seconds": 3293,
-          "notebook_url": "https://notebook.google.com/notebook/08bfd1fd-771b-4a11-bcc0-6ff45e7f62bc/artifact/0b440142-b45c-4709-bf91-554c6807e78d",
-          "file": null
-        }
+        "long": null
       }
     },
     "pm": {
@@ -68,57 +56,32 @@
     }
   },
   "morning_baseline": {
-    "uk_date": "2026-12-17",
+    "uk_date": "2026-12-18",
     "stories": [
       {
-        "url": "https://www.bbc.co.uk/news/articles/cwjd7m7kyke9o",
-        "topic": "Burnham devolution blueprint",
-        "covered": "The PM is set to unveil a ten-year plan to devolve power."
+        "url": "https://www.bbc.co.uk/news/articles/c50mddrpy3j4o",
+        "topic": "House of Lords reform",
+        "covered": "Burnham's ten-year plan proposes abolishing the Lords; the Palace sought assurances about details."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cmvg269xzpppo",
-        "topic": "UK temperature record",
-        "covered": "Met Office expects 2026 to set an annual UK temperature record."
+        "url": "https://www.bbc.co.uk/news/articles/cqj9mmre7v1mo",
+        "topic": "Epstein files law",
+        "covered": "Congress overrode Trump's veto and the transparency measure became law."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cq98xz602kepo",
-        "topic": "Blair and Putin archives",
-        "covered": "New Cabinet Office records shed light on Blair seeking closer relations."
+        "url": "https://www.bbc.co.uk/news/articles/cqz0kvd457r4o",
+        "topic": "Iran-linked London case",
+        "covered": "BBC reporting on the disrupted plot and court outcome."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/cke89rm31487o",
-        "topic": "UK tap water",
-        "covered": "BBC examines water safety and concern driving bottled-water use."
+        "url": "https://www.bbc.co.uk/news/articles/cm879zv1v791o",
+        "topic": "AI and cyber risk",
+        "covered": "BBC examined the emerging abuse risk and implications for defenders."
       },
       {
-        "url": "https://www.bbc.co.uk/news/articles/ck868z8017p6o",
-        "topic": "Wrongful conviction compensation",
-        "covered": "Law Commission calls for a fairer compensation test."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/c6x2wvzz2ez1o",
-        "topic": "Epstein files bill",
-        "covered": "Trump vetoed the bill that would have required release of additional records."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/c6ly7lr2zzr1o",
-        "topic": "Bank of England rate decision",
-        "covered": "Analysts expected a possible increase ahead of an uncertain vote."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/crly5ke0gx7eo",
-        "topic": "Jensen Huang testimony",
-        "covered": "BBC reported on Huang’s disclosures in closed congressional testimony."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/cq782p35yp4ko",
-        "topic": "BBC funding proposal",
-        "covered": "Culture secretary outlined a proposed universal household charge."
-      },
-      {
-        "url": "https://www.bbc.co.uk/news/articles/ckj0552m0816o",
-        "topic": "Zelensky response on peace talks",
-        "covered": "Zelensky rejected Trump’s characterisation of Ukraine’s position on a peace deal."
+        "url": "https://www.bbc.co.uk/news/articles/c6kgrr3kxl47o",
+        "topic": "Cyclists and red lights",
+        "covered": "BBC looked at why some cyclists ride through red lights and what could improve compliance."
       }
     ]
   }
