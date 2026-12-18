@@ -13,7 +13,13 @@
       "notebook_url": "https://notebook.google.com/notebook/83e68aad-c0ff-4342-94b1-1ae70b5cc4a6/artifact/f7b315a4-7907-46a5-8555-002af14485fe",
       "file": null,
       "versions": {
-        "short": null,
+        "short": {
+          "title": "BBC News AM Briefing (Short)",
+          "edition": "2026-12-18T05:55:00Z",
+          "duration_seconds": 107,
+          "notebook_url": "https://notebook.google.com/notebook/83e68aad-c0ff-4342-94b1-1ae70b5cc4a6/artifact/16658543-b770-44bd-b44b-085f49aca06b",
+          "file": null
+        },
         "medium": {
           "title": "BBC News AM Briefing",
           "edition": "2026-12-18T05:55:00Z",
