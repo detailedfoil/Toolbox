@@ -1,10 +1,10 @@
 {
-  "title": "BBC News AM Briefing",
-  "edition": "2026-12-18T05:55:00Z",
-  "duration_seconds": 937,
-  "notebook_url": "https://notebook.google.com/notebook/83e68aad-c0ff-4342-94b1-1ae70b5cc4a6/artifact/f7b315a4-7907-46a5-8555-002af14485fe",
+  "title": "BBC News PM Briefing",
+  "edition": "2026-12-18T15:55:00Z",
+  "duration_seconds": 1279,
+  "notebook_url": "https://notebook.google.com/notebook/2f4cfadb-4ddc-4c5f-85a9-0b71578d9ef1/artifact/d661e050-6bea-49ac-9d36-e07582e27186",
   "file": null,
-  "period": "am",
+  "period": "pm",
   "briefings": {
     "am": {
       "title": "BBC News AM Briefing",
@@ -38,32 +38,20 @@
     },
     "pm": {
       "title": "BBC News PM Briefing",
-      "edition": "2026-12-17T15:55:00Z",
-      "duration_seconds": 1076,
-      "notebook_url": "https://notebook.google.com/notebook/6cd3a949-7665-4cd9-b7c8-1211f14aa13e/artifact/628d3f5d-ab76-4381-92bb-421bd2579015",
+      "edition": "2026-12-18T15:55:00Z",
+      "duration_seconds": 1279,
+      "notebook_url": "https://notebook.google.com/notebook/2f4cfadb-4ddc-4c5f-85a9-0b71578d9ef1/artifact/d661e050-6bea-49ac-9d36-e07582e27186",
       "file": null,
       "versions": {
-        "short": {
-          "title": "BBC News PM Briefing",
-          "edition": "2026-12-17T15:55:00Z",
-          "duration_seconds": 97,
-          "notebook_url": "https://notebook.google.com/notebook/6cd3a949-7665-4cd9-b7c8-1211f14aa13e/artifact/b30a42bd-f4ac-4d93-a56f-01513b1bbe08",
-          "file": null
-        },
-        "long": {
-          "title": "BBC News PM Briefing",
-          "edition": "2026-12-17T15:55:00Z",
-          "duration_seconds": 903,
-          "notebook_url": "https://notebook.google.com/notebook/6cd3a949-7665-4cd9-b7c8-1211f14aa13e/artifact/4ac27d6e-3529-4e9e-aa6a-b8e7ef06c664",
-          "file": null
-        },
+        "short": null,
         "medium": {
           "title": "BBC News PM Briefing",
-          "edition": "2026-12-17T15:55:00Z",
-          "duration_seconds": 1076,
-          "notebook_url": "https://notebook.google.com/notebook/6cd3a949-7665-4cd9-b7c8-1211f14aa13e/artifact/628d3f5d-ab76-4381-92bb-421bd2579015",
+          "edition": "2026-12-18T15:55:00Z",
+          "duration_seconds": 1279,
+          "notebook_url": "https://notebook.google.com/notebook/2f4cfadb-4ddc-4c5f-85a9-0b71578d9ef1/artifact/d661e050-6bea-49ac-9d36-e07582e27186",
           "file": null
-        }
+        },
+        "long": null
       }
     }
   },
