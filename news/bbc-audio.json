@@ -27,7 +27,13 @@
           "notebook_url": "https://notebook.google.com/notebook/83e68aad-c0ff-4342-94b1-1ae70b5cc4a6/artifact/f7b315a4-7907-46a5-8555-002af14485fe",
           "file": null
         },
-        "long": null
+        "long": {
+          "title": "BBC News AM Briefing (Long)",
+          "edition": "2026-12-18T05:55:00Z",
+          "duration_seconds": 3305,
+          "notebook_url": "https://notebook.google.com/notebook/83e68aad-c0ff-4342-94b1-1ae70b5cc4a6/artifact/855ab58d-3aa8-471f-8ea7-f2957a2dbf54",
+          "file": null
+        }
       }
     },
     "pm": {
@@ -88,6 +94,31 @@
         "url": "https://www.bbc.co.uk/news/articles/c6kgrr3kxl47o",
         "topic": "Cyclists and red lights",
         "covered": "BBC looked at why some cyclists ride through red lights and what could improve compliance."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cm3eglnlvn8po",
+        "topic": "Mangione sentencing preview",
+        "covered": "Sentencing was expected Friday; no outcome had been reported at the morning cutoff."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/cjdx13drg319o",
+        "topic": "Spanish moderator family’s legal case",
+        "covered": "The family’s legal case concerns working conditions for a content moderator."
+      },
+      {
+        "url": "https://www.bbc.co.uk/weather/articles/cq4gnne4p849o",
+        "topic": "UK Christmas weather outlook",
+        "covered": "The BBC assessed the likelihood of snow at Christmas."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/ckg5rrpvl33go",
+        "topic": "Gaza police training",
+        "covered": "An agreement with Egypt covers training a new Gaza police force."
+      },
+      {
+        "url": "https://www.bbc.co.uk/news/articles/c3y0xxvdvnnzo",
+        "topic": "Tiger death inquest",
+        "covered": "The inquest heard allegations of unauthorised viewing of the victim’s body."
       }
     ]
   }
