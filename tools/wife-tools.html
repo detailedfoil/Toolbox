@@ -34,9 +34,11 @@
 .confirm-endpoint{color:#8b2b61;font-size:.75rem;font-weight:740}.confirm-value{margin:2px 0 0;font-weight:650;font-size:.92rem;overflow-wrap:anywhere}.confirm-route select{margin-bottom:0}.confirm-footer{display:grid;grid-template-columns:1fr 1.65fr;gap:8px;margin-top:13px}.confirm-footer .secondary{color:#68123f;background:#f8d5e9}.confirm-footer button{line-height:1.2}.confirm-meta{font-size:.8rem;color:#73415e;margin:8px 0 0}
 .postcode-tools{margin:3px 0 8px}.postcode-tools button{background:#f9d8e9;color:#68123f;padding:7px 10px}.postcode-tools a{display:inline-block;margin:6px 0 0;color:#741449}.postcode-result{margin:3px 0;color:#73415e;font-size:.8rem}
 .pin-link{background:transparent;color:#7a1b50;padding:4px 0;min-height:40px;text-decoration:underline;text-underline-offset:3px;font-size:.81rem}.pin-link:hover{color:#b32372}.pin-note{font-size:.8rem;color:#73415e;margin:0 0 3px}.pin-dialog{width:min(530px,calc(100% - 24px))}.pin-map{height:clamp(180px,40dvh,340px);border-radius:12px;border:1px solid #e8b0cd;background:#f1e5ec;overflow:hidden}.pin-dialog .confirm-footer{margin-top:8px}.pin-name{margin-top:10px;font-size:.85rem}.pin-name input{margin-bottom:0}.pin-cross{color:#aa165d;font-weight:900;text-align:center;font-size:24px;line-height:24px}
+.mileage-archive>summary{min-height:44px;padding:11px 12px;background:#f9c6e1;border:1px solid #edacd0;border-radius:12px;color:#581339}.mileage-archive[open]>summary{margin-bottom:12px}
 </style></head><body><main>
 <h1 class="sr-only">Wife Tools</h1>
 <nav class="panel" aria-label="Wife Tools shortcuts"><a class="button" href="https://wife-tools-job-applications.thrivingimpala5.chatgpt.site" rel="noreferrer">Job applications</a></nav>
+<details class="mileage-archive"><summary>Mileage tracker</summary>
 <section class="panel" aria-labelledby="mileage-title"><h2 id="mileage-title">Mileage tracker</h2>
 <form id="trip"><div class="fields route-fields">
 <div><span class="from-label" id="from-label">From</span>
@@ -91,6 +93,7 @@
   </form>
 </dialog>
 <footer class="route-credits quiet" aria-label="Map and routing credits"><a href="https://postcodes.io/">Postcodes.io</a> · <a href="https://github.com/komoot/photon">Photon</a> · <a href="https://routing.openstreetmap.de/about.html">FOSSGIS / OSRM</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · <a href="https://www.openstreetmap.org/fixthemap">Fix the map</a></footer>
+</details>
 </main><script>
 'use strict';
 const $=id=>document.getElementById(id), key='toolbox.wife.mileage.v1';
