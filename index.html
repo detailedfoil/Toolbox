@@ -74,16 +74,6 @@
       </summary>
       <div class="news-body">
         <p id="news-status" class="news-status" role="status"></p>
-        <div id="news-audio" class="news-audio" aria-label="News podcasts">
-          <button type="button" id="news-am" class="news-episode news-episode-button" aria-haspopup="dialog" disabled><strong>AM briefing</strong><span class="news-status">Checking…</span></button>
-          <button type="button" id="news-pm" class="news-episode news-episode-button" aria-haspopup="dialog" disabled><strong>PM briefing</strong><span class="news-status">Checking…</span></button>
-        </div>
-        <dialog id="news-runtime-dialog" aria-labelledby="news-runtime-label">
-          <div class="news-runtime-head"><strong id="news-runtime-label"></strong><button class="action" id="news-runtime-close" type="button">Close</button></div>
-          <div class="news-runtime-grid" id="news-runtime-options"></div>
-        </dialog>
-        <audio id="news-runtime-player" aria-label="Toolbox news briefing" controls preload="none" hidden></audio>
-        <p class="news-status" id="news-runtime-status" role="status" hidden></p>
         <div id="news-list"></div>
         <a class="action news-source" href="https://www.bbc.co.uk/news" target="_blank" rel="noopener noreferrer">BBC News <svg class="ui-icon" aria-hidden="true"><use href="#dash-out"/></svg></a>
       </div>
@@ -202,7 +192,6 @@
 })();
 </script>
 <script src="home-news.js?v=b98219fc47"></script>
-<script src="home-runtime.js?v=17096a42bc"></script>
 <script src="home-weather-graph.js?v=ebcc6dff87" defer></script>
 </body>
 </html>
