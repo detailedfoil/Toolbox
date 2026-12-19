@@ -1,49 +1,45 @@
 {
-  "updated_at": "2026-12-19T07:24:23Z",
+  "updated_at": "2026-12-19T15:23:45Z",
   "stories": [
     {
-      "title": "Cambridge chancellor denies misconduct allegations",
-      "brief": "Cambridge University and Pembroke College confirmed an investigation into complaints about Lord Chris Smith.",
+      "title": "Romania blames Russia for strikes on cargo ships",
+      "brief": "Romania’s president accused Russia of attacking three commercial vessels in Romanian waters in the Black Sea.",
       "paragraphs": [
-        "The complaints relate to Smith’s time as master of Pembroke College and include allegations about relationships between staff and students. Smith denies the allegations."
+        "The accusation comes amid concern among European governments about Russian pressure on countries supporting Ukraine."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo"
+    },
+    {
+      "title": "Cambridge chancellor steps back from some duties",
+      "brief": "Lord Chris Smith denies misconduct allegations dating from his time at Pembroke College.",
+      "paragraphs": [
+        "Cambridge University and Pembroke College said they commissioned an independent investigation after receiving complaints about alleged inappropriate staff-student relationships. Smith has temporarily stepped back from some university duties."
       ],
       "url": "https://www.bbc.co.uk/news/articles/c60747znxpkro"
     },
     {
-      "title": "Luigi Mangione sentenced in federal case over Brian Thompson’s killing",
-      "brief": "A New York judge sentenced Mangione to more than 35 years in prison.",
+      "title": "Glasgow carnival shuts after ride accident",
+      "brief": "A woman remains in hospital with life-threatening injuries after an accident at Glasgow’s Irn-Bru Carnival.",
       "paragraphs": [
-        "Brian Thompson’s family addressed the court before sentencing. Federal prosecutors had sought a life sentence, while Mangione’s lawyers asked for 25 years.",
-        "A separate New York state case, which includes a murder charge, is still pending."
+        "The event at the Scottish Event Campus was closed after the incident. The venue says it is supporting Police Scotland and the Health and Safety Executive."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/ck1l00re22gyo"
+      "url": "https://www.bbc.co.uk/news/articles/cq98x89164weo"
     },
     {
-      "title": "Court ruling gives Ranulph Fiennes’s family hope of a visit",
-      "brief": "A judge temporarily suspended his wife’s power of attorney while concerns about the explorer’s welfare are examined.",
+      "title": "Fiennes’s stepson hopes for a reunion after court ruling",
+      "brief": "The explorer’s stepson told the BBC that seeing him again would be deeply emotional.",
       "paragraphs": [
-        "His sister-in-law told BBC Newsnight she hoped relatives would be able to see him before Christmas.",
-        "The Court of Protection said the allegations had not been tested and made no adverse finding against his wife."
+        "A judge temporarily suspended his wife’s power of attorney while concerns about his welfare are examined. The court said the allegations had not been tested and made no adverse finding against her."
       ],
       "url": "https://www.bbc.co.uk/news/articles/cwj3k3xz4rjzo"
     },
     {
-      "title": "Former Married at First Sight UK cast call for wider Ofcom inquiry",
-      "brief": "Twelve former cast members want the regulator to look at participant welfare and complaints across the Channel 4 series.",
+      "title": "Dune: Part Three loses its China premiere",
+      "brief": "The distributor apologised over comments by the film’s costume designer after the Chinese premiere was called off.",
       "paragraphs": [
-        "Channel 4 cancelled the show after BBC Panorama reported allegations including rape. The men involved deny the allegations.",
-        "Ofcom previously said it was investigating a fairness and privacy complaint. The former cast members are asking it to examine how complaints were handled across all series."
+        "Several cinemas also dropped advance screenings. The designer had described taking inspiration from the Dalai Lama for a costume."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cmlydvp4wdw5o"
-    },
-    {
-      "title": "BBC analysis: How Burnham could replace the House of Lords",
-      "brief": "The prime minister wants a new chamber whose makeup reflects votes cast at a general election.",
-      "paragraphs": [
-        "Burnham has suggested parties could nominate people through a list system and says he is open to keeping some independent expertise.",
-        "BBC political editor Chris Mason notes that several major details remain unsettled, including how the new chamber would be made up."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cqn0d03ywprro"
+      "url": "https://www.bbc.co.uk/news/articles/c6y80857zv9no"
     }
   ]
 }
