@@ -3,6 +3,9 @@ it cheap (an unchanged screenshot is not read again)."""
 import time
 
 import numpy as np
+from PIL import Image
+
+from . import wintegrate
 
 from .layout import analyse
 from .ocr import Reader
@@ -10,8 +13,10 @@ from .render import Renderer, Style
 
 
 class Pipeline:
-    def __init__(self, style=None, sources=None, learner=None):
+    def __init__(self, style=None, sources=None, learner=None, host=False):
+        self.host = host
         self.reader = Reader(sources, learner=learner)
+        self.reader.wintegrate = host
         self.renderer = Renderer(style or Style())
         self.memory = {}
         self.last_key = None
@@ -34,9 +39,16 @@ class Pipeline:
         elif self.last_img is not None:
             self.last_ms = (time.perf_counter() - t) * 1000
             return self.last_img
-        screen = self.reader.read(key)
+        x, y, right, bottom = (wintegrate.viewport(key) if self.host else
+                               (0, 0, key.shape[1], key.shape[0]))
+        screen = self.reader.read(key[y:bottom, x:right])
         page = analyse(screen, self.memory) if screen.grid is not None and screen.readable else None
-        img = self.renderer.render(page, screen, rgb.shape[1], rgb.shape[0])
+        img = self.renderer.render(page, screen, right - x, bottom - y)
+        if img.size != (rgb.shape[1], rgb.shape[0]):
+            # Keep native client controls in their original positions.
+            outer = Image.fromarray(key)
+            outer.paste(img, (x, y))
+            img = outer
         self.last_key, self.last_img, self.last_page, self.last_screen = key, img, page, screen
         self.last_ms = (time.perf_counter() - t) * 1000
         return img

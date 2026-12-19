@@ -71,6 +71,23 @@ def sentence(text, title=False):
     return "".join(_cap_first(p) if i % 2 == 0 else p for i, p in enumerate(pieces))
 
 
+def menu_label(text):
+    """Use sentence case in menu descriptions, including title-cased menus.
+    Shortcuts are separate pieces and are never passed through this function.
+    """
+    def word(match):
+        token = match.group()
+        if is_code(token) or "\x00" in token:
+            return token
+        def lower(m):
+            part = m.group()
+            if is_code(part) or part in ("END", "GRP") or (not part.isupper() and not part.istitle()):
+                return part
+            return part.lower()
+        return WORD.sub(lower, token)
+    return _cap_first(re.sub(r"\S+", word, text))
+
+
 def name_case(text):
     """Title Case for a person's or company's name (TEST ACCOUNT -> Test Account)."""
     if not _shouting(text):

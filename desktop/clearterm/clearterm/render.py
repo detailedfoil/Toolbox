@@ -111,6 +111,8 @@ class Renderer:
         raw = "".join("\x00" if unsure(ch) else (" " if ch == COVERED else ch) for ch in piece.chars)
         if mode == "sentence":
             cased = casing.sentence(raw)
+        elif mode == "menu":
+            cased = casing.menu_label(raw)
         elif mode == "title":
             cased = casing.sentence(raw, title=True)
         elif mode == "name":
@@ -274,11 +276,73 @@ class Renderer:
             scale *= max(0.7, min(0.94, height / used))
         return img
 
+    def _host_menu(self, img, page, width, height, scale):
+        """Use the width of a single-list terminal menu. The menu heading is
+        the prominent line, with the host and date above it. Return zero for
+        other pages, including popups, tables and hand-entered data."""
+        if self.screen.font != "wIntegrate bitmap" or page.boxes or page.footer or page.status:
+            return 0
+        blocks = page.screen.blocks
+        if (len(blocks) != 6 or [b.row for b in blocks[:3]] != [0, 1, 2] or
+                [b.kind for b in blocks[:2]] != ["title", "subtitle"] or
+                blocks[3].kind != "menu" or blocks[4].kind not in ("subtitle", "rule") or
+                blocks[5].kind != "text" or len(blocks[5].data["parts"]) != 1):
+            return 0
+        labels = blocks[3].data["items"]
+        if not all(it.get("code") for it in labels):
+            return 0
+        row = self.screen.cells[2]
+        if sum(c.inverse for c in row) < 4:
+            return 0
+        heading = Piece(2, 0, [c.ch if c.ok else "\x00" for c in row]).strip()
+        # Only remove symmetric framing. An unrecognised cell stays visible.
+        if heading.text.startswith("-=") and heading.text.endswith("=-"):
+            heading = heading.sub(2, len(heading.chars) - 2).strip()
+        title = blocks[0].data["piece"]
+        aside = blocks[0].data.get("aside", [])
+        sub = blocks[1].data["piece"]
+        status = blocks[4].data.get("piece")
+        prompt = blocks[5].data["parts"][0]
+        c, size = self.style.c, self.base
+        pad = round(1.35 * size)
+        avail = width - 2 * pad
+        small = size * .79
+        meta_w = [self.measure(p, small, mode="exact") for p in aside]
+        if (self.measure(title, size * .9, bold=True, mode="exact") + sum(meta_w) +
+                len(meta_w) * size > avail or self.measure(sub, small, mode="exact") > avail or
+                self.measure(heading, size * 1.48, bold=True, mode="menu") > avail or
+                self.measure(prompt, size, mode="menu") + 2 * size > avail or
+                (status and self.measure(status, small, mode="exact") > avail) or
+                max(self.measure(it["label"], size, bold=True, mode="menu") for it in labels)
+                + size * 10 > avail):
+            return height * 1.3 if scale >= .55 else 0
+        self.draw_piece(img, title, pad, 1.98 * size, size * .9, c["text"], bold=True, mode="exact")
+        x = width - pad - sum(meta_w) - max(0, len(meta_w) - 1) * size
+        for p, mw in zip(aside, meta_w):
+            self.draw_piece(img, p, x, 1.98 * size, small, c["muted"], mode="exact")
+            x += mw + size
+        self.draw_piece(img, sub, pad, size * 3.22, small, c["muted"], mode="exact")
+        d = ImageDraw.Draw(img)
+        d.line((pad, 4.06 * size, width - pad, 4.06 * size), fill=c["line"])
+        self.draw_piece(img, heading, pad, size * 6.18, size * 1.48, c["text"], bold=True, mode="menu")
+        y = size * 7.1
+        y += self._menu_list(img, labels, pad, y, avail, full=True)
+        if status:
+            self.draw_piece(img, status, pad, y + size * 1.56, small, c["muted"], mode="exact")
+            y += size * 1.9
+        y += size * .85
+        self.card(img, (pad, y, width - pad, y + size * 2.65), size * .5, c["head"])
+        self.draw_piece(img, prompt, pad + size * .85, y + size * 1.68, size, c["text"], mode="menu")
+        return y + size * 3.65
+
     def page(self, img, page, W, H, scale):
         st = self.style
         c = st.c
         base = max(11.0, min(26.0, H / 31.0)) * scale
         self.base = base
+        used = self._host_menu(img, page, W, H, scale)
+        if used:
+            return used
         pad = base * 1.2
         y = pad * 0.9
         blocks = list(page.screen.blocks)
@@ -554,7 +618,7 @@ class Renderer:
         size = self.base * 1.05
         c = self.style.c
         row_h = size * 2.25
-        width = min(w, max(self.measure(it["label"], size) for it in items) + size * 6)
+        width = min(w, max(self.measure(it["label"], size, mode="menu") for it in items) + size * 6)
         width = max(width, min(w, size * 18))
         for i, it in enumerate(items):
             top = y + i * row_h
@@ -566,24 +630,24 @@ class Renderer:
                 d = ImageDraw.Draw(img)
                 d.ellipse([x + size * 0.6, cy - r, x + size * 0.6 + 2 * r, cy + r], fill=c["accent_soft"])
                 d.text((x + size * 0.6 + r, cy), it["key"], font=self.f(size * 0.85, True), fill=c["accent"], anchor="mm")
-                self.draw_piece(img, it["label"], x + size * 0.6 + 2 * r + size * 0.7, cy + size * 0.36, size, c["text"])
+                self.draw_piece(img, it["label"], x + size * 0.6 + 2 * r + size * 0.7, cy + size * 0.36, size, c["text"], mode="menu")
         return len(items) * row_h - size * 0.35
 
-    def _menu_list(self, img, items, x, y, w):
+    def _menu_list(self, img, items, x, y, w, full=False):
         """A long menu as one tidy list: every option the same, number, words, and its short code
         (the letters typed to jump to it) in a small tag on the right."""
         size = self.base
         c = self.style.c
-        row_h = size * 1.75
+        row_h = size * ((2.12 if len(items) > 10 else 2.55) if full else 1.75)
         keyw = max(self.f(size * 0.8, True).getlength(it["key"]) if isinstance(it["key"], str)
                    else self.measure(it["key"], size * 0.8, bold=True) for it in items)
         badge = max(size * 1.55, keyw + size * 0.8)
         codes = [it.get("code") for it in items]
         code_w = max([self.measure(p, size * 0.78, mono=True, mode="exact") for p in codes if p] or [0])
-        label_w = max(self.measure(it["label"], size, bold=True) for it in items)
+        label_w = max(self.measure(it["label"], size, bold=True, mode="menu") for it in items)
         pad = size * 0.8
         width = min(w, pad + badge + size * 0.7 + label_w + (size * 1.5 + code_w + size * 0.9 if code_w else 0) + pad)
-        width = max(width, min(w, size * 20))
+        width = w if full else max(width, min(w, size * 20))
         h = row_h * len(items) + size * 0.5
         if img is not None:
             self.card(img, (x, y, x + width, y + h), size * 0.6, c["card"], outline=c["line"])
@@ -606,7 +670,9 @@ class Renderer:
                     kw = self.measure(key, size * 0.8, bold=True)
                     self.draw_piece(img, key, bx + (badge - kw) / 2, cy + size * 0.28, size * 0.8, c["accent"], bold=True)
                 tone = self.tone_colour(it["label"].tone, c["text"])
-                self.draw_piece(img, it["label"], bx + badge + size * 0.7, cy + size * 0.36, size, tone, bold=True)
+                if full and it["label"].tone == "dim":
+                    tone = tuple(round((a + b) / 2) for a, b in zip(c["text"], c["muted"]))
+                self.draw_piece(img, it["label"], bx + badge + size * 0.7, cy + size * 0.36, size, tone, bold=True, mode="menu")
                 code = it.get("code")
                 if code is not None:
                     tw = self.measure(code, size * 0.78, mono=True, mode="exact")

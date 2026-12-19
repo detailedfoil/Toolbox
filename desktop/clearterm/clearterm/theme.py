@@ -8,7 +8,7 @@ THEMES = {
         "select": "#f3dfb5", "chip": "#fffaf0", "veil": (246, 240, 226, 165),
     },
     "White": {
-        "bg": "#ffffff", "text": "#111418", "muted": "#5d6673", "line": "#dfe3e8", "card": "#ffffff",
+        "bg": "#ffffff", "text": "#000000", "muted": "#5d6673", "line": "#dfe3e8", "card": "#ffffff",
         "band": "#f3f5f7", "head": "#f3f5f7", "zebra": "#f9fafb", "accent": "#1f5fbf", "accent_soft": "#e4edfb",
         "select": "#dfeafc", "chip": "#ffffff", "veil": (255, 255, 255, 170),
     },
@@ -23,7 +23,7 @@ THEMES = {
         "select": "#cfe0ff", "chip": "#ffffff", "veil": (255, 255, 255, 190),
     },
 }
-DEFAULT_THEME = "Easy on the eyes"
+DEFAULT_THEME = "White"
 
 # Messages keep the same meaning in every theme.
 TONES = {

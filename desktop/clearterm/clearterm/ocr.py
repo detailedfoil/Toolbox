@@ -207,6 +207,9 @@ class Reader:
         self.sources = sources if sources is not None else glyphs.glyph_sources()
         # learns a font that isn't on this computer (see learn.py); None = never
         self.learner = learner
+        self.wintegrate = False
+        self._bitmap_grid = None
+        self._bitmap_shape = None
         self.learned = False    # reading with a learned font
         self._pending = None
         # bold fonts, tried only when no ordinary one fits (made when first needed)
@@ -623,6 +626,7 @@ class Reader:
             named = np.array([ch != learn.UNKNOWN for ch in fs.chars])
             tries = []
             for ddy in range(-4, 5):
+                self._step("Aligning the learned font", None)
                 for ddx in (-1, 0, 1):
                     moved = Grid(g.x0 + ddx, g.y0 + ddy, g.cw, g.ch, g.cols, int((ink.shape[0] - g.y0 - ddy) // g.ch))
                     ci, _ = learn.strip_underlines(ink, moved)
@@ -678,6 +682,8 @@ class Reader:
             return None
         self._step("Learning this terminal's font (Windows is reading the screen)", 0.95)
         cands = list(grid_candidates(ink))[:8]
+        if self.wintegrate and grid0 is not None:
+            cands.insert(0, grid0)
         if not cands:
             return None
         if grid0 is not None and not any(abs(g.cw - grid0.cw) < 0.01 and abs(g.ch - grid0.ch) < 0.01 for g in cands):
@@ -692,6 +698,7 @@ class Reader:
         cands = learn.cell_from_words(words, ink, cands) + cands
         best = None
         for g in cands:
+            self._step("Checking the alignment of the letters", None)
             for gg, by_ul in self._phase_variants(ink, g):
                 cell_ink, _ = learn.strip_underlines(ink, gg)
                 boxes, _ = self._patches(cell_ink, gg)
@@ -770,6 +777,31 @@ class Reader:
         """A Screen for a terminal screenshot. When only a few cells changed since the last one
         (a key typed, the cursor moved), only those cells and their neighbours are read again;
         everything else is the same as reading the whole screen would give."""
+        if self.wintegrate:
+            from . import wintegrate
+            raw = ink_of(rgb, background(rgb))
+            grid = wintegrate.menu_grid(raw)
+            if self._bitmap_shape == raw.shape and (grid is None or grid == self._bitmap_origin):
+                origin, grid = self._bitmap_origin, self._bitmap_grid
+            else:
+                origin = grid
+            if grid is not None:
+                # Never drop text outside a previously centred grid.
+                x, y, _, _ = grid.cell_box(0, 0)
+                _, _, x1, y1 = grid.cell_box(grid.rows - 1, grid.cols - 1)
+                if not any((area > 58).any() for area in
+                           (raw[1:y, 1:-1], raw[y1:-1, 1:-1],
+                            raw[1:-1, 1:max(1, x)], raw[1:-1, x1:-1])):
+                    screen = wintegrate.recognise(rgb, raw, grid)
+                    if screen is not None:
+                        grid = screen.grid
+                        if self._bitmap_grid != grid:
+                            self._note("wIntegrate bitmap matched, %d x %d cells of %.1f x %.1f px" %
+                                       (grid.cols, grid.rows, grid.cw, grid.ch))
+                        self._bitmap_grid, self._bitmap_shape, self._bitmap_origin = grid, raw.shape, origin
+                        self._last = None
+                        return screen
+            self._bitmap_grid = self._bitmap_shape = None
         quick = self._read_quick(rgb)
         if quick is not None:
             return quick
@@ -889,9 +921,13 @@ class Reader:
     def _read_full(self, rgb):
         bg = background(rgb)
         raw = ink_of(rgb, bg)
-        ink, flipped = uninvert(raw)
+        hint = None
+        if self.wintegrate:
+            from . import wintegrate
+            hint = wintegrate.menu_grid(raw)
+        ink, flipped = wintegrate.bars(raw, hint) if hint is not None else uninvert(raw)
         self.flipped = flipped
-        if self._colours(rgb, ink, bg) and self.grid is not None:
+        if not self.learned and self._colours(rgb, ink, bg) and self.grid is not None:
             self.grid_key = None   # new colours: choose the font (and grid) again
             self._note("The text colour changed: working out the font again.")
         amount = int((ink[::2, ::2] > INK).sum())
@@ -907,11 +943,19 @@ class Reader:
             self._note("Working out the terminal's font and text size (%s)" % why)
             t0 = time.perf_counter()
             self.learned = False
-            grid = self._learned_first(ink)
-            if grid is None:
-                grid = self._choose_grid(ink)
-                if self.learner is not None and (grid is None or self.fit > FONT_FIT):
-                    grid = self._learn_grid(ink, grid) or grid
+            if self.wintegrate:
+                # wIntegrate can draw a private bitmap font. Use local OCR
+                # directly. Don't spend minutes trying unrelated GDI fonts.
+                if self.learner is not None and self.learner.labeller is not None:
+                    grid = self._learn_grid(ink, hint)
+                else:
+                    grid = self._learned_first(ink)
+            else:
+                grid = self._learned_first(ink)
+                if grid is None:
+                    grid = self._choose_grid(ink)
+                    if self.learner is not None and (grid is None or self.fit > FONT_FIT):
+                        grid = self._learn_grid(ink, grid) or grid
             self._note("  took %.1f s" % (time.perf_counter() - t0))
             self._hush = False
             self.grid, self.grid_key, self.grid_ink, self.bad_frames = grid, gkey, amount, 0

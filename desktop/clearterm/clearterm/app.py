@@ -4,9 +4,8 @@
     ClearTerm.exe --attach "Trade"        starts on the first window whose title contains "Trade"
     ClearTerm.exe --selftest OUTDIR       draws the built-in test screens to OUTDIR and exits
 
-Everything runs on this computer. Nothing from the terminal is sent anywhere (the only thing ClearTerm asks the
-internet for is whether there's a newer ClearTerm.exe, see update.py), and nothing from the terminal is saved
-unless you press "Save a snapshot", which writes two pictures to Documents\\ClearTerm.
+Reading runs locally. The release build checks GitHub only on request. Settings, the log and
+learned glyphs are stored locally. Only Save a snapshot writes terminal pictures.
 """
 import argparse
 import collections
@@ -22,7 +21,7 @@ from . import update
 from .pipeline import Pipeline
 from .render import Style, premultiply
 
-VERSION = "2.4.1"
+VERSION = "2.4.2"
 REFRESH = [100, 150, 250, 400, 800]
 # For this long after a key press (or a change on the screen) the terminal is checked this often,
 # so what you type shows straight away; the refresh setting only applies while nothing happens.
@@ -30,15 +29,20 @@ HOT_SECONDS = 1.5
 HOT_EVERY = 0.03
 
 
-def settings_path():
+def app_directory():
+    if os.environ.get("CLEARTERM_PRIVATE_DIR"):
+        return os.environ["CLEARTERM_PRIVATE_DIR"]
     base = os.environ.get("APPDATA") or os.path.expanduser("~")
-    return os.path.join(base, "ClearTerm", "settings.json")
+    return os.path.join(base, "ClearTerm")
+
+
+def settings_path():
+    return os.path.join(app_directory(), "settings.json")
 
 
 def learned_dir():
     """Where fonts ClearTerm has learned are kept (letter pictures only, never screen text)."""
-    base = os.environ.get("APPDATA") or os.path.expanduser("~")
-    return os.path.join(base, "ClearTerm", "learned")
+    return os.path.join(app_directory(), "learned")
 
 
 def _learner():
@@ -73,6 +77,10 @@ def save_settings(s):
         pass
 
 
+class ReadCancelled(Exception):
+    """The overlay was disabled or moved to another window."""
+
+
 class Engine:
     """Captures the terminal, reads it and hands the overlay a fresh picture, on a worker thread."""
 
@@ -81,6 +89,9 @@ class Engine:
         from .win.capture import Capturer
         from .win.overlay import Overlay
         self.api = api
+        self._target_lock = threading.RLock()
+        self._generation = self._reading = 0
+        self._host = False
         self.settings = settings
         self.log = log
         self.lines = collections.deque(maxlen=2000)   # the log the panel shows
@@ -123,8 +134,18 @@ class Engine:
             self._status = text
             self.say(text)
 
+    def _check_read(self):
+        if not self.running or self._reading != self._generation or not self.overlay.enabled:
+            raise ReadCancelled
+
+    def _publish(self, frame, width, height):
+        with self._target_lock:
+            self._check_read()
+            self.overlay.show_frame(frame, width, height)
+
     def _on_step(self, text, frac):
         """The reader is working something out: tell the panel, and show a card on the terminal."""
+        self._check_read()
         now = time.perf_counter()
         if self.busy is None:
             self._busy_t0 = now
@@ -136,7 +157,9 @@ class Engine:
         try:
             (w, h), base = self._grab
             img = self.pipe.renderer.loading(w, h, text, frac, base)
-            self.overlay.show_frame(premultiply(img), w, h)
+            self._publish(premultiply(img), w, h)
+        except ReadCancelled:
+            raise
         except Exception:
             self.say("couldn't draw the loading card: " + traceback.format_exc())
 
@@ -148,15 +171,24 @@ class Engine:
         self._restyle = True
 
     def attach(self, hwnd):
-        self.target = hwnd
-        self.overlay.set_target(hwnd)
-        self.pipe.last_key = None
+        from .wintegrate import is_target
+        title = self.api.window_text(hwnd)
+        with self._target_lock:
+            self._generation += 1
+            self.target = hwnd
+            self._host = is_target(title)
+            self.snapshot_wanted = None
+            self.overlay.set_target(hwnd)
         self.status = "Click the terminal to bring it to the front."
-        self.say("attached to %r" % self.api.window_text(hwnd))
+        self.say("attached to " + ("wIntegrate" if self._host else "selected window"))
 
     def toggle(self):
-        self.overlay.enabled = not self.overlay.enabled
-        self.pipe.last_key = None
+        with self._target_lock:
+            self._generation += 1
+            self.overlay.enabled = not self.overlay.enabled
+            self.overlay.clear()
+            self.snapshot_wanted = None
+            self.busy = None
         self.say("overlay %s" % ("on" if self.overlay.enabled else "off"))
 
     def say(self, msg):
@@ -209,7 +241,17 @@ class Engine:
                     last_img = None
                     self.overlay.clear()
                 else:
-                    rgb, rect = self.capturer.grab(self.target)
+                    with self._target_lock:
+                        target = self.target
+                        if self._reading != self._generation:
+                            self._reading = self._generation
+                            last_img = None
+                            self.pipe = Pipeline(self._style(), learner=self.pipe.reader.learner, host=self._host)
+                            self.pipe.reader.on_step = self._on_step
+                            self.pipe.reader.on_note = self.say
+                        self._check_read()
+                    rgb, rect = self.capturer.grab(target)
+                    self._check_read()
                     if rgb is None:
                         self.status = "Couldn't copy the terminal's picture."
                     else:
@@ -218,12 +260,13 @@ class Engine:
                             img = self.pipe.process(rgb)
                         finally:
                             self._grab, self.busy = None, None
+                        self._check_read()
                         if img is not last_img:
                             # more may be on its way (a screen drawn in parts): look again soon
                             hot_until = max(hot_until, time.perf_counter() + 0.3)
                             last_img = img
                             bgra = img.convert("RGBA").tobytes("raw", "BGRA")
-                            self.overlay.show_frame(bgra, img.width, img.height)
+                            self._publish(bgra, img.width, img.height)
                             scr = self.pipe.last_screen
                             readable = self.pipe.last_page is not None
                             self.status = ("Reading the terminal." if readable else
@@ -234,6 +277,9 @@ class Engine:
                             self.say("new screen read (%d x %d px): %s" % (img.width, img.height, self.stats))
                         if self.snapshot_wanted:
                             self._snapshot(rgb, img)
+            except ReadCancelled:
+                last_img = None
+                continue
             except Exception:
                 self.status = "Something went wrong reading the screen (see the log)."
                 self.say(traceback.format_exc())
@@ -268,12 +314,31 @@ def _windows_version():
 
 
 def default_log():
-    base = os.environ.get("APPDATA") or os.path.expanduser("~")
-    return os.path.join(base, "ClearTerm", "log.txt")
+    return os.path.join(app_directory(), "log.txt")
 
 
 def documents():
     return os.path.join(os.path.expanduser("~"), "Documents", "ClearTerm")
+
+
+def window_labels(wins, rect_for):
+    """Distinguish sessions with the same caption without reading their contents."""
+    labels = [title for _, title in wins]
+    groups = {}
+    for i, (hwnd, title) in enumerate(wins):
+        groups.setdefault(title, []).append((i, hwnd))
+    for group in groups.values():
+        if len(group) < 2:
+            continue
+        windows = [(rect_for(hwnd), i) for i, hwnd in group]
+        if all(r for r, _ in windows):
+            windows.sort(key=lambda p: (p[0][0], p[0][1]))
+        separate = (len(windows) == 2 and all(r for r, _ in windows) and
+                    windows[0][0][0] + .8 * windows[0][0][2] <= windows[1][0][0])
+        for j, (rect, i) in enumerate(windows):
+            prefix = ("Left", "Right")[j] if separate else "Window %d" % (j + 1)
+            labels[i] = "[%s]  %s" % (prefix, labels[i])
+    return labels
 
 
 def panel(engine, settings, attach_title=None):
@@ -282,7 +347,7 @@ def panel(engine, settings, attach_title=None):
     api = engine.api
 
     root = tk.Tk()
-    root.title("ClearTerm")
+    root.title("ClearTerm " + VERSION)
     root.resizable(False, False)
     short = root.winfo_screenheight() < 900   # a small screen: keep the whole panel on it
     try:
@@ -312,7 +377,7 @@ def panel(engine, settings, attach_title=None):
     def refresh():
         nonlocal wins
         wins = [(h, t) for h, t in api.top_windows(exclude=own_windows()) if "ClearTerm" not in t]
-        box["values"] = [t for h, t in wins]
+        box["values"] = window_labels(wins, api.client_rect_on_screen)
         want = settings.get("window") or ""
         for i, (h, t) in enumerate(wins):
             if engine.target == h or (want and want in t):
@@ -327,7 +392,7 @@ def panel(engine, settings, attach_title=None):
         if 0 <= i < len(wins):
             h, t = wins[i]
             engine.attach(h)
-            settings["window"] = t
+            settings["window"] = "" if os.environ.get("CLEARTERM_PRIVATE_DIR") else t
             save_settings(settings)
             api.SetForegroundWindow(h)
 
@@ -530,7 +595,7 @@ def panel(engine, settings, attach_title=None):
                 api.SetForegroundWindow(h)
                 break
     tick()
-    root.after(4000, upd.check_quietly)
+    # No background network access. Only an explicit update request contacts GitHub.
     root.mainloop()
 
 
@@ -545,21 +610,18 @@ class Updater:
         self.quit = False   # set from the update thread; the panel's tick() then closes ClearTerm
         if self.exe is None:
             self.state = "source"
-            self.text = "Version %s (running from the source: updates only work in ClearTerm.exe)." % VERSION
+            self.text = "Version %s  ·  Offline" % VERSION
         else:
             self.state = "idle"
             self.text = getattr(engine, "update_note", None) or "Version %s, build %s." % (VERSION, update.BUILD[:7])
 
     @property
     def button(self):
-        return {"new": "Update now", "checking": "Checking...", "downloading": "Downloading...",
+        return {"source": "Offline", "new": "Update now", "checking": "Checking...", "downloading": "Downloading...",
                 "installing": "Restarting..."}.get(self.state, "Check for updates")
 
     def _thread(self, fn):
         threading.Thread(target=fn, name="update", daemon=True).start()
-
-    def check_quietly(self):
-        self.check(quiet=True)
 
     def check(self, quiet=False):
         if self.state in ("source", "checking", "downloading", "installing"):
