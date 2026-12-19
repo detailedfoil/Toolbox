@@ -1,6 +1,6 @@
 /* Warehouse Shift keeps a complete start page and its versioned assets for offline play.
    catalogue.json and requests.json carry content hashes in the page, just like the scripts. */
-const CACHE = 'warehouse-shift-v2';
+const CACHE = 'warehouse-shift-v3';
 const PAGE = new URL('warehouse-shift.html', self.location.href).href;
 
 if (self.registration.scope.endsWith('floor-plan.html')) {

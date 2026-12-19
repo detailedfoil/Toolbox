@@ -21,10 +21,8 @@ explain changes in plain English and say what they'll see.
 
 - `index.html`, `app.js`, `tools.js`: the home page. `tools.js` is the list of tiles; to add a tool, copy
   `tools/example.html` and add one entry there.
-- Light mode everywhere (detailedfoil, 14 Dec 2026: "light mode for the whole toolbox"): `style.css`, `home.css` and the
-  Keyline pages' `learn.css` / `postcode-finder.css` are light whatever the phone is set to (no `prefers-color-scheme`
-  any more; `color-scheme: light`). Keep new pages light. Only Warehouse Shift and the 3D Floor Plan's floating buttons
-  stay dark, as game / 3D overlays.
+- Use light mode across Toolbox, including native controls and installed-app chrome. The Warehouse Shift
+  warehouse, scanner and till artwork retain their in-world colours; menus and controls use the light palette.
 - `auth.js`, `auth-data.js`: the sign-in screen (store code + cost code, stored hashed). A light lock only:
   the repo is public, so everything in it can be read on GitHub.
 - `analytics.js`: GoatCounter visitor stats.

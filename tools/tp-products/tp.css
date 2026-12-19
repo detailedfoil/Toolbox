@@ -1,7 +1,7 @@
 /* Travis Perkins Products: a learning game dressed as a parody of a builders' merchant website (dark green bar,
    amber badge, white rounded cards on light grey). Light whatever the phone is set to, like the rest of the Toolbox. */
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --g: #0a5038; --g2: #004430; --g3: #e7f0ec; --a: #f8ac00; --a2: #ffbf2e; --ink: #1a2c3c; --mut: #5d6c79;
   --line: #d9dee3; --bg: #f2f2f2; --card: #fff; --ok: #17834a; --ok2: #e3f4ea; --bad: #c4342c; --bad2: #fbe7e5;
   --r: 10px; --shadow: 0 1px 2px rgba(16, 32, 48, .08), 0 2px 8px rgba(16, 32, 48, .06);

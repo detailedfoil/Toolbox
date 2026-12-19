@@ -2,7 +2,7 @@
 :root {
   --bg:#f4f7fb; --panel:#fff; --border:#d5dfeb; --ink:#14233a; --sub:#56677f; --blue:#1d5fb8;
   --good:#1b8a55; --bad:#c62828; --warn:#b86a00; --sea:#d6e6f4; --land:#f4efe2;
-  color-scheme: light;
+  color-scheme: only light;
 }
 * { box-sizing:border-box }
 html, body { height:100% }

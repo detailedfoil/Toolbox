@@ -2,8 +2,7 @@
 @font-face { font-family: 'TicketText'; src: url('fonts/BarlowSemiCondensed-Regular.ttf') format('truetype'); font-weight: 400; font-display: block; }
 @font-face { font-family: 'TicketBold'; src: url('fonts/BarlowSemiCondensed-ExtraBold.ttf') format('truetype'); font-weight: 800; font-display: block; }
 
-:root { --field: #12151b; --ok: #3ccf82; --warn: #f2b13d; --bad: #ff7272; --info: #7fa8ff; --paper: #262a33; --age-line: rgba(237, 28, 36, .6); --age-bg: rgba(237, 28, 36, .16); }
-  :root { --field: #f7f9fc; --ok: #11804a; --warn: #a86400; --bad: #c62828; --info: #2d6df6; --paper: #e3e7ef; --age-line: rgba(237, 28, 36, .5); --age-bg: rgba(237, 28, 36, .07); }
+:root { --field: #f7f9fc; --ok: #11804a; --warn: #a86400; --bad: #c62828; --info: #2d6df6; --paper: #e3e7ef; --age-line: rgba(237, 28, 36, .5); --age-bg: rgba(237, 28, 36, .07); }
 
 .pt { padding-bottom: 0; }
 .pt h1 { font-size: 1.9rem; margin: 0; letter-spacing: -.02em; }

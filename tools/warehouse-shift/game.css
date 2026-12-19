@@ -317,3 +317,24 @@ html,body.ws{height:100%;margin:0;overflow:hidden;background:#0d1117;color:#f2f4
 
 .guide-arrow{position:fixed;z-index:55;pointer-events:none;color:#ffce3d;font:900 32px/1 system-ui;transform:translate(-100%,-50%);text-shadow:0 2px 2px #182437,1px 0 2px #182437}
 .guide-arrow.from-right{transform:translate(0,-50%) rotate(180deg)}
+
+/* Light site chrome; the modelled warehouse, scanner and till keep their original appearance. */
+html,body.ws{color-scheme:only light;background:#eff5fc;color:#14233a}
+.ws-cover{background:radial-gradient(ellipse at 50% 35%,#fff 0%,#e5effb 80%)}
+#startCover,#endCover,.ws-reset-dialog::backdrop{background:rgba(228,239,252,.86)}
+.ws-card,#startCover .ws-card{background:#fff;color:#14233a;border-color:#cad8e9;box-shadow:0 10px 40px #17335530}
+.ws-card h2,.guide-launch,#scoreUnlock{color:#755100}
+.ws-card p,.ws-card li,.ws-load,.ws-name,.ws-join span,.ws-small,.ws-stats span,.ws-playtest-toggle span{color:#455c76}
+.ws-card .ws-small{color:#455c76!important}
+.ws-load b,.ws-join b,.ws-stats b,.ws-btn,.ws-order,.ws-order b,.ws-alt,.ws-squat,.ws-playtest-toggle{color:#14233a}
+.ws-alt,.ws-stats div,.ws-join div,.ws-meter{background:#edf4fc;border-color:#bdcfe4}
+.ws-join div.on{background:#fff4d1;border-color:#be8816}
+.ws-join input,.ws-name input,#roomCode,.ws-playtest-report{background:#fff;color:#14233a;border-color:#9db3cf}
+.ws-btn,.ws-order,.ws-squat,.ws-tag,.ws-toast,.ws-banner,.ws-scanner-recovery,.shift-guide{background:#f7fbfff5;border-color:#a5bbd4;color:#14233a}
+.ws-tag,.ws-banner b,.guide-copy small,.guide-bearing{color:#755100}
+.ws-banner span,.ws-banner small{color:#455c76}
+.ws-toast.good{background:#ddf5e5;color:#174e2b}.ws-toast.bad{background:#fde8e8;color:#81282e}
+.shift-guide button{background:#e6f0fc;color:#18355c;border-color:#a5bbd4}
+.ws-stick{background:#edf4fcbf;border-color:#678296}
+.ws-pc{background:rgba(228,239,252,.65)}
+.ws-pc-top{background:#dcecff;color:#173760}

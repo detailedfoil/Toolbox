@@ -2,7 +2,7 @@
 :root {
   --bg:#f4f7fb; --panel:#ffffff; --panel2:#ffffff; --border:#d5dfeb; --ink:#14233a; --sub:#56677f;
   --blue:#1d5fb8; --blue-dark:#ffffff; --good:#1b8a55; --warn:#a86400;
-  color-scheme: light;
+  color-scheme: only light;
 }
 * { box-sizing:border-box }
 html { -webkit-text-size-adjust:100% }

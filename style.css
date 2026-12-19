@@ -1,6 +1,6 @@
 /* Light mode everywhere, whatever the phone is set to (detailedfoil, 14 Dec 2026: "light mode for the whole toolbox"). */
 :root{
-  color-scheme:light;
+  color-scheme: only light;
   --bg:#f4f6fa;--card:#fff;--card-hover:#f0f3fa;--border:#dde2ec;
   --text:#14171f;--muted:#5d6676;--accent:#2d6df6;--accent-soft:rgba(45,109,246,.1);
 }

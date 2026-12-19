@@ -1,4 +1,4 @@
-/* Area Map. Colours come from ../style.css (dark unless the phone is set to light). The seven area colours are
+/* Area Map. Colours come from ../style.css. The seven area colours are
    checked so that no two that can sit side by side look alike, for colour-blind and normal sight, in both modes
    (ALIKE in .github/area-map/make-areas.mjs). Every area also shows its number, so colour is never the only clue. */
 :root{
@@ -108,7 +108,7 @@ body.am-page{min-height:0}
 .leaflet-bar a:hover{background:var(--card-hover)}
 .leaflet-tooltip{background:var(--card);color:var(--text);border:1px solid var(--border);box-shadow:0 2px 10px var(--shade);font-size:13px}
 .leaflet-tooltip-top:before{border-top-color:var(--card)}
-/* street map: greyed so the areas stand out, and turned dark in dark mode */
+/* street map: greyed so the areas stand out */
 .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.82) contrast(.92) saturate(.3)}
 .leaflet-tile-pane{filter:saturate(.3) brightness(1.03)}
 

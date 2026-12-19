@@ -14,7 +14,7 @@ body.fp{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;fle
 .fp-msg{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:24px;text-align:center;font-weight:600;color:var(--text);background:var(--bg)}
 .fp-msg[hidden]{display:none}
 
-.fp-btn{min-height:44px;padding:0 14px;border:0;border-radius:14px;background:rgba(15,17,21,.78);color:#eef1f6;font:inherit;font-size:.92rem;font-weight:650;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.fp-btn{min-height:44px;padding:0 14px;border:0;border-radius:14px;background:rgba(255,255,255,.96);color:#162942;font:inherit;font-size:.92rem;font-weight:650;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.18)}
 .fp-btn[aria-pressed="true"]{background:var(--accent);color:#fff}
 .fp-round{width:44px;padding:0;font-size:1.15rem}
 
@@ -23,18 +23,18 @@ body.fp{height:100vh;height:100dvh;min-height:0;overflow:hidden;display:flex;fle
 
 .fp-bar{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:10px 10px max(12px,env(safe-area-inset-bottom));pointer-events:none}
 .fp-bar[hidden]{display:none}
-.fp-modes{pointer-events:auto;display:flex;gap:2px;padding:4px;border-radius:16px;background:rgba(15,17,21,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.2)}
-.fp-modes button{min-width:72px;min-height:42px;border:0;border-radius:12px;background:transparent;color:#eef1f6;font:inherit;font-weight:700;cursor:pointer}
+.fp-modes{pointer-events:auto;display:flex;gap:2px;padding:4px;border-radius:16px;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.fp-modes button{min-width:72px;min-height:42px;border:0;border-radius:12px;background:transparent;color:#162942;font:inherit;font-weight:700;cursor:pointer}
 .fp-modes button.on{background:var(--accent);color:#fff}
 
-.fp-mini{position:absolute;z-index:2;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right));width:132px;border-radius:12px;background:rgba(15,17,21,.6);box-shadow:0 2px 10px rgba(0,0,0,.25);touch-action:none;cursor:pointer}
+.fp-mini{position:absolute;z-index:2;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right));width:132px;border-radius:12px;background:rgba(255,255,255,.96);box-shadow:0 2px 10px rgba(0,0,0,.25);touch-action:none;cursor:pointer}
 .fp-mini[hidden]{display:none}
 
-.fp-stick{position:absolute;z-index:2;left:max(18px,env(safe-area-inset-left));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 72px);width:124px;height:124px;border-radius:50%;background:rgba(15,17,21,.35);border:2px solid rgba(255,255,255,.55);touch-action:none}
+.fp-stick{position:absolute;z-index:2;left:max(18px,env(safe-area-inset-left));bottom:calc(max(12px,env(safe-area-inset-bottom)) + 72px);width:124px;height:124px;border-radius:50%;background:rgba(239,245,252,.86);border:2px solid rgba(71,98,128,.55);touch-action:none}
 .fp-stick[hidden]{display:none}
 .fp-knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 2px 8px rgba(0,0,0,.3);pointer-events:none}
 
-.fp-hint{position:absolute;z-index:3;left:50%;top:max(12px,env(safe-area-inset-top,0px));transform:translateX(-50%);max-width:min(420px,calc(100% - 120px));margin:0;padding:10px 14px;border-radius:12px;background:rgba(15,17,21,.85);color:#eef1f6;font-size:.88rem;text-align:center;pointer-events:none;transition:opacity .4s}
+.fp-hint{position:absolute;z-index:3;left:50%;top:max(12px,env(safe-area-inset-top,0px));transform:translateX(-50%);max-width:min(420px,calc(100% - 120px));margin:0;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.96);color:#162942;font-size:.88rem;text-align:center;pointer-events:none;transition:opacity .4s}
 .fp-hint[hidden]{display:none}
 .fp-hint.fade{opacity:0}
 

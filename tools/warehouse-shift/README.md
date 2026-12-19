@@ -8,6 +8,8 @@ Warehouse Shift is a first-person warehouse and trade-counter simulator inside [
 
 ## Start here
 
+The menu and controls stay light even if your device uses dark mode. The simulated scanner and till keep their original in-game styling.
+
 Open [the game page](../warehouse-shift.html) through the Toolbox site and sign in with the existing Warehouse Shift account. Choose **Play tutorial** for a guided first shift. This guide covers the controls and shift rules.
 
 | Home screen action | What happens |

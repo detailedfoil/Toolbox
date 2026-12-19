@@ -1,6 +1,6 @@
 :root {
   /* light since 14 Dec 2026 (detailedfoil: "light mode for the whole toolbox") */
-  color-scheme: light;
+  color-scheme: only light;
   --bg:#f4f7fb; --panel:#ffffff; --panel-light:#ffffff; --border:#d5dfeb;
   --ink:#14233a; --sub:#56677f; --blue:#1d5fb8; --blue-dark:#ffffff;
   --card:var(--panel); --text:var(--ink); --muted:var(--sub); --accent:#1d5fb8;
