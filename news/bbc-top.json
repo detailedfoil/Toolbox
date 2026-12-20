@@ -1,6 +1,31 @@
 {
-  "updated_at": "2026-12-19T15:23:45Z",
+  "updated_at": "2026-12-20T07:20:03Z",
   "stories": [
+    {
+      "title": "No 10 tells officials to stop briefings against the King",
+      "brief": "Downing Street condemned unauthorised criticism of King Charles amid a dispute over plans to replace the House of Lords.",
+      "paragraphs": [
+        "The Conservatives had called for an investigation after an unnamed government source criticised the monarch.",
+        "Prime Minister Andy Burnham said the palace had received his reform plans in advance and that he would work to address its concerns."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cwdr1rvyz3n7o"
+    },
+    {
+      "title": "Anti-government protest in Tel Aviv ends in clashes",
+      "brief": "Thousands rallied against Israel’s new government after former prime minister Benjamin Netanyahu urged his supporters to protest.",
+      "paragraphs": [
+        "Police reported injuries among officers. The protests are directed at Prime Minister Gadi Eisenkot’s coalition, which took office after Netanyahu was ousted."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o"
+    },
+    {
+      "title": "JD Vance responds to hecklers at conservative gathering",
+      "brief": "The US vice-president was booed while addressing the AmericaFest conference in Phoenix.",
+      "paragraphs": [
+        "Turning Point USA organised the event, where Vance spoke about the direction of the Republican Party."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/c933g3k08dd7o"
+    },
     {
       "title": "Romania blames Russia for strikes on cargo ships",
       "brief": "Romania’s president accused Russia of attacking three commercial vessels in Romanian waters in the Black Sea.",
@@ -10,36 +35,12 @@
       "url": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo"
     },
     {
-      "title": "Cambridge chancellor steps back from some duties",
-      "brief": "Lord Chris Smith denies misconduct allegations dating from his time at Pembroke College.",
+      "title": "Tabby Stoecker and Mark Karmalita win Strictly",
+      "brief": "The Olympic skeleton racer and her professional dance partner took the title in Saturday’s final.",
       "paragraphs": [
-        "Cambridge University and Pembroke College said they commissioned an independent investigation after receiving complaints about alleged inappropriate staff-student relationships. Smith has temporarily stepped back from some university duties."
+        "Stoecker and Karmalita finished ahead of the other finalists, singer Delta Goodrem and social media creator John Nellis, and their respective partners."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c60747znxpkro"
-    },
-    {
-      "title": "Glasgow carnival shuts after ride accident",
-      "brief": "A woman remains in hospital with life-threatening injuries after an accident at Glasgow’s Irn-Bru Carnival.",
-      "paragraphs": [
-        "The event at the Scottish Event Campus was closed after the incident. The venue says it is supporting Police Scotland and the Health and Safety Executive."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cq98x89164weo"
-    },
-    {
-      "title": "Fiennes’s stepson hopes for a reunion after court ruling",
-      "brief": "The explorer’s stepson told the BBC that seeing him again would be deeply emotional.",
-      "paragraphs": [
-        "A judge temporarily suspended his wife’s power of attorney while concerns about his welfare are examined. The court said the allegations had not been tested and made no adverse finding against her."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cwj3k3xz4rjzo"
-    },
-    {
-      "title": "Dune: Part Three loses its China premiere",
-      "brief": "The distributor apologised over comments by the film’s costume designer after the Chinese premiere was called off.",
-      "paragraphs": [
-        "Several cinemas also dropped advance screenings. The designer had described taking inspiration from the Dalai Lama for a costume."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/c6y80857zv9no"
+      "url": "https://www.bbc.co.uk/news/articles/c6x2999jqdnzo"
     }
   ]
 }
