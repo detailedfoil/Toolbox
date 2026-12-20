@@ -1,46 +1,49 @@
 {
-  "updated_at": "2026-12-20T07:20:03Z",
+  "updated_at": "2026-12-20T15:20:27Z",
   "stories": [
     {
-      "title": "No 10 tells officials to stop briefings against the King",
-      "brief": "Downing Street condemned unauthorised criticism of King Charles amid a dispute over plans to replace the House of Lords.",
+      "title": "Hezbollah supporters rally in central Beirut",
+      "brief": "Tens of thousands demonstrated amid a deepening dispute between Hezbollah and the Lebanese government.",
       "paragraphs": [
-        "The Conservatives had called for an investigation after an unnamed government source criticised the monarch.",
-        "Prime Minister Andy Burnham said the palace had received his reform plans in advance and that he would work to address its concerns."
+        "The rally was one of the largest in weeks. It came as Lebanon’s leaders pressed ahead with plans to disarm armed groups outside state control."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o"
+    },
+    {
+      "title": "No 10 tells officials to stop briefings against the King",
+      "brief": "Downing Street condemned anonymous criticism of King Charles amid a dispute over plans to replace the House of Lords.",
+      "paragraphs": [
+        "Conservative leader Kemi Badenoch called for a leak inquiry after an unnamed government source criticised the monarch. Buckingham Palace thanked the prime minister after No 10 distanced itself from the remarks.",
+        "Andy Burnham has proposed an indirectly elected chamber representing the UK’s nations and regions. He said the Palace saw the plan in advance and that he would listen to its concerns."
       ],
       "url": "https://www.bbc.co.uk/news/articles/cwdr1rvyz3n7o"
     },
     {
-      "title": "Anti-government protest in Tel Aviv ends in clashes",
-      "brief": "Thousands rallied against Israel’s new government after former prime minister Benjamin Netanyahu urged his supporters to protest.",
+      "title": "JD Vance responds to hecklers at conservative conference",
+      "brief": "Protesters interrupted the US vice-president’s AmericaFest speech in Arizona to voice opposition to the war in Iran.",
       "paragraphs": [
-        "Police reported injuries among officers. The protests are directed at Prime Minister Gadi Eisenkot’s coalition, which took office after Netanyahu was ousted."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cqp9d9l7lxr5o"
-    },
-    {
-      "title": "JD Vance responds to hecklers at conservative gathering",
-      "brief": "The US vice-president was booed while addressing the AmericaFest conference in Phoenix.",
-      "paragraphs": [
-        "Turning Point USA organised the event, where Vance spoke about the direction of the Republican Party."
+        "Vance invited a heckler to come onstage. Security staff later escorted protesters out.",
+        "The speech focused on the Republican Party’s direction after setbacks in the midterm elections. Vance has not announced a 2028 presidential bid."
       ],
       "url": "https://www.bbc.co.uk/news/articles/c933g3k08dd7o"
     },
     {
-      "title": "Romania blames Russia for strikes on cargo ships",
-      "brief": "Romania’s president accused Russia of attacking three commercial vessels in Romanian waters in the Black Sea.",
+      "title": "William and Catherine release family Christmas photos",
+      "brief": "Six photographs show the Prince and Princess of Wales and their children outdoors in Windsor Great Park.",
       "paragraphs": [
-        "The accusation comes amid concern among European governments about Russian pressure on countries supporting Ukraine."
+        "One shows Prince William with a Christmas tree while Catherine and the children follow. Another, chosen for the family’s Christmas card, includes their two dogs.",
+        "Photographer Patrick Newnham took the pictures in November. It was his first time working with the family."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/ck1wrwzzd1vxo"
+      "url": "https://www.bbc.co.uk/news/articles/cwp99rzv8p3ro"
     },
     {
-      "title": "Tabby Stoecker and Mark Karmalita win Strictly",
-      "brief": "The Olympic skeleton racer and her professional dance partner took the title in Saturday’s final.",
+      "title": "Ukraine says rail traffic halted on Crimea bridge",
+      "brief": "Ukraine said new strikes stopped trains on the bridge linking Russia to occupied Crimea.",
       "paragraphs": [
-        "Stoecker and Karmalita finished ahead of the other finalists, singer Delta Goodrem and social media creator John Nellis, and their respective partners."
+        "Services across the bridge were suspended while officials assessed the damage.",
+        "The crossing opened in 2018, four years after Russia annexed Crimea, and is a major transport link to the peninsula."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c6x2999jqdnzo"
+      "url": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo"
     }
   ]
 }
