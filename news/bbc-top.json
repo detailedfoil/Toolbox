@@ -1,6 +1,33 @@
 {
-  "updated_at": "2026-12-20T15:20:27Z",
+  "updated_at": "2026-12-21T07:17:39Z",
   "stories": [
+    {
+      "title": "Four Seasons lead singer Frankie Valli dies at 92",
+      "brief": "Valli’s falsetto made him one of the most recognisable voices in American pop.",
+      "paragraphs": [
+        "Valli led the Four Seasons through a run of 1960s hits including “Sherry” and “Big Girls Don’t Cry”. He later sang the title track for the film Grease.",
+        "The band’s rise inspired the stage musical Jersey Boys, which took their music to a new generation."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/c3y00rpvzy8yo"
+    },
+    {
+      "title": "UK raises rape allegations involving Saudi diplomats",
+      "brief": "The Foreign Office said diplomats must obey UK law after reports that two Saudi officials left the country following separate allegations.",
+      "paragraphs": [
+        "The Sun on Sunday reported that two women had made separate allegations of rape in London. The paper said one of the men invoked diplomatic immunity.",
+        "The Foreign Office said it had raised the matter with the Saudi government and that allegations of this kind should be fully investigated."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cw98859qnl0do"
+    },
+    {
+      "title": "Joanne Young speaks ahead of ex-husband’s sentencing",
+      "brief": "Joanne Young says she intends to face her former husband in court as he and five other men are sentenced.",
+      "paragraphs": [
+        "Philip Young pleaded guilty to multiple sexual offences against his former wife. Four other men were convicted after a trial, and another pleaded guilty.",
+        "The sentencing hearings are due to take place at Winchester Crown Court over Monday and Tuesday."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/c6g7l7g5vgm7o"
+    },
     {
       "title": "Hezbollah supporters rally in central Beirut",
       "brief": "Tens of thousands demonstrated amid a deepening dispute between Hezbollah and the Lebanese government.",
@@ -8,33 +35,6 @@
         "The rally was one of the largest in weeks. It came as Lebanon’s leaders pressed ahead with plans to disarm armed groups outside state control."
       ],
       "url": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o"
-    },
-    {
-      "title": "No 10 tells officials to stop briefings against the King",
-      "brief": "Downing Street condemned anonymous criticism of King Charles amid a dispute over plans to replace the House of Lords.",
-      "paragraphs": [
-        "Conservative leader Kemi Badenoch called for a leak inquiry after an unnamed government source criticised the monarch. Buckingham Palace thanked the prime minister after No 10 distanced itself from the remarks.",
-        "Andy Burnham has proposed an indirectly elected chamber representing the UK’s nations and regions. He said the Palace saw the plan in advance and that he would listen to its concerns."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cwdr1rvyz3n7o"
-    },
-    {
-      "title": "JD Vance responds to hecklers at conservative conference",
-      "brief": "Protesters interrupted the US vice-president’s AmericaFest speech in Arizona to voice opposition to the war in Iran.",
-      "paragraphs": [
-        "Vance invited a heckler to come onstage. Security staff later escorted protesters out.",
-        "The speech focused on the Republican Party’s direction after setbacks in the midterm elections. Vance has not announced a 2028 presidential bid."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/c933g3k08dd7o"
-    },
-    {
-      "title": "William and Catherine release family Christmas photos",
-      "brief": "Six photographs show the Prince and Princess of Wales and their children outdoors in Windsor Great Park.",
-      "paragraphs": [
-        "One shows Prince William with a Christmas tree while Catherine and the children follow. Another, chosen for the family’s Christmas card, includes their two dogs.",
-        "Photographer Patrick Newnham took the pictures in November. It was his first time working with the family."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cwp99rzv8p3ro"
     },
     {
       "title": "Ukraine says rail traffic halted on Crimea bridge",
