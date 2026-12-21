@@ -44,6 +44,7 @@ class Recorder:
         if self.state != "stopped":
             self._generation += 1
             self.state, self.message = "paused", reason
+            self.clip.forget_signature()
             self._result = None
 
     def stop(self, reason=""):

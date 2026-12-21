@@ -36,7 +36,8 @@ value into another window, submits an order or checks a product against your cat
    **Resume** to continue. A dialog drawn inside the same window stays in the replay.
 5. Click **Stop & review**. Select a key on the left. Label the field you were in just before
    pressing it. Use **Before**, **After** or the slider to check the picture. Amber marks
-   a change and blue marks a proposed field. Drag over the field to adjust its box, or
+   a change and blue marks a proposed field. Readable pictures open in high contrast.
+   Select **Original colours** to compare them against the green screen. Drag over the field to adjust its box, or
    clear the box. Add a missed step at the slider position or remove an extra one.
 6. Give exactly one **Product code** and one **Quantity** step the **Each line** setting.
    Keep any navigation between them in the same group. Use **Before lines** and

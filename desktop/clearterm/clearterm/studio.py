@@ -7,7 +7,7 @@ import time
 import tkinter as tk
 from tkinter import ttk, messagebox, filedialog
 
-from PIL import Image, ImageTk, ImageOps, ImageDraw, ImageFont
+from PIL import Image, ImageTk, ImageOps, ImageDraw, ImageFont, ImageChops
 
 from . import training as tr, theme, purchase
 from .recorder import Recorder, allowed
@@ -16,6 +16,17 @@ INK = "#14233c"
 BLUE = "#1556a3"
 MUTED = "#40536d"
 SAMPLE = "001720\t12\nDR-0110\t6\nPAV/36A\t2.5"
+
+
+def paper(image):
+    """Change contrast on a copy only. Keep the exact pixels available."""
+    r, g, b = image.split()
+    brightness = ImageChops.lighter(ImageChops.lighter(r, g), b)
+    # The brightest channel keeps green and amber strokes equally legible.
+    # Give dark shaded fields a light grey tint and boost dim text.
+    if brightness.resize((1, 1), Image.Resampling.BOX).getpixel((0, 0)) < 112:
+        return brightness.point(lambda v: max(0, min(255, 255 - (v-29)*1.92)))
+    return ImageOps.autocontrast(image.convert("L"))
 
 
 def demo():
@@ -137,8 +148,13 @@ class Studio:
             self.combos.append(combo)
         body = ttk.Frame(frame)
         body.pack(fill="both", expand=True)
-        self.mode = ttk.Label(body, font=("Segoe UI", 11, "bold"), foreground=INK)
-        self.mode.pack(anchor="w", pady=(0, 6))
+        subtitle = ttk.Frame(body)
+        subtitle.pack(fill="x", pady=(0, 6))
+        self.original = tk.BooleanVar(win, False)
+        self.original_btn = ttk.Checkbutton(subtitle, text="Original colours", variable=self.original, command=self.draw)
+        self.original_btn.pack(side="right")
+        self.mode = ttk.Label(subtitle, font=("Segoe UI", 11, "bold"), foreground=INK)
+        self.mode.pack(side="left")
         self.canvas = canvas = tk.Canvas(body, bg="#e5edf7", highlightthickness=0, width=200, height=120)
         canvas.pack(fill="both", expand=True)
         canvas.bind("<Configure>", self.draw)
@@ -187,6 +203,8 @@ class Studio:
         self.clip.clear()
         self.clip, self.steps = clip, steps
         self.index, self.dirty, self.example_mode = 0, dirty, example
+        self.original.set(False)
+        self.original_btn.config(state="normal" if clip.readable else "disabled")
         self.scale.configure(to=max(1, len(clip.frames)-1))
         self.status.config(text=message)
         self.refresh(0)
@@ -281,10 +299,21 @@ class Studio:
         self.scale.configure(value=self.index)
         self.draw()
 
+    def track(self, i):
+        # Follow the step whose input is being entered as the replay advances.
+        candidates = [j for j, s in enumerate(self.steps) if s.before >= 0]
+        if candidates:
+            j = next((j for j in candidates if self.steps[j].before >= i), candidates[-1])
+            if j != self.selected:
+                self.selected = j
+                self.list.selection_set(str(j))
+                self.list.see(str(j))
+                self.controls()
+        self.show(i)
+
     def scrub(self, value):
         self.halt()
-        self.index = max(0, min(round(float(value)), len(self.clip.frames)-1))
-        self.draw()
+        self.track(round(float(value)))
 
     def toggle(self):
         if self.playing is not None:
@@ -302,7 +331,7 @@ class Studio:
 
     def advance(self, i):
         self.playing = None
-        self.show(i)
+        self.track(i)
         if i+1 >= len(self.clip.frames):
             self.halt()
             return
@@ -335,6 +364,8 @@ class Studio:
         else:
             im = frame.image()
             method = Image.Resampling.LANCZOS
+            if self.clip.readable and not self.original.get():
+                im = paper(im)
             if not self.clip.readable:
                 im = ImageOps.colorize(im.convert("L"), "#ffffff", INK)
                 method = Image.Resampling.NEAREST
@@ -680,6 +711,12 @@ def check_example():
         root.update()
         assert editor.photo and len(editor.steps) == 2
         editor.jump(True)
+        editor.track(2)
+        root.update()
+        assert editor.selected == 1 and editor.index == 2
+        editor.original_btn.invoke()
+        root.update()
+        assert editor.original.get() and editor.photo
         order = editor.rehearsal()
         root.update()
         assert len(order.plan.get_children()) == 6

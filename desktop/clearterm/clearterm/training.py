@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageFilter
 
 NAV = ("Enter", "Tab", "Shift+Tab", "Esc", "Up", "Down", "Left", "Right",
        "Home", "End", "Page Up", "Page Down") + tuple("F%d" % i for i in range(1, 13))
@@ -69,8 +69,11 @@ class Clip:
         self._shape = None
         self._breaks = []
 
+    def forget_signature(self):
+        self._previous = self._shape = None
+
     def boundary(self):
-        self._previous = None
+        self.forget_signature()
         # Never pair a key with a frame from another focus interval.
         if self._breaks and self._breaks[-1][0] == len(self.markers):
             self._breaks.pop()
@@ -87,8 +90,16 @@ class Clip:
         original_size = image.size
         image = image.convert("RGB")
         small = image.convert("L").resize((96, 54), Image.Resampling.BOX)
-        # In private mode only the occupancy map persists between calls.
-        signature = small if self.readable else _blocks(small)
+        if self.readable:
+            signature = small
+        else:
+            # Filled entry boxes remain occupied even as someone types. Keep a
+            # second bit for local contrast until the next comparison only.
+            # No contrast information goes into the masked replay picture.
+            mask = _blocks(small)
+            edges = ImageChops.subtract(small, small.filter(ImageFilter.BoxBlur(1)))
+            signature = ImageChops.add(mask.point(lambda v: v // 3),
+                                       edges.point(lambda v: 170 if v >= 8 else 0))
         area = None
         if self._previous is not None and self._shape == image.size:
             diff = ImageChops.difference(signature, self._previous)
@@ -100,7 +111,7 @@ class Clip:
             image.thumbnail((1440, 960), Image.Resampling.LANCZOS)
         else:
             # Store one bit per tile in a fixed layout.
-            image = signature.convert("1")
+            image = mask.convert("1")
         buf = BytesIO()
         image.save(buf, "PNG", compress_level=2)
         data = buf.getvalue()
@@ -143,7 +154,7 @@ class Clip:
         self.frames.clear()
         self.markers.clear()
         self._breaks.clear()
-        self._previous = None
+        self.forget_signature()
         self.size = 0
 
 

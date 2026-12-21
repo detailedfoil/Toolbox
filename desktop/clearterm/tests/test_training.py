@@ -10,7 +10,7 @@ from PIL import Image
 from helpers import ROOT  # noqa: F401
 from clearterm import training as tr
 from clearterm.recorder import allowed, Recorder
-from clearterm.studio import demo
+from clearterm.studio import demo, paper
 
 
 class Target:
@@ -136,6 +136,27 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual([(s.before, s.after) for s in c.steps()], [(1, 1), (2, 2)])
         c.clear()
         self.assertFalse(c.frames or c.markers or c.size or c._previous or c._breaks)
+
+    def test_masked_replay_tracks_typing_inside_a_solid_highlight(self):
+        example, _ = demo()
+        masked = tr.Clip()
+        for f in example.frames:
+            masked.add(f.image(), f.at)
+        self.assertEqual(len(masked.frames), 4)
+        for frame in masked.frames[1:3]:
+            self.assertIsNotNone(frame.changed)
+            self.assertEqual(frame.picture, masked.frames[0].picture)
+        self.assertLess(masked.frames[1].changed[3], masked.frames[2].changed[1])
+
+    def test_replay_contrast_preserves_original(self):
+        image = Image.new("RGB", (20, 20))
+        image.putpixel((0, 0), (0, 255, 0))
+        image.putpixel((1, 0), (255, 100, 0))
+        white = paper(image)
+        self.assertEqual(white.getpixel((0, 0)), 0)
+        self.assertEqual(white.getpixel((1, 0)), 0)
+        self.assertEqual(white.getpixel((5, 5)), 255)
+        self.assertEqual(image.getpixel((0, 0)), (0, 255, 0))
 
     def test_demo_sequence_and_privacy(self):
         clip, steps = demo()
