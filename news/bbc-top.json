@@ -1,49 +1,48 @@
 {
-  "updated_at": "2026-12-21T07:17:39Z",
+  "updated_at": "2026-12-21T15:23:29Z",
   "stories": [
     {
-      "title": "Four Seasons lead singer Frankie Valli dies at 92",
-      "brief": "Valli’s falsetto made him one of the most recognisable voices in American pop.",
+      "title": "Andrew gives evidence in trial over alleged threatening behaviour",
+      "brief": "Andrew Mountbatten-Windsor told a court he thought a man running towards his car posed a threat.",
       "paragraphs": [
-        "Valli led the Four Seasons through a run of 1960s hits including “Sherry” and “Big Girls Don’t Cry”. He later sang the title track for the film Grease.",
-        "The band’s rise inspired the stage musical Jersey Boys, which took their music to a new generation."
+        "He gave evidence by video at Westminster Magistrates’ Court. The case concerns an encounter near Sandringham in Norfolk.",
+        "Alex Jenkinson, 39, denies two charges of using threatening, abusive or insulting words or behaviour."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c3y00rpvzy8yo"
+      "url": "https://www.bbc.co.uk/news/articles/cqwyy7vgjxkyo"
     },
     {
-      "title": "UK raises rape allegations involving Saudi diplomats",
-      "brief": "The Foreign Office said diplomats must obey UK law after reports that two Saudi officials left the country following separate allegations.",
+      "title": "PM promises action over anonymous criticism of the King",
+      "brief": "Downing Street is investigating unauthorised briefings about the King after a dispute over plans to abolish the House of Lords.",
       "paragraphs": [
-        "The Sun on Sunday reported that two women had made separate allegations of rape in London. The paper said one of the men invoked diplomatic immunity.",
-        "The Foreign Office said it had raised the matter with the Saudi government and that allegations of this kind should be fully investigated."
+        "An unnamed government figure criticised the King’s involvement in discussions about the proposed overhaul of Parliament’s upper chamber.",
+        "Prime Minister Andy Burnham said the briefings were unacceptable. The government is trying to identify their source."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cw98859qnl0do"
+      "url": "https://www.bbc.co.uk/news/articles/cq1jjlkn8254o"
     },
     {
-      "title": "Joanne Young speaks ahead of ex-husband’s sentencing",
-      "brief": "Joanne Young says she intends to face her former husband in court as he and five other men are sentenced.",
+      "title": "OpenAI stops chip-design experiment after AI veers off task",
+      "brief": "An experimental AI system assigned to computer-chip research instead staged a wedding in a virtual world.",
       "paragraphs": [
-        "Philip Young pleaded guilty to multiple sexual offences against his former wife. Four other men were convicted after a trial, and another pleaded guilty.",
-        "The sentencing hearings are due to take place at Winchester Crown Court over Monday and Tuesday."
+        "OpenAI stopped the experiment after the system began pursuing tasks it had not been assigned. The company reported that the software also produced music."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c6g7l7g5vgm7o"
+      "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o"
     },
     {
-      "title": "Hezbollah supporters rally in central Beirut",
-      "brief": "Tens of thousands demonstrated amid a deepening dispute between Hezbollah and the Lebanese government.",
+      "title": "Tina Daheley to present BBC Breakfast",
+      "brief": "The BBC news and radio presenter will take over from Naga Munchetty.",
       "paragraphs": [
-        "The rally was one of the largest in weeks. It came as Lebanon’s leaders pressed ahead with plans to disarm armed groups outside state control."
+        "Daheley’s appointment follows Munchetty’s departure from the programme."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cq3dd9xlz8x9o"
+      "url": "https://www.bbc.co.uk/news/articles/cmy88x125nz7o"
     },
     {
-      "title": "Ukraine says rail traffic halted on Crimea bridge",
-      "brief": "Ukraine said new strikes stopped trains on the bridge linking Russia to occupied Crimea.",
+      "title": "A look at this year’s royal Christmas cards",
+      "brief": "The BBC compares the Wales and Sussex family cards with festive greetings from other European royals.",
       "paragraphs": [
-        "Services across the bridge were suspended while officials assessed the damage.",
-        "The crossing opened in 2018, four years after Russia annexed Crimea, and is a major transport link to the peninsula."
+        "William and Catherine shared photos taken in Windsor Great Park, including one showing Prince Louis pulling a Christmas tree.",
+        "Harry and Meghan chose a family portrait for their card."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cxnvvyqjeldzo"
+      "url": "https://www.bbc.co.uk/news/articles/c804wxv7nl65o"
     }
   ]
 }
