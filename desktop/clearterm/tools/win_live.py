@@ -61,12 +61,15 @@ user32.VkKeyScanW.argtypes = [W.WCHAR]
 user32.VkKeyScanW.restype = ctypes.c_short
 
 
-def key(vk):
+def key(vk, during_press=None):
     for flags in (0, 2):
         i = INPUT(type=1)
         i.u.ki = KEYBDINPUT(vk, 0, flags, 0, 0)
         user32.SendInput(1, ctypes.byref(i), ctypes.sizeof(INPUT))
-        time.sleep(0.05)
+        if flags == 0 and during_press:
+            during_press()
+        else:
+            time.sleep(0.05)
 
 
 def click(x, y):
@@ -135,6 +138,67 @@ def force_front(hwnd):
     time.sleep(0.4)
 
 
+def training_check(hwnd, pid, panel, out):
+    """Only run this on the simulator started by this test, never a user window."""
+    import tkinter as tk
+    from clearterm.studio import Studio
+    from clearterm.win.training_source import TerminalSource
+    assert api.window_pid(hwnd) == pid
+    target = TerminalSource(hwnd)
+    assert target.cls == "ClearTermStressWindow"
+    result = {}
+    root = tk.Tk()
+    errors = []
+    root.report_callback_exception = lambda kind, exc, tb: errors.append(str(exc))
+    def pump(seconds):
+        end = time.monotonic() + seconds
+        while time.monotonic() < end:
+            root.update()
+            time.sleep(.006)
+    try:
+        ui = Studio(root, (hwnd, "Trade Counter Test Terminal"))
+        ui.example()
+        pump(.4)
+        win = api.GetAncestor(ui.win.winfo_id(), api.GA_ROOT)
+        force_front(win)
+        pump(.25)
+        print_png("training.png", window_shot(win, os.path.join(out, "training.png")))
+        po = ui.rehearsal()
+        pump(.4)
+        win = api.GetAncestor(po.win.winfo_id(), api.GA_ROOT)
+        print_png("rehearsal.png", window_shot(win, os.path.join(out, "rehearsal.png")))
+        result["example_steps"] = len(po.plan.get_children())
+        po.win.destroy()
+        ui.start(target, False)
+        pump(.5)
+        if api.GetForegroundWindow() != hwnd:
+            force_front(hwnd)
+        pump(.7)
+        controller = ui.controller
+        rec = controller.rec
+        result["recording"] = rec.state
+        result["controls_visible"] = bool(controller.bar.winfo_viewable())
+        print("Training control", result, rec.message, errors)
+        assert api.GetForegroundWindow() == hwnd and api.window_pid(hwnd) == pid
+        key(13, lambda: pump(.12))
+        pump(.8)
+        result["keys"] = [k for t, k in rec.clip.markers]
+        result["frames"] = len(rec.clip.frames)
+        force_front(panel)
+        pump(.25)
+        result["focus_paused"] = rec.state == "paused"
+        controller.stop()
+        pump(.2)
+        result["review_steps"] = len(ui.steps)
+        print("Training check", result, errors)
+        assert result["example_steps"] == 6 and result["controls_visible"]
+        assert result["keys"] == ["Enter"] and result["frames"] >= 2
+        assert result["focus_paused"] and result["review_steps"] == 1 and not errors
+        return result
+    finally:
+        root.destroy()
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--terminal", required=True)
@@ -144,6 +208,8 @@ def main():
     os.makedirs(args.out, exist_ok=True)
     api.dpi_aware()
     report = {}
+    subprocess.run([args.clearterm, "--check-order-example"], check=True, timeout=60)
+    print("Packaged order example passed")
     term = subprocess.Popen([args.terminal])
     hwnd = find("Trade Counter Test Terminal")
     log = os.path.join(args.out, "clearterm-log.txt")
@@ -215,6 +281,7 @@ def main():
             print(text[-6000:].encode("ascii", "replace").decode())
         except OSError as e:
             report["log_says_chose_font"] = "no log: %s" % e
+        report["training"] = training_check(hwnd, term.pid, panel, args.out)
     finally:
         with open(os.path.join(args.out, "live-results.json"), "w") as f:
             json.dump(report, f, indent=1)

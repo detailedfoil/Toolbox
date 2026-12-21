@@ -1,13 +1,75 @@
-# ClearTerm 2
+# ClearTerm 3
 
 ClearTerm sits on top of the green work terminal and shows the same screen again, tidied up:
 white (or warm "easy on the eyes") background, clear black Arial text in normal lower case, proper
 tables, rounded boxes for pop-ups and little key caps for the F-key hints. You keep typing into the
 terminal as normal: ClearTerm never takes the keyboard and clicks go straight through it.
 
-Everything happens on your computer. Nothing from the terminal is sent anywhere and nothing is saved, unless you press
-**Save a snapshot**, which puts two pictures in `Documents\ClearTerm` (handy for sending an
-anonymised example to improve it).
+The overlay and order training run locally. Settings, a diagnostic log and learned character
+shapes are stored on this computer. **Save a snapshot** separately saves two pictures in
+`Documents\ClearTerm`. These can contain sensitive details. The updater contacts GitHub only
+when you request an update.
+
+## Order training
+
+**Try it first.** Open **Order training → Try example → Rehearse PO**. The sample shows a
+product code followed by Tab and a quantity followed by Enter. Three fictional products generate
+six proposed steps. Change the sample, then press **Preview steps**. This release never types a
+value into another window, submits an order or checks a product against your catalogue.
+
+### Record one test line
+
+1. Use an approved test session with invented data. Sign in first and navigate to the empty
+   order line. Avoid passwords and personal information. For a practice recording, open
+   `TradeCounter-Test-Terminal.exe` and press Enter to change its screens.
+2. In the main ClearTerm panel press **Refresh** and choose the right window. If two windows
+   have the same title, check the position shown. Choose **Order training → Record window**.
+   The overlay can be on or off.
+3. Read the warning. The default replay uses a coarse grid of occupied blocks. **Keep readable
+   pictures** is an optional setting for test data only. Those pictures can contain everything
+   visible in the terminal. Press **Start recording**. Click the selected window if needed.
+   Wait for the red recording bar.
+4. Enter one example product and quantity as usual. Allow a short pause before pressing
+   each navigation key. Stop **before** confirming or posting an order. The recorder marks
+   Tab, Shift+Tab, Enter, Esc, arrows, Home, End, Page Up, Page Down and F1–F12. It never
+   registers character keys or reads the clipboard. Window changes pause capture. Click
+   **Resume** to continue. A dialog drawn inside the same window stays in the replay.
+5. Click **Stop & review**. Select a key on the left. Label the field you were in just before
+   pressing it. Use **Before**, **After** or the slider to check the picture. Amber marks
+   a change and blue marks a proposed field. Drag over the field to adjust its box, or
+   clear the box. Add a missed step at the slider position or remove an extra one.
+6. Give exactly one **Product code** and one **Quantity** step the **Each line** setting.
+   Keep any navigation between them in the same group. Use **Before lines** and
+   **After lines** for one-off actions. Mark redundant steps **Ignore**.
+7. **Save workflow** writes a JSON file of field types, navigation choices, repeat groups
+   and optional box coordinates. It excludes ignored steps, pictures, values, timings and
+   window titles. Reopen it with **Open workflow**. Use **Clear** to discard the in-memory
+   replay. The workflow describes your demonstration. There is no automatic input or model training.
+
+### Rehearse a purchase order
+
+Open **Rehearse PO** and use **Open PO** or paste two columns, code first. Use UTF-8
+CSV, TSV or TXT, the first sheet of an XLSX file, or a simple PDF with selectable text.
+Use a header such as `Product code` and `Qty` in a multi-column table. The importer expects
+positive quantities with a decimal point if needed. Use text cells for codes with leading
+zeros. It skips formula cells and some numeric formats. The limit is 12 MB, 30 PDF pages,
+500 order lines and 5,000 proposed steps. No macros are run. Use trusted local documents.
+
+Compare **every line** to the original, including units, leading zeros, duplicates and missed
+lines. The number of skipped rows can include unrelated text. Scans and complex layouts
+may produce missing or incorrect suggestions. Edit the draft and press **Preview steps**.
+The PO window has no connection to the terminal. Closing it discards the draft.
+
+### Recording limits
+
+The recorder samples the selected client window up to about six times per second and keeps
+changed frames in memory. It pauses if Windows cannot provide the window picture. There is
+no desktop capture fallback for training. A recording ends after 10 minutes including pauses,
+300 keys, 2,400 changed pictures or 64 MiB of compressed pictures, whichever comes first.
+Fast presses, repeated held keys and small visual changes may be missed. The masked view
+hides detail but may still reveal layout. Native password controls and some sign-in titles
+block capture. A password prompt drawn inside a terminal cannot be detected reliably.
+Stop before handling sensitive data. Use a local, non-synchronised folder for workflows.
 
 ## Using it
 
@@ -33,12 +95,9 @@ started afresh each time ClearTerm opens.
 
 ## Updating
 
-Under the log the panel shows which ClearTerm this is. A few seconds after it opens it asks the download
-page whether there's a newer one (the only thing ClearTerm ever asks the internet; nothing about the
-terminal goes with it). **Check for updates** asks again. When there is a newer one the line turns green
-and the button says **Update now**: press it and ClearTerm downloads the new `ClearTerm.exe`, checks it
-is exactly the one on the download page, closes, swaps itself for the new one and opens again on the same
-terminal window. The panel then says "Updated".
+Under the log, choose **Check for updates**. When there is a newer version the line turns
+green. Press **Update now** to download and verify the new executable. ClearTerm closes,
+replaces its own executable and reopens. Check the version in the title bar.
 
 If the download fails or doesn't match (no internet, or the work network blocks GitHub), the old
 ClearTerm is left exactly as it was and the panel says why. ClearTerm has to be able to write to its own
@@ -73,6 +132,10 @@ you move or resize it.
 
 | File | What it does |
 | --- | --- |
+| `clearterm/studio.py` | Order training, visible recording controls and local review screens. |
+| `clearterm/recorder.py`, `win/training_source.py` | Selected-window checks, navigation markers and PrintWindow only. |
+| `clearterm/training.py` | Replay, workflow validation, save and load, rehearsal expansion. |
+| `clearterm/purchase.py` | Local purchase order table extraction and review checks. |
 | `clearterm/grid.py` | Finds the character grid (cell size and position) from the gaps between letters. |
 | `clearterm/ocr.py` | Reads each cell by comparing it with every character of the likely fonts, drawn by Windows itself (`win/gdiglyphs.py`). Picks the font that fits, trusts a character only when it is clearly nearer one shape than any other, and remembers cells it has read before. |
 | (speed) | `ocr.Reader.read` only reads the cells that changed since the last screenshot (and their neighbours), unless a reverse-video bar is nearby, the colours changed or many cells changed; the result is checked to be identical to a full read (`tests/test_speed.py`). `app.py` looks again within 10 ms of a key press (`GetLastInputInfo`, which says when, never which key) and every 30 ms for 1.5 s after it, so typing shows straight away; the refresh setting only applies while nothing happens. `render.py` keeps the rounded shapes and text widths it has made. |
@@ -107,6 +170,9 @@ To build the .exe yourself on Windows: install Python 3.12, then in this folder
 `pyinstaller --onefile --windowed --name ClearTerm run_clearterm.py`. It appears in `dist\`.
 
 ## Still to check on a work PC
+
+- Test one order line using authorised dummy data in wIntegrate. Check capture and field
+  positions, focus pauses, keyboard timing and PO formats before using the workflow.
 
 - The real terminal's font: ClearTerm knows Consolas, Lucida Console, Courier New, Cascadia Mono,
   Terminal, Fixedsys and a few more, and learns any other with Windows' own text reader (since 2.4).

@@ -8,3 +8,7 @@ winrt-Windows.Globalization>=2.0; sys_platform == "win32"
 winrt-Windows.Graphics.Imaging>=2.0; sys_platform == "win32"
 winrt-Windows.Media.Ocr>=2.0; sys_platform == "win32"
 winrt-Windows.Storage.Streams>=2.0; sys_platform == "win32"
+# Read local purchase order tables for rehearsal
+openpyxl>=3.1.5,<4
+defusedxml>=0.7.1,<1
+pypdf>=6.0,<7

@@ -21,7 +21,7 @@ from . import update
 from .pipeline import Pipeline
 from .render import Style, premultiply
 
-VERSION = "2.4.2"
+VERSION = "3.0.0"
 REFRESH = [100, 150, 250, 400, 800]
 # For this long after a key press (or a change on the screen) the terminal is checked this often,
 # so what you type shows straight away; the refresh setting only applies while nothing happens.
@@ -358,7 +358,15 @@ def panel(engine, settings, attach_title=None):
     frm = ttk.Frame(root, padding=12)
     frm.grid()
 
-    ttk.Label(frm, text="ClearTerm", font=("Segoe UI", 15, "bold")).grid(row=0, column=0, columnspan=3, sticky="w")
+    ttk.Label(frm, text="ClearTerm", font=("Segoe UI", 15, "bold")).grid(row=0, column=0, columnspan=2, sticky="w")
+
+    def orders():
+        from .studio import Studio
+        i = box.current()
+        Studio(root, wins[i] if 0 <= i < len(wins) else None, box.get())
+
+    order_btn = ttk.Button(frm, text="Order training…", command=orders)
+    order_btn.grid(row=0, column=2, sticky="e", padx=10)
     ttk.Label(frm, text="Makes the terminal easy to read. Nothing from the terminal leaves this computer.").grid(
         row=1, column=0, columnspan=3, sticky="w", pady=(0, 8))
 
@@ -572,6 +580,7 @@ def panel(engine, settings, attach_title=None):
         upd_btn_var.set(upd.button)
         upd_btn.state(["disabled"] if upd.state in ("checking", "downloading", "installing", "source")
                       else ["!disabled"])
+        order_btn.config(state="disabled" if upd.state in ("downloading", "installing") else "normal")
         stats.config(text=engine.stats)
         on_var.set("Turn overlay off" if engine.overlay.enabled else "Turn overlay on")
         show_log()
@@ -699,10 +708,14 @@ def main(argv=None):
     p.add_argument("--exclude-from-capture", action="store_true",
                    help="keep the overlay out of screenshots and screen sharing")
     p.add_argument("--selftest", metavar="OUTDIR")
+    p.add_argument("--check-order-example", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--finish-update", metavar="EXE", help=argparse.SUPPRESS)
     p.add_argument("--updated", action="store_true", help=argparse.SUPPRESS)
     p.add_argument("--update-failed", action="store_true", help=argparse.SUPPRESS)
     a = p.parse_args(argv)
+    if a.check_order_example:
+        from .studio import check_example
+        return check_example()
     if a.selftest:
         return selftest(a.selftest)
     if a.finish_update:   # this is the downloaded copy: put itself in place of the old one and start it
