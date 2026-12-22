@@ -12,8 +12,6 @@ body.pm { margin:0; height:100dvh; display:flex; flex-direction:column; overflow
 button { font:inherit; cursor:pointer }
 
 .pm-top { display:flex; align-items:center; gap:.6rem; padding:max(.5rem,env(safe-area-inset-top)) max(.7rem,env(safe-area-inset-right)) .4rem max(.7rem,env(safe-area-inset-left)) }
-.pm-back { display:grid; place-items:center; width:2.5rem; height:2.5rem; border-radius:.7rem; background:#e3edf9; border:1px solid #c4d6ee;
-  color:var(--blue); font-size:1.8rem; line-height:1; text-decoration:none; padding-bottom:.2rem }
 .pm-title { flex:1; min-width:0; display:grid; line-height:1.15 }
 .pm-title b { font-size:1.12rem; letter-spacing:-.01em } .pm-title small { color:var(--sub); font-size:.8rem }
 .pm-score { font-weight:800; font-size:1.05rem; color:var(--blue); text-align:right; font-variant-numeric:tabular-nums }
@@ -94,7 +92,7 @@ button { font:inherit; cursor:pointer }
 @media (max-height:500px) and (min-width:560px) {
   body.pm { display:grid; grid-template-columns:20rem minmax(0,1fr); grid-template-rows:auto auto auto auto minmax(0,1fr) }
   .pm-top, .pm-modes, .pm-places, .pm-ask, .pm-bar { grid-column:1; margin-right:.5rem }
-  .pm-top { padding-right:0; margin-right:.5rem; padding-bottom:.25rem } .pm-back { height:2.1rem }
+  .pm-top { padding-right:0; margin-right:.5rem; padding-bottom:.25rem }
   .pm-modes { margin-bottom:.3rem; padding:.15rem } .pm-modes button { padding:.3rem .1rem; font-size:.8rem }
   .pm-places { margin-bottom:.3rem } .pm-steps button { height:2rem; font-size:.78rem } .pm-places p { margin-top:.1rem }
   .pm-ask { min-height:2.2rem; padding:.15rem .7rem; margin-bottom:.3rem }

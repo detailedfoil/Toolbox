@@ -54,6 +54,29 @@ test('the data files are valid JSON, and the two lists the checks read are the r
   for (const l of counter.lines) assert.ok(/^[0-9A-Z]{5}$/.test(l.code) && l.shelf > 0, 'every ticket has a code and a printed price: ' + JSON.stringify(l));
 });
 
+test('Product Learning and its games open without the sign-in or a back button (detailedfoil, 22 Dec 2026)', () => {
+  const { categories } = JSON.parse(fs.readFileSync(path.join(REPO, 'tools/learn/data/index.json'), 'utf8'));
+  for (const page of ['learn.html', ...categories.map(c => c.link).filter(Boolean)]) {
+    const html = fs.readFileSync(path.join(REPO, 'tools', page), 'utf8');
+    assert.doesNotMatch(html, /auth(-data)?\.js/, page);
+    assert.doesNotMatch(html, /keyline\.html|aria-label="Back/, page);
+  }
+});
+
+test('everyone is signed out once, then a new sign-in lasts (detailedfoil, 22 Dec 2026)', () => {
+  const KEY = 'toolbox.signedIn.area20', store = new Map([[KEY, 'LB1'], ['klp-best', '900']]);
+  const localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, v), removeItem: (k) => store.delete(k) };
+  const el = () => ({ style: {} });
+  const document = { head: { appendChild() {} }, body: null, createElement: el, addEventListener() {} };
+  const open = () => vm.runInNewContext(fs.readFileSync(path.join(REPO, 'auth.js'), 'utf8'), { localStorage, document, window: {} });
+  open();
+  assert.equal(store.has(KEY), false, 'the old sign-in is cleared');
+  assert.equal(store.get('klp-best'), '900', 'nothing else saved is touched');
+  store.set(KEY, 'LB1');
+  open();
+  assert.equal(store.get(KEY), 'LB1', 'the next visit stays signed in');
+});
+
 test('A4 Posters opens without the sign-in and has no back-to-Toolbox link (detailedfoil, 29 Nov 2026)', () => {
   const html = fs.readFileSync(path.join(REPO, 'tools/posters.html'), 'utf8');
   assert.doesNotMatch(html, /auth(-data)?\.js/);

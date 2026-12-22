@@ -4,7 +4,7 @@
   'use strict';
   var L = window.Learn;
   var app = document.getElementById('app');
-  var back = document.getElementById('back');
+  var nav = document.getElementById('nav');   // "All categories", only shown inside a category
   var STORE = 'learn-v1';
   var index = null, cache = {};
 
@@ -32,7 +32,7 @@
     var id = decodeURIComponent(parts[0] || ''), view = parts[1] || 'learn', sec = parts[2];
     window.scrollTo(0, 0);
     if (!id) return home();
-    back.href = '#'; back.textContent = '← All categories';
+    nav.hidden = false;
     getCat(id).then(function (cat) {
       document.title = cat.title + ' · Product Learning';
       if (view === 'cards') cardsView(cat);
@@ -45,7 +45,7 @@
   /* ---------- the list of categories ---------- */
   function home() {
     document.title = 'Product Learning · Keyline';
-    back.href = '../keyline.html'; back.textContent = '← Keyline';
+    nav.hidden = true;
     getIndex().then(function (ix) {
       var html = '<header class="head"><p class="eyebrow">Keyline</p><h1>Product Learning</h1><p class="muted">Notes, flashcards and a quiz for each product category, and a game.</p></header><div class="cats">';
       ix.categories.forEach(function (c) {
