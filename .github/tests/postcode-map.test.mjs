@@ -86,3 +86,42 @@ test('a game has 10 different areas, and missed ones come up more', () => {
   for (let i = 0; i < 300; i++) if (G.makeRound(world, stats, 10).includes('LU')) lu++;
   assert.ok(lu > 300 * 0.2, 'LU came up in ' + lu + ' of 300 games');   // 10 / 120 = 8% if it weren't weighted
 });
+
+test('the places bar: every area is ranked once, big cities first, in steps', () => {
+  assert.equal(G.RANK.length, 120);
+  assert.deepEqual([...G.RANK].sort(), world.areas.map((a) => a.c).sort());
+  assert.deepEqual([...G.STEPS], [10, 20, 30, 40, 50, 60, 80, 100, 120]);
+  for (const c of ['B', 'M', 'G', 'LS', 'L']) assert.ok(G.chosen(10).includes(c), c + ' is in the first 10');
+  for (const c of ['HS', 'KW', 'ZE', 'LD']) assert.ok(!G.chosen(100).includes(c), c + ' comes last');
+  assert.deepEqual([...G.STEPS].flatMap((n) => [...G.batch(n)]), [...G.RANK]);
+});
+
+test('a game only asks for the places included', () => {
+  for (const n of G.STEPS) for (let i = 0; i < 20; i++) {
+    const r = G.makeRound(world, {}, 10, Math.random, G.chosen(n));
+    assert.equal(new Set(r).size, 10);
+    assert.ok(r.every((c) => G.chosen(n).includes(c)));
+  }
+});
+
+test('a place is mastered when right twice running, and a miss undoes it', () => {
+  const stats = {};
+  G.record(stats, 'B', true);
+  assert.equal(G.isMastered(stats.B), false);
+  G.record(stats, 'B', true);
+  assert.equal(G.mastered(stats, G.batch(10)), 1);
+  G.record(stats, 'B', false);
+  assert.equal(G.mastered(stats, G.batch(10)), 0);
+  // answers saved before the run was kept
+  assert.equal(G.isMastered({ seen: 3, right: 3, last: true }), true);
+  assert.equal(G.isMastered({ seen: 3, right: 2, last: true }), false);
+  assert.equal(G.isMastered(undefined), false);
+});
+
+test('a new batch comes up more than the mastered places', () => {
+  const stats = {};
+  for (const c of G.chosen(40)) { G.record(stats, c, true); G.record(stats, c, true); }
+  let fresh = 0;
+  for (let i = 0; i < 300; i++) fresh += G.makeRound(world, stats, 10, Math.random, G.chosen(50)).filter((c) => G.batch(50).includes(c)).length;
+  assert.ok(fresh / 300 > 3, 'new places a game: ' + fresh / 300);
+});

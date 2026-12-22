@@ -605,7 +605,11 @@ explain changes in plain English and say what they'll see.
   Ireland: BT, the Isle of Man and the Channel Islands are left out, his say), then Guess. Postcodes / Place names / Mixed at the
   top, switchable any time. The result says where you tapped (the nearest town and its area: "near Bedford, in MK (Milton
   Keynes)"), shows the right area in green, the one you tapped dashed orange, and a line to it with the miles. Inside = 1,000
-  points, outside 900 falling off with distance (`points` in game.js); 10 a game, missed areas come up more (`pcm-stats`). The area
+  points, outside 900 falling off with distance (`points` in game.js); 10 a game, missed areas come up more (`pcm-stats`). The bar along the top is how many
+  places to include, biggest first (detailedfoil, 22 Dec 2026: "get the big places down, then add more"): 10, 20 ... 60, 80, 100, All, starting on 10.
+  `BATCHES` in game.js is the ranking (roughly town population, then by eye; inner London together in the third batch). Right twice running = mastered (`run` in
+  `pcm-stats`); a green line on each step shows how much of that batch is, and a mastered batch offers the next one. Changing it part way through starts a new game.
+  Best scores are per step (`pcm-bests`); `pcm-best` is the best of any, for the Product Learning tile. A phone on its side puts everything down the left and the map on the right. The area
   borders always show on the map, with no names (detailedfoil, 17 Dec 2026; a tick box to hide them was taken off). With a mouse, the area under it lights up light blue; the area you tap or click turns darker blue (the pick, before Guess) (detailedfoil, 17 Dec 2026: lighter for hover, darker for selected). Leaflet (from `area-map/leaflet/`) with no tiles, the shapes on a canvas.
   `data/areas.json` is made by `.github/postcode-map/make-areas.mjs` from Wikipedia's postcode district maps (via
   github.com/missinglink/uk-postcode-polygons, OpenStreetMap data, ODbL: the page credits it) joined into areas and simplified;
