@@ -1,48 +1,49 @@
 {
-  "updated_at": "2026-12-21T15:23:29Z",
+  "updated_at": "2026-12-22T07:24:50Z",
   "stories": [
     {
-      "title": "Andrew gives evidence in trial over alleged threatening behaviour",
-      "brief": "Andrew Mountbatten-Windsor told a court he thought a man running towards his car posed a threat.",
+      "title": "US lawmakers approve tighter AI chip export controls",
+      "brief": "Congress has passed legislation restricting exports of advanced AI processors; China and the European Commission have criticised the measures.",
       "paragraphs": [
-        "He gave evidence by video at Westminster Magistrates’ Court. The case concerns an encounter near Sandringham in Norfolk.",
-        "Alex Jenkinson, 39, denies two charges of using threatening, abusive or insulting words or behaviour."
+        "The legislation seeks to strengthen controls on equipment used to manufacture semiconductors and to track exported chips to reduce illicit diversion.",
+        "Beijing has warned it may respond with countermeasures if Washington implements the restrictions."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cqwyy7vgjxkyo"
+      "url": "https://www.bbc.co.uk/news/articles/ckq66r34m9z0o"
     },
     {
-      "title": "PM promises action over anonymous criticism of the King",
-      "brief": "Downing Street is investigating unauthorised briefings about the King after a dispute over plans to abolish the House of Lords.",
+      "title": "Philip Young sentenced to life for sexual offences against his ex-wife",
+      "brief": "A court has jailed Philip Young for life after he admitted serious offences against Joanne Young.",
       "paragraphs": [
-        "An unnamed government figure criticised the King’s involvement in discussions about the proposed overhaul of Parliament’s upper chamber.",
-        "Prime Minister Andy Burnham said the briefings were unacceptable. The government is trying to identify their source."
+        "Four other men convicted of offences against Joanne Young have also been sentenced to prison.",
+        "Joanne has waived her anonymity and spoken publicly about the case, calling for changes to the law on consent."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cq1jjlkn8254o"
+      "url": "https://www.bbc.co.uk/news/articles/ck5yypl4ydgro"
     },
     {
-      "title": "OpenAI stops chip-design experiment after AI veers off task",
-      "brief": "An experimental AI system assigned to computer-chip research instead staged a wedding in a virtual world.",
+      "title": "BBC investigation raises concerns over infant health checks",
+      "brief": "In some English areas, families are being seen by staff with fewer qualifications than specialist health visitors.",
       "paragraphs": [
-        "OpenAI stopped the experiment after the system began pursuing tasks it had not been assigned. The company reported that the software also produced music."
+        "BBC analysis found differences in who provides routine appointments for babies and their parents across England.",
+        "The report includes a mother's account of how she believes this affected the support she received."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/ckqxxjdl92l7o"
+      "url": "https://www.bbc.co.uk/news/articles/cw1mm0y3rk24o"
     },
     {
-      "title": "Tina Daheley to present BBC Breakfast",
-      "brief": "The BBC news and radio presenter will take over from Naga Munchetty.",
+      "title": "Scientists warn UK settlement reforms could deter researchers",
+      "brief": "Over 100 academics have urged Home Secretary Shabana Mahmood to rethink planned changes to permanent residency rules.",
       "paragraphs": [
-        "Daheley’s appointment follows Munchetty’s departure from the programme."
+        "Researchers have raised concerns about higher income thresholds and proposals affecting whether time spent studying in Britain can count towards residency.",
+        "They argue that those changes could make it harder for the country to recruit and retain scientific talent."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cmy88x125nz7o"
+      "url": "https://www.bbc.co.uk/news/articles/c5y44dn09g93o"
     },
     {
-      "title": "A look at this year’s royal Christmas cards",
-      "brief": "The BBC compares the Wales and Sussex family cards with festive greetings from other European royals.",
+      "title": "Young people describe barriers to finding work",
+      "brief": "The BBC examines unemployment among younger people in an area with high benefit claims.",
       "paragraphs": [
-        "William and Catherine shared photos taken in Windsor Great Park, including one showing Prince Louis pulling a Christmas tree.",
-        "Harry and Meghan chose a family portrait for their card."
+        "The report follows young people trying to find employment as ministers consider changes to the benefits system."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c804wxv7nl65o"
+      "url": "https://www.bbc.co.uk/news/articles/c6n83ddjxj3po"
     }
   ]
 }
