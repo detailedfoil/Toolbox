@@ -1,0 +1,4 @@
+/* Keyline Ranges: the Travis Perkins game's look (tp-products/tp.css) in Keyline-like blue and lime. */
+:root { --g: #00559b; --g2: #0b2f52; --g3: #e6f0f9; --a: #a5d610; --a2: #b7e52b; }
+.kl .tp-word small, .kl .tp-chip[aria-pressed="true"] small, .kl .tp-rank small, .kl .tp-stat.big span { color: #cfe2f3; }
+.kl .tp-item .tp-more { margin: 4px 0 6px; font-size: 13px; }

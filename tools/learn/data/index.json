@@ -1,5 +1,5 @@
 {
-  "note": "The list of categories on the Product Learning page. To add one: put its file in this folder and add an entry here (newest at the bottom). An entry with a link instead of a file is a page of its own (the Travis Perkins Products game, the Postcode Map game); `best` is the localStorage key its best score is kept in.",
+  "note": "The list of categories on the Product Learning page. To add one: put its file in this folder and add an entry here (newest at the bottom). An entry with a link instead of a file is a page of its own (the Travis Perkins Products game, Keyline Ranges, the Postcode Map game); `best` is the localStorage key its best score is kept in.",
   "categories": [
     {
       "id": "kerbs",
@@ -29,6 +29,14 @@
       "link": "tp-products.html",
       "icon": "game",
       "best": "tpp-best"
+    },
+    {
+      "id": "keyline-ranges",
+      "title": "Keyline Ranges",
+      "blurb": "The same game as Travis Perkins Products, for Keyline: 100 products from all 16 ranges on keyline.co.uk, with what each is for and what the trade call it.",
+      "link": "keyline-ranges.html",
+      "icon": "game",
+      "best": "klr-best"
     },
     {
       "id": "postcode-map",

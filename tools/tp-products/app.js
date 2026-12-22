@@ -5,7 +5,19 @@
   'use strict';
   var G = window.TPGame;
   var app = document.getElementById('app');
-  var KEY = { scores: 'tpp-scores-v1', progress: 'tpp-progress-v1', name: 'tpp-name', dept: 'tpp-dept', best: 'tpp-best' };
+  /* Which set of products this page plays. Keyline Ranges (tools/keyline-ranges.html) is the same game with its own
+     products: it sets window.GAME_SET before this file, with any of the words below changed. */
+  var SET = {
+    title: 'Travis Perkins Products', base: 'tp-products/', keys: 'tpp-', terms: 'tp-products/data/terms.json',
+    lede: 'Learn the products on travisperkins.co.uk: what they look like, what TP call them and what the trade call them.',
+    count: function (n, c) { return '<b>' + n + '</b> products from <b>' + c + '</b> categories so far, one of each kind. More are added every day.'; },
+    few: function (dept) { return 'The robot collects more from the Travis Perkins website every day. ' + (dept ? 'Pick All departments for now.' : 'Check back tomorrow.'); },
+    group: 'Department', groups: 'Departments', all: 'All departments', site: 'See it on TP', codes: true,
+    browse: 'products, one of each kind. Gold tags are what the trade call them; tap a department to open it.',
+    tryWords: 'Try another word, or a trade word like “Kango” or “4x2”.'
+  };
+  Object.keys(window.GAME_SET || {}).forEach(function (k) { SET[k] = window.GAME_SET[k]; });
+  var KEY = { scores: SET.keys + 'scores-v1', progress: SET.keys + 'progress-v1', name: SET.keys + 'name', dept: SET.keys + 'dept', best: SET.keys + 'best' };
   var MODES = [
     { id: 'name', title: 'Name it', line: 'See the photo, pick its name.', code: 'NAME-IT',
       how: 'A photo comes up: tap its name. Now and then it asks what the trade call it instead.',
@@ -35,13 +47,13 @@
   function fmt(n) { return Number(n || 0).toLocaleString('en-GB'); }
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: no saving */ } }
-  function photo(code) { return 'tp-products/photos/' + encodeURIComponent(code) + '.jpg'; }
+  function photo(code) { return SET.base + 'photos/' + encodeURIComponent(code) + '.jpg'; }
   function modeOf(id) { return MODES.filter(function (m) { return m.id === id; })[0] || MODES[0]; }
   function icon(m) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + m.icon + '</svg>'; }
   function where(it) { return esc(it.deptName) + ' &rsaquo; ' + esc(it.catName); }
   // its page on travisperkins.co.uk, in a new tab, so the game stays where it was (detailedfoil, 15 Dec 2026)
   function siteLink(it, cls) {
-    return '<a class="' + (cls || 'tp-site') + '" href="' + esc(G.siteUrl(it)) + '" target="_blank" rel="noopener">See it on TP' + OUT + '</a>';
+    return '<a class="' + (cls || 'tp-site') + '" href="' + esc(G.siteUrl(it)) + '" target="_blank" rel="noopener">' + SET.site + OUT + '</a>';
   }
   // the part of the screen a phone's keyboard leaves free, for Type it (the keyboard stays up there)
   function fit() {
@@ -62,7 +74,7 @@
     app.innerHTML = '<div class="card tp-empty"><p>Couldn’t load the products. Check you have signal and try again.</p><p class="muted small">' + esc(e && e.message) + '</p></div>';
   }
 
-  var ready = Promise.all(['products', 'categories', 'terms'].map(function (f) { return getJSON('tp-products/data/' + f + '.json'); }))
+  var ready = Promise.all(['products', 'categories', 'terms'].map(function (f) { return getJSON(f === 'terms' ? SET.terms : SET.base + 'data/' + f + '.json'); }))
     .then(function (a) { world = G.build(a[0], a[1], a[2]); return world; });
 
   /* ---------- moving between screens ---------- */
@@ -88,16 +100,16 @@
 
   /* ---------- home ---------- */
   function home() {
-    document.title = 'Travis Perkins Products · Product Learning';
+    document.title = SET.title + ' · Product Learning';
     var dept = chosenDept(), scores = load(KEY.scores, {});
     var count = dept ? deptOf(dept).count : world.items.length, enough = count >= 8;
-    var html = '<p class="tp-crumb"><a href="learn.html">Product Learning</a> &rsaquo; Travis Perkins Products</p>' +
-      '<h1>Travis Perkins Products</h1>' +
-      '<p class="tp-lede">Learn the products on travisperkins.co.uk: what they look like, what TP call them and what the trade call them.</p>' +
-      '<p class="tp-count"><b>' + fmt(world.items.length) + '</b> products from <b>' + fmt(world.categories) + '</b> categories so far, one of each kind. More are added every day.</p>';
+    var html = '<p class="tp-crumb"><a href="learn.html">Product Learning</a> &rsaquo; ' + SET.title + '</p>' +
+      '<h1>' + SET.title + '</h1>' +
+      '<p class="tp-lede">' + SET.lede + '</p>' +
+      '<p class="tp-count">' + SET.count(fmt(world.items.length), fmt(world.categories)) + '</p>';
     if (!enough) {
       html += '<div class="card tp-empty"><p><b>Not enough products yet' + (dept ? ' in ' + esc(deptOf(dept).name) : '') + '.</b></p>' +
-        '<p class="muted">The robot collects more from the Travis Perkins website every day. ' + (dept ? 'Pick All departments for now.' : 'Check back tomorrow.') + '</p></div>';
+        '<p class="muted">' + SET.few(dept) + '</p></div>';
     }
     html += '<div class="tp-modes">' + MODES.map(function (m) {
       var best = (scores[m.id] || [])[0];
@@ -105,8 +117,8 @@
         '<p class="tp-code">Product Code: ' + m.code + '</p><div class="tp-mode-foot"><span class="tp-best">' + (best ? 'Best <b>' + fmt(best.score) + '</b>' : 'Not played yet') + '</span>' +
         '<a class="tp-btn" href="#play/' + m.id + '"' + (enough ? '' : ' aria-disabled="true" onclick="return false" style="opacity:.45"') + '>Play</a></div></div></article>';
     }).join('') + '</div>';
-    html += '<p class="tp-section-h">Departments</p><div class="tp-chips" role="group" aria-label="Which department to play">' +
-      chip('', 'All departments', world.items.length, !dept) +
+    html += '<p class="tp-section-h">' + SET.groups + '</p><div class="tp-chips" role="group" aria-label="Which department to play">' +
+      chip('', SET.all, world.items.length, !dept) +
       world.depts.map(function (d) { return chip(d.slug, d.name, d.count, d.slug === dept); }).join('') + '</div>' +
       '<div class="tp-links"><a class="tp-btn ghost" href="#scores">High scores</a><a class="tp-btn ghost" href="#browse">Look through the products</a></div>';
     app.innerHTML = html;
@@ -123,11 +135,11 @@
   /* ---------- a game ---------- */
   function intro(modeId) {
     var m = modeOf(modeId), dept = chosenDept();
-    document.title = m.title + ' · Travis Perkins Products';
-    app.innerHTML = '<p class="tp-crumb"><a href="#">Travis Perkins Products</a> &rsaquo; ' + esc(m.title) + '</p>' +
+    document.title = m.title + ' · ' + SET.title;
+    app.innerHTML = '<p class="tp-crumb"><a href="#">' + SET.title + '</a> &rsaquo; ' + esc(m.title) + '</p>' +
       '<div class="card" style="padding:16px"><div class="tp-mode-pic" style="margin-bottom:10px">' + icon(m) + '</div><h1>' + esc(m.title) + '</h1>' +
       '<p>' + esc(m.how) + '</p><p>You have three hard hats. A wrong answer or running out of time loses one. Every three right answers you get promoted, and the clock gets quicker. Three right in a row doubles your points.</p>' +
-      '<p class="muted small">' + (dept ? 'Department: <b>' + esc(deptOf(dept).name) + '</b>. ' : 'All departments. ') +
+      '<p class="muted small">' + (dept ? SET.group + ': <b>' + esc(deptOf(dept).name) + '</b>. ' : SET.all + '. ') +
       'On a computer: keys 1 to 4 answer, Enter goes on.</p>' +
       '<button type="button" class="tp-btn wide" id="go">Start your shift</button></div>';
     var go = document.getElementById('go');
@@ -417,6 +429,9 @@
     setTimeout(function () { p.remove(); }, 1900);
   }
 
+  // what this one product is (Keyline Ranges has a line for each; the TP products only have their category's guide)
+  function aboutLine(it) { return it.about ? '<p class="tp-more">' + esc(it.about) + '</p>' : ''; }
+
   function tradeBox(it, q, most) {
     if (!it.terms.length) return '';
     most = most || 2;
@@ -451,17 +466,17 @@
       document.getElementById('under').innerHTML = '<div class="tp-res' + (ok ? '' : ' bad') + '" role="status">' +
         '<p class="tp-verdict"><b>' + verdict + '</b><span>' + score + '</span></p>' +
         '<p class="tp-res-name"><b>' + esc(it.name) + '</b>' + siteLink(it) + '</p>' +
-        (note ? '<p class="tp-picked">' + note + '</p>' : '') + tradeBox(it, null, 1) + '</div>';
+        (note ? '<p class="tp-picked">' + note + '</p>' : '') + tradeBox(it, null, 1) + (it.terms.length ? '' : aboutLine(it)) + '</div>';
       document.getElementById('goBtn').innerHTML = over ? 'Score' : 'Next &rsaquo;';
       return;
     }
-    var blurb = !ok && it.blurb ? '<p class="tp-more">' + esc(it.blurb.length > 220 ? it.blurb.slice(0, 217).replace(/\s+\S*$/, '') + '…' : it.blurb) + '</p>' : '';
+    var blurb = it.about ? aboutLine(it) : !ok && it.blurb ? '<p class="tp-more">' + esc(it.blurb.length > 220 ? it.blurb.slice(0, 217).replace(/\s+\S*$/, '') + '…' : it.blurb) + '</p>' : '';
     var r = document.createElement('div');
     r.className = 'tp-reveal' + (ok ? '' : ' bad');
     r.setAttribute('role', 'dialog');
     r.setAttribute('aria-label', verdict);
     r.innerHTML = '<div class="tp-reveal-in"><p class="tp-verdict"><b>' + verdict + '</b><span>' + score + '</span></p>' +
-      '<div class="tp-prod"><img alt="" src="' + photo(it.code) + '"><div><b>' + esc(it.name) + '</b><span>' + where(it) + ' &middot; Product Code ' + esc(it.code) + '</span></div></div>' +
+      '<div class="tp-prod"><img alt="" src="' + photo(it.code) + '"><div><b>' + esc(it.name) + '</b><span>' + where(it) + (SET.codes ? ' &middot; Product Code ' + esc(it.code) : '') + '</span></div></div>' +
       (note ? '<p class="tp-picked">' + note + '</p>' : '') + tradeBox(it, q) + blurb +
       '<div class="tp-next-row">' + siteLink(it, 'tp-btn ghost tp-site') + '<button type="button" class="tp-btn" id="next">' + (over ? 'See your score' : 'Next &rsaquo;') + '</button></div></div>';
     document.body.appendChild(r);
@@ -497,7 +512,7 @@
     }
     save(KEY.best, Math.max(load(KEY.best, 0), g.score));
     setBasket();
-    var html = '<section class="tp-end"><p class="tp-crumb"><a href="#">Travis Perkins Products</a> &rsaquo; ' + esc(m.title) + '</p>' +
+    var html = '<section class="tp-end"><p class="tp-crumb"><a href="#">' + SET.title + '</a> &rsaquo; ' + esc(m.title) + '</p>' +
       '<h1>' + (g.lives > 0 ? 'Shift finished' : 'Shift over!') + '</h1>' +
       '<p class="muted" style="text-align:center;margin:0">You made it to <b>' + esc(G.rank(g.correct)) + '</b>.</p>' +
       '<div class="tp-stats"><div class="tp-stat card big"><b>' + fmt(g.score) + '</b><span>points</span></div>' +
@@ -512,7 +527,7 @@
     if (g.missed.length) {
       html += '<p class="tp-section-h">Products to learn</p><div class="tp-missed">' + g.missed.map(function (it) {
         return '<div class="card"><div class="tp-prod" style="padding:8px"><img alt="" loading="lazy" src="' + photo(it.code) + '"><div><b>' + esc(it.name) + '</b><span>' + where(it) + '</span>' + siteLink(it) + '</div></div>' +
-          (it.terms.length ? '<div style="padding:0 8px 8px">' + tradeBox(it) + '</div>' : '') + '</div>';
+          (it.terms.length || it.about ? '<div style="padding:0 8px 8px">' + aboutLine(it) + tradeBox(it) + '</div>' : '') + '</div>';
       }).join('') + '</div>';
     }
     html += '<div class="tp-end-btns"><button type="button" class="tp-btn" id="again">Play again</button><a class="tp-btn ghost" href="#">Home</a></div></section>';
@@ -550,8 +565,8 @@
   /* ---------- high scores ---------- */
   function scoresView(modeId) {
     var m = modeOf(modeId), scores = load(KEY.scores, {});
-    document.title = 'High scores · Travis Perkins Products';
-    app.innerHTML = '<p class="tp-crumb"><a href="#">Travis Perkins Products</a> &rsaquo; High scores</p><h1>High scores</h1>' +
+    document.title = 'High scores · ' + SET.title;
+    app.innerHTML = '<p class="tp-crumb"><a href="#">' + SET.title + '</a> &rsaquo; High scores</p><h1>High scores</h1>' +
       '<p class="muted">The best ten for each game on this phone.</p><div class="tp-tabs">' + MODES.map(function (x) {
         return '<a class="tp-chip" href="#scores/' + x.id + '" aria-pressed="' + (x.id === m.id) + '" style="text-decoration:none">' + esc(x.title) + '</a>';
       }).join('') + '</div><div class="card tp-tablewrap">' + table(scores[m.id] || []) + '</div>' +
@@ -560,26 +575,27 @@
 
   /* ---------- looking through the products ---------- */
   function itemCard(it) {
-    return '<div class="tp-item"><img alt="" loading="lazy" src="' + photo(it.code) + '"><b>' + esc(it.name) + '</b><div class="code">Product Code: ' + esc(it.code) + '</div>' +
+    return '<div class="tp-item"><img alt="" loading="lazy" src="' + photo(it.code) + '"><b>' + esc(it.name) + '</b>' + (SET.codes ? '<div class="code">Product Code: ' + esc(it.code) + '</div>' : '') +
+      aboutLine(it) +
       (it.terms.length ? '<div class="tp-tags">' + it.terms.map(function (t) { return '<span class="tp-tag' + (t.keep ? ' keep' : '') + '" title="' + esc(t.why) + '">' + esc(t.t) + '</span>'; }).join('') + '</div>' : '') +
       siteLink(it) + '</div>';
   }
   function browseView(q) {
-    document.title = 'All the products · Travis Perkins Products';
+    document.title = 'All the products · ' + SET.title;
     document.getElementById('q').value = q || '';
-    var html = '<p class="tp-crumb"><a href="#">Travis Perkins Products</a> &rsaquo; ' + (q ? 'Search' : 'All the products') + '</p>';
+    var html = '<p class="tp-crumb"><a href="#">' + SET.title + '</a> &rsaquo; ' + (q ? 'Search' : 'All the products') + '</p>';
     if (q) {
       var words = G.tokens(q).map(G.stem);
       var hits = world.items.filter(function (it) {
         var hay = G.tokens([it.name, it.catName, it.deptName, it.code].concat(it.terms.map(function (t) { return t.t + ' ' + t.also.join(' '); })).join(' ')).map(G.stem);
         return words.every(function (w) { return hay.some(function (h) { return h.indexOf(w) === 0; }); });
       });
-      html += '<h1>“' + esc(q) + '”</h1><p class="tp-results-note">' + (hits.length ? fmt(hits.length) + ' product' + (hits.length === 1 ? '' : 's') + (hits.length > 120 ? ', the first 120 shown' : '') : 'Nothing found. Try another word, or a trade word like “Kango” or “4x2”.') + '</p>' +
+      html += '<h1>“' + esc(q) + '”</h1><p class="tp-results-note">' + (hits.length ? fmt(hits.length) + ' product' + (hits.length === 1 ? '' : 's') + (hits.length > 120 ? ', the first 120 shown' : '') : 'Nothing found. ' + SET.tryWords) + '</p>' +
         '<div class="tp-items">' + hits.slice(0, 120).map(itemCard).join('') + '</div>';
       app.innerHTML = html;
       return;
     }
-    html += '<h1>All the products</h1><p class="tp-results-note">' + fmt(world.items.length) + ' products, one of each kind. Gold tags are what the trade call them; tap a department to open it.</p>';
+    html += '<h1>All the products</h1><p class="tp-results-note">' + fmt(world.items.length) + ' ' + SET.browse + '</p>';
     html += world.depts.map(function (d) {
       return '<details class="tp-dept card" data-d="' + esc(d.slug) + '"><summary>' + esc(d.name) + '<small>' + fmt(d.count) + '</small></summary><div class="tp-deptin"></div></details>';
     }).join('');

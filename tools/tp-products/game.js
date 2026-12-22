@@ -153,9 +153,10 @@
       if (!p.p || !c || !p.n) return;
       var item = {
         code: code, name: p.n, cat: p.c, catName: c.name || p.c, dept: c.dept, deptName: deptNames[c.dept] || c.dept,
-        path: c.path || [], up: c.up || [], blurb: c.blurb || ''
+        path: c.path || [], up: c.up || [], blurb: c.blurb || '', about: p.about || '', url: p.url || c.url || ''
       };
-      item.terms = termsFor(item, rules);
+      // a product can bring its own trade words (Keyline Ranges, where every product is written by hand)
+      item.terms = p.terms ? p.terms.map(function (t) { return { t: t.t, say: t.say, why: t.why, keep: !!t.keep, also: t.also || [] }; }) : termsFor(item, rules);
       items.push(item);
       byDept[item.dept] = (byDept[item.dept] || 0) + 1;
       catsUsed[item.cat] = 1;
@@ -422,6 +423,7 @@
       .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   }
   function siteUrl(item) {
+    if (item.url) return item.url;
     var name = slug(item.name), cat = slug(item.cat);
     return 'https://www.travisperkins.co.uk/' + (cat ? cat + '/' : '') + (name ? name + '/' : '') + 'p/' + encodeURIComponent(item.code);
   }

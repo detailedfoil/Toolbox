@@ -588,6 +588,15 @@ explain changes in plain English and say what they'll see.
   categories.json) or its department), `keep` (a word in TP's own name that the trade use too), `also`, `sizes` (timber and
   sheet sizes to inches and feet). Every rule was run over all of the site map's product names (about 22,000; 6,700 get a
   word) to catch false hits: do the same for a new rule. The products come from the robot below.
+- `keyline-ranges`: Keyline Ranges (built 22 Dec 2026, detailedfoil: "similar to the travis perkins one but its keyline"), the Travis Perkins
+  Products game with Keyline's products. The page loads `tp-products/game.js`, `app.js` and `tp.css`; `keyline-ranges/set.js`
+  (`window.GAME_SET`) holds the words, folder and localStorage prefix (`klr-`) that differ, and `keyline.css` the blue and lime
+  colours ("Quizline"). A change to the TP game changes both, so try both pages. keyline.co.uk has no single product pages, codes
+  or photos per product: its 16 range pages are write-ups that name what's sold. So there's no robot: `data/products.json` is
+  written by hand (100 products; `about` = what the page says, anything not from the page comes after "General knowledge:";
+  `terms` = its own trade words, so `data/terms.json` is empty). Photos (400 px) come from the range pages, the Keyline products
+  sheet and the TP game, copied into `keyline-ranges/photos/<id>.jpg`. `data/categories.json` has the ranges and their links; the
+  four departments are our own grouping, so each has enough to play. Tests: `.github/tests/keyline-ranges.test.mjs`.
 - `postcode-map`: Postcode Map, a game inside Product Learning (built 17 Dec 2026 for detailedfoil; its `learn/data/index.json`
   entry has `link` and `best`, the localStorage key of its best score, `pcm-best`). A postcode area (LU: "if it's LU7 you would just
   do LU") or the place it's named after (Luton) comes up; tap the map of Great Britain as close to it as you can (NOT Northern
