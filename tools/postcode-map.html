@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#f4f7fb"><meta name="robots" content="noindex">
 <title>Postcode Map · Product Learning</title>
 <link rel="stylesheet" href="area-map/leaflet/leaflet.css?v=a783710282">
-<link rel="stylesheet" href="postcode-map/pcm.css?v=b206d9da51">
+<link rel="stylesheet" href="postcode-map/pcm.css?v=561d0a9940">
 </head>
 <body class="pm">
 <header class="pm-top">
@@ -19,6 +19,10 @@
   <button type="button" role="radio" data-mode="place">Place names</button>
   <button type="button" role="radio" data-mode="mixed">Mixed</button>
 </nav>
+<div class="pm-places">
+  <div class="pm-steps" id="steps" role="radiogroup" aria-label="How many places to include, biggest first"></div>
+  <p id="placesNote" aria-live="polite"></p>
+</div>
 <div class="pm-ask" id="ask" aria-live="polite"></div>
 <div class="pm-stage">
   <div id="map" aria-label="Map of Great Britain: tap where you think the area is"></div>
@@ -26,7 +30,7 @@
 </div>
 <div class="pm-bar" id="bar"></div>
 <script src="area-map/leaflet/leaflet.js?v=dc71f8a688"></script>
-<script src="postcode-map/game.js?v=f1cd18f43d"></script>
-<script src="postcode-map/app.js?v=c22044b07d"></script>
+<script src="postcode-map/game.js?v=215da79cb7"></script>
+<script src="postcode-map/app.js?v=568910306a"></script>
 </body>
 </html>

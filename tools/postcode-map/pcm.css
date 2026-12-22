@@ -22,6 +22,18 @@ button { font:inherit; cursor:pointer }
 .pm-modes button { border:0; border-radius:.6rem; padding:.45rem .2rem; background:none; color:var(--sub); font-weight:700; font-size:.86rem }
 .pm-modes button[aria-checked="true"] { background:var(--blue); color:#fff }
 
+/* how many places: one block per batch, biggest places first; blue = included, the green line = how much of it is mastered */
+.pm-places { margin:0 max(.7rem,env(safe-area-inset-right)) .4rem max(.7rem,env(safe-area-inset-left)) }
+.pm-steps { display:flex; gap:3px }
+.pm-steps button { position:relative; flex:1; min-width:0; height:2.5rem; padding:0 0 .35rem; border:1px solid var(--border); border-radius:.35rem; overflow:hidden;
+  background:var(--panel); color:var(--sub); font-weight:750; font-size:.86rem; font-variant-numeric:tabular-nums }
+.pm-steps button:first-child { border-radius:.8rem .35rem .35rem .8rem } .pm-steps button:last-child { border-radius:.35rem .8rem .8rem .35rem }
+.pm-steps button.in { background:#d3e3f7; border-color:#a9c6ea; color:#174a8f }
+.pm-steps button[aria-checked="true"] { background:var(--blue); border-color:var(--blue); color:#fff }
+.pm-steps i { position:absolute; left:0; right:0; bottom:0; height:.4rem; background:rgba(20,35,58,.14) }
+.pm-steps i b { display:block; height:100%; background:#35b877 }
+.pm-places p { margin:.25rem .1rem 0; font-size:.8rem; line-height:1.25; color:var(--sub) }
+.pm-places p b { color:var(--ink) }
 .pm-ask { margin:0 max(.7rem,env(safe-area-inset-right)) .45rem max(.7rem,env(safe-area-inset-left)); min-height:2.6rem; display:flex; align-items:center; gap:.6rem;
   padding:.35rem .8rem; border-radius:.8rem; background:var(--ink); color:#fff }
 .pm-ask:empty { display:none }
@@ -48,6 +60,8 @@ button { font:inherit; cursor:pointer }
 .pm-card .muted { color:var(--sub) } .pm-card .small { font-size:.84rem }
 .pm-switch { display:flex; align-items:center; gap:.6rem; margin:.8rem 0; font-size:.95rem }
 .pm-switch input { width:1.25rem; height:1.25rem; accent-color:var(--blue) }
+.pm-done { margin:.7rem 0; padding:.7rem .8rem; border:1px solid #a9dcc0; border-radius:.8rem; background:#eaf8f0; font-size:.92rem }
+.pm-done b { color:#14693f } .pm-done .pm-btn { margin-top:.5rem }
 .pm-big { font-size:2.4rem; font-weight:850; color:var(--blue); margin:.2rem 0; font-variant-numeric:tabular-nums }
 .pm-list { list-style:none; margin:.6rem 0; padding:0; display:grid; gap:.35rem }
 .pm-list li { display:flex; justify-content:space-between; gap:.6rem; padding:.45rem .6rem; border-radius:.6rem; background:#f1f5fa; font-size:.9rem }
@@ -72,4 +86,17 @@ button { font:inherit; cursor:pointer }
 @media (min-width:800px) {
   .pm-bar { display:flex; justify-content:center }
   .pm-bar > div { width:100%; max-width:34rem }
+}
+
+/* a phone on its side: everything down the left, the map filling the right */
+@media (max-height:500px) and (min-width:560px) {
+  body.pm { display:grid; grid-template-columns:20rem minmax(0,1fr); grid-template-rows:auto auto auto auto minmax(0,1fr) }
+  .pm-top, .pm-modes, .pm-places, .pm-ask, .pm-bar { grid-column:1; margin-right:.5rem }
+  .pm-top { padding-right:0; margin-right:.5rem; padding-bottom:.25rem }
+  .pm-modes { margin-bottom:.3rem; padding:.15rem } .pm-modes button { padding:.3rem .1rem; font-size:.8rem }
+  .pm-places { margin-bottom:.3rem } .pm-steps button { height:2rem; font-size:.78rem } .pm-places p { margin-top:.1rem }
+  .pm-ask { min-height:2.2rem; padding:.15rem .7rem; margin-bottom:.3rem }
+  .pm-stage { grid-column:2; grid-row:1 / -1 }
+  .pm-bar { grid-row:5; display:block; overflow:auto; margin-right:0; padding-top:.35rem; padding-right:.5rem; padding-bottom:max(.35rem,env(safe-area-inset-bottom)) }
+  .pm-btn { padding:.55rem 1rem } .pm-res { margin-bottom:.35rem } .pm-res p { font-size:.84rem } .pm-res .key { display:none }
 }

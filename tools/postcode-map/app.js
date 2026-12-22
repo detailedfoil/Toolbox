@@ -1,7 +1,8 @@
 /* Postcode Map: the page. A postcode area (LU) or the place it's named after (Luton) comes up; tap the map where it is,
  * then Guess. The result says where you tapped (the nearest town and its postcode area), shows the right area in green
  * and how far out you were. 10 a game. Great Britain only (no BT, Northern Ireland).
- * game.js has the rules and sums. Kept on the phone: pcm-set (mode), pcm-stats (per area), pcm-best. */
+ * game.js has the rules and sums. The bar along the top says how many places to include, biggest first (detailedfoil, 22 Dec 2026).
+ * Kept on the phone: pcm-set (mode, level), pcm-stats (per area), pcm-best (the best of any), pcm-bests (per level). */
 (function () {
   'use strict';
   var G = window.PostcodeGame;
@@ -16,6 +17,9 @@
   var PIN = '<svg viewBox="0 0 24 24"><path d="M12 23s-8-7.2-8-13.5a8 8 0 0 1 16 0C20 15.8 12 23 12 23Z" fill="#e8590c" stroke="#fff" stroke-width="1.6"/><circle cx="12" cy="9.5" r="3" fill="#fff"/></svg>';
 
   var set = load('pcm-set', { mode: 'code' });
+  if (G.STEPS.indexOf(set.level) < 0) set.level = G.STEPS[0];
+  var bests = load('pcm-bests', null);
+  if (!bests) { bests = {}; if (load('pcm-best', 0)) bests[G.RANK.length] = load('pcm-best', 0); save('pcm-bests', bests); }   // games from before the bar had every area
   var world, map, renderer, land, marks = [], pin = null, tapped = null;
   var game = null;          // {list: [{c, kind}], i, total, results: [], answered}
 
@@ -93,7 +97,7 @@
   /* ---------- a game ---------- */
   function newGame() {
     var stats = load('pcm-stats', {});
-    var codes = G.makeRound(world, stats, ROUNDS);
+    var codes = G.makeRound(world, stats, ROUNDS, Math.random, G.chosen(set.level));
     game = { list: codes.map(function (c) { return { c: c, kind: Math.random() < 0.5 ? 'code' : 'place' }; }), i: 0, total: 0, results: [], answered: false };
     $('over').hidden = true;
     ask();
@@ -132,9 +136,10 @@
     clearPick();
     game.total += r.points;
     game.results.push({ c: a.c, r: r });
-    var stats = load('pcm-stats', {}), s = stats[a.c] || { seen: 0, right: 0 };
-    s.seen++; if (r.right) s.right++; s.last = r.right;
-    stats[a.c] = s; save('pcm-stats', stats);
+    var stats = load('pcm-stats', {});
+    G.record(stats, a.c, r.right);
+    save('pcm-stats', stats);
+    showSteps();
 
     // the right area in green, the one you tapped outlined in orange, a dashed line from your pin to the nearest edge
     marks.push(L.polygon(shapeLL(a), { renderer: renderer, interactive: false, color: '#1b8a55', weight: 2.5, fillColor: '#3cb37a', fillOpacity: 0.45 }).addTo(map));
@@ -173,25 +178,30 @@
     clearMarks(); clearPick(); if (pin) { map.removeLayer(pin); pin = null; }
     showAsk(); score();
     $('round').textContent = 'Find the postcode area';
-    var best = load('pcm-best', 0);
+    var best = bests[set.level] || 0;
     $('over').innerHTML = '<div class="pm-card"><h2>Where\u2019s that postcode?</h2>' +
       '<p>You get a postcode area, like <b>LU</b> (the letters at the start: LU7 is in LU), or the place it\u2019s named after, like <b>Luton</b>. ' +
       'Tap as close to it as you can on the map of Great Britain, then Guess.</p>' +
       '<p class="muted small">Inside the area scores 1,000. Outside, the further away the fewer points. ' + ROUNDS + ' areas a game. Pick Postcodes, Place names or Mixed at the top, any time.</p>' +
-      (best ? '<p class="small">Your best: <b>' + fmt(best) + '</b> of ' + fmt(ROUNDS * 1000) + '</p>' : '') +
+      '<p class="muted small"><b>Biggest places first:</b> the numbers along the top are how many places you get. Start with 10, then add more as you learn them. ' +
+      'Get a place right twice running and it\u2019s mastered: the green line under a number fills up as you master that batch.</p>' +
+      nextBatch().html +
+      (best ? '<p class="small">Your best with ' + levelWords(set.level) + ': <b>' + fmt(best) + '</b> of ' + fmt(ROUNDS * 1000) + '</p>' : '') +
       '<button type="button" class="pm-btn" id="play">Start</button></div>';
-    $('over').hidden = false;
+    $('over').hidden = false; $('over').scrollTop = 0;
     $('bar').innerHTML = '';
     $('play').onclick = newGame;
+    wireNext();
   }
   function end() {
-    var best = load('pcm-best', 0), isBest = game.total > best;
-    if (isBest) save('pcm-best', game.total);
+    var best = bests[set.level] || 0, isBest = game.total > best;
+    if (isBest) { bests[set.level] = game.total; save('pcm-bests', bests); }
+    if (game.total > load('pcm-best', 0)) save('pcm-best', game.total);       // the Product Learning tile shows this one
     var right = game.results.filter(function (x) { return x.r.right; }).length;
     var miss = game.results.filter(function (x) { return !x.r.right; });
     var html = '<div class="pm-card"><h2>' + (right === game.results.length ? 'Every one right!' : right + ' of ' + game.results.length + ' spot on') + '</h2>' +
       '<div class="pm-big">' + fmt(game.total) + '</div><p class="muted small">of ' + fmt(game.results.length * 1000) + ' points' +
-      (isBest ? ' \u00b7 <b style="color:#1b8a55">a new best!</b>' : best ? ' \u00b7 your best is ' + fmt(best) : '') + '</p>';
+      (isBest ? ' \u00b7 <b style="color:#1b8a55">a new best!</b>' : best ? ' \u00b7 your best is ' + fmt(best) : '') + '</p>' + nextBatch().html;
     html += '<ul class="pm-list">' + game.results.map(function (x) {
       var a = G.byCode(world, x.c);
       return '<li><span><b>' + esc(a.c) + '</b> ' + esc(a.n) + '</span><span class="' + (x.r.right ? 'ok' : 'no') + '">' +
@@ -201,12 +211,51 @@
     html += '<button type="button" class="pm-btn" id="again">Play again</button>' +
       '<button type="button" class="pm-btn pm-alt" id="menu">Back to the start</button></div>';
     $('over').innerHTML = html;
-    $('over').hidden = false;
+    $('over').hidden = false; $('over').scrollTop = 0;
     $('bar').innerHTML = '';
     game.answered = true;
     $('again').onclick = newGame;
     $('menu').onclick = start;
+    wireNext();
   }
+
+  /* ---------- how many places ---------- */
+  function levelWords(n) { return n === G.RANK.length ? 'all ' + n + ' places' : 'the top ' + n + ' places'; }
+  function showSteps() {
+    var stats = load('pcm-stats', {});
+    $('steps').innerHTML = G.STEPS.map(function (n) {
+      var b = G.batch(n), m = G.mastered(stats, b), all = n === G.RANK.length;
+      return '<button type="button" role="radio" data-level="' + n + '" aria-checked="' + (n === set.level) + '" class="' + (n < set.level ? 'in' : '') +
+        '" aria-label="' + levelWords(n) + ', ' + m + ' of this batch of ' + b.length + ' mastered">' + (all ? 'All' : n) +
+        '<i><b style="width:' + Math.round(m / b.length * 100) + '%"></b></i></button>';
+    }).join('');
+    var w = levelWords(set.level);
+    $('placesNote').innerHTML = '<b>' + w[0].toUpperCase() + w.slice(1) + '</b> \u00b7 ' + G.mastered(stats, G.chosen(set.level)) + ' of ' + set.level + ' mastered';
+  }
+  function setLevel(n) {
+    if (n === set.level) return false;
+    set.level = n; save('pcm-set', set); showSteps();
+    return true;
+  }
+  // once the batch you're on is all mastered: the offer to add the next one
+  function nextBatch() {
+    var n = G.STEPS[G.STEPS.indexOf(set.level) + 1], b = G.batch(set.level);
+    if (G.mastered(load('pcm-stats', {}), b) < b.length) return { html: '' };
+    if (!n) return { html: '<div class="pm-done"><b>You\u2019ve mastered the last batch.</b></div>' };
+    var add = G.batch(n);
+    return { html: '<div class="pm-done"><b>You\u2019ve mastered this batch!</b><p>Next: ' +
+      esc(add.map(function (c) { return G.byCode(world, c).n; }).join(', ')) + '.</p>' +
+      '<button type="button" class="pm-btn" id="more" data-level="' + n + '">Add the next ' + add.length + ' places</button></div>' };
+  }
+  function wireNext() {
+    var m = $('more'); if (m) m.onclick = function () { setLevel(Number(m.dataset.level)); newGame(); };
+  }
+  $('steps').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !world) return;
+    var mid = game && $('over').hidden;
+    if (!setLevel(Number(b.dataset.level))) return;
+    if (mid) newGame(); else start();        // part way through a game: a new one with the new places
+  });
 
   /* ---------- mode switch and keys ---------- */
   function showModes() {
@@ -224,7 +273,7 @@
     if (game.answered) next(); else guess();
   });
 
-  showModes();
+  showModes(); showSteps();
   fetch('postcode-map/data/areas.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (d) {
     world = d;
     buildMap();
