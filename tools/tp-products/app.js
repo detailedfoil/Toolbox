@@ -5,7 +5,13 @@
   'use strict';
   var G = window.TPGame;
   var app = document.getElementById('app');
-  var KEY = { scores: 'tpp-scores-v1', progress: 'tpp-progress-v1', name: 'tpp-name', dept: 'tpp-dept', best: 'tpp-best' };
+  // The Keyline Products game (tools/kl-products.html) is this same code with its own settings, set by the page before
+  // this file loads (window.TPGAME). A fix here fixes both.
+  var CFG = Object.assign({
+    title: 'Travis Perkins Products', dir: 'tp-products/', key: 'tpp', site: 'travisperkins.co.uk', short: 'TP', they: 'TP call',
+    company: 'Travis Perkins', tryWords: '\u201cKango\u201d or \u201c4x2\u201d'
+  }, window.TPGAME || {});
+  var KEY = { scores: CFG.key + '-scores-v1', progress: CFG.key + '-progress-v1', name: CFG.key + '-name', dept: CFG.key + '-dept', best: CFG.key + '-best' };
   var MODES = [
     { id: 'name', title: 'Name it', line: 'See the photo, pick its name.', code: 'NAME-IT',
       how: 'A photo comes up: tap its name. Now and then it asks what the trade call it instead.',
@@ -35,13 +41,13 @@
   function fmt(n) { return Number(n || 0).toLocaleString('en-GB'); }
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private mode: no saving */ } }
-  function photo(code) { return 'tp-products/photos/' + encodeURIComponent(code) + '.jpg'; }
+  function photo(code) { return CFG.dir + 'photos/' + encodeURIComponent(code) + '.jpg'; }
   function modeOf(id) { return MODES.filter(function (m) { return m.id === id; })[0] || MODES[0]; }
   function icon(m) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + m.icon + '</svg>'; }
   function where(it) { return esc(it.deptName) + ' &rsaquo; ' + esc(it.catName); }
-  // its page on travisperkins.co.uk, in a new tab, so the game stays where it was (detailedfoil, 15 Dec 2026)
+  // its page on the merchant's site, in a new tab, so the game stays where it was (detailedfoil, 15 Dec 2026)
   function siteLink(it, cls) {
-    return '<a class="' + (cls || 'tp-site') + '" href="' + esc(G.siteUrl(it)) + '" target="_blank" rel="noopener">See it on TP' + OUT + '</a>';
+    return '<a class="' + (cls || 'tp-site') + '" href="' + esc(G.siteUrl(it)) + '" target="_blank" rel="noopener">See it on ' + esc(CFG.short) + OUT + '</a>';
   }
   // the part of the screen a phone's keyboard leaves free, for Type it (the keyboard stays up there)
   function fit() {
@@ -62,7 +68,7 @@
     app.innerHTML = '<div class="card tp-empty"><p>Couldn’t load the products. Check you have signal and try again.</p><p class="muted small">' + esc(e && e.message) + '</p></div>';
   }
 
-  var ready = Promise.all(['products', 'categories', 'terms'].map(function (f) { return getJSON('tp-products/data/' + f + '.json'); }))
+  var ready = Promise.all(['products', 'categories', 'terms'].map(function (f) { return getJSON(CFG.dir + 'data/' + f + '.json'); }))
     .then(function (a) { world = G.build(a[0], a[1], a[2]); return world; });
 
   /* ---------- moving between screens ---------- */
@@ -88,16 +94,16 @@
 
   /* ---------- home ---------- */
   function home() {
-    document.title = 'Travis Perkins Products · Product Learning';
+    document.title = CFG.title + ' · Product Learning';
     var dept = chosenDept(), scores = load(KEY.scores, {});
     var count = dept ? deptOf(dept).count : world.items.length, enough = count >= 8;
-    var html = '<p class="tp-crumb"><a href="learn.html">Product Learning</a> &rsaquo; Travis Perkins Products</p>' +
-      '<h1>Travis Perkins Products</h1>' +
-      '<p class="tp-lede">Learn the products on travisperkins.co.uk: what they look like, what TP call them and what the trade call them.</p>' +
+    var html = '<p class="tp-crumb"><a href="learn.html">Product Learning</a> &rsaquo; ' + esc(CFG.title) + '</p>' +
+      '<h1>' + esc(CFG.title) + '</h1>' +
+      '<p class="tp-lede">Learn the products on ' + esc(CFG.site) + ': what they look like, what ' + esc(CFG.they) + ' them and what the trade call them.</p>' +
       '<p class="tp-count"><b>' + fmt(world.items.length) + '</b> products from <b>' + fmt(world.categories) + '</b> categories so far, one of each kind. More are added every day.</p>';
     if (!enough) {
       html += '<div class="card tp-empty"><p><b>Not enough products yet' + (dept ? ' in ' + esc(deptOf(dept).name) : '') + '.</b></p>' +
-        '<p class="muted">The robot collects more from the Travis Perkins website every day. ' + (dept ? 'Pick All departments for now.' : 'Check back tomorrow.') + '</p></div>';
+        '<p class="muted">The robot collects more from the ' + esc(CFG.company) + ' website every day. ' + (dept ? 'Pick All departments for now.' : 'Check back tomorrow.') + '</p></div>';
     }
     html += '<div class="tp-modes">' + MODES.map(function (m) {
       var best = (scores[m.id] || [])[0];
@@ -123,8 +129,8 @@
   /* ---------- a game ---------- */
   function intro(modeId) {
     var m = modeOf(modeId), dept = chosenDept();
-    document.title = m.title + ' · Travis Perkins Products';
-    app.innerHTML = '<p class="tp-crumb"><a href="#">Travis Perkins Products</a> &rsaquo; ' + esc(m.title) + '</p>' +
+    document.title = m.title + ' · ' + CFG.title;
+    app.innerHTML = '<p class="tp-crumb"><a href="#">' + esc(CFG.title) + '</a> &rsaquo; ' + esc(m.title) + '</p>' +
       '<div class="card" style="padding:16px"><div class="tp-mode-pic" style="margin-bottom:10px">' + icon(m) + '</div><h1>' + esc(m.title) + '</h1>' +
       '<p>' + esc(m.how) + '</p><p>You have three hard hats. A wrong answer or running out of time loses one. Every three right answers you get promoted, and the clock gets quicker. Three right in a row doubles your points.</p>' +
       '<p class="muted small">' + (dept ? 'Department: <b>' + esc(deptOf(dept).name) + '</b>. ' : 'All departments. ') +
@@ -497,7 +503,7 @@
     }
     save(KEY.best, Math.max(load(KEY.best, 0), g.score));
     setBasket();
-    var html = '<section class="tp-end"><p class="tp-crumb"><a href="#">Travis Perkins Products</a> &rsaquo; ' + esc(m.title) + '</p>' +
+    var html = '<section class="tp-end"><p class="tp-crumb"><a href="#">' + esc(CFG.title) + '</a> &rsaquo; ' + esc(m.title) + '</p>' +
       '<h1>' + (g.lives > 0 ? 'Shift finished' : 'Shift over!') + '</h1>' +
       '<p class="muted" style="text-align:center;margin:0">You made it to <b>' + esc(G.rank(g.correct)) + '</b>.</p>' +
       '<div class="tp-stats"><div class="tp-stat card big"><b>' + fmt(g.score) + '</b><span>points</span></div>' +
@@ -550,8 +556,8 @@
   /* ---------- high scores ---------- */
   function scoresView(modeId) {
     var m = modeOf(modeId), scores = load(KEY.scores, {});
-    document.title = 'High scores · Travis Perkins Products';
-    app.innerHTML = '<p class="tp-crumb"><a href="#">Travis Perkins Products</a> &rsaquo; High scores</p><h1>High scores</h1>' +
+    document.title = 'High scores · ' + CFG.title;
+    app.innerHTML = '<p class="tp-crumb"><a href="#">' + esc(CFG.title) + '</a> &rsaquo; High scores</p><h1>High scores</h1>' +
       '<p class="muted">The best ten for each game on this phone.</p><div class="tp-tabs">' + MODES.map(function (x) {
         return '<a class="tp-chip" href="#scores/' + x.id + '" aria-pressed="' + (x.id === m.id) + '" style="text-decoration:none">' + esc(x.title) + '</a>';
       }).join('') + '</div><div class="card tp-tablewrap">' + table(scores[m.id] || []) + '</div>' +
@@ -565,16 +571,16 @@
       siteLink(it) + '</div>';
   }
   function browseView(q) {
-    document.title = 'All the products · Travis Perkins Products';
+    document.title = 'All the products · ' + CFG.title;
     document.getElementById('q').value = q || '';
-    var html = '<p class="tp-crumb"><a href="#">Travis Perkins Products</a> &rsaquo; ' + (q ? 'Search' : 'All the products') + '</p>';
+    var html = '<p class="tp-crumb"><a href="#">' + esc(CFG.title) + '</a> &rsaquo; ' + (q ? 'Search' : 'All the products') + '</p>';
     if (q) {
       var words = G.tokens(q).map(G.stem);
       var hits = world.items.filter(function (it) {
         var hay = G.tokens([it.name, it.catName, it.deptName, it.code].concat(it.terms.map(function (t) { return t.t + ' ' + t.also.join(' '); })).join(' ')).map(G.stem);
         return words.every(function (w) { return hay.some(function (h) { return h.indexOf(w) === 0; }); });
       });
-      html += '<h1>“' + esc(q) + '”</h1><p class="tp-results-note">' + (hits.length ? fmt(hits.length) + ' product' + (hits.length === 1 ? '' : 's') + (hits.length > 120 ? ', the first 120 shown' : '') : 'Nothing found. Try another word, or a trade word like “Kango” or “4x2”.') + '</p>' +
+      html += '<h1>“' + esc(q) + '”</h1><p class="tp-results-note">' + (hits.length ? fmt(hits.length) + ' product' + (hits.length === 1 ? '' : 's') + (hits.length > 120 ? ', the first 120 shown' : '') : 'Nothing found. Try another word, or a trade word like ' + CFG.tryWords + '.') + '</p>' +
         '<div class="tp-items">' + hits.slice(0, 120).map(itemCard).join('') + '</div>';
       app.innerHTML = html;
       return;

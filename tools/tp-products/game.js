@@ -153,7 +153,7 @@
       if (!p.p || !c || !p.n) return;
       var item = {
         code: code, name: p.n, cat: p.c, catName: c.name || p.c, dept: c.dept, deptName: deptNames[c.dept] || c.dept,
-        path: c.path || [], up: c.up || [], blurb: c.blurb || ''
+        path: c.path || [], up: c.up || [], blurb: c.blurb || '', url: p.u || ''
       };
       item.terms = termsFor(item, rules);
       items.push(item);
@@ -422,6 +422,7 @@
       .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   }
   function siteUrl(item) {
+    if (item.url) return item.url;       // Keyline Products keeps each product's own address
     var name = slug(item.name), cat = slug(item.cat);
     return 'https://www.travisperkins.co.uk/' + (cat ? cat + '/' : '') + (name ? name + '/' : '') + 'p/' + encodeURIComponent(item.code);
   }
