@@ -597,7 +597,7 @@ explain changes in plain English and say what they'll see.
   are general knowledge). `make.mjs` turns it into `data/products.json` and `categories.json` (don't edit those); pushing a change to the list runs
   `kl-products.yml`, which fetches missing photos from TP's image server and commits them to the same branch. Each answer says what the product is for,
   links to its range on keyline.co.uk, and to its page on the TP site or our notes. Trade words: its own `data/terms.json` first, then the TP game's
-  (`noTerms` on a list line when a TP category's words don't fit). Cast Iron Drainage has no products yet (no photos found); a range needs 8 to have
+  (`noTerms` on a list line when a TP category's words don't fit). Look at the photos when adding products: some kerbs and slabs only have a plain swatch, no use in a photo game. Cast Iron Drainage has no products yet (no photos found); a range needs 8 to have
   its own chip. Tests: `.github/tests/kl-products.test.mjs`.
 - `postcode-map`: Postcode Map, a game inside Product Learning (built 17 Dec 2026 for detailedfoil; its `learn/data/index.json`
   entry has `link` and `best`, the localStorage key of its best score, `pcm-best`). A postcode area (LU: "if it's LU7 you would just

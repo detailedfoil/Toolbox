@@ -44,6 +44,10 @@ async function fetchPhoto(img) {
   return r.body;
 }
 
+// photos of products taken off the list
+const listed = new Set(list.catalogue.map((p) => p.code + '.jpg'));
+for (const name of fs.readdirSync(f(OUT + '/photos'))) if (/^\d+\.jpg$/.test(name) && !listed.has(name)) fs.unlinkSync(f(`${OUT}/photos/${name}`));
+
 let failed = 0;
 for (const p of list.catalogue) {
   if (fs.existsSync(photo(p.code))) continue;
@@ -60,7 +64,7 @@ const products = {}, categories = {}, departments = {}, links = {};
 for (const r of list.ranges) { departments['kl-' + r.slug] = r.name; links['kl-' + r.slug] = `https://www.keyline.co.uk/products/${r.slug}/c/${r.id}/`; }
 // a category is one TP category inside one Keyline range; `up` holds the TP categories above it, for the trade words
 const catOf = (range, like) => {
-  const key = like ? `${range}/${like}` : range, c = like && list.categories[like];
+  const key = like ? `${range}/${like}` : 'kl-' + range, c = like && list.categories[like];
   if (like && !c) throw new Error('list.json has no category ' + like);
   categories[key] = { name: departments['kl-' + range], dept: 'kl-' + range, path: [departments['kl-' + range]], up: c ? [...c.up, like] : [] };
   return key;
