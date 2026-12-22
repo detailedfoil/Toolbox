@@ -57,6 +57,7 @@
     "mortars-and-chemicals/asphalt-pothole-repair": {"name":"Mortars & Chemicals","dept":"kl-mortars-and-chemicals","path":["Mortars & Chemicals"],"up":["building-materials","aggregates","asphalt-pothole-repair"]},
     "insulation/pipe-insulation": {"name":"Insulation","dept":"kl-insulation","path":["Insulation"],"up":["plumbing","pipe","pipe-insulation"]},
     "blocks-and-bricks/expansion-jointing": {"name":"Blocks & Bricks","dept":"kl-blocks-and-bricks","path":["Blocks & Bricks"],"up":["building-materials","bricks-and-blocks","expansion-jointing"]},
+    "kl-cast-iron-drainage": {"name":"Cast Iron Drainage","dept":"kl-cast-iron-drainage","path":["Cast Iron Drainage"],"up":[]},
     "blocks-and-bricks/100mm-blocks": {"name":"Blocks & Bricks","dept":"kl-blocks-and-bricks","path":["Blocks & Bricks"],"up":["building-materials","bricks-and-blocks","blocks","100mm-blocks"]},
     "blocks-and-bricks/215mm-blocks": {"name":"Blocks & Bricks","dept":"kl-blocks-and-bricks","path":["Blocks & Bricks"],"up":["building-materials","bricks-and-blocks","blocks","215mm-blocks"]},
     "blocks-and-bricks/foundation-blocks": {"name":"Blocks & Bricks","dept":"kl-blocks-and-bricks","path":["Blocks & Bricks"],"up":["building-materials","bricks-and-blocks","blocks","foundation-blocks"]},

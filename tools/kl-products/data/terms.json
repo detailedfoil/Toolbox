@@ -45,6 +45,10 @@
     {"t": "snap cutter", "name": "Block Splitter", "say": "Can I hire a snap cutter for my block paving?", "why": "It snaps the block instead of sawing it, so there's no dust.", "also": ["block cutter"]},
     {"t": "whacker", "name": "plate compactor", "say": "Can I hire a whacker for a patio base?", "why": "From Wacker, a make of compactor. Often spelt whacker.", "also": ["wacker", "wacker plate"]},
     {"t": "slurry primer", "name": "Paving Primer Slurry", "say": "What's the slurry for the back of porcelain slabs?", "why": "Porcelain hardly soaks anything up, so without it slabs come loose.", "also": ["slurry"]},
-    {"t": "release agent", "name": "Concrete Mould Oil", "say": "Something to stop my shutters sticking.", "why": "Also called release agent or shutter oil.", "also": ["shutter oil", "mould release"]}
+    {"t": "release agent", "name": "Concrete Mould Oil", "say": "Something to stop my shutters sticking.", "why": "Also called release agent or shutter oil.", "also": ["shutter oil", "mould release"]},
+    {"t": "step irons", "name": "^Manhole Steps", "say": "Do your chamber rings come with step irons?", "why": "They used to be plain iron. Now many are steel coated in plastic."},
+    {"t": "troughing", "name": "^Concrete Cable Trough", "say": "I need concrete troughing for a cable run.", "why": "Laid end to end, the troughs make one long run."},
+    {"t": "draw pit", "name": "^Duct Access Chamber", "say": "I need a draw pit where my ducts meet.", "why": "It gives you a place to pull, or draw, the cables through."},
+    {"t": "Jablite", "name": "^EPS Insulation", "say": "Have you got any Jablite to go under a floor?", "why": "Jablite is a make of EPS board. The trade use it for any white polystyrene sheet.", "also": ["polystyrene"]}
   ]
 }
