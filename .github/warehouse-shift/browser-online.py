@@ -9,7 +9,8 @@ from playwright.sync_api import TimeoutError, sync_playwright
 ORIGIN = "http://127.0.0.1:8000"
 GAME = ORIGIN + "/tools/warehouse-shift.html"
 RELAY = "http://127.0.0.1:" + os.environ.get("RELAY_PORT", "8787")
-LOGIN = """localStorage.setItem('toolbox.signedIn.area20','STEPHEN');
+LOGIN = """localStorage.setItem('toolbox.signOut', '2026-12-22');  // SIGN_OUT in auth.js
+localStorage.setItem('toolbox.signedIn.area20','STEPHEN');
 localStorage.setItem('ws-sound','off');"""
 PADS = """window.testPads = [0,1].map(index => ({index, connected:true, mapping:'standard',
   axes:[0,0,0,0], buttons:Array.from({length:17}, () => ({pressed:false,value:0}))}));

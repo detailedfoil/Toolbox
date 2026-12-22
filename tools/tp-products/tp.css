@@ -22,11 +22,7 @@ a { color: var(--g); }
 /* ---------- the header ---------- */
 .tp-head { background: var(--g); color: #fff; padding: 0 0 10px; padding-top: env(safe-area-inset-top); }
 .tp-head-in { display: flex; align-items: center; gap: 8px; max-width: 980px; margin: 0 auto; padding: 8px 12px 6px; }
-.tp-back {
-  color: #fff; text-decoration: none; font-size: 28px; line-height: 1; width: 34px; height: 40px; display: grid;
-  place-items: center; border-radius: 8px; margin-left: -6px;
-}
-.tp-back:focus-visible, .tp-brand:focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
+.tp-brand:focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
 .tp-brand { display: flex; align-items: center; gap: 9px; color: #fff; text-decoration: none; min-width: 0; flex: 1; }
 .tp-badge {
   width: 38px; height: 38px; border-radius: 50%; background: var(--a); color: var(--g); flex: none; display: grid;

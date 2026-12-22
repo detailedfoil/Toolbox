@@ -5,7 +5,7 @@
   --line: #d7dfe6; --bg: #f0f3f6; --r: 6px;
 }
 .kl .tp-head { background: #fff; color: var(--ink); border-top: 6px solid var(--g); border-bottom: 1px solid var(--line); }
-.kl .tp-back, .kl .tp-brand { color: var(--g); }
+.kl .tp-brand { color: var(--g); }
 .kl-mark { width: 44px; height: 40px; flex: none; }
 .kl .tp-word b { color: var(--g); font-size: 27px; letter-spacing: -.02em; font-weight: 800; }
 .kl .tp-word small { color: var(--g); font-size: 9px; font-weight: 800; letter-spacing: .06em; margin-top: 2px; text-align: right; }
