@@ -4,6 +4,15 @@
 (function () {
   "use strict";
   var KEY = "toolbox.signedIn.area20";
+  // Everyone signed in before this date is signed out once, the next time they open a page with the sign-in
+  // (detailedfoil, 22 Dec 2026). To sign everyone out again, change the date.
+  var SIGN_OUT = "2026-12-22";
+  try {
+    if (localStorage.getItem("toolbox.signOut") !== SIGN_OUT) {
+      localStorage.setItem("toolbox.signOut", SIGN_OUT);
+      localStorage.removeItem(KEY);
+    }
+  } catch (e) {}
   var signedIn = false;
   try { signedIn = !!localStorage.getItem(KEY); } catch (e) {}
   if (signedIn) return;

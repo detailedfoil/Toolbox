@@ -23,7 +23,8 @@ explain changes in plain English and say what they'll see.
   `tools/example.html` and add one entry there.
 - Use light mode across Toolbox, including native controls and installed-app chrome. The Warehouse Shift
   warehouse, scanner and till artwork retain their in-world colours; menus and controls use the light palette.
-- `auth.js`, `auth-data.js`: the sign-in screen (store code + cost code, stored hashed). A light lock only:
+- `auth.js`, `auth-data.js`: the sign-in screen (store code + cost code, stored hashed). `SIGN_OUT` in auth.js is a date:
+  changing it signs everyone out once, on their next visit (22 Dec 2026, detailedfoil). A light lock only:
   the repo is public, so everything in it can be read on GitHub.
 - `analytics.js`: GoatCounter visitor stats.
 - `tools/<tool>.html` with its scripts in `tools/<tool>/`:
@@ -539,7 +540,9 @@ explain changes in plain English and say what they'll see.
       return it without replacing someone else's order. On phones the room code sits above the order counts.
       The rendered Chrome check lives in `.github/warehouse-shift/browser-online.py`. A shift on physical hardware is still pending.
       CI runs the 3D check with a pinned headless Chromium and its bundled SwiftShader software renderer.
-- `learn`: Product Learning (Keyline work, linked from `keyline.html`; any signed-in user). Built 10 Dec 2026 from the Marshalls
+- `learn`: Product Learning (Keyline work, linked from `keyline.html`). It and its games (`kl-products`, `tp-products`, `postcode-map`) open with NO sign-in
+  (detailedfoil, 22 Dec 2026; a test checks); `keyline.html`, `product-codes` and `postcode-finder` still ask for it. No back button on any
+  of the four either (same day); inside a category, "All categories" stays, and the two product games keep their small breadcrumb. Built 10 Dec 2026 from the Marshalls
   Kerb Guide PDF (May 2022); detailedfoil will add many more product categories. One JSON file per category in
   `tools/learn/data/`, listed in `data/index.json`. Each has `sections` (types: text, terms, ranges, matrix, table, qa,
   radius, flags; `gk` marks general knowledge that is NOT from the source, shown in an amber box), `cards` (flashcards) and
@@ -703,4 +706,5 @@ explain changes in plain English and say what they'll see.
 ## Trying a page
 
 Serve the folder (`python3 -m http.server 8000`) and open `http://localhost:8000/tools/...`. To skip the
-sign-in screen, run `localStorage.setItem('toolbox.signedIn.area20', 'LB1')` in the browser console first.
+sign-in screen, run `localStorage.setItem('toolbox.signedIn.area20', 'LB1')` in the browser console, after the
+page has loaded once (its first load signs out: `SIGN_OUT` in auth.js), and reload.
