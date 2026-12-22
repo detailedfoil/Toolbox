@@ -1,5 +1,5 @@
 {
-  "note": "The Keyline Products game's product list, kept by hand. After a change run: node .github/kl-products/make.mjs (see the top of that file). catalogue = products found on travisperkins.co.uk (same group; keyline.co.uk only has range pages), sheet = products from tools/learn/data/keyline-products.json. n = our tidy name, tp = the name on the TP site, what = what it's for (general knowledge), cat = its TP category, which decides the trade words that fit.",
+  "note": "The Keyline Products game's product list, kept by hand. After a change run: node .github/kl-products/make.mjs (see the top of that file). catalogue = products found on travisperkins.co.uk (same group; keyline.co.uk only has range pages), keyline = products shown on keyline.co.uk's range pages, with its own photos (saved by hand as tools/kl-products/photos/<id>.jpg), sheet = products from tools/learn/data/keyline-products.json. n = our tidy name, tp = the name on the TP site, what = what it's for (general knowledge), cat = its TP category, which decides the trade words that fit.",
   "ranges": [
     {"slug": "blocks-and-bricks", "name": "Blocks & Bricks", "id": "2300000"},
     {"slug": "cast-iron-drainage", "name": "Cast Iron Drainage", "id": "2300001"},
@@ -107,6 +107,15 @@
     "wheelbarrows-and-hand-trucks": {"name": "Wheelbarrows & Hand Trucks", "up": ["tools-and-workwear", "power-tools", "landscaping-and-outdoor-power-tools"]},
     "work-gloves": {"name": "Work Gloves", "up": ["tools-and-workwear", "safety-and-workwear", "personal-protective-equipment"]}
   },
+  "keyline": [
+    {"id": "kl-cast-iron-pipe", "range": "cast-iron-drainage", "n": "Cast Iron Drainage Pipe", "what": "Heavy iron pipe for soil stacks and drains, above or below ground. Very strong, and it suits old buildings."},
+    {"id": "kl-manhole-steps", "range": "concrete-drainage", "n": "Manhole Steps", "what": "Rungs built into concrete chamber rings, so someone can climb down."},
+    {"id": "kl-multiduct", "range": "ducting-and-access-chambers", "n": "Cubis MULTIduct", "what": "Several cable ducts in one light plastic block. Metre long lengths clip or push together."},
+    {"id": "kl-cable-trough", "range": "ducting-and-access-chambers", "n": "Concrete Cable Trough", "what": "Laid end to end with lids on top, to protect cables but still let you get at them."},
+    {"id": "kl-duct-chamber", "range": "ducting-and-access-chambers", "n": "Duct Access Chamber", "what": "A box in the ground where ducts meet, so cables can be pulled through and joined."},
+    {"id": "kl-woven-geotextile", "range": "geotechnics-and-membranes", "n": "Woven Geotextile", "what": "Strong woven sheet laid between soft ground and stone, so the stone does not sink in."},
+    {"id": "kl-eps-board", "range": "insulation", "n": "EPS Insulation Board", "what": "White expanded polystyrene board, used mostly under floors."}
+  ],
   "sheet": [
     {"id": "antisol", "range": "mortars-and-chemicals"},
     {"id": "barrier-pipe", "range": "water-management-solutions"},

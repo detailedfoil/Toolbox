@@ -57,7 +57,7 @@
   function codeOf(it) { return /^\d+$/.test(it.code) ? esc(CFG.codeLabel) + ' ' + esc(it.code) : ''; }
   // its page on the merchant's site, in a new tab, so the game stays where it was (detailedfoil, 15 Dec 2026)
   function siteLink(it, cls) {
-    return '<a class="' + (cls || 'tp-site') + '" href="' + esc(G.siteUrl(it)) + '" target="_blank" rel="noopener">' + (/^http/.test(G.siteUrl(it)) ? 'See it on ' + esc(CFG.short) : 'Read the notes') + OUT + '</a>';
+    return '<a class="' + (cls || 'tp-site') + '" href="' + esc(G.siteUrl(it)) + '" target="_blank" rel="noopener">' + (G.siteUrl(it) === it.deptUrl ? 'See the range' : /^http/.test(G.siteUrl(it)) ? 'See it on ' + esc(CFG.short) : 'Read the notes') + OUT + '</a>';
   }
   // the part of the screen a phone's keyboard leaves free, for Type it (the keyboard stays up there)
   function fit() {

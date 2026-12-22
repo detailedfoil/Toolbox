@@ -36,13 +36,14 @@ test('every product on the list has a range, a line on what it is for, no price,
 });
 
 test('the files the game reads match the list, and every product has its photo and a link', () => {
-  const codes = new Set([...list.catalogue.map((p) => p.code), ...list.sheet.map((s) => s.id)]);
+  const codes = new Set([...list.catalogue.map((p) => p.code), ...list.sheet.map((s) => s.id), ...list.keyline.map((p) => p.id)]);
   for (const [code, p] of Object.entries(products)) {
     assert.ok(codes.has(code), code + ' is no longer on the list: run node .github/kl-products/make.mjs');
     assert.ok(fs.existsSync(path.join(REPO, 'tools', p.img || `kl-products/photos/${code}.jpg`)), code + ' has no photo');
-    assert.match(p.u, /^https:\/\/www\.travisperkins\.co\.uk\/.+\/p\/\d+$|^learn\.html#keyline-products\//);
+    assert.match(p.u, /^https:\/\/www\.travisperkins\.co\.uk\/.+\/p\/\d+$|^learn\.html#keyline-products\/|^https:\/\/www\.keyline\.co\.uk\/products\//);
   }
   for (const p of list.catalogue) if (products[p.code]) assert.equal(products[p.code].n, p.n);
+  for (const r of list.ranges) assert.ok(world.items.some((x) => x.deptName === r.name), r.name + ' has a product');
   for (const x of world.items) assert.match(x.deptUrl, /^https:\/\/www\.keyline\.co\.uk\/products\/[a-z-]+\/c\/23000\d\d\/$/);
   assert.ok(world.items.length >= 200, world.items.length + ' products');
 });
@@ -60,6 +61,8 @@ test('Keyline trade words fit the right products and not the wrong ones', () => 
   assert.deepEqual(words('Ecodeck Grass and Gravel Paver'), []);     // not Terram
   assert.deepEqual(words('Bitumen Cold Joint Sealer'), []);
   assert.deepEqual(words('Barrier pipe'), []);
+  assert.deepEqual(words('Woven Geotextile'), []);                  // Terram is the felt kind, not woven
+  assert.deepEqual(words('EPS Insulation Board'), ['Jablite']);
 });
 
 test('every product makes a question with four answers in every game, and has a word to type', () => {
