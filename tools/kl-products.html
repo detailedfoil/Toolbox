@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#ffffff"><meta name="robots" content="noindex">
+<title>Keyline Products · Product Learning</title>
+<link rel="stylesheet" href="tp-products/tp.css?v=f9d5ed63fa">
+<link rel="stylesheet" href="kl-products/kl.css?v=4a5f765d19">
+<script src="../auth-data.js?v=e5129f12b8"></script>
+<script src="../auth.js?v=9aae72aa4e"></script>
+</head>
+<body class="tp kl">
+<header class="tp-head">
+  <div class="tp-head-in">
+    <a class="tp-back" href="learn.html" aria-label="Back to Product Learning">&lsaquo;</a>
+    <a class="tp-brand" href="#" aria-label="Quizline: the game's home">
+      <svg class="kl-mark" viewBox="0 0 44 40" aria-hidden="true"><path d="M4 30V15l18-9 18 9v15" fill="none" stroke="#92c83e" stroke-width="5" stroke-linejoin="round"/><path d="M4 30l18 7 18-7" fill="none" stroke="#0066a1" stroke-width="5" stroke-linejoin="round"/><text x="22" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-size="19" font-weight="900" fill="#0066a1">?</text></svg>
+      <span class="tp-word"><b>Quizline</b><small>CIVILS QUIZIALIST</small></span>
+    </a>
+    <a class="tp-basket" href="#browse" id="basket" aria-label="Products you've got right">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.4l2.2 10.2a1.6 1.6 0 0 0 1.6 1.3h8.1a1.6 1.6 0 0 0 1.5-1.2L21 8H6.4"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>
+      <i id="basketN">0</i>
+    </a>
+  </div>
+  <form class="tp-search" id="search" role="search" autocomplete="off">
+    <input id="q" type="search" inputmode="search" enterkeyhint="search" autocapitalize="off" spellcheck="false"
+           placeholder="Search the products" aria-label="Search the products">
+    <button type="submit" aria-label="Search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M15.5 15.5 21 21" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>
+    </button>
+  </form>
+</header>
+<div class="tp-promo">Trade names included at no extra cost</div>
+<main id="app" class="tp-main" aria-live="polite"><p class="tp-wait">Getting the products ready&hellip;</p></main>
+<footer class="tp-foot">A learning game for the Toolbox, not the real website. Products from your Keyline sheet and, for the rest of Keyline’s ranges, travisperkins.co.uk. The what it’s for lines are general knowledge.</footer>
+<script>
+window.TPGAME = {
+  title: 'Keyline Products', dir: 'kl-products/', key: 'klp', site: 'keyline.co.uk', short: 'TP', 
+  lede: 'Learn the products in Keyline’s ranges: what they look like, what they’re for and what the trade call them.',
+  terms: ['kl-products/data/terms.json', 'tp-products/data/terms.json'], tryWords: '“biscuit” or “wacker plate”',
+  codeLabel: 'TP code', deptWord: 'range', deptsWord: 'Ranges', more: '', fromWord: 'Keyline ranges'
+};
+</script>
+<script src="tp-products/game.js?v=44163d97fd"></script>
+<script src="tp-products/app.js?v=6bb38980a9"></script>
+</body>
+</html>

@@ -6,12 +6,16 @@
 //   node .github/kl-products/make.mjs            writes tools/kl-products/data/products.json and categories.json
 //   node .github/kl-products/make.mjs --photos   also fetches photos that are missing, from the image server
 //
-// A product without a saved photo is left out of the game. To add one: add its line to list.json and push; the workflow
+// noTerms on a line = the TP trade words
+// for its category don't fit it. A product without a saved photo is left out of the game. To add one: add its line to list.json and push; the workflow
 // kl-products.yml fetches the photo and runs this. A product already in the Travis Perkins game has its photo copied.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import { DAM } from '../tp-products/read.mjs';
+
+const { siteUrl } = createRequire(import.meta.url)('../../tools/tp-products/game.js');
 
 const ROOT = process.env.KL_ROOT || path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const f = (p) => path.join(ROOT, p);
@@ -52,29 +56,30 @@ for (const p of list.catalogue) {
 }
 
 const products = {}, categories = {}, departments = {}, links = {};
-for (const r of list.ranges) { departments[r.slug] = r.name; links[r.slug] = `https://www.keyline.co.uk/products/${r.slug}/c/${r.id}/`; }
+// ('kl-' keeps a range from being taken for a TP category of the same name, like insulation, by the TP trade words)
+for (const r of list.ranges) { departments['kl-' + r.slug] = r.name; links['kl-' + r.slug] = `https://www.keyline.co.uk/products/${r.slug}/c/${r.id}/`; }
 // a category is one TP category inside one Keyline range; `up` holds the TP categories above it, for the trade words
 const catOf = (range, like) => {
   const key = like ? `${range}/${like}` : range, c = like && list.categories[like];
   if (like && !c) throw new Error('list.json has no category ' + like);
-  categories[key] = { name: departments[range], dept: range, path: [departments[range]], up: c ? [...c.up, like] : [] };
+  categories[key] = { name: departments['kl-' + range], dept: 'kl-' + range, path: [departments['kl-' + range]], up: c ? [...c.up, like] : [] };
   return key;
 };
 const sheet = Object.fromEntries(read('tools/learn/data/keyline-products.json').sections.find((s) => s.type === 'products').items.map((p) => [p.id, p]));
 for (const s of list.sheet) {
   const p = sheet[s.id];
   if (!p) throw new Error('not in keyline-products.json: ' + s.id);
-  if (!departments[s.range]) throw new Error('no range ' + s.range);
-  products[s.id] = { n: p.name, c: catOf(s.range, s.like), p: 1, img: `learn/${p.img}`, d: p.what };
+  if (!departments['kl-' + s.range]) throw new Error('no range ' + s.range);
+  products[s.id] = { n: p.name, c: catOf(s.range, s.like), p: 1, img: `learn/${p.img}`, d: p.what, u: 'learn.html#keyline-products/learn/products' };
 }
 for (const p of list.catalogue) {
-  if (!departments[p.range]) throw new Error('no range ' + p.range);
+  if (!departments['kl-' + p.range]) throw new Error('no range ' + p.range);
   if (!fs.existsSync(photo(p.code))) { console.log('left out, no photo yet:', p.code, p.n); continue; }
-  products[p.code] = { n: p.n, c: catOf(p.range, p.cat), p: 1, d: p.what, tp: p.tp };
+  products[p.code] = { n: p.n, c: catOf(p.range, p.noTerms ? '' : p.cat), p: 1, d: p.what, u: siteUrl({ code: p.code, name: p.tp, cat: p.cat }) };
 }
 // the makes that start a name: typing only the make scores half in Type it
 const brands = ['aco', 'marshalls', 'celcon', 'ibstock', 'celotex', 'kingspan', 'catnic', 'plasson', 'osmadrain', 'wavin', 'fernco', 'sika', 'visqueen', 'pavetuf', 'chillington', 'tensar', 'kooltherm', 'superfoil'];
 const lines = (o) => '{\n' + Object.entries(o).map(([k, v]) => `    ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n') + '\n  }';
-fs.writeFileSync(f(OUT + '/data/products.json'), `{\n  "note": "Made by .github/kl-products/make.mjs from list.json: don't edit by hand. n = name, c = category, d = what it's for, tp = its name on travisperkins.co.uk, img = a photo that isn't in ../photos",\n  "brands": ${JSON.stringify(brands)},\n  "products": ${lines(products)}\n}\n`);
+fs.writeFileSync(f(OUT + '/data/products.json'), `{\n  "note": "Made by .github/kl-products/make.mjs from list.json: don't edit by hand. n = name, c = category, d = what it's for, u = its page on travisperkins.co.uk or our notes, img = a photo that isn't in ../photos",\n  "brands": ${JSON.stringify(brands)},\n  "products": ${lines(products)}\n}\n`);
 fs.writeFileSync(f(OUT + '/data/categories.json'), `{\n  "departments": ${lines(departments)},\n  "links": ${lines(links)},\n  "categories": ${lines(categories)}\n}\n`);
 console.log(`${Object.keys(products).length} products${failed ? `, ${failed} photos failed` : ''}`);

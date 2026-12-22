@@ -588,6 +588,17 @@ explain changes in plain English and say what they'll see.
   categories.json) or its department), `keep` (a word in TP's own name that the trade use too), `also`, `sizes` (timber and
   sheet sizes to inches and feet). Every rule was run over all of the site map's product names (about 22,000; 6,700 get a
   word) to catch false hits: do the same for a new rule. The products come from the robot below.
+- `kl-products`: Keyline Products, the Travis Perkins game for Keyline's ranges (built 22 Dec 2026 for detailedfoil: "similar to the travis
+  perkins one but its keyline"). The page `kl-products.html` runs the SAME `tp-products/game.js`, `app.js` and `tp.css`: `window.TPGAME` in the page
+  sets the wording, folder, storage keys (`klp-*`) and links, and `kl-products/kl.css` the colours (parody "Quizline", keyline.co.uk's blue and lime
+  green on white). A change to the TP game's files changes both: try both pages. keyline.co.uk has NO pages for single products (16 range pages only,
+  looked at on 22 Dec 2026), so no robot collects anything: the list is kept by hand in `.github/kl-products/list.json`: the 55 products of
+  `learn/data/keyline-products.json` (`sheet`) and products on travisperkins.co.uk, the same group, that fit Keyline's ranges (`catalogue`; `what` lines
+  are general knowledge). `make.mjs` turns it into `data/products.json` and `categories.json` (don't edit those); pushing a change to the list runs
+  `kl-products.yml`, which fetches missing photos from TP's image server and commits them to the same branch. Each answer says what the product is for,
+  links to its range on keyline.co.uk, and to its page on the TP site or our notes. Trade words: its own `data/terms.json` first, then the TP game's
+  (`noTerms` on a list line when a TP category's words don't fit). Cast Iron Drainage has no products yet (no photos found); a range needs 8 to have
+  its own chip. Tests: `.github/tests/kl-products.test.mjs`.
 - `postcode-map`: Postcode Map, a game inside Product Learning (built 17 Dec 2026 for detailedfoil; its `learn/data/index.json`
   entry has `link` and `best`, the localStorage key of its best score, `pcm-best`). A postcode area (LU: "if it's LU7 you would just
   do LU") or the place it's named after (Luton) comes up; tap the map of Great Britain as close to it as you can (NOT Northern

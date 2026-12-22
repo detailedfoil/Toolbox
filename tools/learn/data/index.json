@@ -23,6 +23,14 @@
       "icon": "box"
     },
     {
+      "id": "kl-products",
+      "title": "Keyline Products game",
+      "blurb": "A game: name the product from its photo, spot it from what a customer says, and learn what it's for and what the trade call it. Covers Keyline's ranges, from kerbs to drainage.",
+      "link": "kl-products.html",
+      "icon": "game",
+      "best": "klp-best"
+    },
+    {
       "id": "tp-products",
       "title": "Travis Perkins Products",
       "blurb": "A game: name the product from its photo, spot it from what a customer says, and learn what the trade call things. Products from travisperkins.co.uk, more added every day.",
