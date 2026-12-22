@@ -146,6 +146,7 @@
     var products = (productsFile && productsFile.products) || {};
     var cats = (categoriesFile && categoriesFile.categories) || {};
     var deptNames = (categoriesFile && categoriesFile.departments) || {};
+    var links = (categoriesFile && categoriesFile.links) || {}, deptOrder = Object.keys(deptNames), byCode = {};
     var rules = compile(termsFile);
     var items = [], byDept = {}, catsUsed = {}, terms = {};
     Object.keys(products).forEach(function (code) {
@@ -153,10 +154,13 @@
       if (!p.p || !c || !p.n) return;
       var item = {
         code: code, name: p.n, cat: p.c, catName: c.name || p.c, dept: c.dept, deptName: deptNames[c.dept] || c.dept,
-        path: c.path || [], up: c.up || [], blurb: c.blurb || ''
+        path: c.path || [], up: c.up || [], blurb: c.blurb || '',
+        // Keyline Products only: what it's for, its own link and photo, and its range's page
+        what: p.d || '', url: p.u || '', img: p.img || '', deptUrl: links[c.dept] || ''
       };
       item.terms = termsFor(item, rules);
       items.push(item);
+      byCode[code] = item;
       byDept[item.dept] = (byDept[item.dept] || 0) + 1;
       catsUsed[item.cat] = 1;
       item.terms.forEach(function (t) {
@@ -168,12 +172,12 @@
     items.sort(function (a, b) { return a.code < b.code ? -1 : 1; });
     var depts = Object.keys(byDept).sort(function (a, b) {
       var ia = DEPT_ORDER.indexOf(a), ib = DEPT_ORDER.indexOf(b);
-      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || (a < b ? -1 : 1);
+      return (ia < 0 ? 99 + deptOrder.indexOf(a) : ia) - (ib < 0 ? 99 + deptOrder.indexOf(b) : ib) || (a < b ? -1 : 1);
     }).map(function (d) { return { slug: d, name: deptNames[d] || d, count: byDept[d] }; });
     var brands = {};
     ((productsFile && productsFile.brands) || []).forEach(function (b) { brands[String(b).toLowerCase()] = 1; });
     return {
-      items: items, depts: depts, categories: Object.keys(catsUsed).length, rules: rules, brands: brands,
+      items: items, byCode: byCode, depts: depts, categories: Object.keys(catsUsed).length, rules: rules, brands: brands,
       termList: Object.keys(terms).map(function (k) { return { key: k, t: terms[k].t, depts: Object.keys(terms[k].depts) }; })
     };
   }
@@ -422,6 +426,7 @@
       .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   }
   function siteUrl(item) {
+    if (item.url) return item.url;       // Keyline Products keeps each product's own address
     var name = slug(item.name), cat = slug(item.cat);
     return 'https://www.travisperkins.co.uk/' + (cat ? cat + '/' : '') + (name ? name + '/' : '') + 'p/' + encodeURIComponent(item.code);
   }

@@ -1,0 +1,39 @@
+# Keyline Products (the learning game): when the product list changes, fetches the photos of any new products from the
+# Travis Perkins group's image server (one every couple of seconds) and makes the game's files. See .github/kl-products/make.mjs.
+name: Keyline products
+
+on:
+  push:
+    paths:
+      - '.github/kl-products/**'
+      - '.github/workflows/kl-products.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kl-products
+  cancel-in-progress: false
+
+jobs:
+  make:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node .github/kl-products/make.mjs --photos
+      - name: Save
+        run: |
+          git add tools/kl-products
+          if git diff --cached --quiet; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Keyline products: photos and lists [skip ci]"
+          for i in 1 2 3; do git push -q && exit 0; sleep 5; git pull -q --rebase; done
+          exit 1
