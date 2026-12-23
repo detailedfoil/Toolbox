@@ -48,6 +48,7 @@
     // the map's box changes size as the bars above and below it change: keep Leaflet in step
     if (window.ResizeObserver) new ResizeObserver(function () { map.invalidateSize(false); }).observe($('map'));
     map.on('click', function (e) { place(e.latlng); });
+    map.on('moveend', placeNames);
     // with a mouse, the area under it lights up (detailedfoil, 17 Dec 2026); the one you've picked stays lit, darker
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
       var at = null, timer = 0;          // at most one look-up every 40 ms, always ending on where the mouse stopped
@@ -86,7 +87,7 @@
     if (pin) pin.setZIndexOffset(1000);
   }
   function clearPick() { hover(null); select(null); }
-  function clearMarks() { marks.forEach(function (m) { map.removeLayer(m); }); marks = []; }
+  function clearMarks() { named = null; unname(); marks.forEach(function (m) { map.removeLayer(m); }); marks = []; }
 
   function place(latlng) {
     if (!game || game.answered || !$('over').hidden) return;
@@ -177,7 +178,7 @@
     a.s.forEach(function (poly) { poly[0].forEach(function (p) { b.extend([p[1], p[0]]); }); });
     map.invalidateSize(false);
     map.fitBounds(b, { padding: [36, 36], maxZoom: 9, animate: false });
-    nameNeighbours(a, you);
+    nameAround(a, you);
   }
   // the letters picked out in the name (LUton), or where they come from
   function hookWords(a) {
@@ -185,17 +186,28 @@
     if (!h.marks) return '<b>' + esc(a.c) + '</b> ' + esc(a.n) + (h.text ? '. ' + esc(h.text) : '');
     return '<b>' + esc(a.c) + '</b> ' + a.n.split('').map(function (l, i) { return h.marks.indexOf(i) < 0 ? esc(l) : '<u>' + esc(l) + '</u>'; }).join('');
   }
-  // small grey names on the areas next door, to place it by; any that would sit on another label or off the map is left out
-  function nameNeighbours(a, you) {
-    var size = map.getSize(), used = [a].concat(you ? [you] : []).map(function (x) { return box(x, 9); });
-    function box(x, em) { var p = map.latLngToContainerPoint([x.l[1], x.l[0]]); return { x: p.x, y: p.y, w: lbl(x).length * em / 2 + 3 }; }
-    G.neighbours(world, a).forEach(function (n) {
-      if (you && n.c === you.c) return;
-      var p = box(n, 7);
-      if (p.x < p.w || p.y < 12 || p.x > size.x - p.w || p.y > size.y - 12) return;
-      if (used.some(function (u) { return Math.abs(u.x - p.x) < u.w + p.w && Math.abs(u.y - p.y) < 20; })) return;
+  // small grey names on the map after an answer, to place it by: the areas next door first (darker), then every other one in view, biggest
+  // places first (detailedfoil, 23 Dec 2026: "can you name a bunch more places on this screen"). Any that would sit on another name, or
+  // off the map, is left out, so zooming in or moving the map (moveend) names more
+  var named = null, names = [];
+  function unname() { names.forEach(function (m) { map.removeLayer(m); }); names = []; }
+  function nameAround(a, you) { named = { a: a, you: you }; placeNames(); }
+  function placeNames() {
+    unname();
+    if (!named) return;
+    var size = map.getSize(), a = named.a, you = named.you, next = G.neighbours(world, a);
+    function box(x, em) { var p = map.latLngToContainerPoint([x.l[1], x.l[0]]); return { x: p.x, y: p.y, w: lbl(x).length * em / 2 + 3, h: 9 }; }
+    var used = [box(a, 9)];
+    if (you) used.push(box(you, 9));
+    if (tapped) { var t = map.latLngToContainerPoint(tapped); used.push({ x: t.x, y: t.y - 13, w: 13, h: 13 }); }
+    next.concat(G.RANK.map(function (c) { return G.byCode(world, c); }).filter(function (n) { return next.indexOf(n) < 0; })).forEach(function (n) {
+      if (n === a || n === you) return;
+      var p = box(n, 7.5);
+      if (p.x < p.w || p.y < 12 || p.x > size.x - p.w || p.y > size.y - 24) return;
+      if (used.some(function (u) { return Math.abs(u.x - p.x) < u.w + p.w && Math.abs(u.y - p.y) < u.h + p.h; })) return;
       used.push(p);
-      marks.push(L.tooltip({ permanent: true, direction: 'center', className: 'pm-lbl pm-lbl-by' }).setLatLng([n.l[1], n.l[0]]).setContent(esc(lbl(n))).addTo(map));
+      names.push(L.tooltip({ permanent: true, direction: 'center', className: 'pm-lbl pm-lbl-by' + (next.indexOf(n) < 0 ? ' pm-lbl-far' : '') })
+        .setLatLng([n.l[1], n.l[0]]).setContent(esc(lbl(n))).addTo(map));
     });
   }
   function next() {

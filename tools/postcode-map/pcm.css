@@ -51,7 +51,8 @@ button { font:inherit; cursor:pointer }
 .pm-lbl { background:none; border:0; box-shadow:none; padding:0; font-weight:850; font-size:1rem; color:#0e5a35;
   text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff }
 .pm-lbl.pm-lbl-you { color:#9a4a00; font-size:.85rem }
-.pm-lbl.pm-lbl-by { white-space:nowrap; color:#5c6b80; font-size:.74rem; font-weight:750 }
+.pm-lbl.pm-lbl-by { white-space:nowrap; color:#3f4e63; font-size:.74rem; font-weight:750 }
+.pm-lbl.pm-lbl-far { color:#6b7a8f; font-weight:650 }
 .pm-lbl::before { display:none }
 
 .pm-over[hidden] { display:none }
