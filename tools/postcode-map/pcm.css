@@ -84,6 +84,7 @@ button { font:inherit; cursor:pointer }
 .pm-res .pts { font-weight:850; color:var(--blue); font-variant-numeric:tabular-nums; white-space:nowrap }
 .pm-res p { margin:0; font-size:.92rem }
 .pm-res .hook b { margin-right:.2rem } .pm-res .hook u { color:var(--blue); font-weight:800; text-decoration-thickness:2px; text-underline-offset:2px }
+.pm-res .by { color:var(--good); font-weight:650 }
 .pm-res .mix { color:var(--warn); font-weight:650; font-size:.86rem }
 .pm-how { margin:.6rem 0 .9rem; font-size:.88rem } .pm-how summary { color:var(--blue); font-weight:750; cursor:pointer; padding:.3rem 0 }
 .pm-how ul { margin:.2rem 0 0; padding-left:1.1rem; color:var(--sub) } .pm-how li { margin:.3rem 0 } .pm-how b { color:var(--ink) }

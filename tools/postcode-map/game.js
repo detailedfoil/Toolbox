@@ -154,6 +154,8 @@
    *    The gaps are in turns: one a game, plus one a day, so time away counts too (turn()).
    *  - Missed ones come back later in the same game until you get them (successive relearning: Rawson and Dunlosky).
    *  - Places you mix up are asked in the same game, one after the other (interleaving: Brunmair and Richter 2019).
+   *  - New places next to (or else nearest) ones you've mastered come first (detailedfoil, 23 Dec 2026: "i find it easier to learn
+   *    new places that are next to ones i already know"): nearKnown().
    *  - No more than NEW_MAX new places a game while there are others to go over.
    * stats: {LU: {seen, right, last: true/false, run: right in a row (once a game at most), box: how many times running it was right
    *  when it came round, due: the turn it's next ready, mix: {MK: 2} what you tapped instead}}. Mastered = right twice running. */
@@ -202,6 +204,19 @@
     return list;
   }
 
+  // new places in the order to bring them in: touching a mastered one first, then the nearest to one; as they come if none is mastered
+  function nearKnown(world, stats, fresh) {
+    var known = RANK.filter(function (c) { return isMastered(stats[c]); }).map(function (c) { return byCode(world, c); });
+    if (!known.length) return fresh;
+    var far = {};
+    fresh.forEach(function (c) {
+      var a = byCode(world, c);
+      far[c] = knownNextTo(world, stats, a).length ? 0 : Math.min.apply(null, known.map(function (k) { return km(a.l[0], a.l[1], k.l[0], k.l[1]); }));
+    });
+    return fresh.slice().sort(function (a, b) { return far[a] - far[b]; });
+  }
+  function knownNextTo(world, stats, area) { return neighbours(world, area).filter(function (n) { return isMastered(stats[n.c]); }); }
+
   // n areas for a game, none twice
   function makeRound(world, stats, n, rand, codes, now) {
     rand = rand || Math.random;
@@ -212,7 +227,7 @@
     function dueOf(c) { return stats[c].due == null ? -1 : stats[c].due; }
     function sooner(a, b) { return dueOf(a) - dueOf(b); }
     function add(list, most) { list.forEach(function (c) { if (most > 0 && out.length < n && out.indexOf(c) < 0) { out.push(c); most--; } }); }
-    var fresh = pool.filter(function (c) { return !stats[c] || !stats[c].seen; });
+    var fresh = nearKnown(world, stats, pool.filter(function (c) { return !stats[c] || !stats[c].seen; }));
     var seen = pool.filter(function (c) { return fresh.indexOf(c) < 0; });
     var weak = seen.filter(missed), rest = seen.filter(function (c) { return !missed(c); });
     var review = rest.filter(function (c) { return isDue(stats[c], now); }).sort(sooner);
@@ -272,11 +287,14 @@
 
   // the areas that touch this one (their shapes share corners)
   function neighbours(world, area) {
+    if (area._n) return area._n;
     var keys = {};
     area.s.forEach(function (poly) { poly.forEach(function (r) { r.forEach(function (p) { keys[p[0] + ',' + p[1]] = 1; }); }); });
-    return world.areas.filter(function (a) {
+    var list = world.areas.filter(function (a) {
       return a !== area && a.s.some(function (poly) { return poly.some(function (r) { return r.some(function (p) { return keys[p[0] + ',' + p[1]]; }); }); });
     });
+    Object.defineProperty(area, '_n', { value: list, enumerable: false });
+    return list;
   }
   function bearing(lng1, lat1, lng2, lat2) {
     var x = (lng2 - lng1) * Math.cos((lat1 + lat2) / 2 * Math.PI / 180) * KM_LNG, y = (lat2 - lat1) * KM_LAT;
@@ -291,7 +309,7 @@
   var api = { areaOf: areaOf, locate: locate, distanceKm: distanceKm, nearestTown: nearestTown, points: points, miles: miles,
     whereWords: whereWords, judge: judge, makeRound: makeRound, byCode: byCode, name: name, km: km,
     RANK: RANK, STEPS: STEPS, chosen: chosen, batch: batch, isMastered: isMastered, mastered: mastered, record: record,
-    due: due, turn: turn, placeName: placeName, mixedWith: mixedWith, requeue: requeue, hook: hook, neighbours: neighbours, bearing: bearing };
+    due: due, turn: turn, placeName: placeName, mixedWith: mixedWith, requeue: requeue, hook: hook, neighbours: neighbours, knownNextTo: knownNextTo, bearing: bearing };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.PostcodeGame = api;
 })(this);

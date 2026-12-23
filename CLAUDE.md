@@ -617,7 +617,8 @@ explain changes in plain English and say what they'll see.
   Learning methods (same day, "do some research into the best ways of learning and implement them"; sources in the notes in game.js): a miss
   comes back 3 questions later in the same game, no points (`requeue`, 3 goes at most, a recap in between if it's near the end); places you know wait longer
   each time before coming round again; places mixed up are asked one after the other; no more than 5 new ones a game while there are
-  others; the result names the areas next door and says which way it was. NO SCHEDULE and nothing about days, reviews or what's due on the page (detailedfoil:
+  others, and the new ones touching (else nearest) a mastered place come first (detailedfoil: "i find it easier to learn new places that are next to ones i
+  already know"; `nearKnown`, inside the number of places picked), with a line saying which known place it's next to; the result names the areas next door and says which way it was. NO SCHEDULE and nothing about days, reviews or what's due on the page (detailedfoil:
   "I want to pick up and play whenever, i dont want a schedule"): the spacing is in `turn`s (one a game, one a day) and only decides which places a game picks.
   On a computer (900 px and up, wider than tall) everything goes down the left, the start and end cards too, with the map at full height; at the
   end it shows the whole game, green and orange.

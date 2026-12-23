@@ -239,3 +239,15 @@ test('place names only: no postcode letters in what the page shows', () => {
   assert.equal(G.whereWords(world, -0.47, 52.136).plain, 'near Bedford, in the Milton Keynes area');
   assert.equal(G.whereWords(world, -0.42, 51.88).plain, 'near Luton');
 });
+
+test('new places next to ones you know come first, then the nearest', () => {
+  const stats = {};
+  for (const t of [T, T + 1]) right(stats, 'LS', t);                          // Leeds mastered
+  const codes = ['LS', 'EX', 'WF', 'TR', 'BD', 'PL', 'HG', 'S', 'ZE', 'SA', 'YO', 'CT', 'KW'];
+  for (let i = 0; i < 20; i++) {
+    const r = [...G.makeRound(world, stats, 6, Math.random, codes, T + 1)];
+    assert.deepEqual(r.sort(), ['BD', 'HG', 'LS', 'S', 'WF', 'YO']);          // Sheffield is the nearest that doesn't touch
+  }
+  assert.ok(G.knownNextTo(world, stats, G.byCode(world, 'BD')).some((a) => a.c === 'LS'));
+  assert.equal(G.knownNextTo(world, stats, G.byCode(world, 'S')).length, 0);
+});
