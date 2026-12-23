@@ -612,6 +612,15 @@ explain changes in plain English and say what they'll see.
   places to include, biggest first (detailedfoil, 22 Dec 2026: "get the big places down, then add more"): 10, 20 ... 60, 80, 100, All, starting on 10.
   `BATCHES` in game.js is the ranking (roughly town population, then by eye; inner London together in the third batch). Right twice running = mastered (`run` in
   `pcm-stats`); a green line on each step shows how much of that batch is, and a mastered batch offers the next one. Changing it part way through starts a new game.
+  PLACE NAMES ONLY for now (detailedfoil, 23 Dec 2026: "we'll worry about that later" of the postcodes): `POSTCODES` in app.js is false, which
+  hides the mode switch and every postcode letter on the page (`placeName` in game.js); true brings it all back, with a line on how the letters fit the name (`hook`).
+  Learning methods (same day, "do some research into the best ways of learning and implement them"; sources in the notes in game.js): a miss
+  comes back 3 questions later in the same game, no points (`requeue`, 3 goes at most, a recap in between if it's near the end); places you know wait longer
+  each time before coming round again; places mixed up are asked one after the other; no more than 5 new ones a game while there are
+  others; the result names the areas next door and says which way it was. NO SCHEDULE and nothing about days, reviews or what's due on the page (detailedfoil:
+  "I want to pick up and play whenever, i dont want a schedule"): the spacing is in `turn`s (one a game, one a day) and only decides which places a game picks.
+  On a computer (900 px and up, wider than tall) everything goes down the left, the start and end cards too, with the map at full height; at the
+  end it shows the whole game, green and orange.
   Best scores are per step (`pcm-bests`); `pcm-best` is the best of any, for the Product Learning tile. A phone on its side puts everything down the left and the map on the right. The area
   borders always show on the map, with no names (detailedfoil, 17 Dec 2026; a tick box to hide them was taken off). With a mouse, the area under it lights up light blue; the area you tap or click turns darker blue (the pick, before Guess) (detailedfoil, 17 Dec 2026: lighter for hover, darker for selected). Leaflet (from `area-map/leaflet/`) with no tiles, the shapes on a canvas.
   `data/areas.json` is made by `.github/postcode-map/make-areas.mjs` from Wikipedia's postcode district maps (via

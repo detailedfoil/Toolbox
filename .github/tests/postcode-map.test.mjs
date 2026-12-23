@@ -125,3 +125,117 @@ test('a new batch comes up more than the mastered places', () => {
   for (let i = 0; i < 300; i++) fresh += G.makeRound(world, stats, 10, Math.random, G.chosen(50)).filter((c) => G.batch(50).includes(c)).length;
   assert.ok(fresh / 300 > 3, 'new places a game: ' + fresh / 300);
 });
+
+/* ---------- the learning rules ---------- */
+const T = 21000;
+const right = (stats, c, turn) => G.record(stats, c, true, { turn });
+
+test('places spread out: right when it comes round makes the next wait longer', () => {
+  const stats = {}, gaps = [];
+  let turn = T;
+  for (let i = 0; i < 9; i++) {
+    const s = right(stats, 'LU', turn);
+    gaps.push(s.due - turn);
+    turn = s.due;
+  }
+  assert.deepEqual(gaps, [1, 3, 7, 14, 30, 60, 120, 120, 120]);
+  assert.equal(right(stats, 'LU', turn - 5).due, turn, 'right before it was ready changes nothing');
+});
+
+test('a turn is one a game and one a day, so it works however you play', () => {
+  assert.equal(G.turn(5, new Date(2026, 11, 23)) - G.turn(4, new Date(2026, 11, 23)), 1);
+  assert.equal(G.turn(5, new Date(2026, 11, 24)) - G.turn(5, new Date(2026, 11, 23, 23)), 1);
+});
+
+test('a miss starts it again; getting it on another go in the same game brings it back next game', () => {
+  const stats = {};
+  for (const d of [0, 1, 4]) right(stats, 'LU', T + d);
+  G.record(stats, 'LU', false, { turn: T + 11, tapped: 'MK' });
+  assert.equal(stats.LU.box, 0);
+  assert.equal(G.mixedWith(stats.LU), 'MK');
+  assert.deepEqual([...G.due(stats, ['LU', 'B'], T + 11)], ['LU']);
+  G.record(stats, 'LU', true, { turn: T + 11, retry: true });
+  G.record(stats, 'LU', true, { turn: T + 11, retry: true });
+  assert.equal(G.isMastered(stats.LU), false, "second goes don't count towards mastered");
+  assert.equal(stats.LU.due, T + 12);
+  assert.equal(stats.LU.seen, 4);
+});
+
+test('answers saved before turns were kept still count, and are ready now', () => {
+  const stats = { LU: { seen: 5, right: 4, last: true, run: 3 } };
+  assert.equal(G.isMastered(stats.LU), true);
+  assert.equal(G.due(stats, ['LU'], T).length, 1);
+  assert.equal(right(stats, 'LU', T).due, T + 1);
+});
+
+test('a game: missed and ready places first, always some new ones, then the rest', () => {
+  const stats = {}, codes = G.chosen(40);
+  codes.slice(0, 20).forEach((c) => right(stats, c, T - 1));                 // ready
+  codes.slice(20, 30).forEach((c) => right(stats, c, T));                    // not ready yet
+  G.record(stats, 'EC', false, { turn: T });
+  for (let i = 0; i < 50; i++) {
+    const r = G.makeRound(world, stats, 10, Math.random, codes, T);
+    assert.equal(new Set(r).size, 10);
+    assert.ok(r.includes('EC'));
+    assert.equal(r.filter((c) => codes.indexOf(c) >= 30).length, 3);
+    assert.equal(r.filter((c) => codes.indexOf(c) < 20).length, 6);
+  }
+  const few = {};
+  codes.slice(0, 8).forEach((c) => right(few, c, T));
+  const r = G.makeRound(world, few, 10, Math.random, codes, T);
+  assert.equal(r.filter((c) => !few[c]).length, 5, 'no more than 5 new while there are others');
+});
+
+test('places you mix up come one after the other, if both are included', () => {
+  const stats = {}, codes = G.chosen(40);
+  codes.forEach((c) => right(stats, c, T));
+  G.record(stats, 'LU', false, { turn: T, tapped: 'MK' });
+  for (let i = 0; i < 50; i++) {
+    const r = [...G.makeRound(world, stats, 10, Math.random, codes, T)];
+    assert.equal(new Set(r).size, 10);
+    assert.equal(r.indexOf('MK'), r.indexOf('LU') + 1);
+  }
+  G.record(stats, 'LU', false, { turn: T, tapped: 'SG' });
+  G.record(stats, 'LU', false, { turn: T, tapped: 'SG' });
+  assert.ok(!G.makeRound(world, stats, 10, Math.random, codes, T).includes('SG'), 'SG is not in the first 40');
+});
+
+test('a missed place comes back 3 questions later, with a gap even at the end, 3 goes at most', () => {
+  const game = () => ['B', 'M', 'LS', 'G', 'L', 'NE'].map((c) => ({ c, kind: 'code', right: true }));
+  let l = game();
+  assert.equal(G.requeue(l, 0), true);
+  assert.deepEqual(l.map((x) => x.c), ['B', 'M', 'LS', 'G', 'B', 'L', 'NE']);
+  assert.equal(l[4].retry, true);
+  l = game();
+  G.requeue(l, 5);
+  assert.equal(l.length, 9);
+  assert.equal(l[8].c, 'NE');
+  assert.ok(l[6].warm && l[7].warm && l[6].c !== l[7].c);
+  G.requeue(l, 8);
+  assert.equal(l.at(-1).c, 'NE');
+  const n = l.length;
+  assert.equal(G.requeue(l, n - 1), false);
+  assert.equal(l.length, n);
+  l = [{ c: 'B' }];
+  G.requeue(l, 0);
+  assert.equal(l.length, 2, 'nothing got right yet to go in between');
+});
+
+test('every area has something to remember its letters by, its neighbours, and which way it is', () => {
+  for (const a of world.areas) {
+    const h = G.hook(a);
+    if (h.marks) assert.equal(h.marks.map((i) => a.n[i].toUpperCase()).join(''), a.c);
+    else assert.ok(h.text.startsWith(a.c), a.c);
+  }
+  assert.deepEqual([...G.hook(G.byCode(world, 'MK')).marks], [0, 7]);
+  assert.deepEqual([...G.neighbours(world, G.byCode(world, 'LU'))].map((a) => a.c).sort(), ['AL', 'HP', 'MK', 'SG']);
+  assert.equal(G.bearing(-0.42, 51.88, -0.76, 52.04), 'north-west');
+  assert.equal(G.bearing(-3, 52, -1, 52), 'east');
+});
+
+test('place names only: no postcode letters in what the page shows', () => {
+  for (const a of world.areas) assert.ok(!/\b[A-Z]{2}\b/.test(G.placeName(a)), G.placeName(a));
+  assert.equal(new Set(world.areas.map((a) => G.placeName(a))).size, 120);
+  assert.equal(G.whereWords(world, -0.47, 52.136).plain, 'near Bedford, in the Milton Keynes area');
+  assert.equal(G.whereWords(world, -0.42, 51.88).plain, 'near Luton');
+});

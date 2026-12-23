@@ -41,7 +41,7 @@
     {
       "id": "postcode-map",
       "title": "Postcode Map",
-      "blurb": "A game: a postcode area (LU) or the place it's named after (Luton) comes up, and you tap where it is on the map of Great Britain.",
+      "blurb": "A game: a place (Luton) comes up, and you tap where it is on the map of Great Britain. Biggest places first.",
       "link": "postcode-map.html",
       "best": "pcm-best",
       "icon": "map"
