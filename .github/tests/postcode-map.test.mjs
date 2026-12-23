@@ -172,11 +172,11 @@ test('a game: missed and ready places first, always some new ones, then the rest
   const stats = {}, codes = G.chosen(40);
   codes.slice(0, 20).forEach((c) => right(stats, c, T - 1));                 // ready
   codes.slice(20, 30).forEach((c) => right(stats, c, T));                    // not ready yet
-  G.record(stats, 'EC', false, { turn: T });
+  G.record(stats, codes[25], false, { turn: T });
   for (let i = 0; i < 50; i++) {
     const r = G.makeRound(world, stats, 10, Math.random, codes, T);
     assert.equal(new Set(r).size, 10);
-    assert.ok(r.includes('EC'));
+    assert.ok(r.includes(codes[25]));
     assert.equal(r.filter((c) => codes.indexOf(c) >= 30).length, 3);
     assert.equal(r.filter((c) => codes.indexOf(c) < 20).length, 6);
   }
@@ -238,4 +238,38 @@ test('place names only: no postcode letters in what the page shows', () => {
   assert.equal(new Set(world.areas.map((a) => G.placeName(a))).size, 120);
   assert.equal(G.whereWords(world, -0.47, 52.136).plain, 'near Bedford, in the Milton Keynes area');
   assert.equal(G.whereWords(world, -0.42, 51.88).plain, 'near Luton');
+});
+
+test('new places next to ones you know come first, then the nearest', () => {
+  const stats = {};
+  for (const t of [T, T + 1]) right(stats, 'LS', t);                          // Leeds mastered
+  const codes = ['LS', 'EX', 'WF', 'TR', 'BD', 'TQ', 'HG', 'DN', 'ZE', 'SA', 'YO', 'CT', 'KW'];
+  for (let i = 0; i < 20; i++) {
+    const r = [...G.makeRound(world, stats, 6, Math.random, codes, T + 1)];
+    assert.deepEqual(r.sort(), ['BD', 'DN', 'HG', 'LS', 'WF', 'YO']);         // Doncaster is the nearest that doesn't touch
+  }
+  assert.ok(G.knownNextTo(world, stats, G.byCode(world, 'BD')).some((a) => a.c === 'LS'));
+  assert.equal(G.knownNextTo(world, stats, G.byCode(world, 'DN')).length, 0);
+});
+
+test('the first 20 stay the biggest cities, and every step after grows outwards from them', () => {
+  assert.equal([...G.batch(10)].join(' '), 'B M LS G L NE S BS EH CF');
+  assert.equal([...G.batch(20)].join(' '), 'NG LE BN SO PO BH CV ST HU PL');
+  const have = new Set(G.chosen(20));
+  for (const c of G.RANK.slice(20)) {
+    if (c !== 'HS' && c !== 'ZE') assert.ok(G.neighbours(world, G.byCode(world, c)).some((n) => have.has(n.c)), c + ' touches an earlier one');
+    have.add(c);
+  }
+  for (const c of ['EC', 'WC', 'E', 'SE', 'SW', 'W', 'NW', 'N']) assert.ok(G.batch(40).includes(c), c + ' is with the rest of inner London');
+});
+
+test('the first 20 come before neighbours, in any order', () => {
+  const stats = {}, firsts = new Set();
+  for (const t of [T, T + 1]) right(stats, 'LS', t);
+  for (let i = 0; i < 60; i++) {
+    const r = G.makeRound(world, stats, 4, Math.random, G.chosen(60), T + 1).filter((c) => c !== 'LS');
+    assert.ok(r.every((c) => G.chosen(20).includes(c)), r.join());
+    r.forEach((c) => firsts.add(c));
+  }
+  assert.equal(firsts.size, 19);
 });

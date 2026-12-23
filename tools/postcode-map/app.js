@@ -143,7 +143,7 @@
     q.right = r.right;
     if (!q.retry) { game.total += r.points; game.results.push({ c: a.c, r: r }); }
     else if (r.right) game.results.forEach(function (x) { if (x.c === a.c) x.got = true; });
-    var stats = load('pcm-stats', {});
+    var stats = load('pcm-stats', {}), isNew = !stats[a.c] || !stats[a.c].seen;
     var s = G.record(stats, a.c, r.right, { turn: game.turn, retry: q.retry, tapped: r.clicked });
     save('pcm-stats', stats);
     var again = !r.right && G.requeue(game.list, game.i);
@@ -158,11 +158,13 @@
     if (you) marks.push(L.tooltip({ permanent: true, direction: 'center', className: 'pm-lbl pm-lbl-you' }).setLatLng([you.l[1], you.l[0]]).setContent(esc(lbl(you))).addTo(map));
 
     var verdict = r.right ? ['ok', 'Spot on!'] : r.km < 16 ? ['close', 'So close'] : r.km < 60 ? ['close', 'Not far off'] : ['no', 'Not quite'];
+    var known = G.knownNextTo(world, stats, a).slice(0, 2).map(G.placeName);
     var mixes = you && s.mix ? s.mix[you.c] : 0;
     var html = '<div><div class="pm-res"><div class="top"><span class="verdict ' + verdict[0] + '">' + verdict[1] + '</span><span class="pts">' + (q.retry ? '' : '+' + fmt(r.points)) + '</span></div>' +
       (r.right ? '<p>You tapped ' + esc(POSTCODES ? r.where : r.plain) + '.</p>'
                : '<p>You tapped ' + esc(POSTCODES ? r.where : r.plain) + '. ' + esc(G.placeName(a)) + ' is the green area, ' + esc(r.miles) + ' ' + G.bearing(tapped.lng, tapped.lat, r.at[0], r.at[1]) + '.</p>') +
       (POSTCODES ? '<p class="hook">' + hookWords(a) + '</p>' : '') +
+      (known.length && (isNew || !r.right) ? '<p class="by">It\u2019s next to ' + esc(known.join(' and ')) + ', which you know.</p>' : '') +
       (mixes > 1 ? '<p class="mix">You\u2019ve tapped ' + esc(lbl(you)) + ' for ' + esc(lbl(a)) + ' ' + mixes + ' times: look at where the two sit.</p>' : '') +
       (again ? '<p class="mix">This one will come back in a moment.</p>' : '') +
       '<div class="key"><span><i style="background:#3cb37a"></i>' + esc(lbl(a)) + ', the answer</span>' +
@@ -213,11 +215,12 @@
         : '<p>You get a place, like <b>Luton</b>. ') +
       'Tap as close to it as you can on the map of Great Britain, then Guess.</p>' +
       '<p class="muted small">Inside its area scores 1,000. Outside, the further away the fewer points. ' + ROUNDS + ' places a game.' + (POSTCODES ? ' Pick Postcodes, Place names or Mixed at the top, any time.' : '') + '</p>' +
-      '<p class="muted small"><b>Biggest places first:</b> the numbers along the top are how many places you get. Start with 10, then add more. ' +
+      '<p class="muted small"><b>The 20 biggest first, then outwards:</b> the numbers along the top are how many places you get. Each step after 20 adds places next to ones you\u2019ve had. ' +
       'Right twice running is mastered, and fills the green line.</p>' +
       '<details class="pm-how"><summary>How it helps you remember</summary><ul>' +
       '<li><b>Play whenever you like.</b> The game keeps track and picks what you need most.</li>' +
       '<li><b>Misses come back</b> later in the same game until you get them.</li>' +
+      '<li><b>New places start near ones you know,</b> so each one has something to hang on to.</li>' +
       '<li><b>Mix-ups are asked together,</b> so you learn to tell them apart.</li>' +
       '<li><b>Places you know come up less and less,</b> but never vanish, so they don\u2019t fade.</li>' +
       '<li><b>Guess before you look.</b> Pulling it from memory teaches more than reading a map.</li></ul></details>' +
