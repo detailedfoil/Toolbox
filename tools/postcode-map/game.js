@@ -9,11 +9,16 @@
  *  distanceKm(area, lng, lat)   -> how far a point is from an area (0 inside it), and the nearest point of it
  *  nearestTown(world, lng, lat) -> [name, km]
  *  points(km)                   -> 1,000 inside the area, then less the further away (900 just outside, about 370 at 25 miles)
- *  makeRound(world, stats, n, rand, codes) -> the areas for a game: n of them, out of codes (all of them if left out);
- *                                  ones you got wrong or haven't mastered come up more
+ *  makeRound(world, stats, n, rand, codes, turn) -> the areas for a game: n of them, out of codes (all of them if left out);
+ *                                  ones you missed, then ones ready to come round again, a few new ones, then the rest
+ *  requeue(list, i, rand)       -> after a miss at i: puts it back in the game a few questions later
  *  RANK, STEPS                  -> the areas with the biggest places first, and how many the bar along the top can include
  *  chosen(level), batch(level)  -> the biggest `level` areas, and just the ones that step added
- *  record(stats, code, right)   -> notes an answer; mastered(stats, codes) counts the ones right twice running
+ *  record(stats, code, right, how) -> notes an answer (how: {turn, retry, tapped}); mastered(stats, codes) counts the ones right
+ *                                  twice running, due(stats, codes, turn) the ones ready to come round again
+ *  placeName(area)              -> its name with no postcode letters in it
+ *  hook(area)                   -> how the letters fit the name: {marks: [0, 2]} or {text: 'FY is for the Fylde...'}
+ *  neighbours(world, area)      -> the areas that touch it; bearing(...) -> "north-west"
  *  judge(world, target, lng, lat) -> everything the result screen says
  */
 (function (root) {
@@ -102,21 +107,24 @@
     return r + (r === 1 ? ' mile' : ' miles');
   }
 
+  // the name alone, for when postcodes are left out (the two central London ones only differ by their letters)
+  var PLAIN = { EC: 'Central London (east side)', WC: 'Central London (west side)' };
+  function placeName(area) { return PLAIN[area.c] || area.n; }
   function name(area) { return area.c + ' (' + area.n + ')'; }
 
   // where a point is, in words: "near Dunstable, in LU (Luton)"
   function whereWords(world, lng, lat) {
     var a = locate(world, lng, lat), t = nearestTown(world, lng, lat);
     var near = t[1] <= 8 ? 'near ' + t[0] : 'about ' + miles(t[1]) + ' from ' + t[0];
-    if (!a) return { area: null, words: 'the sea (' + near + ')' };
-    return { area: a, words: near + ', in ' + name(a) };
+    if (!a) return { area: null, words: 'the sea (' + near + ')', plain: 'the sea (' + near + ')' };
+    return { area: a, words: near + ', in ' + name(a), plain: near + (t[0] === a.n ? '' : ', in the ' + placeName(a) + ' area') };
   }
 
   function judge(world, target, lng, lat) {
     var d = distanceKm(target, lng, lat), w = whereWords(world, lng, lat);
     return {
       target: target.c, right: d.km === 0, km: d.km, miles: d.km ? miles(d.km) : '', points: points(d.km),
-      at: d.at, clicked: w.area ? w.area.c : null, where: w.words,
+      at: d.at, clicked: w.area ? w.area.c : null, where: w.words, plain: w.plain,
     };
   }
 
@@ -139,38 +147,140 @@
   function chosen(level) { return RANK.slice(0, level); }
   function batch(level) { return BATCHES[STEPS.indexOf(level)] || []; }
 
-  // stats: {LU: {seen, right, last: true/false, run: right answers in a row}}. Mastered = right twice running.
-  var MASTER = 2;
+  /* How it helps you remember (detailedfoil, 23 Dec 2026: "do some research into the best ways of learning and implement them").
+   *  - Spaced out: each time a place is right when it comes round, it waits longer before the next (GAPS), a miss starts it again:
+   *    remembering after a gap is what makes it last (Cepeda 2008, Latimier 2021). There is NO schedule and nothing about it
+   *    on the page (detailedfoil, 23 Dec 2026: "I want to pick up and play whenever"): it only decides which places a game picks.
+   *    The gaps are in turns: one a game, plus one a day, so time away counts too (turn()).
+   *  - Missed ones come back later in the same game until you get them (successive relearning: Rawson and Dunlosky).
+   *  - Places you mix up are asked in the same game, one after the other (interleaving: Brunmair and Richter 2019).
+   *  - No more than NEW_MAX new places a game while there are others to go over.
+   * stats: {LU: {seen, right, last: true/false, run: right in a row (once a game at most), box: how many times running it was right
+   *  when it came round, due: the turn it's next ready, mix: {MK: 2} what you tapped instead}}. Mastered = right twice running. */
+  var MASTER = 2, NEW_MAX = 5, NEW_MIN = 3, TRIES = 3;
+  var GAPS = [1, 1, 3, 7, 14, 30, 60, 120];      // turns until it's ready again, by box
+  function turn(games, d) { d = d || new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) + (games || 0); }
   function runOf(s) {
     if (!s || !s.last) return 0;
     if (s.run != null) return s.run;
     return s.right === s.seen ? s.seen : 1;      // answers from before the run was kept
   }
   function isMastered(s) { return runOf(s) >= MASTER; }
+  // answers from before this was kept have no due turn: they're ready now
+  function isDue(s, now) { return !!s && s.seen > 0 && (s.due == null || s.due <= now); }
   function mastered(stats, codes) { return codes.filter(function (c) { return isMastered(stats[c]); }).length; }
-  function record(stats, code, right) {
-    var s = stats[code] || { seen: 0, right: 0 }, run = runOf(s);
-    s.seen++; if (right) s.right++;
-    s.last = !!right; s.run = right ? run + 1 : 0;
+  function due(stats, codes, now) { return codes.filter(function (c) { return isDue(stats[c], now); }); }
+  function record(stats, code, right, how) {
+    how = how || {};
+    var now = how.turn == null ? turn(0) : how.turn;
+    var s = stats[code] || { seen: 0, right: 0 }, run = runOf(s), wasDue = !s.seen || isDue(s, now);
+    if (!how.retry) { s.seen++; if (right) s.right++; }
+    if (!right) {
+      s.run = 0; s.box = 0; s.due = now;
+      if (how.tapped && how.tapped !== code) { s.mix = s.mix || {}; s.mix[how.tapped] = (s.mix[how.tapped] || 0) + 1; }
+    } else if (how.retry) {                      // another go in the same game: it's back, but not proved until another game
+      s.run = Math.max(run, 1);
+      if (wasDue) s.due = now + 1;
+    } else {
+      s.run = run + 1;
+      if (wasDue) { s.box = (s.box || 0) + 1; s.due = now + GAPS[Math.min(s.box, GAPS.length - 1)]; }
+      if (s.run >= MASTER) delete s.mix;
+    }
+    s.last = !!right;
     stats[code] = s;
     return s;
   }
+  // what it's most often mixed up with
+  function mixedWith(s) {
+    var m = (s && s.mix) || {};
+    return Object.keys(m).sort(function (a, b) { return m[b] - m[a]; })[0] || null;
+  }
 
-  // n areas for a game, none twice; misses, new ones and ones not mastered yet are likelier
-  function makeRound(world, stats, n, rand, codes) {
+  function shuffle(list, rand) {
+    list = list.slice();
+    for (var i = list.length - 1; i > 0; i--) { var j = Math.floor(rand() * (i + 1)), t = list[i]; list[i] = list[j]; list[j] = t; }
+    return list;
+  }
+
+  // n areas for a game, none twice
+  function makeRound(world, stats, n, rand, codes, now) {
     rand = rand || Math.random;
     stats = stats || {};
-    var pool = (codes || RANK).map(function (c) {
-      var s = stats[c], w = !s || !s.seen ? 4 : s.last === false ? 5 : isMastered(s) ? 1 : 3;
-      return { c: c, w: w };
+    if (now == null) now = turn(0);
+    var pool = shuffle(codes || RANK, rand), out = [], pairs = [];
+    function missed(c) { var s = stats[c]; return s.last === false || (s.box === 0 && !isMastered(s)); }
+    function dueOf(c) { return stats[c].due == null ? -1 : stats[c].due; }
+    function sooner(a, b) { return dueOf(a) - dueOf(b); }
+    function add(list, most) { list.forEach(function (c) { if (most > 0 && out.length < n && out.indexOf(c) < 0) { out.push(c); most--; } }); }
+    var fresh = pool.filter(function (c) { return !stats[c] || !stats[c].seen; });
+    var seen = pool.filter(function (c) { return fresh.indexOf(c) < 0; });
+    var weak = seen.filter(missed), rest = seen.filter(function (c) { return !missed(c); });
+    var review = rest.filter(function (c) { return isDue(stats[c], now); }).sort(sooner);
+    var early = rest.filter(function (c) { return !isDue(stats[c], now); })
+      .sort(function (a, b) { return isMastered(stats[a]) - isMastered(stats[b]) || sooner(a, b); });
+    add(weak.concat(review), n - Math.min(NEW_MIN, fresh.length));
+    out.slice().forEach(function (c) {           // and what it gets mixed up with
+      var x = mixedWith(stats[c]);
+      if (!x || pool.indexOf(x) < 0 || pairs.length >= 2) return;
+      if (out.indexOf(x) < 0 && out.length >= n) return;
+      if (pairs.some(function (p) { return p.indexOf(c) >= 0 || p.indexOf(x) >= 0; })) return;
+      add([x], 1); pairs.push([c, x]);
     });
-    var out = [];
-    while (out.length < n && pool.length) {
-      var total = pool.reduce(function (t, p) { return t + p.w; }, 0), r = rand() * total, i = 0;
-      while (i < pool.length - 1 && (r -= pool[i].w) >= 0) i++;
-      out.push(pool[i].c); pool.splice(i, 1);
-    }
+    add(fresh, NEW_MAX);
+    add(early, n);
+    add(fresh, n);
+    out = shuffle(out, rand);
+    pairs.forEach(function (p) {
+      out.splice(out.indexOf(p[1]), 1);
+      out.splice(out.indexOf(p[0]) + 1, 0, p[1]);
+    });
     return out;
+  }
+
+  // After a miss at list[i]: the same place again 3 questions on. Near the end of a game there aren't 3 left, so one or two you
+  // got right go in between (a gap is what makes the second go worth having). Gives up after 3 goes in a game.
+  function requeue(list, i, rand) {
+    var q = list[i], goes = list.slice(0, i + 1).filter(function (x) { return x.c === q.c; }).length;
+    if (goes >= TRIES || list.slice(i + 1).some(function (x) { return x.c === q.c; })) return false;
+    var ahead = list.length - 1 - i;
+    if (ahead < 2) {
+      var used = list.slice(i).map(function (x) { return x.c; });
+      shuffle(list.slice(0, i).filter(function (x) { return x.right && !x.retry && used.indexOf(x.c) < 0; }), rand || Math.random)
+        .slice(0, 2 - ahead).forEach(function (x) { list.push({ c: x.c, kind: x.kind, retry: true, warm: true }); });
+    }
+    list.splice(Math.min(i + 4, list.length), 0, { c: q.c, kind: q.kind, retry: true });
+    return true;
+  }
+
+  // how the letters fit the name, for the ones that don't just start with them
+  var HOOKS = {
+    E: 'E is for East.', N: 'N is for North.', W: 'W is for West.', SE: 'SE is for South East.', SW: 'SW is for South West.', NW: 'NW is for North West.',
+    EC: 'EC is for Eastern Central.', WC: 'WC is for Western Central.', DG: 'DG is for Dumfries and Galloway.', FY: 'FY is for the Fylde, the coast round Blackpool.',
+    IG: 'IG is for Ilford and BarkinG.', ME: 'ME is for Medway, the river through Rochester.', SM: 'SM is for Sutton and Morden.',
+    TD: 'TD is for Tweeddale, the valley of the River Tweed.', TS: 'TS is for Teesside.', UB: 'UB is for Uxbridge.', ZE: 'ZE is for Zetland, the old name for Shetland.',
+    HS: 'HS is for the HebrideS.', SP: 'SP: think of Salisbury Plain.',
+  };
+  function hook(area) {
+    if (HOOKS[area.c]) return { text: HOOKS[area.c] };
+    var up = area.n.toUpperCase(), at = -1, marks = area.c.split('').map(function (l) {
+      var word = up.slice(at + 1).search(new RegExp('\\b' + l));       // the start of a word if it can be (Milton Keynes)
+      at = word >= 0 ? at + 1 + word : up.indexOf(l, at + 1);
+      return at;
+    });
+    return marks.indexOf(-1) < 0 ? { marks: marks } : { text: '' };
+  }
+
+  // the areas that touch this one (their shapes share corners)
+  function neighbours(world, area) {
+    var keys = {};
+    area.s.forEach(function (poly) { poly.forEach(function (r) { r.forEach(function (p) { keys[p[0] + ',' + p[1]] = 1; }); }); });
+    return world.areas.filter(function (a) {
+      return a !== area && a.s.some(function (poly) { return poly.some(function (r) { return r.some(function (p) { return keys[p[0] + ',' + p[1]]; }); }); });
+    });
+  }
+  function bearing(lng1, lat1, lng2, lat2) {
+    var x = (lng2 - lng1) * Math.cos((lat1 + lat2) / 2 * Math.PI / 180) * KM_LNG, y = (lat2 - lat1) * KM_LAT;
+    return ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round((Math.atan2(x, y) * 180 / Math.PI + 360) / 45) % 8];
   }
 
   function byCode(world, code) {
@@ -180,7 +290,8 @@
 
   var api = { areaOf: areaOf, locate: locate, distanceKm: distanceKm, nearestTown: nearestTown, points: points, miles: miles,
     whereWords: whereWords, judge: judge, makeRound: makeRound, byCode: byCode, name: name, km: km,
-    RANK: RANK, STEPS: STEPS, chosen: chosen, batch: batch, isMastered: isMastered, mastered: mastered, record: record };
+    RANK: RANK, STEPS: STEPS, chosen: chosen, batch: batch, isMastered: isMastered, mastered: mastered, record: record,
+    due: due, turn: turn, placeName: placeName, mixedWith: mixedWith, requeue: requeue, hook: hook, neighbours: neighbours, bearing: bearing };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.PostcodeGame = api;
 })(this);
