@@ -114,6 +114,7 @@ button { font:inherit; cursor:pointer }
   .pm-res { gap:.45rem; margin-bottom:.9rem } .pm-res .verdict { font-size:1.35rem } .pm-res .pts { font-size:1.2rem } .pm-res p { font-size:1rem }
   .pm-res .key { flex-direction:column; gap:.25rem; font-size:.85rem }
   .pm-tip { text-align:left; font-size:.92rem; margin-bottom:.8rem }
+  .pm-tip-next { margin:.7rem 0 0 }
   body > .pm-over { grid-row:4 / -1; position:static; padding:0 0 1.2rem; background:none; backdrop-filter:none }
   body > .pm-over .pm-card { max-width:none; box-shadow:none }
   .pm-lbl { font-size:1.1rem } .pm-lbl.pm-lbl-you { font-size:.95rem } .pm-lbl.pm-lbl-by { font-size:.82rem }
