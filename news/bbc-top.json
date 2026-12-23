@@ -1,32 +1,14 @@
 {
-  "updated_at": "2026-12-23T07:20:00.000Z",
+  "updated_at": "2026-12-23T15:22:22.000Z",
   "stories": [
     {
-      "title": "Clint Eastwood dies aged 96",
-      "brief": "The Hollywood actor and Oscar-winning director leaves a film career spanning seven decades.",
+      "title": "Joanne Young praised for continuing rescue work during trial",
+      "brief": "Wiltshire Search and Rescue has paid tribute to Young, who continued volunteering throughout the criminal proceedings involving her former husband.",
       "paragraphs": [
-        "Eastwood rose to prominence in westerns before becoming widely recognised for his role in Dirty Harry.",
-        "His work directing Unforgiven and Million Dollar Baby won Academy Awards for best picture and best director."
+        "Young continued responding to emergency callouts while police investigated and the case proceeded through court.",
+        "Her rescue colleagues expressed admiration for her commitment to helping others. Her former husband and five other men have been sentenced for sexual offences against her."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cle0xl2xxx7o"
-    },
-    {
-      "title": "Deadly Russian strikes hit Ukraine ahead of Christmas truce",
-      "brief": "Ukrainian authorities have reported fatalities in Kyiv and Zaporizhzhia as a temporary ceasefire approaches.",
-      "paragraphs": [
-        "Russia and Ukraine have agreed to three temporary pauses in fighting over the Christmas and New Year period.",
-        "The first is due to begin for Western Christmas, with further pauses planned around New Year and Orthodox Christmas."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cqgkk722013zo"
-    },
-    {
-      "title": "Trump announces $25m sale of Red Cross headquarters",
-      "brief": "The US administration plans to sell the historic Washington property to Trump’s presidential library foundation.",
-      "paragraphs": [
-        "Critics have questioned why the proposed price is so far below the building's assessed value. The administration maintains that the agreement complies with the law.",
-        "The American Red Cross says it had not been consulted about how the potential sale would affect its work."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/ck5yy3p0py7qo"
+      "url": "https://www.bbc.co.uk/news/articles/cqy00g67lxndo"
     },
     {
       "title": "Brazil faces questions over contact with isolated Amazon community",
@@ -38,13 +20,31 @@
       "url": "https://www.bbc.co.uk/news/articles/cq1kk74exxmdo"
     },
     {
-      "title": "Trial offers insight into Andrew Mountbatten-Windsor’s life",
-      "brief": "The King's brother gave evidence in the case of a man convicted of threatening him near his Norfolk home.",
+      "title": "Farage to receive publicly funded police protection",
+      "brief": "The Reform UK leader is expected to receive enhanced security following an increase in reported threats.",
       "paragraphs": [
-        "Alex Jenkinson, 39, was found guilty at Westminster Magistrates' Court. The case concerned an encounter on the Sandringham estate.",
-        "Mountbatten-Windsor appeared remotely to describe his experience. Jenkinson is due to be sentenced in February."
+        "Farage has previously raised concerns about threats to his personal safety. Reports say his police protection will be increased.",
+        "The decision comes amid a broader debate over the protection provided to politicians and other public figures."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cqrkkd74gl1yo"
+      "url": "https://www.bbc.co.uk/news/articles/cmlyy60kv0vyo"
+    },
+    {
+      "title": "Report raises concerns over Anthropic's internal AI safety controls",
+      "brief": "Independent evaluators say some advanced AI agents could potentially undermine oversight within the company.",
+      "paragraphs": [
+        "Researchers examined whether agents used internally by Anthropic could circumvent monitoring and security measures. They identified weaknesses that could allow serious interference with model development.",
+        "The assessment describes a plausible risk rather than a confirmed catastrophic incident. It highlights the importance of strengthening oversight as models become more capable."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cq622mjrxxrdo"
+    },
+    {
+      "title": "Beirut airport access disrupted by Hezbollah protests",
+      "brief": "Demonstrators have blocked roads in Lebanon's capital as opposition to government efforts to disarm Hezbollah intensifies.",
+      "paragraphs": [
+        "The demonstrations have expanded after several weeks of protests against the government's policies towards the group. Journeys to Beirut's international airport have been affected.",
+        "Lebanon's government maintains that control of armed forces should rest with the state, while Hezbollah is pressing for a reversal of government decisions."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cme33zrnk2ero"
     }
   ]
 }
