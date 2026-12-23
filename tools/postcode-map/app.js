@@ -91,10 +91,15 @@
 
   // A second click or tap on the area you've picked is the guess (detailedfoil, 23 Dec 2026). A mouse can double-click; on a touch
   // screen a second tap straight after the first is ignored, as it's more likely a slip, or a try at zooming in.
-  var pickedAt = 0, SLIP = { mouse: 60, touch: 350 };
+  // On the answer, a click anywhere on the map goes on to the next place (same day: "third click should go to next"), but not one in
+  // the first half second, so clicking quickly to guess can't skip the answer; nor does a double click there pick the next place.
+  var pickedAt = 0, answeredAt = 0, askedAt = 0, SLIP = { mouse: 60, touch: 350, answer: 500, asked: 350 };
   function place(latlng, ev) {
-    if (!game || game.answered || !$('over').hidden) return;
-    var a = G.locate(world, latlng.lng, latlng.lat), now = Date.now();
+    if (!game || !$('over').hidden) return;
+    var now = Date.now();
+    if (game.answered) { if (now - answeredAt >= SLIP.answer) { askedAt = now; next(); } return; }
+    if (now - askedAt < SLIP.asked) return;
+    var a = G.locate(world, latlng.lng, latlng.lat);
     // in the sea there's no area, so it's the same spot, give or take a fingertip
     if (tapped && (a ? a.c === selCode : !selCode && map.latLngToContainerPoint(latlng).distanceTo(map.latLngToContainerPoint(tapped)) < 24)) {
       var mouse = ev && ev.pointerType ? ev.pointerType === 'mouse' : window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -152,7 +157,7 @@
     if (!game || game.answered || !tapped) return;
     var q = game.list[game.i], a = G.byCode(world, q.c);
     var r = G.judge(world, a, tapped.lng, tapped.lat);
-    game.answered = true;
+    game.answered = true; answeredAt = Date.now();
     clearPick();
     q.right = r.right;
     if (!q.retry) { game.total += r.points; game.results.push({ c: a.c, r: r }); }
@@ -183,7 +188,8 @@
       (again ? '<p class="mix">This one will come back in a moment.</p>' : '') +
       '<div class="key"><span><i style="background:#3cb37a"></i>' + esc(lbl(a)) + ', the answer</span>' +
       (you ? '<span><i style="border:2px dashed #e8590c"></i>' + esc(lbl(you)) + ', where you tapped</span>' : '') + '</div></div>' +
-      '<button type="button" class="pm-btn" id="next">' + (game.i + 1 < game.list.length ? 'Next' : 'See your score') + '</button></div>';
+      '<button type="button" class="pm-btn" id="next">' + (game.i + 1 < game.list.length ? 'Next' : 'See your score') + '</button>' +
+      (wide.matches ? '<p class="pm-tip pm-tip-next">Or click anywhere on the map.</p>' : '') + '</div>';
     $('bar').innerHTML = html;
     $('next').onclick = next;
     showAsk(); score();
@@ -238,7 +244,7 @@
     $('over').innerHTML = '<div class="pm-card"><h2>' + (POSTCODES ? 'Where\u2019s that postcode?' : 'Where\u2019s that place?') + '</h2>' +
       (POSTCODES ? '<p>You get a postcode area, like <b>LU</b> (the letters at the start: LU7 is in LU), or the place it\u2019s named after, like <b>Luton</b>. '
         : '<p>You get a place, like <b>Luton</b>. ') +
-      'Tap as close to it as you can on the map of Great Britain, then tap the same place again (or press Guess).</p>' +
+      'Tap as close to it as you can on the map of Great Britain, then tap the same place again (or press Guess). Once you\u2019ve seen the answer, tap the map for the next one.</p>' +
       '<p class="muted small">Inside its area scores 1,000. Outside, the further away the fewer points. ' + ROUNDS + ' places a game.' + (POSTCODES ? ' Pick Postcodes, Place names or Mixed at the top, any time.' : '') + '</p>' +
       '<p class="muted small"><b>The 20 biggest first, then outwards:</b> the numbers along the top are how many places you get. Each step after 20 adds places next to ones you\u2019ve had. ' +
       'Right twice running is mastered, and fills the green line.</p>' +
