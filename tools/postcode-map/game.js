@@ -12,8 +12,8 @@
  *  makeRound(world, stats, n, rand, codes, turn) -> the areas for a game: n of them, out of codes (all of them if left out);
  *                                  ones you missed, then ones ready to come round again, a few new ones, then the rest
  *  requeue(list, i, rand)       -> after a miss at i: puts it back in the game a few questions later
- *  RANK, STEPS                  -> the areas with the biggest places first, and how many the bar along the top can include
- *  chosen(level), batch(level)  -> the biggest `level` areas, and just the ones that step added
+ *  RANK, STEPS                  -> the areas in the order to learn them (the 20 biggest, then outwards), and how many the bar along the top can include
+ *  chosen(level), batch(level)  -> the first `level` areas, and just the ones that step added
  *  record(stats, code, right, how) -> notes an answer (how: {turn, retry, tapped}); mastered(stats, codes) counts the ones right
  *                                  twice running, due(stats, codes, turn) the ones ready to come round again
  *  placeName(area)              -> its name with no postcode letters in it
@@ -128,19 +128,20 @@
     };
   }
 
-  // Biggest places first (detailedfoil, 22 Dec 2026), one line per step of the bar. Roughly the population of the town each
-  // area is named after and what's built up round it (Wikipedia's list of UK urban areas), then by eye: inner London is kept together
-  // (compass letters, best learnt as a set), and the outer London boroughs and the most rural areas come last.
+  // One line per step of the bar. The first 20 are the biggest cities (detailedfoil, 22 Dec 2026) and stay as they are (23 Dec: "keep the
+  // first 10 the same as i got them", then "actually keep the first 20"). After that each step grows outwards: the next biggest place that touches one already in
+  // (23 Dec: "i find it easier to learn new places that are next to ones i already know"). Inner London is kept together as the
+  // fourth step, reached through St Albans and Enfield; the islands come last. A test checks each place touches an earlier one.
   var BATCHES = [
     'B M LS G L NE S BS EH CF',
     'NG LE BN SO PO BH CV ST HU PL',
-    'EC WC E SE SW W NW N DE SA',
-    'BD AB NR MK LU RG TS SR NN PR',
-    'SS WV NP ME SN IP OX PE CB DD',
-    'YO GL EX SL WA FY CO LN DN TF',
-    'BB WN BL HD OL SK TQ CM WR BA CH CT WF ML IV PH CR CA SY TR',
-    'HX DY WS PA WD LA DL DH GU SG HP AL HG CW SP HR TA KY KA FK',
-    'BR EN HA IG RM KT SM TW UB DA RH TN DT DG LL LD TD HS KW ZE',
+    'DE SA BD RG SR TS NN MK LU PR',
+    'AL EN N NW W SW SE E EC WC',
+    'WV NP SN OX PE NR IP CB YO GL',
+    'EX SL WA FY CO LN DN TF BB WN',
+    'BL HD OL SK TQ CM SS ME WR BA CH CT WF ML CR CA SY TR HX DY',
+    'WS PA PH AB DD IV WD LA DL DH GU SG HP HG CW SP HR TA KY KA',
+    'FK BR HA IG RM KT SM TW UB DA RH TN DT DG LL LD TD KW HS ZE',
   ].map(function (b) { return b.split(' '); });
   var RANK = [].concat.apply([], BATCHES);
   var STEPS = BATCHES.map(function (b, i) { return BATCHES.slice(0, i + 1).reduce(function (t, x) { return t + x.length; }, 0); });
@@ -159,7 +160,7 @@
    *  - No more than NEW_MAX new places a game while there are others to go over.
    * stats: {LU: {seen, right, last: true/false, run: right in a row (once a game at most), box: how many times running it was right
    *  when it came round, due: the turn it's next ready, mix: {MK: 2} what you tapped instead}}. Mastered = right twice running. */
-  var MASTER = 2, NEW_MAX = 5, NEW_MIN = 3, TRIES = 3;
+  var MASTER = 2, NEW_MAX = 5, NEW_MIN = 3, TRIES = 3, KEPT = 20;
   var GAPS = [1, 1, 3, 7, 14, 30, 60, 120];      // turns until it's ready again, by box
   function turn(games, d) { d = d || new Date(); return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5) + (games || 0); }
   function runOf(s) {
@@ -205,7 +206,10 @@
   }
 
   // new places in the order to bring them in: touching a mastered one first, then the nearest to one; as they come if none is mastered
+  // the first 20 (KEPT) are left out of this: they just come in any order, before the rest
   function nearKnown(world, stats, fresh) {
+    var first = fresh.filter(function (c) { return RANK.indexOf(c) < KEPT; });
+    if (first.length) return first.concat(nearKnown(world, stats, fresh.filter(function (c) { return first.indexOf(c) < 0; })));
     var known = RANK.filter(function (c) { return isMastered(stats[c]); }).map(function (c) { return byCode(world, c); });
     if (!known.length) return fresh;
     var far = {};

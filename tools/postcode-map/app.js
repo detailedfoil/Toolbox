@@ -215,7 +215,7 @@
         : '<p>You get a place, like <b>Luton</b>. ') +
       'Tap as close to it as you can on the map of Great Britain, then Guess.</p>' +
       '<p class="muted small">Inside its area scores 1,000. Outside, the further away the fewer points. ' + ROUNDS + ' places a game.' + (POSTCODES ? ' Pick Postcodes, Place names or Mixed at the top, any time.' : '') + '</p>' +
-      '<p class="muted small"><b>Biggest places first:</b> the numbers along the top are how many places you get. Start with 10, then add more. ' +
+      '<p class="muted small"><b>The 20 biggest first, then outwards:</b> the numbers along the top are how many places you get. Each step after 20 adds places next to ones you\u2019ve had. ' +
       'Right twice running is mastered, and fills the green line.</p>' +
       '<details class="pm-how"><summary>How it helps you remember</summary><ul>' +
       '<li><b>Play whenever you like.</b> The game keeps track and picks what you need most.</li>' +
