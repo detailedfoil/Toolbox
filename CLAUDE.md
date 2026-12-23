@@ -625,6 +625,7 @@ explain changes in plain English and say what they'll see.
   end it shows the whole game, green and orange.
   Best scores are per step (`pcm-bests`); `pcm-best` is the best of any, for the Product Learning tile. A phone on its side puts everything down the left and the map on the right. The area
   borders always show on the map, with no names (detailedfoil, 17 Dec 2026; a tick box to hide them was taken off). With a mouse, the area under it lights up light blue; the area you tap or click turns darker blue (the pick, before Guess) (detailedfoil, 17 Dec 2026: lighter for hover, darker for selected). Leaflet (from `area-map/leaflet/`) with no tiles, the shapes on a canvas.
+  A second click or tap on the picked area (or the same spot, in the sea) guesses it, as well as the Guess button and Enter (detailedfoil, 23 Dec 2026); on a touch screen a second tap within 0.35 s is ignored (`SLIP` in app.js).
   `data/areas.json` is made by `.github/postcode-map/make-areas.mjs` from Wikipedia's postcode district maps (via
   github.com/missinglink/uk-postcode-polygons, OpenStreetMap data, ODbL: the page credits it) joined into areas and simplified;
   area names are in `.github/postcode-map/names.json`, towns from the Screwfix store list plus Natural Earth's cities

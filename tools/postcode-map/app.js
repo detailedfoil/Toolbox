@@ -1,5 +1,5 @@
 /* Postcode Map: the page. A postcode area (LU) or the place it's named after (Luton) comes up; tap the map where it is,
- * then Guess. The result says where you tapped (the nearest town and its postcode area), shows the right area in green
+ * then tap the same area again, or Guess. The result says where you tapped (the nearest town and its postcode area), shows the right area in green
  * and how far out you were. 10 a game. Great Britain only (no BT, Northern Ireland).
  * game.js has the rules and sums. The bar along the top says how many places to include, biggest first (detailedfoil, 22 Dec 2026).
  * How it helps you remember (spacing, second goes, mix-ups) is explained in game.js.
@@ -47,7 +47,7 @@
     home(false);
     // the map's box changes size as the bars above and below it change: keep Leaflet in step
     if (window.ResizeObserver) new ResizeObserver(function () { map.invalidateSize(false); }).observe($('map'));
-    map.on('click', function (e) { place(e.latlng); });
+    map.on('click', function (e) { place(e.latlng, e.originalEvent); });
     map.on('moveend', placeNames);
     // with a mouse, the area under it lights up (detailedfoil, 17 Dec 2026); the one you've picked stays lit, darker
     if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -89,13 +89,26 @@
   function clearPick() { hover(null); select(null); }
   function clearMarks() { named = null; unname(); marks.forEach(function (m) { map.removeLayer(m); }); marks = []; }
 
-  function place(latlng) {
+  // A second click or tap on the area you've picked is the guess (detailedfoil, 23 Dec 2026). A mouse can double-click; on a touch
+  // screen a second tap straight after the first is ignored, as it's more likely a slip, or a try at zooming in.
+  var pickedAt = 0, SLIP = { mouse: 60, touch: 350 };
+  function place(latlng, ev) {
     if (!game || game.answered || !$('over').hidden) return;
+    var a = G.locate(world, latlng.lng, latlng.lat), now = Date.now();
+    // in the sea there's no area, so it's the same spot, give or take a fingertip
+    if (tapped && (a ? a.c === selCode : !selCode && map.latLngToContainerPoint(latlng).distanceTo(map.latLngToContainerPoint(tapped)) < 24)) {
+      var mouse = ev && ev.pointerType ? ev.pointerType === 'mouse' : window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (now - pickedAt >= (mouse ? SLIP.mouse : SLIP.touch)) guess();
+      return;
+    }
+    pickedAt = now;
     tapped = latlng;
-    select(G.locate(world, latlng.lng, latlng.lat));
+    select(a);
     if (!pin) pin = L.marker(latlng, { icon: L.divIcon({ className: 'pm-pin', html: PIN, iconSize: null }), interactive: false, keyboard: false }).addTo(map);
     else pin.setLatLng(latlng);
     var b = $('go'); if (b) { b.disabled = false; b.textContent = 'Guess'; }
+    var tip = $('bar').querySelector('.pm-tip');
+    if (tip) tip.textContent = (wide.matches ? 'Click' : 'Tap') + ' the same place again to guess, or pick another.';
   }
 
   /* ---------- a game ---------- */
@@ -225,7 +238,7 @@
     $('over').innerHTML = '<div class="pm-card"><h2>' + (POSTCODES ? 'Where\u2019s that postcode?' : 'Where\u2019s that place?') + '</h2>' +
       (POSTCODES ? '<p>You get a postcode area, like <b>LU</b> (the letters at the start: LU7 is in LU), or the place it\u2019s named after, like <b>Luton</b>. '
         : '<p>You get a place, like <b>Luton</b>. ') +
-      'Tap as close to it as you can on the map of Great Britain, then Guess.</p>' +
+      'Tap as close to it as you can on the map of Great Britain, then tap the same place again (or press Guess).</p>' +
       '<p class="muted small">Inside its area scores 1,000. Outside, the further away the fewer points. ' + ROUNDS + ' places a game.' + (POSTCODES ? ' Pick Postcodes, Place names or Mixed at the top, any time.' : '') + '</p>' +
       '<p class="muted small"><b>The 20 biggest first, then outwards:</b> the numbers along the top are how many places you get. Each step after 20 adds places next to ones you\u2019ve had. ' +
       'Right twice running is mastered, and fills the green line.</p>' +
