@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-23T12:09:17.681Z",
-  "count": 1254,
+  "updated": "2026-12-24T10:18:30.398Z",
+  "count": 1257,
   "note": "Written by .github/tp-products/check.mjs. n = name on travisperkins.co.uk, c = its category (categories.json), p = photo saved in ../photos. brands = makes that start a name",
   "brands": ["abbey","abode","aco","acrypol","adey","aico","alusplash","ancon","appleby","ariel","armitage","armorgard","armour","armstead","aston","azpects","bahco","bathrooms","beko","belle","bg","bic","big","blum","bostik","breathe","bristan","british","broadfix","bs","bulldog","bwt","calder","caldew","carlisle","catnic","cda","cedral","centurion","cheshire","cladco","claremont","clark","climaflex","coo","coxdome","crabtree","croydex","crystal","cuprinol","danfoss","deanta","dewalt","didsbury","dowsil","drayton","duck","dulux","einhell","embrass","energizer","envirovent","era","essence","eurocell","everbuild","expamet","fakro","falcon","fernco","fernox","festool","fillcrete","floplast","fluidmaster","forest","forgefix","franke","frog","garador","gatemate","global","grabo","grant","grettz","gripsure","grohe","haemmerlin","hafele","hamilton","hammerite","hansgrohe","hawksmoor","hepworth","hg","hib","hikoki","homelux","honeywell","hyco","ibstock","ideal","iko","insinkerator","irwin","isover","jci","jg","jigtech","jsp","karcher","keepsafe","knauf","kronospan","kudos","kudox","lathams","leisure","licktools","lpd","luceco","lutec","luxigraze","makita","manor","manthorpe","marley","marshalls","masterplug","maverick","maxam","mcalpine","metabo","methven","milwaukee","minotaur","mira","mitras","mk","mudfords","multipanel","ndc","nebo","neff","oakey","opella","osmadrain","ox","oxfordshire","paslode","pavetuf","piranha","pitacs","plasson","polycell","polypipe","premdor","proguard","prosolve","punk","ragni","ram","rangemaster","rawlplug","roca","rockforce","rockwool","rom","ronseal","rothenberger","rothley","roughneck","sadolin","safeguard","salamander","samsung","sandtex","saniflo","scruffs","senco","sensio","sentinel","setcrete","sika","simpson","smiths","soudal","spacepro","spax","squire","stabila","stanley","stelrad","stihl","stockholm","stormguard","strata","sts","stuart","suburban","supagrow","superfoil","supreme","taktec","talon","tradeline","travis","trend","triton","twyford","tyvek","ulti","ultracrete","ultragrime","unilin","vauth","velux","vitrex","wavin","weberwall","wedi","wednesbury","werner","wienerberger","wilsonart","wonder","woodpecker","worcester","yale","zenith","zinsser"],
   "products": {
@@ -171,6 +171,7 @@
     "211601": {"n":"Fernco AFABC Anti-Flood Air Brick Cover Fits 9x3\"","c":"brickwork-ventilation","at":"2026-12-15","p":1},
     "211858": {"n":"Abode Orcus Dual Lever Filter Monobloc Mixer Tap Chrome AT2072","c":"filter-taps","at":"2026-12-15","p":1},
     "211913": {"n":"Abode Ophelia Single Lever PO Spray Tap Chrome and Black","c":"pull-out-taps","at":"2026-12-15","p":1},
+    "212024": {"n":"Trend Heavy Duty Inflatable Wedge","c":"multi-tools-blades-and-accessories","at":"2026-12-24","p":1},
     "212065": {"n":"Minotaur Water Pump Pliers Single 300mm","c":"pliers","at":"2026-12-15","p":1},
     "212066": {"n":"Minotaur Wire Brush Set","c":"brushes-and-brooms","at":"2026-12-15","p":1},
     "212070": {"n":"Minotaur Long Nose Pliers (200mm / 8\")","c":"pliers","at":"2026-12-15","p":1},
@@ -366,6 +367,7 @@
     "322907": {"n":"Sawn Timber Regularised Treated C24 75mm x 150mm x 4.8m","c":"cls-studwork-timber","at":"2026-12-15","p":1},
     "323613": {"n":"Single Panel Bath Screen 1400 x 750mm","c":"bath-screens","at":"2026-12-15","p":1},
     "324678": {"n":"Bosch PRO Multi Material PC Plus Hole Saw 32 mm","c":"hole-saws-and-arbours","at":"2026-12-15","p":1},
+    "324721": {"n":"Bosch PRO ACZ 85 RT3 Multi Tool Blade, 85 x 2.5 mm","c":"multi-tools-blades-and-accessories","at":"2026-12-24","p":1},
     "324958": {"n":"DeWalt 18V Xr Bl Oscillating Tool 1 x 4.0AH Battery Charger & Kitbox DCS355m1-G","c":"multi-tools","at":"2026-12-16","p":1},
     "325223": {"n":"Marshalls Modal X Textured Block Paving Light Granite Project Pack","c":"contemporary-block-paving","at":"2026-12-15","p":1},
     "325524": {"n":"Karcher Pressure Washer - HD7/12","c":"cleaning-and-floor-preparation-hire","at":"2026-12-15","p":1},
@@ -945,6 +947,7 @@
     "806002": {"n":"Wonder Grip WG-155HY U-FEEL Glove Size 9 (L)","c":"work-gloves","at":"2026-12-15","p":1},
     "806973": {"n":"Skirting Board Timber Bullnosed Standard 19mm x 100mm - Finished Size 14.5mm x 94mm","c":"skirting-boards","at":"2026-12-15","p":1},
     "808788": {"n":"Schneider Drayton LWC1 16 Way Wiring Centre","c":"junction-boxes","at":"2026-12-15","p":1},
+    "808831": {"n":"Smart Starlock 6pc Blade Set","c":"multi-tools-blades-and-accessories","at":"2026-12-24","p":1},
     "809480": {"n":"Danfoss HP22 Motorised Valve & Actuator 22mm","c":"motorised-valves","at":"2026-12-15","p":1},
     "810478": {"n":"Osma Waste push-fit plain ended pipe black 40mm 3 Metre","c":"push-fit-waste-pipe","at":"2026-12-15","p":1},
     "811776": {"n":"Stormguard heavy duty aluminium door surround seal","c":"seals-and-draught-excluders","at":"2026-12-15","p":1},
