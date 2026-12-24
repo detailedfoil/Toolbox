@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-24T07:19:56.000Z",
+  "updated_at": "2026-12-24T15:17:18.000Z",
   "stories": [
     {
-      "title": "Christmas truce between Russia and Ukraine begins",
-      "brief": "The two countries have agreed to pause fighting for 48 hours after renewed Russian strikes on Ukraine.",
+      "title": "Ukraine and European allies seek longer Christmas ceasefire",
+      "brief": "Kyiv and several European governments want the current two-day truce with Russia extended until at least 8 January.",
       "paragraphs": [
-        "Both governments say they intend to honour the holiday agreement, while warning that they will respond if it is breached.",
-        "Two further temporary truces are planned over New Year and Orthodox Christmas, with US backing. A lasting peace agreement remains unresolved."
+        "President Volodymyr Zelensky has proposed joining the three separate holiday ceasefires into one uninterrupted pause in the fighting.",
+        "Britain, France, Germany, Italy, Poland and EU leaders support the proposal and say it could create an opening for lasting peace negotiations. Russia has not agreed to the extension."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c9m228j70d4go"
+      "url": "https://www.bbc.co.uk/news/articles/cmvggevxrdzno"
     },
     {
       "title": "UK extends drone restrictions to 155 more defence sites",
@@ -20,6 +20,15 @@
       "url": "https://www.bbc.co.uk/news/articles/c39wwrknqlg8o"
     },
     {
+      "title": "Hospital flu numbers fall but NHS pressure persists",
+      "brief": "English hospitals cared for more than 5,300 flu patients a day last week, despite a decline in the number of cases.",
+      "paragraphs": [
+        "The latest figures show flu remains widespread as Christmas approaches, with around 2,000 Covid patients also admitted to hospitals in England.",
+        "The NHS is still managing substantial winter demand. The government has announced £30m to help patients who can safely leave hospital return home."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/c6lyy0lzdee0o"
+    },
+    {
       "title": "Remembering notable figures who died in 2026",
       "brief": "The BBC looks back at influential people from entertainment, politics and public life who died this year.",
       "paragraphs": [
@@ -29,22 +38,13 @@
       "url": "https://www.bbc.co.uk/news/articles/cm1j6e1w00pko"
     },
     {
-      "title": "Church of England faces shortage of senior bishops",
-      "brief": "Around a quarter of diocesan bishop roles are vacant, prompting criticism of how new church leaders are chosen.",
+      "title": "Mother warns of unauthorised fundraiser using son's story",
+      "brief": "A woman raising money for her seriously ill six-year-old has discovered an online appeal she says was created without her permission.",
       "paragraphs": [
-        "Senior clergy have voiced concerns that disagreements within the nomination process are contributing to long delays.",
-        "The Crown Nominations Commission identifies candidates for these posts, bringing together local and national church representatives."
+        "Tate McDaid has Sanfilippo syndrome, a form of childhood dementia. His mother found videos and messages from her own appeal being used by an account impersonating her.",
+        "The charity supporting the legitimate campaign says it did not approve the other fundraiser. It cannot confirm whether the more than £100,000 displayed on that page reflects genuine donations."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c6200j57zdqxo"
-    },
-    {
-      "title": "King chooses Highgrove for Christmas broadcast",
-      "brief": "Charles III's annual Christmas address will come from his Gloucestershire home for the first time.",
-      "paragraphs": [
-        "Highgrove has particular personal significance for the King and is associated with his longstanding interest in nature and sustainability.",
-        "The Hawkstone Farmers Choir, winners of this year's Britain's Got Talent, will appear in the programme, which airs at 3pm on Christmas Day."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/c3x22ller1dno"
+      "url": "https://www.bbc.co.uk/news/articles/cm200pv5kye5o"
     }
   ]
 }
