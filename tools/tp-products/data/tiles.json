@@ -599,7 +599,7 @@
     "fibreglass-valleys": {"at":"2026-12-16","tiles":[["915427","Danelaw Group Tile Valley Trough Grey 380mm x 3m RP3","oj0kyy6/GPID_1000053062_IMG_00.jpeg"],["598849","Danelaw Low Profile Dry Fix Valley Trough 3000mm","ormlrw1/GPID_1000268595_IMG_00.jpg"]]},
     "bandsaws": {"at":"2026-12-25","tries":2,"why":"jina turned this server away (HTTP 401)"},
     "guttering-accessories": {"at":"2026-12-16","tiles":[["931290","Defender Plastic 8 Bird Spike 337x112mm","14Zg8/GPID_1000091897_IMG_00.jpeg"],["454657","Proguard Temporary Downpipe 150mm x 165m","oyy248j/GPID_1100921359_IMG_00.png"],["453644","Proguard Temporary Downpipe 300mm x 165m","oe03mgd/GPID_1100921360_IMG_00.png"],["802333","Pipe Cap Plastic Coated Wire 4in","xp88qrn/GPID_1000078568_IMG_00.jpeg"]]},
-    "construction-equipment": {"at":"2026-12-16","tries":1,"why":"page: no category heading on the page"},
+    "construction-equipment": {"at":"2026-12-25","tries":2,"why":"jina turned this server away (HTTP 401)"},
     "special-shaped-bricks": {"at":"2026-12-16","tiles":[["860265","Wienerberger Special Shape Brick Red Plinth Stretcher Pl3.2 Pack of 500","o0n455w/GPID_1000265638_IMG_00.jpeg"],["860237","Wienerberger Special Shape Brick Red 45 Deg Squint 65mm AN1.2 Pack of 500","o50lggp/GPID_1000265633_IMG_00.jpeg"]]},
     "core-drills": {"at":"2026-12-16","tiles":[["966814","Dewalt Dry Diamond Drill D21570K-LX 110V","oyyzlmj/GPID_1000208292_IMG_00.jpg"],["853852","Makita 240V Corded Diamond Core Hammer Drill 8406/2","7WXpb/GPID_1000280432_IMG_00.jpg"]]},
     "215mm-blocks": {"at":"2026-12-16","tiles":[["988088","Hollow Dense Concrete Block 7.3N 215mm","6dxAd/GPID_1000327753_IMG_00.jpeg"]]},
