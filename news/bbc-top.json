@@ -1,50 +1,49 @@
 {
-  "updated_at": "2026-12-25T15:20:49Z",
+  "updated_at": "2026-12-26T07:19:00.070Z",
   "stories": [
     {
-      "title": "King’s Christmas speech emphasises human connection",
-      "brief": "King Charles urged people not to let technological advances overshadow their shared humanity in his annual broadcast.",
+      "title": "Kyiv loses water supplies after Christmas ceasefire ends",
+      "brief": "Ukrainian officials say renewed Russian attacks injured at least 11 people and disrupted water supplies across much of the capital.",
       "paragraphs": [
-        "The King delivered his Christmas message to the UK and Commonwealth, placing the importance of human values alongside the role of technology in modern life.",
-        "This year’s address was filmed at Highgrove, his private residence in Gloucestershire, for the first time."
+        "Mayor Vitali Klitschko reported that damage to infrastructure left Kyiv’s eastern riverbank and parts of its western side without running water. Repair teams are working to restore service.",
+        "The Christmas pause was the first of three planned holiday truces. Both Russia and Ukraine accused each other of breaches, and Moscow rejected calls for a longer ceasefire."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c9m2201g30l7o"
+      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo"
     },
     {
-      "title": "Queen Camilla misses Sandringham service with flu",
-      "brief": "The Queen stayed away from the Royal Family’s Christmas church service on medical advice while recovering from flu.",
+      "title": "Viewers weigh in on the new Harry Potter series",
+      "brief": "The first two episodes of the television adaptation have arrived, and fans and reviewers are sharing their impressions.",
       "paragraphs": [
-        "Buckingham Palace said Camilla had been advised to rest. King Charles attended the traditional service in Norfolk alongside other members of the family.",
-        "The Queen hopes to take part in some of the family’s private Christmas celebrations later in the day."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/crz66j8wze87o"
-    },
-    {
-      "title": "Christmas ceasefire largely holds despite reported breaches",
-      "brief": "Russia and Ukraine reported violations of the holiday truce, while Moscow resisted calls for a longer pause in fighting.",
-      "paragraphs": [
-        "The two-day Christmas ceasefire is largely holding, according to both sides, although each has accused the other of breaches. Significant attacks have been reduced during the pause.",
-        "Ukraine and European allies want the temporary holiday ceasefires combined into a longer one, but the Kremlin says no extension has been agreed."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo"
-    },
-    {
-      "title": "China warns of disruption over US chip export restrictions",
-      "brief": "Beijing warned new American restrictions on advanced computer chips could damage global trade and technology supply chains.",
-      "paragraphs": [
-        "The US Congress passed legislation tightening controls on exports of advanced chips to China and other countries. President Donald Trump has indicated he will sign it.",
-        "China has threatened countermeasures. The dispute comes despite the two countries extending their broader trade truce by six months."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno"
-    },
-    {
-      "title": "New Harry Potter television series draws mixed reviews",
-      "brief": "The first two episodes of the new adaptation debuted on Christmas Day, prompting comparisons with the original films and books.",
-      "paragraphs": [
-        "HBO’s new series begins its adaptation of the first Harry Potter novel. The opening episodes are available in the UK on HBO Max and Now TV.",
-        "Early reactions have varied: some viewers and critics appreciate the expanded format and fidelity to the books, while others question whether another adaptation was needed."
+        "The new show adapts the Harry Potter books for television, giving a fresh cast and longer format to a story already familiar to film audiences. The opening episodes have prompted differing reactions."
       ],
       "url": "https://www.bbc.co.uk/news/articles/c6dj1vp210eeo"
+    },
+    {
+      "title": "Bruce Willis’s wife calls for a national dementia register",
+      "brief": "Emma Heming Willis wants the US to track frontotemporal dementia diagnoses nationally to improve research into the disease.",
+      "paragraphs": [
+        "The actor was diagnosed with frontotemporal dementia more than three years ago. The progressive condition can affect behaviour and communication, and his wife says his ability to speak has deteriorated.",
+        "Heming Willis argues better information about the number of people affected could encourage investment in clinical research. Some US states already operate their own registers."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cm4ggpd407ljo"
+    },
+    {
+      "title": "Japan’s defence minister admits failures in reporting soldier’s death",
+      "brief": "Shinjiro Koizumi acknowledged shortcomings in communication following the death of a soldier during a private training session.",
+      "paragraphs": [
+        "Five people have been arrested in connection with the officer's alleged fatal assault. An initial investigation found that senior officials had not been promptly informed about the circumstances.",
+        "Prime Minister Sanae Takaichi has criticised the handling of the case. Koizumi has pledged further investigation and changes to the way military deaths are reported."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cwy88y54lv9jo"
+    },
+    {
+      "title": "Ecuador landslides kill at least 17 as rescuers search for survivors",
+      "brief": "Heavy rain triggered landslides in northern Ecuador, leaving rescue workers searching villages in Esmeraldas province.",
+      "paragraphs": [
+        "The Ecuadorian government reported at least 17 deaths. Emergency teams are using machinery and pumps to support the recovery effort in mud-covered communities.",
+        "A national emergency had already been declared this month because of severe rain associated with El Niño conditions."
+      ],
+      "url": "https://www.bbc.co.uk/news/videos/cklyyvr00yvpo"
     }
   ]
 }
