@@ -1,49 +1,48 @@
 {
-  "updated_at": "2026-12-26T07:19:00.070Z",
+  "updated_at": "2026-12-26T15:21:52.311Z",
   "stories": [
     {
-      "title": "Kyiv loses water supplies after Christmas ceasefire ends",
-      "brief": "Ukrainian officials say renewed Russian attacks injured at least 11 people and disrupted water supplies across much of the capital.",
+      "title": "Police examine further allegations against Simon Levy",
+      "brief": "Investigators are looking into new reports of sexual offences involving a man already serving a whole-life sentence.",
       "paragraphs": [
-        "Mayor Vitali Klitschko reported that damage to infrastructure left Kyiv’s eastern riverbank and parts of its western side without running water. Repair teams are working to restore service.",
-        "The Christmas pause was the first of three planned holiday truces. Both Russia and Ukraine accused each other of breaches, and Moscow rejected calls for a longer ceasefire."
+        "The BBC reports that police are reviewing additional accusations connected with Levy. The new reports are allegations and have not been proven in court.",
+        "Levy was sentenced in August after being convicted of murdering two women and raping another. Police had appealed for anyone with further information to come forward."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cj4ggx43ek5po"
+    },
+    {
+      "title": "Finland investigates suspected Russian airspace incursion",
+      "brief": "Finland's defence ministry has opened an inquiry into a suspected breach of its airspace by a Russian military aircraft.",
+      "paragraphs": [
+        "The suspected incident occurred over waters near Finland. Defence Minister Antti Häkkänen said authorities were taking the matter seriously.",
+        "It follows a separate incident earlier in the week in which Finland intercepted an object believed to be a Russian missile. The latest suspected breach is still being investigated."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo"
+    },
+    {
+      "title": "Russian attacks resume after the Christmas truce",
+      "brief": "Ukrainian authorities report one death and 13 injuries in Kyiv, with attacks also affecting Zaporizhzhia and Odesa.",
+      "paragraphs": [
+        "The renewed attacks followed the end of a temporary Christmas ceasefire. Damage to infrastructure disrupted water supplies in parts of the Ukrainian capital.",
+        "Two further holiday pauses in fighting are planned, covering New Year and Orthodox Christmas."
       ],
       "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo"
     },
     {
-      "title": "Viewers weigh in on the new Harry Potter series",
-      "brief": "The first two episodes of the television adaptation have arrived, and fans and reviewers are sharing their impressions.",
+      "title": "Boxing Day shopping visits close to last year's levels",
+      "brief": "Early figures from MRI Software indicate UK retail footfall was down just 0.2% on the equivalent day last year.",
       "paragraphs": [
-        "The new show adapts the Harry Potter books for television, giving a fresh cast and longer format to a story already familiar to film audiences. The opening episodes have prompted differing reactions."
+        "The comparison is based on initial figures rather than the full day's trading. The data measures visits to retail destinations, not the amount shoppers have spent."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo"
+    },
+    {
+      "title": "New Harry Potter series draws early reactions",
+      "brief": "The television remake opened with two episodes on Christmas Day, prompting a range of responses from fans and reviewers.",
+      "paragraphs": [
+        "The HBO adaptation begins with the first novel and gives the story a longer running time than the original films. The new cast and the approach to retelling the books have been a focus of discussion."
       ],
       "url": "https://www.bbc.co.uk/news/articles/c6dj1vp210eeo"
-    },
-    {
-      "title": "Bruce Willis’s wife calls for a national dementia register",
-      "brief": "Emma Heming Willis wants the US to track frontotemporal dementia diagnoses nationally to improve research into the disease.",
-      "paragraphs": [
-        "The actor was diagnosed with frontotemporal dementia more than three years ago. The progressive condition can affect behaviour and communication, and his wife says his ability to speak has deteriorated.",
-        "Heming Willis argues better information about the number of people affected could encourage investment in clinical research. Some US states already operate their own registers."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cm4ggpd407ljo"
-    },
-    {
-      "title": "Japan’s defence minister admits failures in reporting soldier’s death",
-      "brief": "Shinjiro Koizumi acknowledged shortcomings in communication following the death of a soldier during a private training session.",
-      "paragraphs": [
-        "Five people have been arrested in connection with the officer's alleged fatal assault. An initial investigation found that senior officials had not been promptly informed about the circumstances.",
-        "Prime Minister Sanae Takaichi has criticised the handling of the case. Koizumi has pledged further investigation and changes to the way military deaths are reported."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cwy88y54lv9jo"
-    },
-    {
-      "title": "Ecuador landslides kill at least 17 as rescuers search for survivors",
-      "brief": "Heavy rain triggered landslides in northern Ecuador, leaving rescue workers searching villages in Esmeraldas province.",
-      "paragraphs": [
-        "The Ecuadorian government reported at least 17 deaths. Emergency teams are using machinery and pumps to support the recovery effort in mud-covered communities.",
-        "A national emergency had already been declared this month because of severe rain associated with El Niño conditions."
-      ],
-      "url": "https://www.bbc.co.uk/news/videos/cklyyvr00yvpo"
     }
   ]
 }
