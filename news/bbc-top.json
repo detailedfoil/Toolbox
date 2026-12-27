@@ -1,50 +1,50 @@
 {
-  "updated_at": "2026-12-27T07:25:28.000Z",
+  "updated_at": "2026-12-27T15:19:28.050Z",
   "stories": [
     {
-      "title": "England could face further water restrictions in 2027",
-      "brief": "Low reservoir levels are putting supplies under pressure, with a wetter winter needed to reduce the risk of restrictions next summer.",
+      "title": "Hezbollah holds funeral for senior commander",
+      "brief": "Hezbollah is mourning its military chief, Bilal Abu Issa, following an Israeli strike south of Beirut.",
       "paragraphs": [
-        "England is experiencing a second consecutive year of drought. The Environment Agency reports that recent rainfall is slowly replenishing reservoirs, but supplies remain stretched in some areas.",
-        "If reserves fail to recover over winter, households could face further hosepipe restrictions and farmers may have less water available for irrigation."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cmwyy8yg24pxo"
-    },
-    {
-      "title": "Hezbollah confirms death of senior military commander",
-      "brief": "The Lebanese armed group says its military chief has been killed by an Israeli strike near Beirut.",
-      "paragraphs": [
-        "Hezbollah confirmed the death after Israel announced it had targeted a senior figure in the group. It is the most significant such strike since Gadi Eisenkot took office as Israeli prime minister.",
-        "A ceasefire has reduced fighting in much of Lebanon, although Israeli military operations have continued in the south."
+        "The Lebanese group confirmed Abu Issa’s death and announced a public funeral. Israel identified him as Hezbollah’s chief of staff.",
+        "The strike is the most significant Israeli operation against Hezbollah since Gadi Eisenkot became Israel’s prime minister earlier this month."
       ],
       "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o"
     },
     {
-      "title": "Anti-government demonstration in Tel Aviv turns violent",
-      "brief": "Supporters of former Israeli prime minister Benjamin Netanyahu clashed with police during a protest against the new government.",
+      "title": "Major rail disruption across northern England and Scotland",
+      "brief": "Passengers are being advised to postpone journeys on affected routes as fewer trains run and services fill up.",
       "paragraphs": [
-        "The demonstration was part of a series of rallies opposing Prime Minister Gadi Eisenkot's coalition, which came to power earlier this month. Police reported violent incidents and injuries.",
-        "The government has announced an emergency meeting to discuss escalating political violence."
+        "The East Coast Main Line north of Doncaster and several north-western routes are particularly affected. Industrial action, engineering work and shortages of train crews are contributing to disruption.",
+        "National Rail advises checking journeys before setting off. Some operators have relaxed ticket restrictions or arranged alternative travel options."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo"
+      "url": "https://www.bbc.co.uk/news/articles/c3qjjvvqk0zqo"
     },
     {
-      "title": "US ambassador questions stability of Cuba's government",
-      "brief": "Mike Waltz has described Cuba's leadership as increasingly isolated amid rising tensions with Washington.",
+      "title": "England risks further water restrictions next summer",
+      "brief": "Reservoirs in parts of southern England remain below half capacity, raising concerns over water supplies in 2027.",
       "paragraphs": [
-        "His remarks come as US military activity in the Caribbean fuels speculation about possible intervention against Cuba. No decision to launch an attack has been confirmed.",
-        "Some US lawmakers have voiced opposition to a possible military operation, arguing that Congress should approve any pre-emptive action."
+        "England is facing a second successive year of drought. Recent rain has helped stocks recover gradually, but the Environment Agency says some areas remain under pressure.",
+        "Unless reservoirs refill sufficiently this winter, water shortages and restrictions on farm irrigation could become more likely next year."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo"
+      "url": "https://www.bbc.co.uk/news/articles/cmwyy8yg24pxo"
     },
     {
-      "title": "Fatal crowd crush at Cameroon concert venue",
-      "brief": "Several concertgoers have died in a crowd surge at a stadium in Yaoundé ahead of a performance by French rapper Tiakola.",
+      "title": "Bolivia reports deaths amid extreme heat",
+      "brief": "President Rodrigo Paz says 13 people have died during a heatwave linked to El Niño, with temperatures reaching 40°C.",
       "paragraphs": [
-        "Cameroonian officials confirmed the incident at the entrance to the stadium. The country's public broadcaster reported fatalities, while authorities were still assessing the situation.",
-        "Witnesses told AFP that the artist did not take to the stage following the tragedy."
+        "The president identified the southern towns of Bermejo and Villa Montes as places affected by the deaths.",
+        "El Niño has brought different challenges across Bolivia, with southern regions experiencing intense heat while flooding and heavy rain have affected other areas."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro"
+      "url": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko"
+    },
+    {
+      "title": "Falling debris kills two women in Saudi capital",
+      "brief": "Saudi officials say two women died in Riyadh after an attack attributed to Houthi rebels in Yemen.",
+      "paragraphs": [
+        "Civil defence officials said debris from an intercepted missile fell on the city, killing the women and injuring others.",
+        "The deaths are the first in Riyadh linked to the fighting since October, amid escalating tensions involving the rebels and Saudi-backed forces."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o"
     }
   ]
 }
