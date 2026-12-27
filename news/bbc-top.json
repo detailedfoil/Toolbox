@@ -1,48 +1,50 @@
 {
-  "updated_at": "2026-12-26T15:21:52.311Z",
+  "updated_at": "2026-12-27T07:25:28.000Z",
   "stories": [
     {
-      "title": "Police examine further allegations against Simon Levy",
-      "brief": "Investigators are looking into new reports of sexual offences involving a man already serving a whole-life sentence.",
+      "title": "England could face further water restrictions in 2027",
+      "brief": "Low reservoir levels are putting supplies under pressure, with a wetter winter needed to reduce the risk of restrictions next summer.",
       "paragraphs": [
-        "The BBC reports that police are reviewing additional accusations connected with Levy. The new reports are allegations and have not been proven in court.",
-        "Levy was sentenced in August after being convicted of murdering two women and raping another. Police had appealed for anyone with further information to come forward."
+        "England is experiencing a second consecutive year of drought. The Environment Agency reports that recent rainfall is slowly replenishing reservoirs, but supplies remain stretched in some areas.",
+        "If reserves fail to recover over winter, households could face further hosepipe restrictions and farmers may have less water available for irrigation."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cj4ggx43ek5po"
+      "url": "https://www.bbc.co.uk/news/articles/cmwyy8yg24pxo"
     },
     {
-      "title": "Finland investigates suspected Russian airspace incursion",
-      "brief": "Finland's defence ministry has opened an inquiry into a suspected breach of its airspace by a Russian military aircraft.",
+      "title": "Hezbollah confirms death of senior military commander",
+      "brief": "The Lebanese armed group says its military chief has been killed by an Israeli strike near Beirut.",
       "paragraphs": [
-        "The suspected incident occurred over waters near Finland. Defence Minister Antti Häkkänen said authorities were taking the matter seriously.",
-        "It follows a separate incident earlier in the week in which Finland intercepted an object believed to be a Russian missile. The latest suspected breach is still being investigated."
+        "Hezbollah confirmed the death after Israel announced it had targeted a senior figure in the group. It is the most significant such strike since Gadi Eisenkot took office as Israeli prime minister.",
+        "A ceasefire has reduced fighting in much of Lebanon, although Israeli military operations have continued in the south."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo"
+      "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o"
     },
     {
-      "title": "Russian attacks resume after the Christmas truce",
-      "brief": "Ukrainian authorities report one death and 13 injuries in Kyiv, with attacks also affecting Zaporizhzhia and Odesa.",
+      "title": "Anti-government demonstration in Tel Aviv turns violent",
+      "brief": "Supporters of former Israeli prime minister Benjamin Netanyahu clashed with police during a protest against the new government.",
       "paragraphs": [
-        "The renewed attacks followed the end of a temporary Christmas ceasefire. Damage to infrastructure disrupted water supplies in parts of the Ukrainian capital.",
-        "Two further holiday pauses in fighting are planned, covering New Year and Orthodox Christmas."
+        "The demonstration was part of a series of rallies opposing Prime Minister Gadi Eisenkot's coalition, which came to power earlier this month. Police reported violent incidents and injuries.",
+        "The government has announced an emergency meeting to discuss escalating political violence."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo"
+      "url": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo"
     },
     {
-      "title": "Boxing Day shopping visits close to last year's levels",
-      "brief": "Early figures from MRI Software indicate UK retail footfall was down just 0.2% on the equivalent day last year.",
+      "title": "US ambassador questions stability of Cuba's government",
+      "brief": "Mike Waltz has described Cuba's leadership as increasingly isolated amid rising tensions with Washington.",
       "paragraphs": [
-        "The comparison is based on initial figures rather than the full day's trading. The data measures visits to retail destinations, not the amount shoppers have spent."
+        "His remarks come as US military activity in the Caribbean fuels speculation about possible intervention against Cuba. No decision to launch an attack has been confirmed.",
+        "Some US lawmakers have voiced opposition to a possible military operation, arguing that Congress should approve any pre-emptive action."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo"
+      "url": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo"
     },
     {
-      "title": "New Harry Potter series draws early reactions",
-      "brief": "The television remake opened with two episodes on Christmas Day, prompting a range of responses from fans and reviewers.",
+      "title": "Fatal crowd crush at Cameroon concert venue",
+      "brief": "Several concertgoers have died in a crowd surge at a stadium in Yaoundé ahead of a performance by French rapper Tiakola.",
       "paragraphs": [
-        "The HBO adaptation begins with the first novel and gives the story a longer running time than the original films. The new cast and the approach to retelling the books have been a focus of discussion."
+        "Cameroonian officials confirmed the incident at the entrance to the stadium. The country's public broadcaster reported fatalities, while authorities were still assessing the situation.",
+        "Witnesses told AFP that the artist did not take to the stage following the tragedy."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c6dj1vp210eeo"
+      "url": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro"
     }
   ]
 }
