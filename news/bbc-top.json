@@ -1,50 +1,50 @@
 {
-  "updated_at": "2026-12-27T15:19:28.050Z",
+  "updated_at": "2026-12-28T07:17:47.265Z",
   "stories": [
     {
-      "title": "Hezbollah holds funeral for senior commander",
-      "brief": "Hezbollah is mourning its military chief, Bilal Abu Issa, following an Israeli strike south of Beirut.",
+      "title": "Alcohol-related liver illness rises among older people in England",
+      "brief": "NHS figures show a sharp increase in hospital treatment for cirrhosis linked to drinking among people aged 60 to 79.",
       "paragraphs": [
-        "The Lebanese group confirmed Abu Issa’s death and announced a public funeral. Israel identified him as Hezbollah’s chief of staff.",
-        "The strike is the most significant Israeli operation against Hezbollah since Gadi Eisenkot became Israel’s prime minister earlier this month."
+        "Hospital episodes for this group reached 12,395 in 2025–26, compared with 9,167 in 2019–20. Among 75 to 79-year-olds, the increase was around 50%.",
+        "The rise exceeds growth in hospital admissions generally for this age group. The NHS highlights the importance of detecting liver damage early, as symptoms can be absent."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o"
+      "url": "https://www.bbc.co.uk/news/articles/ckgee7gjp3j9o"
     },
     {
-      "title": "Major rail disruption across northern England and Scotland",
-      "brief": "Passengers are being advised to postpone journeys on affected routes as fewer trains run and services fill up.",
+      "title": "Trump declines to sign tighter chip export legislation",
+      "brief": "The US president says he will let a measure strengthening semiconductor export restrictions proceed without his signature.",
       "paragraphs": [
-        "The East Coast Main Line north of Doncaster and several north-western routes are particularly affected. Industrial action, engineering work and shortages of train crews are contributing to disruption.",
-        "National Rail advises checking journeys before setting off. Some operators have relaxed ticket restrictions or arranged alternative travel options."
+        "Congress passed the measure unanimously in December, seeking to tighten technology export controls and encourage allies to adopt similar restrictions.",
+        "Trump reversed his earlier position, arguing that the legislation could worsen relations with Beijing and accelerate Chinese competition in chip manufacturing."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c3qjjvvqk0zqo"
+      "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo"
     },
     {
-      "title": "England risks further water restrictions next summer",
-      "brief": "Reservoirs in parts of southern England remain below half capacity, raising concerns over water supplies in 2027.",
+      "title": "Ukraine announces milestone for its domestically produced weapons",
+      "brief": "President Zelensky says Ukrainian-made missiles have been deployed in a strike inside Russia without relying on foreign-supplied weapons.",
       "paragraphs": [
-        "England is facing a second successive year of drought. Recent rain has helped stocks recover gradually, but the Environment Agency says some areas remain under pressure.",
-        "Unless reservoirs refill sufficiently this winter, water shortages and restrictions on farm irrigation could become more likely next year."
+        "Zelensky described the operation as a milestone in Ukraine's effort to develop its own military capabilities. Regional Russian authorities reported damage and injuries.",
+        "Fighting has resumed following a temporary ceasefire. Ukraine's president has warned that further Russian hostilities are possible around the New Year."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cmwyy8yg24pxo"
+      "url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do"
     },
     {
-      "title": "Bolivia reports deaths amid extreme heat",
-      "brief": "President Rodrigo Paz says 13 people have died during a heatwave linked to El Niño, with temperatures reaching 40°C.",
+      "title": "Burnham faces pressure over his plans for 2027",
+      "brief": "BBC political analysis examines the domestic decisions facing the prime minister as he enters his first full year in office.",
       "paragraphs": [
-        "The president identified the southern towns of Bermejo and Villa Montes as places affected by the deaths.",
-        "El Niño has brought different challenges across Bolivia, with southern regions experiencing intense heat while flooding and heavy rain have affected other areas."
+        "Labour's polling position has improved since Andy Burnham took office, but disputes over BBC funding and constitutional proposals have complicated his first months.",
+        "The BBC analysis identifies welfare reform, energy policy and provision for children with special educational needs as significant unresolved issues."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c3y0085rxvlko"
+      "url": "https://www.bbc.co.uk/news/articles/c6702ldj0r45o"
     },
     {
-      "title": "Falling debris kills two women in Saudi capital",
-      "brief": "Saudi officials say two women died in Riyadh after an attack attributed to Houthi rebels in Yemen.",
+      "title": "Singapore brings charges against technology firm Megaspeed",
+      "brief": "Prosecutors have brought criminal charges involving alleged transfers of servers containing Nvidia chips.",
       "paragraphs": [
-        "Civil defence officials said debris from an intercepted missile fell on the city, killing the women and injuring others.",
-        "The deaths are the first in Riyadh linked to the fighting since October, amid escalating tensions involving the rebels and Saudi-backed forces."
+        "Singapore's authorities allege that Megaspeed participated in a conspiracy to transfer servers obtained through criminal conduct. The allegations have not been established in court.",
+        "The company is also being investigated by US authorities over suspected breaches of export restrictions. Singapore's court proceedings have been adjourned for eight weeks."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o"
+      "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo"
     }
   ]
 }
