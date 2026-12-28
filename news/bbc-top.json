@@ -1,6 +1,24 @@
 {
-  "updated_at": "2026-12-28T07:17:47.265Z",
+  "updated_at": "2026-12-28T15:16:25.351Z",
   "stories": [
+    {
+      "title": "UK expresses concern over American strike on Cuba",
+      "brief": "Britain says it was not involved in the US military action and is seeking to prevent further escalation.",
+      "paragraphs": [
+        "President Trump said the operation targeted a Cuban military facility. Cuba's president rejected Washington's justification and said his country had not developed weapons to attack the US.",
+        "The Foreign Office stressed the importance of international law and said it was engaging with Washington. The UK is advising against non-essential travel to Cuba."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cm1wweylqrpvo"
+    },
+    {
+      "title": "Former Bangladesh leader blocked from returning home",
+      "brief": "Sheikh Hasina says she intends to try again after authorities prevented her from returning from exile in India.",
+      "paragraphs": [
+        "Hasina, who was removed from power in 2024, faces a death sentence in Bangladesh. She was unable to enter the country despite announcing plans to return.",
+        "Bangladesh's government maintains that she should return through extradition proceedings. Her son has told Reuters that another attempt is unlikely until the government changes."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo"
+    },
     {
       "title": "Alcohol-related liver illness rises among older people in England",
       "brief": "NHS figures show a sharp increase in hospital treatment for cirrhosis linked to drinking among people aged 60 to 79.",
@@ -9,24 +27,6 @@
         "The rise exceeds growth in hospital admissions generally for this age group. The NHS highlights the importance of detecting liver damage early, as symptoms can be absent."
       ],
       "url": "https://www.bbc.co.uk/news/articles/ckgee7gjp3j9o"
-    },
-    {
-      "title": "Trump declines to sign tighter chip export legislation",
-      "brief": "The US president says he will let a measure strengthening semiconductor export restrictions proceed without his signature.",
-      "paragraphs": [
-        "Congress passed the measure unanimously in December, seeking to tighten technology export controls and encourage allies to adopt similar restrictions.",
-        "Trump reversed his earlier position, arguing that the legislation could worsen relations with Beijing and accelerate Chinese competition in chip manufacturing."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cr4ggw79p2qvo"
-    },
-    {
-      "title": "Ukraine announces milestone for its domestically produced weapons",
-      "brief": "President Zelensky says Ukrainian-made missiles have been deployed in a strike inside Russia without relying on foreign-supplied weapons.",
-      "paragraphs": [
-        "Zelensky described the operation as a milestone in Ukraine's effort to develop its own military capabilities. Regional Russian authorities reported damage and injuries.",
-        "Fighting has resumed following a temporary ceasefire. Ukraine's president has warned that further Russian hostilities are possible around the New Year."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cx2447z85m8do"
     },
     {
       "title": "Burnham faces pressure over his plans for 2027",
@@ -38,13 +38,13 @@
       "url": "https://www.bbc.co.uk/news/articles/c6702ldj0r45o"
     },
     {
-      "title": "Singapore brings charges against technology firm Megaspeed",
-      "brief": "Prosecutors have brought criminal charges involving alleged transfers of servers containing Nvidia chips.",
+      "title": "Unions warn against below-inflation public sector pay rises",
+      "brief": "TUC general secretary Paul Nowak says public employees cannot afford another loss of purchasing power in 2027.",
       "paragraphs": [
-        "Singapore's authorities allege that Megaspeed participated in a conspiracy to transfer servers obtained through criminal conduct. The allegations have not been established in court.",
-        "The company is also being investigated by US authorities over suspected breaches of export restrictions. Singapore's court proceedings have been adjourned for eight weeks."
+        "The Treasury's evidence to independent pay review bodies suggested that increases above 2.3–2.4% would be difficult for departments to fund. Inflation currently stands at 3.6%.",
+        "Nowak argues that higher incomes are needed to ease the cost-of-living squeeze. Ministers say the review bodies will consider evidence before making their recommendations."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo"
+      "url": "https://www.bbc.co.uk/news/articles/c9n77mk86jr7o"
     }
   ]
 }
