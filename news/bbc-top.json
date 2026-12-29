@@ -1,14 +1,23 @@
 {
-  "updated_at": "2026-12-29T07:25:55.206Z",
+  "updated_at": "2026-12-29T15:19:07.119Z",
   "stories": [
     {
-      "title": "Experts question the US justification for striking Cuba",
-      "brief": "Analysts consulted by the BBC dispute claims that Cuba posed a major military threat to the American mainland.",
+      "title": "UK says it cannot back US military action in Cuba",
+      "brief": "Prime Minister Andy Burnham says Britain has not been shown evidence that would justify the strikes.",
       "paragraphs": [
-        "President Trump cited Cuba's military capabilities when announcing the US strike. Several defence specialists told the BBC that the available evidence did not establish the scale of the threat claimed by Washington.",
-        "Trump acknowledged that the US had no indication of an imminent Cuban attack. Havana denies that it planned to attack the United States."
+        "Burnham said the government wanted diplomatic efforts to reduce tensions following America's attack on Cuba. The UK was not involved in the operation.",
+        "Foreign Secretary Ed Miliband has spoken with his US counterpart. He stopped short of declaring the attack unlawful, but said Britain could not support it on the evidence available."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c6d99q3lgje4o"
+      "url": "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o"
+    },
+    {
+      "title": "Poundstretcher seeks buyer as administration looms",
+      "brief": "The discount chain has filed notice of its intention to appoint administrators, giving it ten working days of creditor protection.",
+      "paragraphs": [
+        "The retailer has roughly 300 stores and 3,000 employees. It says shops remain open while the board seeks a rescue deal.",
+        "Owner Fortress Investment Group put Poundstretcher up for sale earlier this month. Higher costs, weak consumer spending and cash flow pressures have compounded its troubles."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo"
     },
     {
       "title": "Channel small-boat arrivals fall sharply in 2026",
@@ -20,24 +29,6 @@
       "url": "https://www.bbc.co.uk/news/articles/c64gg5nzdd15o"
     },
     {
-      "title": "Putin acknowledges Russian missile entered Finland",
-      "brief": "Russia's president blamed a malfunction in a call with Finnish President Alexander Stubb.",
-      "paragraphs": [
-        "Finland's president confirmed that Putin acknowledged Russian responsibility for the missile that Finland intercepted last week. Finnish authorities are investigating the incident.",
-        "Stubb said Finland would continue defending its territory and would determine its response alongside EU and NATO partners."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/c9m223jg817po"
-    },
-    {
-      "title": "Support for pupils with additional needs varies across England",
-      "brief": "The schools minister acknowledges uneven progress in a scheme bringing specialist support into mainstream education.",
-      "paragraphs": [
-        "The Experts at Hand programme aims to help children earlier, without requiring a diagnosis first. Therapists and specialist educators work alongside existing school staff.",
-        "Councils warn that shortages of specialist professionals could hamper delivery. The programme is intended to supplement, rather than replace, existing individual support."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cqn00l7z008zo"
-    },
-    {
       "title": "NHS warns of increased heart attack risk around New Year",
       "brief": "English hospital admissions for heart attacks and cardiac arrests have risen around the end of December in recent years.",
       "paragraphs": [
@@ -45,6 +36,15 @@
         "The NHS urges people to call 999 immediately if they suspect a heart attack. Possible symptoms include chest discomfort, breathlessness and nausea."
       ],
       "url": "https://www.bbc.co.uk/news/articles/c6kgg9vv94jgo"
+    },
+    {
+      "title": "New Harry Potter series breaks HBO premiere record",
+      "brief": "HBO's owner reports 46.8 million worldwide viewers during the opening episode's first three days.",
+      "paragraphs": [
+        "Two episodes debuted on Christmas Day, with the first surpassing the 28.8 million audience recorded by House of the Dragon in 2022.",
+        "Skydance also reported record daily HBO Max sign-ups and a sharp increase in viewing of the original Harry Potter films. The global audience figure combines company measurements and Nielsen data."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/cqvggpd4z5dvo"
     }
   ]
 }
