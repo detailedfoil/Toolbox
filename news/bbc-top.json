@@ -1,50 +1,50 @@
 {
-  "updated_at": "2026-12-28T15:16:25.351Z",
+  "updated_at": "2026-12-29T07:25:55.206Z",
   "stories": [
     {
-      "title": "UK expresses concern over American strike on Cuba",
-      "brief": "Britain says it was not involved in the US military action and is seeking to prevent further escalation.",
+      "title": "Experts question the US justification for striking Cuba",
+      "brief": "Analysts consulted by the BBC dispute claims that Cuba posed a major military threat to the American mainland.",
       "paragraphs": [
-        "President Trump said the operation targeted a Cuban military facility. Cuba's president rejected Washington's justification and said his country had not developed weapons to attack the US.",
-        "The Foreign Office stressed the importance of international law and said it was engaging with Washington. The UK is advising against non-essential travel to Cuba."
+        "President Trump cited Cuba's military capabilities when announcing the US strike. Several defence specialists told the BBC that the available evidence did not establish the scale of the threat claimed by Washington.",
+        "Trump acknowledged that the US had no indication of an imminent Cuban attack. Havana denies that it planned to attack the United States."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cm1wweylqrpvo"
+      "url": "https://www.bbc.co.uk/news/articles/c6d99q3lgje4o"
     },
     {
-      "title": "Former Bangladesh leader blocked from returning home",
-      "brief": "Sheikh Hasina says she intends to try again after authorities prevented her from returning from exile in India.",
+      "title": "Channel small-boat arrivals fall sharply in 2026",
+      "brief": "Home Office figures show 25,636 arrivals through 22 December, down about 38% compared with the previous year.",
       "paragraphs": [
-        "Hasina, who was removed from power in 2024, faces a death sentence in Bangladesh. She was unable to enter the country despite announcing plans to return.",
-        "Bangladesh's government maintains that she should return through extradition proceedings. Her son has told Reuters that another attempt is unlikely until the government changes."
+        "The government attributes the reduction partly to action against smuggling networks. Opposition politicians argue that ministers have not done enough to stop crossings.",
+        "Researchers point to several possible influences, including fewer irregular arrivals in Europe and stronger border enforcement. It remains unclear how much each factor contributed."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cm755z9y31plo"
+      "url": "https://www.bbc.co.uk/news/articles/c64gg5nzdd15o"
     },
     {
-      "title": "Alcohol-related liver illness rises among older people in England",
-      "brief": "NHS figures show a sharp increase in hospital treatment for cirrhosis linked to drinking among people aged 60 to 79.",
+      "title": "Putin acknowledges Russian missile entered Finland",
+      "brief": "Russia's president blamed a malfunction in a call with Finnish President Alexander Stubb.",
       "paragraphs": [
-        "Hospital episodes for this group reached 12,395 in 2025–26, compared with 9,167 in 2019–20. Among 75 to 79-year-olds, the increase was around 50%.",
-        "The rise exceeds growth in hospital admissions generally for this age group. The NHS highlights the importance of detecting liver damage early, as symptoms can be absent."
+        "Finland's president confirmed that Putin acknowledged Russian responsibility for the missile that Finland intercepted last week. Finnish authorities are investigating the incident.",
+        "Stubb said Finland would continue defending its territory and would determine its response alongside EU and NATO partners."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/ckgee7gjp3j9o"
+      "url": "https://www.bbc.co.uk/news/articles/c9m223jg817po"
     },
     {
-      "title": "Burnham faces pressure over his plans for 2027",
-      "brief": "BBC political analysis examines the domestic decisions facing the prime minister as he enters his first full year in office.",
+      "title": "Support for pupils with additional needs varies across England",
+      "brief": "The schools minister acknowledges uneven progress in a scheme bringing specialist support into mainstream education.",
       "paragraphs": [
-        "Labour's polling position has improved since Andy Burnham took office, but disputes over BBC funding and constitutional proposals have complicated his first months.",
-        "The BBC analysis identifies welfare reform, energy policy and provision for children with special educational needs as significant unresolved issues."
+        "The Experts at Hand programme aims to help children earlier, without requiring a diagnosis first. Therapists and specialist educators work alongside existing school staff.",
+        "Councils warn that shortages of specialist professionals could hamper delivery. The programme is intended to supplement, rather than replace, existing individual support."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c6702ldj0r45o"
+      "url": "https://www.bbc.co.uk/news/articles/cqn00l7z008zo"
     },
     {
-      "title": "Unions warn against below-inflation public sector pay rises",
-      "brief": "TUC general secretary Paul Nowak says public employees cannot afford another loss of purchasing power in 2027.",
+      "title": "NHS warns of increased heart attack risk around New Year",
+      "brief": "English hospital admissions for heart attacks and cardiac arrests have risen around the end of December in recent years.",
       "paragraphs": [
-        "The Treasury's evidence to independent pay review bodies suggested that increases above 2.3–2.4% would be difficult for departments to fund. Inflation currently stands at 3.6%.",
-        "Nowak argues that higher incomes are needed to ease the cost-of-living squeeze. Ministers say the review bodies will consider evidence before making their recommendations."
+        "Over the past two years, admissions on 30 and 31 December averaged 275 per day, roughly a fifth above normal. Cold weather, seasonal infections and festive changes to routines may contribute.",
+        "The NHS urges people to call 999 immediately if they suspect a heart attack. Possible symptoms include chest discomfort, breathlessness and nausea."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c9n77mk86jr7o"
+      "url": "https://www.bbc.co.uk/news/articles/c6kgg9vv94jgo"
     }
   ]
 }
