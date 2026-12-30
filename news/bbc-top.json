@@ -1,50 +1,50 @@
 {
-  "updated_at": "2026-12-30T07:22:53Z",
+  "updated_at": "2026-12-30T15:18:23Z",
   "stories": [
     {
-      "title": "Trump suggests Iran may have supplied Cuba with weapons",
-      "brief": "Washington is facing international criticism after attacking a shipyard in Havana.",
+      "title": "Trump claims US is in regular contact with Cuba after strikes",
+      "brief": "Washington says diplomatic talks are continuing as the attack on Havana draws condemnation from the United Nations and European allies.",
       "paragraphs": [
-        "President Trump raised the possibility of Iranian involvement while defending the US operation. He has yet to present public evidence establishing that connection.",
-        "Russia and China criticised the operation at an emergency UN meeting. The US representative argued that Washington had acted to protect its territory and shipping."
+        "President Trump said Secretary of State Marco Rubio was discussing American demands with Cuban representatives, without explaining what had been proposed.",
+        "UN Secretary-General António Guterres condemned the military action as unlawful. Cuba rejects Washington's claim that the island posed a threat to the United States."
       ],
       "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo"
     },
     {
-      "title": "Havana residents fear further US strikes",
-      "brief": "People living near the damaged shipyard describe uncertainty about what might happen next.",
+      "title": "Russia and Ukraine trade attacks before New Year truce",
+      "brief": "A planned two-day halt in fighting approaches amid reports of deaths, outages in Ukraine and a major exchange of prisoners.",
       "paragraphs": [
-        "The attacks have added to anxiety in communities already coping with serious economic hardship and electricity shortages.",
-        "Residents have expressed concern that the conflict could escalate. Cuba's government has condemned the US action."
+        "Authorities in both countries reported fatalities. Russian attacks also disrupted electricity and water supplies in Ukraine, adding to the difficulties facing households this winter.",
+        "The two sides are expected to exchange 1,400 prisoners of war over two days. The planned holiday pauses have so far failed to produce a lasting peace agreement."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/crx22gw8891wo"
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo"
     },
     {
-      "title": "Google confirms theft of Gemini AI code",
-      "brief": "An intruder obtained code belonging to two Gemini 4 models during a Christmas security breach.",
+      "title": "Kyiv theatre director keeps ballet alive while volunteering in defence",
+      "brief": "Oleh Tokar balances his work at Kyiv's opera house with service in a volunteer air defence unit.",
       "paragraphs": [
-        "Alphabet disclosed that the affected models were Hydrogen and Carbon. Its security staff have since shut off the attacker's access to the testing system.",
-        "Google says there is no indication that its other models, including unreleased systems, were accessed. The company reports that its services are functioning normally."
+        "A new Christmas ballet has opened despite damage sustained by the venue and the loss of a musician. Its story celebrates the Ukrainian composer Mykola Leontovych.",
+        "The BBC follows Tokar as he prepares the production, offering a glimpse of cultural life continuing amid wartime disruption."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo"
+      "url": "https://www.bbc.co.uk/news/videos/cr7443w7kyp7o"
     },
     {
-      "title": "Adoption rights campaigner Philomena Lee dies at 93",
-      "brief": "Her decades-long search for her son inspired an acclaimed film and helped bring attention to forced adoption.",
+      "title": "Britain funds new French police unit to curb Channel crossings",
+      "brief": "The Normandy-based team will focus on preventing small-boat journeys as authorities anticipate a possible shift in smuggling activity.",
       "paragraphs": [
-        "Lee was separated from her child in Ireland as a young mother. He was adopted by an American family, and she never saw him again.",
-        "Journalist Martin Sixsmith documented her search in a book that became the basis for the 2013 film starring Judi Dench and Steve Coogan. Lee died following a short illness."
+        "The Home Office says the new team will extend enforcement efforts further along the French coastline. The UK is paying for the initiative through its existing agreement with France.",
+        "Official figures show 25,636 people arrived by small boat between 1 January and 22 December, 38% fewer than in the same period last year."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cme33450xl04o"
+      "url": "https://www.bbc.co.uk/news/articles/cky887z36686o"
     },
     {
-      "title": "Scientists debate the risks facing humanity",
-      "brief": "A BBC analysis examines fears around AI, nuclear conflict, climate change and other potential global catastrophes.",
+      "title": "Yorkshire family barred from keeping animals after neglect case",
+      "brief": "Three members of a family have been sentenced after the RSPCA rescued 84 dogs and two cats from their home near Doncaster.",
       "paragraphs": [
-        "Warnings about emerging technology and global instability became prominent in 2026. Researchers disagree about how likely extreme outcomes are.",
-        "The article distinguishes slower-moving dangers, such as climate change, from scenarios that could rapidly threaten human survival, including nuclear conflict. It also examines why experts differ in assessing these risks."
+        "David and Delphine Parkes received suspended prison sentences, while their adult son Sam was given a community order. The court imposed indefinite bans on animal ownership.",
+        "Veterinary staff found that several animals needed treatment. Many have since been rehabilitated and placed with new owners."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cw300l7240gdo"
+      "url": "https://www.bbc.co.uk/news/articles/c9vg2z41vn68o"
     }
   ]
 }
