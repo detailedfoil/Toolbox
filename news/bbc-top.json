@@ -1,50 +1,50 @@
 {
-  "updated_at": "2026-12-29T15:19:07.119Z",
+  "updated_at": "2026-12-30T07:22:53Z",
   "stories": [
     {
-      "title": "UK says it cannot back US military action in Cuba",
-      "brief": "Prime Minister Andy Burnham says Britain has not been shown evidence that would justify the strikes.",
+      "title": "Trump suggests Iran may have supplied Cuba with weapons",
+      "brief": "Washington is facing international criticism after attacking a shipyard in Havana.",
       "paragraphs": [
-        "Burnham said the government wanted diplomatic efforts to reduce tensions following America's attack on Cuba. The UK was not involved in the operation.",
-        "Foreign Secretary Ed Miliband has spoken with his US counterpart. He stopped short of declaring the attack unlawful, but said Britain could not support it on the evidence available."
+        "President Trump raised the possibility of Iranian involvement while defending the US operation. He has yet to present public evidence establishing that connection.",
+        "Russia and China criticised the operation at an emergency UN meeting. The US representative argued that Washington had acted to protect its territory and shipping."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cjp33ynd3zd0o"
+      "url": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo"
     },
     {
-      "title": "Poundstretcher seeks buyer as administration looms",
-      "brief": "The discount chain has filed notice of its intention to appoint administrators, giving it ten working days of creditor protection.",
+      "title": "Havana residents fear further US strikes",
+      "brief": "People living near the damaged shipyard describe uncertainty about what might happen next.",
       "paragraphs": [
-        "The retailer has roughly 300 stores and 3,000 employees. It says shops remain open while the board seeks a rescue deal.",
-        "Owner Fortress Investment Group put Poundstretcher up for sale earlier this month. Higher costs, weak consumer spending and cash flow pressures have compounded its troubles."
+        "The attacks have added to anxiety in communities already coping with serious economic hardship and electricity shortages.",
+        "Residents have expressed concern that the conflict could escalate. Cuba's government has condemned the US action."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo"
+      "url": "https://www.bbc.co.uk/news/articles/crx22gw8891wo"
     },
     {
-      "title": "Channel small-boat arrivals fall sharply in 2026",
-      "brief": "Home Office figures show 25,636 arrivals through 22 December, down about 38% compared with the previous year.",
+      "title": "Google confirms theft of Gemini AI code",
+      "brief": "An intruder obtained code belonging to two Gemini 4 models during a Christmas security breach.",
       "paragraphs": [
-        "The government attributes the reduction partly to action against smuggling networks. Opposition politicians argue that ministers have not done enough to stop crossings.",
-        "Researchers point to several possible influences, including fewer irregular arrivals in Europe and stronger border enforcement. It remains unclear how much each factor contributed."
+        "Alphabet disclosed that the affected models were Hydrogen and Carbon. Its security staff have since shut off the attacker's access to the testing system.",
+        "Google says there is no indication that its other models, including unreleased systems, were accessed. The company reports that its services are functioning normally."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c64gg5nzdd15o"
+      "url": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo"
     },
     {
-      "title": "NHS warns of increased heart attack risk around New Year",
-      "brief": "English hospital admissions for heart attacks and cardiac arrests have risen around the end of December in recent years.",
+      "title": "Adoption rights campaigner Philomena Lee dies at 93",
+      "brief": "Her decades-long search for her son inspired an acclaimed film and helped bring attention to forced adoption.",
       "paragraphs": [
-        "Over the past two years, admissions on 30 and 31 December averaged 275 per day, roughly a fifth above normal. Cold weather, seasonal infections and festive changes to routines may contribute.",
-        "The NHS urges people to call 999 immediately if they suspect a heart attack. Possible symptoms include chest discomfort, breathlessness and nausea."
+        "Lee was separated from her child in Ireland as a young mother. He was adopted by an American family, and she never saw him again.",
+        "Journalist Martin Sixsmith documented her search in a book that became the basis for the 2013 film starring Judi Dench and Steve Coogan. Lee died following a short illness."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c6kgg9vv94jgo"
+      "url": "https://www.bbc.co.uk/news/articles/cme33450xl04o"
     },
     {
-      "title": "New Harry Potter series breaks HBO premiere record",
-      "brief": "HBO's owner reports 46.8 million worldwide viewers during the opening episode's first three days.",
+      "title": "Scientists debate the risks facing humanity",
+      "brief": "A BBC analysis examines fears around AI, nuclear conflict, climate change and other potential global catastrophes.",
       "paragraphs": [
-        "Two episodes debuted on Christmas Day, with the first surpassing the 28.8 million audience recorded by House of the Dragon in 2022.",
-        "Skydance also reported record daily HBO Max sign-ups and a sharp increase in viewing of the original Harry Potter films. The global audience figure combines company measurements and Nielsen data."
+        "Warnings about emerging technology and global instability became prominent in 2026. Researchers disagree about how likely extreme outcomes are.",
+        "The article distinguishes slower-moving dangers, such as climate change, from scenarios that could rapidly threaten human survival, including nuclear conflict. It also examines why experts differ in assessing these risks."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cqvggpd4z5dvo"
+      "url": "https://www.bbc.co.uk/news/articles/cw300l7240gdo"
     }
   ]
 }
