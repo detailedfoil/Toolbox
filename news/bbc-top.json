@@ -1,23 +1,14 @@
 {
-  "updated_at": "2026-12-31T07:22:52Z",
+  "updated_at": "2026-12-31T15:23:42Z",
   "stories": [
     {
-      "title": "Nick Park, Shirley Ballas and Lando Norris recognised in New Year Honours",
-      "brief": "The Wallace & Gromit creator receives a knighthood as 1,171 people are recognised for contributions to public life.",
+      "title": "Avalanche buries Kashmir village, leaving dozens dead or missing",
+      "brief": "At least 31 people have died after snow engulfed homes in a remote mountain valley in Indian-administered Kashmir.",
       "paragraphs": [
-        "Animator Nick Park is honoured for his work in culture, film and charity. Strictly Come Dancing judge Shirley Ballas and Formula 1 driver Lando Norris receive MBEs.",
-        "The list also includes an OBE for musician Goldie and a Dame Grand Cross for Paralympian Sarah Storey, alongside awards recognising community work across Britain."
+        "Emergency teams are searching the village of GG Sheikh in the Gurez valley. Heavy snowfall had already isolated the community before the disaster.",
+        "Police reported that 25 people remained missing and that rescuers had found a child alive. Difficult weather and blocked access routes are complicating the operation."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cqx22g7npx1go"
-    },
-    {
-      "title": "Three mothers honoured for campaigning to keep children safe online",
-      "brief": "Online safety campaigners Ruth Moss, Lorin LaFave Gordon and Kim Campbell have each received an MBE.",
-      "paragraphs": [
-        "Moss and LaFave Gordon began campaigning after losing their children in 2014. Their work has helped raise awareness of the dangers young people can encounter online.",
-        "Campbell led a petition calling for restrictions on children's social media use. The government plans to introduce an under-16 restriction on platforms with harmful features in May 2027."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/c6qxx0z7x84xo"
+      "url": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o"
     },
     {
       "title": "Trump signs US ban on Chinese cars",
@@ -29,22 +20,31 @@
       "url": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o"
     },
     {
-      "title": "Rescued Yorkshire dogs reunite after finding new homes",
-      "brief": "Ten dogs rescued from a neglect case near Doncaster have met again with their adoptive owners.",
+      "title": "Havana residents question whether US strikes will improve their lives",
+      "brief": "Cubans interviewed by the BBC describe economic hardship and uncertainty about further military action.",
       "paragraphs": [
-        "The RSPCA rehomed 83 dogs recovered from a farmhouse in Tickhill in 2025. The reunion allowed their new owners to share stories of the animals' recovery.",
-        "The former owners have received suspended prison sentences and are among three family members banned indefinitely from keeping animals."
+        "People in Havana are facing another difficult year after severe energy shortages and economic disruption. Some interviewed by the BBC said the recent US attack on the city's shipyard offered little prospect of improving everyday conditions.",
+        "Residents expressed a desire for better living standards and opportunities, but also fears that escalating military action could bring more suffering."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/c6lyy4qlpq10o"
+      "url": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo"
     },
     {
-      "title": "New Year ceasefire appears to be holding in Ukraine",
-      "brief": "Ukraine reported a quiet night after the latest agreed pause in fighting with Russia began.",
+      "title": "New Mexico inquiry reports allegation of UK woman trafficked to Epstein ranch",
+      "brief": "A state legislative investigation has published testimony alleging that Jeffrey Epstein trafficked a woman from Britain to his New Mexico property.",
       "paragraphs": [
-        "The 48-hour truce is scheduled to continue until the evening of New Year's Day. It follows attacks on both sides and disruption to Ukrainian energy infrastructure.",
-        "A prisoner exchange involving 1,400 people is due to conclude today, with another temporary ceasefire planned for next week."
+        "The Survivors Truth Commission heard an account from the woman's mother, who said her daughter had recognised the ranch from photographs. The allegation is presented as testimony in the report.",
+        "The inquiry also criticised authorities for failing to investigate allegations of abuse at the ranch adequately. It examined institutional failures and recommended changes to improve accountability."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo"
+      "url": "https://www.bbc.co.uk/news/articles/c39ww88kpjpro"
+    },
+    {
+      "title": "Iran warns against renewed US attacks as oil prices climb",
+      "brief": "Tehran says it is ready to respond after US media reported that Donald Trump was considering further military action.",
+      "paragraphs": [
+        "Iranian Foreign Minister Abbas Araghchi warned that further attacks would put the wider region at risk. Reports say Trump discussed military options with advisers, but no final decision has been confirmed.",
+        "Oil prices rose by around 6% amid renewed concerns over disruption to energy supplies and worsening regional tensions."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko"
     }
   ]
 }
