@@ -1,32 +1,41 @@
 {
-  "updated_at": "2027-01-01T07:22:21Z",
+  "updated_at": "2027-01-01T15:22:00Z",
   "stories": [
     {
-      "title": "Celebrations around the world welcome 2027",
-      "brief": "Firework displays, illuminated drones and traditional ceremonies marked the arrival of the new year across different time zones.",
+      "title": "Millions face higher energy bills as price cap rises",
+      "brief": "Ofgem’s price cap for typical dual-fuel direct debit customers has risen by 26%, from £1,723 to £2,166 a year.",
       "paragraphs": [
-        "New Year festivities began in the Pacific before spreading through Asia, the Middle East, Africa and Europe. Crowds gathered to see fireworks and other displays.",
-        "In Japan, traditional temple bells rang to mark the occasion, while London welcomed 2027 with its annual display over the Thames."
-      ],
-      "url": "https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo"
-    },
-    {
-      "title": "Energy price cap rises by 26% from today",
-      "brief": "Millions of households face higher gas and electricity prices, with a £100 government payment announced for around 20 million homes.",
-      "paragraphs": [
-        "Ofgem's new cap runs from January until the end of March. The 26% rise applies to the typical dual-fuel household on a default tariff paying by direct debit, not to every individual bill.",
-        "Customers on fixed-price tariffs are unaffected by the cap change itself. Actual bills will depend on how much energy a household uses."
+        "The new rates apply from January until the end of March in England, Scotland and Wales. Customers on fixed tariffs are not affected by the increase while their deal remains in place.",
+        "The cap limits the prices charged for energy, rather than the total bill. The government has also announced £100 in support for around 20 million households."
       ],
       "url": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo"
     },
     {
-      "title": "Two arrested in Slough murder investigation",
-      "brief": "Police are investigating an incident in Slough that left one man dead and two other people injured.",
+      "title": "The world welcomes 2027 in pictures",
+      "brief": "Fireworks, street celebrations and traditional ceremonies marked the new year as midnight arrived across the world.",
       "paragraphs": [
-        "Thames Valley Police said another man was taken to hospital in a serious condition and a woman was also injured.",
-        "Two men have been arrested on suspicion of murder. Police say the investigation is at an early stage and they do not believe there is a wider danger to the community."
+        "Crowds watched fireworks over Sydney Harbour and London's Thames, while New Yorkers gathered in Times Square.",
+        "Other celebrations included New Year traditions in Japan and a spectacular display around Dubai's Burj Khalifa."
       ],
-      "url": "https://www.bbc.co.uk/news/articles/cm4gg7g9n3v7o"
+      "url": "https://www.bbc.co.uk/news/articles/crgjj845g0ewo"
+    },
+    {
+      "title": "Raúl Castro responds after US strikes on Cuba",
+      "brief": "Cuba's former president called for unity as Donald Trump predicted the Castro family would leave the island.",
+      "paragraphs": [
+        "In his first public statement since the US strike on Havana, Castro expressed confidence that Cuba could overcome its difficulties. His message also marked the anniversary of the Cuban revolution.",
+        "Trump has continued to put pressure on Cuba's leadership. Washington's claims about the threat posed by Cuba have been rejected by the Cuban government."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o"
+    },
+    {
+      "title": "Ukraine reports civilian deaths during New Year truce",
+      "brief": "Kyiv says six civilians have died during the temporary ceasefire, as both Russia and Ukraine accuse each other of breaches.",
+      "paragraphs": [
+        "Ukraine's military says a further 15 people have been injured since the pause in fighting began. Moscow has also accused Kyiv of violating the agreement.",
+        "The accusations have not been independently verified. The truce is due to end later today and is part of US-mediated efforts to end the war."
+      ],
+      "url": "https://www.bbc.co.uk/news/articles/ckq6692g1yg4o"
     },
     {
       "title": "New UK tobacco sales law takes effect",
@@ -36,15 +45,6 @@
         "The government is also funding services in England to help adults stop smoking, alongside the new sales rules."
       ],
       "url": "https://www.bbc.co.uk/news/articles/cvy0ee88rwpxo"
-    },
-    {
-      "title": "The Traitors returns with 23 new contestants",
-      "brief": "The BBC has revealed the latest group of contestants, including a professional poker player, former RAF pilot and wrestler.",
-      "paragraphs": [
-        "Claudia Winkleman returns to host the fifth civilian series, which begins tonight. The contestants will compete in the show's game of deception and deduction at the Scottish castle.",
-        "The new group also includes people working in healthcare, politics, teaching and farming."
-      ],
-      "url": "https://www.bbc.co.uk/news/articles/cxlyyqglyr4jo"
     }
   ]
 }
